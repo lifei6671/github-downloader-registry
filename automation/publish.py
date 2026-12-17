@@ -93,6 +93,17 @@ def output(key, value):
         print(f"{key}={value}", file=f)
 
 
+def rotation_due(schedule, count, state, now):
+    # Only the daily slot may rebuild a small source without a checkpoint.
+    # Other slots catch up if yesterday's late run shifted the 24-hour deadline.
+    if schedule.split()[1] == "12" or count > 100:
+        return True
+    if state is None:
+        return False
+    entries = json.loads(state.read_bytes())["entries"]
+    return any(item["next_due_at"] <= now for item in entries)
+
+
 def generate(tmp):
     require(os.environ["GITHUB_RUN_ATTEMPT"] == "1", "start a new dispatch instead of re-running")
     source = git("rev-parse", "HEAD")
@@ -103,11 +114,6 @@ def generate(tmp):
                       os.environ.get("INIT_COMMIT") == source), "missing publication baseline")
     if init:
         require(not prior, "catalog already initialized")
-    if os.environ["GITHUB_EVENT_NAME"] == "schedule":
-        hour = int(os.environ["EVENT_SCHEDULE"].split()[1].split(",")[0])
-        if hour != 12 and len(list(Path("packages").glob("*/*.json"))) <= 100:
-            print("small source, daily rotation")
-            return
     old = b""
     previous = "--init"
     if prior:
@@ -117,6 +123,11 @@ def generate(tmp):
         previous = tmp / "previous-catalog.json"
         previous.write_bytes(old)
     state = restore(tmp, old)
+    if os.environ["GITHUB_EVENT_NAME"] == "schedule" and not rotation_due(
+            os.environ["EVENT_SCHEDULE"], len(list(Path("packages").glob("*/*.json"))),
+            state, int(time.time())):
+        print("small source, no overdue packages")
+        return
     tool = acquire(tmp, json.loads(LOCK.read_bytes()))
     OUT.mkdir()
     try:

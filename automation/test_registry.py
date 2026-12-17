@@ -79,6 +79,19 @@ class WorkflowTest(unittest.TestCase):
                 publish.push("candidate", "old", "master")
             self.assertEqual(git.call_count, 3)
 
+    def test_delayed_daily_slot(self):
+        daily, other = "47 12 * * *", "47 0,3,6,9,15,18,21 * * *"
+        deadline = 1800000000
+        self.assertTrue(publish.rotation_due(daily, 31, None, deadline))
+        self.assertFalse(publish.rotation_due(other, 100, None, deadline))
+        self.assertTrue(publish.rotation_due(other, 101, None, deadline))
+        with tempfile.TemporaryDirectory() as folder:
+            state = Path(folder) / "state.json"
+            state.write_text(json.dumps({"entries": [{"next_due_at": deadline + 86400},
+                                                     {"next_due_at": deadline}]}))
+            self.assertFalse(publish.rotation_due(other, 31, state, deadline - 1))
+            self.assertTrue(publish.rotation_due(other, 31, state, deadline))
+
     def test_state(self):
         with patch.dict("os.environ", GITHUB_RUN_ATTEMPT="2"):
             with self.assertRaises(ValueError):
