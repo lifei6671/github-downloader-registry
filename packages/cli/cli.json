@@ -11,7 +11,7 @@
     "mode": "latest",
     "channel": "stable"
   },
-  "description": "通过命令行操作 GitHub",
+  "description": "在终端管理 GitHub 仓库、议题和拉取请求",
   "profiles": [
     {
       "id": "linux-amd64",
