@@ -1,0 +1,35 @@
+{
+  "id": "github:184456251",
+  "repository": {
+    "id": "184456251",
+    "owner": "microsoft",
+    "name": "PowerToys"
+  },
+  "name": "PowerToys",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "Windows 桌面实用工具集",
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "powertoysusersetup",
+            "x64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

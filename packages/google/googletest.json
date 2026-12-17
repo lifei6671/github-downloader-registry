@@ -1,0 +1,15 @@
+{
+  "id": "github:39840932",
+  "repository": {
+    "id": "39840932",
+    "owner": "google",
+    "name": "googletest"
+  },
+  "name": "GoogleTest",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "C++ 单元测试框架"
+}

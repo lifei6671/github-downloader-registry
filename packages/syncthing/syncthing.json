@@ -1,0 +1,49 @@
+{
+  "id": "github:14712850",
+  "repository": {
+    "id": "14712850",
+    "owner": "syncthing",
+    "name": "syncthing"
+  },
+  "name": "Syncthing",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "include_prerelease"
+  },
+  "description": "跨设备同步文件夹",
+  "profiles": [
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "tar.gz",
+          "match_policy": "unique",
+          "os": "linux",
+          "arch": "amd64"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "match_policy": "unique",
+          "os": "windows",
+          "arch": "amd64"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "match_version": 1,
+  "catalog_id": "96893f84-8b64-4537-aec9-70cef06f4ec2",
+  "name": "开源软件精选",
+  "description": "公开 GitHub 项目的发行版和附件索引",
+  "categories": [
+    {
+      "name": "开发工具",
+      "id": "development"
+    },
+    {
+      "name": "命令行工具",
+      "id": "cli"
+    },
+    {
+      "name": "系统工具",
+      "id": "system"
+    },
+    {
+      "name": "多媒体",
+      "id": "media"
+    },
+    {
+      "name": "网络与传输",
+      "id": "network"
+    },
+    {
+      "name": "移动应用",
+      "id": "mobile"
+    }
+  ]
+}

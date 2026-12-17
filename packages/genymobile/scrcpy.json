@@ -1,0 +1,43 @@
+{
+  "id": "github:111583593",
+  "repository": {
+    "id": "111583593",
+    "owner": "Genymobile",
+    "name": "scrcpy"
+  },
+  "name": "scrcpy",
+  "category_id": "system",
+  "release": {
+    "mode": "pinned",
+    "release_id": "478997326",
+    "tag": "v5.1",
+    "locked_assets": [
+      {
+        "asset_id": "867802951",
+        "name": "scrcpy-win64-v5.1.zip",
+        "size": 11573911,
+        "sha256": "c605b06a5875f54dcceecc499dcee0eca0e3102ecfacf738660c12dbcbdc78d4"
+      }
+    ]
+  },
+  "description": "在电脑上显示和控制 Android 设备",
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "scrcpy-win64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "github:5244445",
+  "repository": {
+    "id": "5244445",
+    "owner": "AntennaPod",
+    "name": "AntennaPod"
+  },
+  "name": "AntennaPod",
+  "category_id": "mobile",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "Android 播客播放器",
+  "profiles": [
+    {
+      "id": "android-any",
+      "name": "Android",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

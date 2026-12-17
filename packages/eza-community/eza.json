@@ -1,0 +1,52 @@
+{
+  "id": "github:671832156",
+  "repository": {
+    "id": "671832156",
+    "owner": "eza-community",
+    "name": "eza"
+  },
+  "name": "eza",
+  "category_id": "cli",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "带文件类型和 Git 状态的目录列表",
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "match_policy": "unique",
+          "os": "windows",
+          "arch": "amd64"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "musl"
+          ],
+          "match_policy": "unique",
+          "os": "linux",
+          "arch": "amd64"
+        }
+      ]
+    }
+  ]
+}

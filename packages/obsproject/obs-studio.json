@@ -1,0 +1,57 @@
+{
+  "id": "github:13233158",
+  "repository": {
+    "id": "13233158",
+    "owner": "obsproject",
+    "name": "obs-studio"
+  },
+  "name": "OBS Studio",
+  "category_id": "media",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "视频录制和直播工具",
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "match_policy": "unique",
+          "os": "windows",
+          "arch": "amd64",
+          "exclude_keywords": [
+            "pdbs",
+            "symbols",
+            "debug"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "installer",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "installer"
+          ],
+          "match_policy": "unique",
+          "os": "windows",
+          "arch": "amd64"
+        }
+      ]
+    }
+  ]
+}

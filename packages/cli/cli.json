@@ -1,0 +1,49 @@
+{
+  "id": "github:212613049",
+  "repository": {
+    "id": "212613049",
+    "owner": "cli",
+    "name": "cli"
+  },
+  "name": "GitHub CLI",
+  "category_id": "cli",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "通过命令行操作 GitHub",
+  "profiles": [
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "tar.gz",
+          "match_policy": "unique",
+          "os": "linux",
+          "arch": "amd64"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "match_policy": "unique",
+          "os": "windows",
+          "arch": "amd64"
+        }
+      ]
+    }
+  ]
+}

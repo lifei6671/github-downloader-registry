@@ -1,0 +1,51 @@
+{
+  "id": "github:299354207",
+  "repository": {
+    "id": "299354207",
+    "owner": "rustdesk",
+    "name": "rustdesk"
+  },
+  "name": "RustDesk",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "跨平台远程桌面工具",
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "x86_64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64",
+      "name": "macOS x64",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "x86_64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

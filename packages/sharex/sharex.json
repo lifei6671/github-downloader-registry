@@ -1,0 +1,55 @@
+{
+  "id": "github:13428264",
+  "repository": {
+    "id": "13428264",
+    "owner": "ShareX",
+    "name": "ShareX"
+  },
+  "name": "ShareX",
+  "category_id": "media",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "屏幕截图和录制工具",
+  "profiles": [
+    {
+      "id": "portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "portable",
+            "x64"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "build": "portable"
+    },
+    {
+      "id": "installer",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "setup",
+            "x64"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "build": "installer"
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "id": "github:49609581",
+  "repository": {
+    "id": "49609581",
+    "owner": "PowerShell",
+    "name": "PowerShell"
+  },
+  "name": "PowerShell",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "跨平台命令行和脚本环境",
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "match_policy": "unique",
+          "os": "windows",
+          "arch": "amd64"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "linux-x64"
+          ],
+          "match_policy": "unique",
+          "os": "linux",
+          "arch": "amd64"
+        }
+      ]
+    }
+  ]
+}

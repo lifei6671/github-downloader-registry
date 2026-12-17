@@ -1,0 +1,74 @@
+{
+  "id": "github:578822531",
+  "repository": {
+    "id": "578822531",
+    "owner": "localsend",
+    "name": "localsend"
+  },
+  "name": "LocalSend",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "在局域网设备间分享文件",
+  "profiles": [
+    {
+      "id": "desktop",
+      "name": "Windows x64 桌面版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "windows-x86-64"
+          ],
+          "match_policy": "unique",
+          "exclude_keywords": [
+            "cli"
+          ]
+        }
+      ],
+      "product": "LocalSend"
+    },
+    {
+      "id": "cli",
+      "name": "Windows x64 命令行版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "cli",
+            "windows-x86-64"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "product": "LocalSend CLI"
+    },
+    {
+      "id": "android-arm64",
+      "name": "Android ARM64",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "android-arm64v8"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

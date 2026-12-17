@@ -1,0 +1,49 @@
+{
+  "id": "github:210702427",
+  "repository": {
+    "id": "210702427",
+    "owner": "typst",
+    "name": "typst"
+  },
+  "name": "Typst",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "文档排版编译器",
+  "profiles": [
+    {
+      "id": "darwin-arm64",
+      "name": "macOS ARM64",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "tar.xz",
+          "match_policy": "unique",
+          "os": "darwin",
+          "arch": "arm64"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "match_policy": "unique",
+          "os": "windows",
+          "arch": "amd64"
+        }
+      ]
+    }
+  ]
+}

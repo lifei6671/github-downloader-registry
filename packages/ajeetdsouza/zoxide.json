@@ -1,0 +1,52 @@
+{
+  "id": "github:245166720",
+  "repository": {
+    "id": "245166720",
+    "owner": "ajeetdsouza",
+    "name": "zoxide"
+  },
+  "name": "zoxide",
+  "category_id": "cli",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "按访问历史快速切换目录",
+  "profiles": [
+    {
+      "id": "darwin-arm64",
+      "name": "macOS ARM64",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "tar.gz",
+          "match_policy": "unique",
+          "os": "darwin",
+          "arch": "arm64"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "msvc"
+          ],
+          "match_policy": "unique",
+          "os": "windows",
+          "arch": "amd64"
+        }
+      ]
+    }
+  ]
+}
