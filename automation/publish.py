@@ -21,10 +21,12 @@ NAME = "rotation"
 FILE = "catalog.json"
 STATE = "state.json"
 MAX_AGE = 14 * 86400
+RUN_WINDOW = 12  # Include the seven extra schedule slots on small sources.
+MAX_CHECKPOINTS = 5
 
 
 def usable(run, current, now):
-    return (run["id"] < current and run["path"] == WORKFLOW and
+    return (run["run_number"] < current and run["run_attempt"] == 1 and run["path"] == WORKFLOW and
             run["head_repository"]["id"] == int(SOURCE) and run["head_branch"] == "master"
             and run["event"] in ("push", "workflow_dispatch", "schedule")
             and run["status"] == "completed" and run["conclusion"] in ("success", "failure")
@@ -54,16 +56,24 @@ def state_bytes(raw, old, now, success):
 
 
 def restore(tmp, old):
-    now, current = int(time.time()), int(os.environ["GITHUB_RUN_ID"])
-    artifacts = api(f"actions/artifacts?name={NAME}&per_page=5")["artifacts"]
-    for artifact in artifacts:
-        if (artifact["name"] != NAME or artifact["expired"] or
-                artifact["size_in_bytes"] > STATE_LIMIT + 65536):
-            continue
-        time.sleep(1)
-        run = api(f"actions/runs/{artifact['workflow_run']['id']}")
+    now, current = int(time.time()), int(os.environ["GITHUB_RUN_NUMBER"])
+    # Artifact IDs and repository-wide listing order need not follow publication order.
+    runs = api(f"actions/workflows/publish.yml/runs?branch=master&status=completed&per_page={RUN_WINDOW}")
+    checked = 0
+    for run in sorted(runs["workflow_runs"], key=lambda r: r["run_number"], reverse=True):
         if not usable(run, current, now):
             continue
+        if checked == MAX_CHECKPOINTS:
+            break
+        time.sleep(1)
+        files = api(f"actions/runs/{run['id']}/artifacts?name={NAME}")["artifacts"]
+        if len(files) != 1:
+            continue
+        artifact = files[0]
+        if (artifact["workflow_run"]["id"] != run["id"] or artifact["name"] != NAME or
+                artifact["expired"] or artifact["size_in_bytes"] > STATE_LIMIT + 65536):
+            continue
+        checked += 1
         time.sleep(1)
         raw = command("gh", "api", f"repos/{REPO}/actions/artifacts/{artifact['id']}/zip")
         try:

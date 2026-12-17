@@ -100,10 +100,45 @@ class WorkflowTest(unittest.TestCase):
                                   (state_zip(dict(state, source_repo_id="fake")), b"x", True)):
             with self.assertRaises(ValueError):
                 publish.state_bytes(raw, old, now, success)
-        run = dict(id=1, path=publish.WORKFLOW, head_repository={"id": int(registry.SOURCE)},
+        run = dict(id=1, run_number=1, run_attempt=1, path=publish.WORKFLOW, head_repository={"id": int(registry.SOURCE)},
                    head_branch="master", event="schedule", status="completed", conclusion="success",
                    created_at="2027-01-15T08:00:00Z")
         self.assertTrue(publish.usable(run, 2, now))
-        for change in (dict(status="cancelled"), dict(event="pull_request_target"), dict(id=3),
+        for change in (dict(status="cancelled"), dict(event="pull_request_target"), dict(run_number=3), dict(run_attempt=2),
                        dict(head_branch="catalog"), dict(path="evil"), dict(head_repository={"id": 0})):
             self.assertFalse(publish.usable(dict(run, **change), 2, now))
+
+    def test_newest_run_wins_even_when_artifact_ids_decrease(self):
+        now = 1800000000
+        run = dict(id=10, run_number=1, run_attempt=1, path=publish.WORKFLOW,
+                   head_repository={"id": int(registry.SOURCE)}, head_branch="master",
+                   event="workflow_dispatch", status="completed", conclusion="success",
+                   created_at="2027-01-15T08:00:00Z")
+        latest = dict(run, id=20, run_number=2)
+        state = dict(source_repo_id=registry.SOURCE, schema_version=1, match_version=1,
+                     catalog_id=json.loads(Path("catalog.source.json").read_bytes())["catalog_id"],
+                     checked=now, cooldown=0, entries=[], snapshot_hash=hashlib.sha256(b"x").hexdigest())
+
+        def fetch(path):
+            if path.startswith("actions/workflows/"):
+                return {"workflow_runs": [run, latest]}
+            artifacts = []
+            for owner, artifact in ((10, 200), (20, 100)):
+                if path.startswith(f"actions/runs/{owner}/artifacts"):
+                    artifacts.append(dict(id=artifact, workflow_run={"id": owner}, name="rotation",
+                                          expired=False, size_in_bytes=300))
+            return {"artifacts": artifacts}
+
+        def download(_, __, path):
+            return state_zip(state if path.endswith("/100/zip") else dict(state, checked=now - 60, cooldown=0))
+
+        with patch.dict("os.environ", GITHUB_RUN_ID="30", GITHUB_RUN_NUMBER="3"), \
+                patch("publish.api", side_effect=fetch), patch("publish.command", side_effect=download), \
+                patch("publish.time.time", return_value=now), patch("publish.time.sleep"), \
+                tempfile.TemporaryDirectory() as folder:
+            restored = publish.restore(Path(folder), b"x")
+            self.assertEqual(json.loads(restored.read_bytes())["checked"], now)
+            latest["conclusion"] = "failure"
+            state["cooldown"] = now + 60
+            with self.assertRaises(RuntimeError):
+                publish.restore(Path(folder), b"x")
