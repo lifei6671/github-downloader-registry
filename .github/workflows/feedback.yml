@@ -1,0 +1,17 @@
+name: Package feedback
+on:
+  pull_request:
+    branches: [master]
+permissions:
+  pull-requests: read
+jobs:
+  feedback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files" --paginate --slurp | \
+            jq -e 'add | length == 1 and (.[0].filename | test("^packages/[a-z0-9-]+/[a-z0-9_.-]+[.]json$"))'

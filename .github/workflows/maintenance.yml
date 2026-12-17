@@ -1,0 +1,48 @@
+name: Approve maintenance
+on:
+  workflow_dispatch:
+    inputs:
+      number:
+        description: Reviewed maintenance PR number
+        required: true
+      commit:
+        description: Full reviewed head SHA
+        required: true
+      evidence:
+        description: Review and compatibility test record
+        required: true
+permissions: {}
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/master' && github.actor_id == '3665700' && github.run_attempt == 1
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          NUMBER: ${{ inputs.number }}
+          APPROVED: ${{ inputs.commit }}
+          EVIDENCE: ${{ inputs.evidence }}
+        run: |
+          set -euo pipefail
+          [[ "$NUMBER" =~ ^[0-9]+$ && "$APPROVED" =~ ^[a-f0-9]{40}([a-f0-9]{24})?$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER" |
+            jq -e --arg head "$APPROVED" --arg base "$GITHUB_SHA" '
+              .state=="open" and .user.id==3665700 and .head.repo.id==1500376503 and
+              .head.sha==$head and .base.sha==$base and .base.ref=="master" and
+              (.head.ref|startswith("dev/maintenance-"))'
+          printf 'Review %s on %s\n%s\n' "$NUMBER" "$APPROVED" "$EVIDENCE" >> "$GITHUB_STEP_SUMMARY"
+  report:
+    needs: verify
+    permissions:
+      statuses: write
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          APPROVED: ${{ inputs.commit }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$APPROVED" -f state=success -f context=registry/validated \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"

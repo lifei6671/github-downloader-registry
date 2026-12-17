@@ -1,7 +1,9 @@
 # github-downloader-registry
 
-为 GitHub Downloader 提供公开软件仓库元数据。当前是 D1 样本，尚未启用在线发布。
+为 GitHub Downloader 提供公开软件仓库元数据。当前用于 D2 公开测试。
 
 源头与分类见 [catalog.source.json](catalog.source.json)，每个上游仓库在 [packages](packages) 中只有一条定义。阅读[投稿说明](CONTRIBUTING.md)、[交换格式](schemas/README.md)和[工具锁约定](automation/README.md)。
 
-主仓库负责编译独立的 github-downloader-registry，维护者校验二进制后直接运行，无需安装 Go 或检出主仓库。候选文件、采集输入、诊断和预览工具均存放在维护目录之外。订阅者后续读取发布分支上的 catalog.json。
+在 GitHub Downloader v0.4.1 的「我的应用」中打开「软件源」，选择「使用项目源」，核对仓库及目录后确认订阅。客户端只读取 `catalog` 分支根目录的 `catalog.json`，以审核通过且已发布的快照为准。列表可离线浏览。下载前仍会向 GitHub 核验真实版本与附件。
+
+主仓库编译独立的 Registry CLI。本仓库只保存定义和发布配置，按锁定版本下载并核验二进制，无需安装 Go 或检出主仓库。不要将候选文件、采集输入、缓存或二进制提交到 master。

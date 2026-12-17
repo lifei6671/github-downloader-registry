@@ -1,6 +1,6 @@
 # v1 交换约定
 
-两仓以主仓库 internal/catalog/testdata 的 source/、minimal.json、catalog.json、facts.json 和反例 invalid.json 为共同验收输入。维护者只需样本和已核验的独立工具。以下约定适用于 schema_version 和 match_version 均为 1 的组合，预览客户端 0.4.0，最低版本可省略或填 0.4.0。未知组合、未知字段、缺必填、null、重复键、非 UTF-8、尾随文档整份拒绝。
+两仓以主仓库 internal/catalog/testdata 的 source/、minimal.json、catalog.json、facts.json 和反例 invalid.json 为共同验收输入。维护者只需样本和已核验的独立工具。以下约定适用于 schema_version 和 match_version 均为 1 的组合。v0.4.1 可读 D1 预览样本，最低版本可省略或填 0.4.0、0.4.1。未知组合、未知字段、缺必填、null、重复键、非 UTF-8、尾随文档整份拒绝。
 
 | 文件 | 必填 | 可以省略 |
 | --- | --- | --- |

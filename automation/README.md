@@ -1,7 +1,24 @@
 # 工具版本锁
 
-正式锁为本目录 tool-version.json，字段见 [Schema](../schemas/tool-version.schema.json)。D1 使用隔离预览锁，尚无可公开取件的正式 Registry CLI，勿在 master 放入测试锁、二进制或候选目录。
+正式锁为 [tool-version.json](tool-version.json)，字段见 [Schema](../schemas/tool-version.schema.json)。勿在 master 放入测试锁、二进制或候选目录。
 
 维护者独立审核工具升级。来源固定为 lifei6671/github-downloader 的正式发行附件，tag 必须等于 v 加 version，commit 必须等于构建提交，附件文件名中的版本和目标平台也要一致。每个平台的 SHA-256 从受信任构建记录独立核对。禁止从投稿目录读取锁、工具路径、脚本或取件地址。
 
-先校验最终文件的字节摘要，再赋予执行权限，运行 version 对照 version、commit、platform、schema_version 和 match_version。任何缺失或不一致立即停止。缓存命中也重验，不能改用 latest、源码编译或未验证的备份。D2 再接入正式取件与发布。
+先校验最终文件的字节摘要，再赋予执行权限，运行 version 对照 version、commit、platform、schema_version 和 match_version。任何缺失或不一致立即停止。缓存命中也重验，不能改用 latest、源码编译或未验证的备份。在仓库根目录执行 `python3 -m unittest discover -s automation` 检查维护脚本。预览、轮转和聚合使用同一把锁。
+
+## 审核和权限
+
+- master 禁删、禁强推，所有变更经 PR。普通投稿只改一份定义，必须基于最新 master，重新提交须重新审核。必需检查 `registry/validated` 限 GitHub Actions 应用。基线作业只读、检查回报作业只能写状态。普通反馈不提供可信结果。所有 Action 版本固定完整提交。
+- CODEOWNERS 由维护者审核。单人维护期间，管理员只能在 PR 上豁免人工批准，仍须独立核对差异和验证记录。首批工作流、锁和样本通过引导 PR 合入，随后启用必需检查。其他人不能自行确认自己的变更。
+- 维护 PR 仅适用于维护者本人在本仓库的 `dev/maintenance-*` 分支。锁升级或回退先用双方工具回读已发布清单、重放相同输入、比较语义差异。先将 PR 转为待审，等待普通校验结束。重开 PR 或重新提交后也要等新一轮校验结束，再次审核。核验源码、工作流权限和附件哈希后，维护者在 master 手动运行 Approve maintenance，填写 PR 编号、完整 head 和独立审核测试记录。该作业只读 PR 信息并为对应 SHA 回报状态，不能改写分支。后续提交必须重验。
+- catalog 禁删、禁强推，要求 GitHub Actions 对目标提交回报 `registry/publication`。catalog 环境只接受 master。只读作业生成清单，写入作业校验同次产物、锁、修订和父提交，在 Git 数据库创建单文件提交。独立身份回报状态后执行普通快进推送。发布作业不运行 Registry CLI，不读 PR 产物。
+
+## 初始化、轮转和恢复
+
+首次初始化须确认 catalog 尚不存在，仓库变量 `INIT_COMMIT` 设为已核验 master 完整 SHA。只在 master 手动运行 Publish catalog 并选择 initialize。核对匿名读取的修订 1、源 UUID 和文件摘要后清除该变量，再设 `CATALOG_ACTIVE=true`。已有发布分支丢失时停止并恢复原历史，不得重新初始化。
+
+合并到 master 后立即检查变更。UTC 12:17 每日轮转，超过 100 包时另在 00、03、06、09、15、18、21 时的第 17 分钟运行。每批最多 150 包。CLI 串行每秒至多一次，保留 20% 配额，限制为 470 个请求和 13 分钟，给恢复和编排预留 30 个请求及两分钟。未变化不提交。观察时间、重试次数和游标不参与内容修订。
+
+从同仓 master 的 Publish catalog 已完成运行中查找最近五份 rotation，校验路径、事件、时间、大小、快照及协议。仅成功且快照一致的状态可以恢复进度。失败候选的全局限流截止时间仍生效。超过 14 天、已损坏或已取消的状态不得用于跳过工作。没有可信状态时按同一批量上限重建。
+
+写入前重读 master 与 catalog。master 更新由后续运行重建，发布分支变化时停止本轮，等待新运行重新比较。网络响应丢失时先比对远端 SHA，原基线未变时最多再试一次。失败后检查日志、限流时间与实际远端，再从最新 master 新建一次 Publish catalog 手动运行，保持 initialize 关闭。禁止直接重跑旧任务推进游标。需要撤销内容时用维护 PR 恢复旧定义，发布更高修订，不能回退 catalog 引用。
