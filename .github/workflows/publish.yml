@@ -9,8 +9,8 @@ on:
   push:
     branches: [master]
   schedule:
-    - cron: '17 12 * * *'
-    - cron: '17 0,3,6,9,15,18,21 * * *'
+    - cron: '47 12 * * *'
+    - cron: '47 0,3,6,9,15,18,21 * * *'
 
 permissions: {}
 concurrency:
