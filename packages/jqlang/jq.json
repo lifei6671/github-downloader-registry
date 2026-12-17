@@ -1,0 +1,50 @@
+{
+  "id": "github:5101141",
+  "repository": {
+    "id": "5101141",
+    "owner": "jqlang",
+    "name": "jq"
+  },
+  "name": "jq",
+  "category_id": "cli",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "在命令行处理 JSON 数据",
+  "profiles": [
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "include_keywords": [
+            "jq-linux-amd64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "jq-windows-amd64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

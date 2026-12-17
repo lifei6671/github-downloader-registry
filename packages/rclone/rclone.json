@@ -1,0 +1,49 @@
+{
+  "id": "github:17803236",
+  "repository": {
+    "id": "17803236",
+    "owner": "rclone",
+    "name": "rclone"
+  },
+  "name": "rclone",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "在本地与云存储间传输文件",
+  "profiles": [
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "match_policy": "unique",
+          "os": "linux",
+          "arch": "amd64"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "match_policy": "unique",
+          "os": "windows",
+          "arch": "amd64"
+        }
+      ]
+    }
+  ]
+}

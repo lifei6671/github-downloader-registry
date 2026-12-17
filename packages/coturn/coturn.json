@@ -1,0 +1,15 @@
+{
+  "id": "github:39242894",
+  "repository": {
+    "id": "39242894",
+    "owner": "coturn",
+    "name": "coturn"
+  },
+  "name": "coturn",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "TURN 和 STUN 服务器"
+}

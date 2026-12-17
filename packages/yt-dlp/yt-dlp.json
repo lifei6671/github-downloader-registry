@@ -1,0 +1,34 @@
+{
+  "id": "github:307260205",
+  "repository": {
+    "id": "307260205",
+    "owner": "yt-dlp",
+    "name": "yt-dlp"
+  },
+  "name": "yt-dlp",
+  "category_id": "cli",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "命令行音视频下载工具",
+  "profiles": [
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "yt-dlp_arm64.exe"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

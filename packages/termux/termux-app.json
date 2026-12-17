@@ -1,0 +1,37 @@
+{
+  "id": "github:44804216",
+  "repository": {
+    "id": "44804216",
+    "owner": "termux",
+    "name": "termux-app"
+  },
+  "name": "Termux",
+  "category_id": "mobile",
+  "release": {
+    "mode": "latest",
+    "channel": "include_prerelease"
+  },
+  "description": "Android 终端环境",
+  "profiles": [
+    {
+      "id": "android-arm64",
+      "name": "Android 7+ ARM64 调试版",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "android-7",
+            "arm64-v8a",
+            "debug"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "build": "debug"
+    }
+  ]
+}

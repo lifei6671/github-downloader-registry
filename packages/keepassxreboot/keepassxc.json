@@ -1,0 +1,51 @@
+{
+  "id": "github:52729242",
+  "repository": {
+    "id": "52729242",
+    "owner": "keepassxreboot",
+    "name": "keepassxc"
+  },
+  "name": "KeePassXC",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "本地密码数据库管理器",
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "x64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "AppImage",
+          "include_keywords": [
+            "x86_64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

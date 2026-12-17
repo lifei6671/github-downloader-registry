@@ -1,0 +1,12 @@
+# 投稿与审核
+
+1. 在 GitHub 确认仓库公开，取得数字 ID 和规范 owner/name。搜索已有 ID。每个仓库只维护一个 packages/<小写 owner>/<小写 repo>.json 文件。发生转移或改名时保留 ID，迁移路径和定位字段，同名新仓库需重新核验。禁止额外目录、路径穿越、大小写冲突、符号链接及非普通文件。
+2. 从 [仅浏览](packages/torvalds/linux.json)、[多产品](packages/localsend/localsend.json)、[版本分组](packages/neovim/neovim.json) 或 [固定版](packages/genymobile/scrcpy.json) 选一个例子。使用 [现有分类](catalog.source.json)，不要提交个人路径、凭据、下载地址、自动下载授权或 display。分类变更和工具锁升级分别审核。
+3. 只需编辑这一份定义。对照 [字段约定](schemas/README.md) 和 [单包 Schema](schemas/package.schema.json)。例如给 LocalSend 新增平台时，在原 profiles 中追加一个唯一 ID 的模板，明确写出文件过滤条件，区分 CLI 和桌面文件。模板标签不参加匹配，不能据此保证文件适配。
+4. 在仓库根目录用已验工具执行 `github-downloader-registry validate .`。Schema 用于编辑辅助，最终以同版本工具对引用、范围、真实字节数、规则条件及预算的校验为准。身份、完整分页及命中情况由维护者另行核验。
+
+维护者使用可信工具只读检查上游，核对原始 tag、附件 ID、原名、大小、漏选和冲突。以 Neovim 为例，v0.10.3 使用 nvim-linux64.tar.gz，v0.10.4 开始使用 nvim-linux-x86_64.tar.gz，nightly 另按原始标签匹配。边界两侧分别回放，零命中不回退。检查规则未放宽锁定范围、差异和总量预警后再接受。维护时不要执行上游安装包。
+
+普通 PR 限新增或修改一个 JSON 文件。初步反馈只检查路径。必需检查 `registry/validated` 由基线上的只读工作流执行，检查当前 master 和 PR head 的完整 Git 树差异，验证全部包，再单独核验变更仓库并试聚合。上游限流、附件不完整或目录基线变化时应等待后重试。版本分界预览最多取前 5 页和 16 个候选版本，日志中出现 `review_boundaries` 时须人工核对未覆盖边界。合并后在 [发布工作流](.github/workflows/publish.yml) 核对实际发布结果。
+
+撤包、批量迁移、源头、Schema、工具或工作流变更单独提交维护 PR，按[维护手册](automation/README.md)审核。

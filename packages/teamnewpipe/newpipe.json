@@ -1,0 +1,34 @@
+{
+  "id": "github:41889031",
+  "repository": {
+    "id": "41889031",
+    "owner": "TeamNewPipe",
+    "name": "NewPipe"
+  },
+  "name": "NewPipe",
+  "category_id": "mobile",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "Android 视频播放器",
+  "profiles": [
+    {
+      "id": "android-any",
+      "name": "Android",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "newpipe"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
