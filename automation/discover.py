@@ -295,6 +295,8 @@ def finalize(tmp, policy):
     model = parse(suggestions.read_bytes()) if suggestions.exists() and policy["ai"]["enabled"] else {}
     state["cache"] = model.pop("cache", state.get("cache", {}))
     answers = model.pop("suggestions", {})
+    model.setdefault("calls", 0)
+    model.setdefault("reserved_micros", 0)
     budget = Budget(request["left"], request["deadline"])
     budget.cooldown = state["cooldown"]
     plans = []

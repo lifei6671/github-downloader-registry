@@ -1,5 +1,5 @@
 import unittest
-from model import enrich, verify
+from model import enrich, verify, ModelLimited
 from policy import load, parse
 
 
@@ -19,6 +19,12 @@ class ModelTest(unittest.TestCase):
         self.assertEqual(r["calls"], 10)
         inputs["cache"] = r["cache"]
         self.assertEqual(enrich(cfg, inputs, call)["hits"], 10)
+        def limited(*_):
+            raise ModelLimited()
+        first = enrich(cfg, dict(inputs, cache={}), limited)
+        self.assertEqual((first["calls"], first["failures"], first["reserved_micros"]), (1, 1, 1))
+        self.assertEqual(enrich(cfg, inputs, None)["calls"], 0)
+        self.assertIsNone(verify(dict(answer, category_id=None), categories, cfg)["category_id"])
         cfg["budget_micros"] = 1
         def timeout(*_):
             raise TimeoutError
