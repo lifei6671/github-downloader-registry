@@ -1,0 +1,224 @@
+import base64
+import hashlib
+import os
+import unittest
+import tempfile
+from pathlib import Path
+import discover
+from policy import parse
+from unittest.mock import patch, Mock
+
+import submit
+from discover import collect, guard, proposal, recheck
+from discovery_state import Budget, MAX_AGE, PREFIX
+from model import encode
+from policy import load
+from registry import HEAD as MASTER, REPO, SOURCE
+from test_discovery_state import BASE, HEAD, BOT, RID, NOW, execution, OWNER
+from test_registry import state_zip
+
+
+def plan():
+    package = encode(dict(id="github:"+RID, repository=dict(id=RID, owner="test", name="tool"),
+                          description="@user ![x](https://example.org)", category_id="cli"))
+    return dict(id=RID, definition=hashlib.sha256(package.encode()).hexdigest(),
+                evidence="d"*64, origin="upstream", path="packages/test/tool.json",
+                sample=dict(license="MIT", topics=["cli"]), name="test/tool",
+                category_source="topic", package=package, reviews=[
+                    dict(id="arm64", tag="v1", group="", target=None, hits=None)])
+
+
+def run():
+    r = execution(123)
+    r.update(actor={"id":OWNER}, path=".github/workflows/test-submission.yml", event="workflow_dispatch")
+    return r
+
+
+def simulated_env():
+    return dict(GITHUB_REPOSITORY=REPO, GITHUB_REPOSITORY_ID=SOURCE,
+                GITHUB_REF=MASTER, GITHUB_RUN_ID="123", GITHUB_SHA=BASE,
+                GITHUB_RUN_ATTEMPT="1", GITHUB_ACTOR_ID="3665700", TEST_ID=RID,
+                GITHUB_EVENT_NAME="workflow_dispatch", BOT_ID=str(BOT), DISCOVERY_WRITE="true",
+                GITHUB_WORKFLOW_REF=REPO+"/"+run()["path"]+"@"+MASTER)
+
+
+@patch.dict(os.environ, simulated_env())
+class Approval(unittest.TestCase):
+    def setUp(self):
+        self.policy = load()
+        self.policy["submission"].update(dry_run=False, test_ids=[RID])
+
+    @patch("discover.git", return_value=BASE)
+    @patch("discover.remote", return_value=BASE)
+    def test_scope(self, remote, git):
+        guard()
+        submit.scope(self.policy, RID)
+        for key in ("GITHUB_REF", "GITHUB_REPOSITORY_ID", "GITHUB_REPOSITORY", "GITHUB_RUN_ATTEMPT",
+                    "GITHUB_EVENT_NAME", "GITHUB_SHA", "GITHUB_WORKFLOW_REF"):
+            with patch.dict(os.environ, {key:"other"}), self.assertRaises(ValueError):
+                guard()
+        for key in ("GITHUB_WORKFLOW_REF", "TEST_ID", "GITHUB_ACTOR_ID", "DISCOVERY_WRITE", "BOT_ID"):
+            with patch.dict(os.environ, {key:""}), self.assertRaises(ValueError):
+                submit.scope(self.policy, RID)
+        self.policy["submission"]["dry_run"] = True
+        with self.assertRaises(ValueError):
+            submit.scope(self.policy, RID)
+
+    @patch("submit.time.time", return_value=NOW)
+    def test_attestation(self, clock):
+        submit.trusted_run(lambda _: run(), dict(run=123), BASE)
+        for k in ("head_branch", "path", "event", "head_sha", "run_attempt"):
+            with self.assertRaises(ValueError):
+                submit.trusted_run(lambda _: dict(run(), **{k:"bad"}), dict(run=123), BASE)
+        clock.return_value += MAX_AGE+1
+        with self.assertRaises(ValueError):
+            submit.trusted_run(lambda _: run(), dict(run=123), BASE)
+
+    def test_escape(self):
+        text = submit.body(plan())
+        self.assertIn("未入选", text)
+        self.assertNotIn("@user", text)
+        self.assertNotIn("https://example.org", text)
+
+    @patch("discover.cli")
+    def test_reject_before_write(self, cli):
+        p = plan()
+        cli.return_value = dict(p, status="ready", evidence="changed")
+        for change in (dict(path="../tool.json"), dict(definition="invalid"), dict(package="{}"),
+                       dict(path="automation/tool-version.json"), dict(id="1"), {}):
+            with self.assertRaises((ValueError, KeyError)):
+                recheck(None, dict(p, **change), None, Budget())
+        self.assertEqual(cli.call_count, 1)
+        self.assertEqual(cli.call_args.args[1]["mode"], "verify")
+
+    @patch("discover.cli")
+    def test_queue(self, cli):
+        row = dict(name="test/tool", id=RID, license="MIT")
+        cli.side_effect = lambda _, req, budget: (dict(search=[row]) if req["mode"] == "search"
+                                                  else dict(plan(), status="manual"))
+        state = dict(history=dict(known=[], records={}, complete=True))
+        selected, counts = collect(None, self.policy, Budget(), state, NOW, [])
+        self.assertEqual(selected[0]["category"], "cli")
+        self.assertEqual(state["queue"], [])
+        self.assertEqual(collect(None, self.policy, Budget(), state, NOW+1, [])[0], [])
+        state["history"]["records"]["1"] = dict(bot=False, ids=[RID], open=True)
+        self.assertEqual(collect(None, self.policy, Budget(), state, NOW+1, [row])[0], [])
+        self.assertEqual(state["decisions"][0]["reason"], "open")
+
+    @patch("discover.cli")
+    def test_manual_dry_run(self, cli):
+        policy = self.policy
+        policy["submission"].update(dry_run=True, test_ids=[RID])
+        sample = dict(plan(), status="manual")
+        for scenario in ("upstream", "model", "empty", "partial"):
+            with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as root:
+                directory = Path(root)
+                old = directory/"catalog.json"
+                old.write_bytes(b"{}")
+                catalog = dict(catalog_id="catalog", revision=2, packages=[], categories=[dict(id="cli")])
+                env = dict(GITHUB_RUN_NUMBER="1", GITHUB_WORKFLOW_REF=REPO+"/.github/workflows/discover.yml@"+MASTER,
+                           GITHUB_OUTPUT=str(directory/"output"), GITHUB_STEP_SUMMARY=str(directory/"summary"))
+                history = dict(complete=True, known=[RID] if scenario=="empty" else [], records={})
+                policy["ai"]["enabled"] = scenario=="model"
+                if scenario == "model":
+                    discover.save(directory/"suggestions.json", dict(calls=1, suggestions={
+                        RID:dict(description="终端工具", category_id="cli")}))
+                def reply(tool, req, budget):
+                    if req["mode"] == "search":
+                        return dict(search=[])
+                    if req["mode"] == "inspect":
+                        return sample
+                    if scenario == "model":
+                        self.assertEqual(req["description"], "终端工具")
+                    return dict(plan(), status="ready")
+                cli.side_effect = reply
+                with (patch.dict(os.environ, env), patch("discover.WORK", directory),
+                      patch("discover.TEMP", directory), patch("discover.git", return_value=BASE),
+                      patch("discover.remote", return_value=BASE), patch("discover.command"),
+                      patch("discover.acquire"), patch("discover.snapshot", return_value=("catalog", old, catalog)),
+                      patch("discover.restore", return_value={}), patch("discover.ledger", return_value=history),
+                      patch("discover.Budget.get", return_value=dict(id=int(RID), full_name="test/tool", private=False)),
+                      patch("discover.recheck", return_value={"bytes": 400}) as review):
+                    if scenario == "partial":
+                        review.side_effect = ValueError("incomplete")
+                    discover.scan(directory, policy)
+                    discover.finalize(directory, policy)
+                report = parse((directory/discover.REPORT).read_bytes())
+                self.assertEqual((directory/"output").read_text().strip(), "ready=false")
+                self.assertEqual(report["counts"]["verified"], int(scenario in ("upstream", "model")))
+                self.assertEqual(report["counts"]["submitted"], 0)
+                self.assertEqual(report["counts"].get("incomplete", 0), int(scenario == "partial"))
+                self.assertEqual(report["model"].get("calls", 0), int(scenario=="model"))
+                if report["plans"]:
+                    self.assertEqual(report["plans"][0]["origin"], scenario)
+
+    @patch("discover.cli")
+    def test_model_conflict(self, cli):
+        p = dict(plan(), category="cli", conflict=False)
+        answer = dict(category_id="network", description="终端工具")
+        categories = [dict(id="network")]
+        self.assertIsNone(proposal(None, p, answer, categories, self.policy, Budget()))
+        cli.assert_not_called()
+
+    @patch("submit.time.time", return_value=NOW)
+    def test_orphan(self, clock):
+        p = plan()
+        def api(path, raw=False):
+            if raw:
+                identity = dict(repo=SOURCE, run=123, attempt=1, base=BASE,
+                                policy=submit.digest(submit.POLICY), tool=submit.digest(submit.LOCK))
+                return state_zip(dict(identity=identity, plans=[p], counts={}), submit.REPORT)
+            if "artifacts?" in path:
+                return dict(artifacts=[dict(name="discovery-report", expired=False, id=1,
+                                             workflow_run={"id":123}, size_in_bytes=1024)])
+            if path.startswith("actions/"):
+                return run()
+            if "matching-refs" in path:
+                return [dict(ref="refs/heads/"+PREFIX+RID, object=dict(sha=HEAD))]
+            if "blobs" in path:
+                return dict(content=base64.b64encode(p["package"].encode()))
+            return dict(author=dict(id=BOT), parents=[dict(sha=BASE)],
+                        files=[dict(sha=HEAD, filename=p["path"], status="added")],
+                        commit=dict(message=submit.stamp(p)))
+        self.assertEqual(submit.find_branch(api, BASE, PREFIX+RID, p), HEAD)
+        for changed in (dict(path="other"), dict(evidence="changed"), dict(package="changed")):
+            with self.assertRaises(ValueError):
+                submit.find_branch(api, BASE, PREFIX+RID, dict(p, **changed))
+
+    @patch("submit.remote", return_value=BASE)
+    @patch("submit.find_branch", return_value=HEAD)
+    @patch("submit.request")
+    def test_reconcile(self, request, branch, remote):
+        budget = Mock()
+        budget.api.return_value = []
+        history = dict(complete=True, records={}, known=[], bot_id=BOT)
+        def send():
+            submit.send(plan(), BASE, BASE, budget, history, "test")
+        request.side_effect = TimeoutError
+        with self.assertRaises(TimeoutError):
+            send()
+        self.assertEqual(request.call_count, 1)
+        self.assertEqual(request.call_args.args[0], "pulls")
+        history["records"]["123"] = dict(branch=PREFIX+RID, head=HEAD)
+        with self.assertRaises(ValueError):
+            send()
+        self.assertEqual(request.call_count, 1)
+        history["records"].clear()
+        budget.api.side_effect = lambda path: [{}] if "state=open" in path else []
+        with self.assertRaises(ValueError):
+            send()
+        self.assertEqual(request.call_count, 1)
+
+    @patch("submit.remote", return_value=BASE)
+    @patch("submit.find_branch", return_value=None)
+    @patch("submit.request")
+    def test_disconnect(self, request, branch, remote):
+        budget = Mock()
+        budget.api.return_value = {"tree": {"sha": BASE}}
+        request.side_effect = [dict(sha=BASE), dict(sha=HEAD), TimeoutError]
+        with self.assertRaises(TimeoutError):
+            submit.send(plan(), BASE, BASE, budget, {}, "test")
+        self.assertEqual([c.args[0] for c in request.call_args_list],
+                         ["git/trees", "git/commits", "git/refs"])
+        tree = request.call_args_list[0].args[1]["tree"]
+        self.assertEqual([(f["mode"], f["path"]) for f in tree], [("100644", plan()["path"])])

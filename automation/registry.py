@@ -126,7 +126,7 @@ def current_pr(pr):
     return base, head
 
 
-def run_cli(tool, tree, previous, directory, source, checking, state):
+def run_cli(tool, tree, previous, directory, source, checking, state, budget=None):
     env = os.environ.copy()
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     rows, output = directory / "rows.json", directory / "catalog.json"
@@ -143,7 +143,17 @@ def run_cli(tool, tree, previous, directory, source, checking, state):
     cli("validate", tree)
     if previous != "--init":
         cli("validate", previous)
-    summary = cli("resolve", tree, previous, "--changes" if checking else "--rotate", rows)
+    try:
+        summary = cli("resolve", tree, previous, "--changes" if checking else "--rotate", rows)
+    finally:
+        state_file = directory / "state.json"
+        if budget and state_file.is_file():
+            progress = json.loads(state_file.read_bytes())
+            budget.cooldown = max(budget.cooldown, progress.get("cooldown", 0))
+            budget.last = time.monotonic()
+    if budget:
+        budget.left -= summary["requests"]
+        require(budget.left >= 0, "request budget exhausted")
     require(summary["source_commit"] == source, "resolution commit mismatch")
     if checking:
         require(not summary["identity_changed"] and not summary["retry"], "upstream not confirmed")
@@ -161,7 +171,7 @@ def validate_pr(tmp):
     pr = event["pull_request"]
     base, head = current_pr(pr)
     require(git("rev-parse", "HEAD") == base, "wrong trusted checkout")
-    fetch(f"refs/pull/{int(pr['number'])}/head", head)
+    fetch(f"refs/pull/{int(pr['number'])}/head", head, depth=2)
     tree = tmp / "source"
     package = candidate(tree, base, head)
     old = tmp / "old.json"
@@ -169,6 +179,11 @@ def validate_pr(tmp):
     fetch(CAT, prior)
     old.write_bytes(blob(prior, "catalog.json", LIMIT))
     tool = acquire(tmp, json.loads(LOCK.read_bytes()))
+    branch = pr["head"]["ref"]
+    bot_id = int(os.environ.get("BOT_ID") or 0)
+    if branch.startswith("bot/discover/") or bot_id and pr["user"]["id"] == bot_id:
+        from submit import validate_bot
+        validate_bot(pr, package, base, head, tree, tool, bot_id)
     _, delta = run_cli(tool, tree, old, tmp, head, True, None)
     require(delta["definitions"] == [package] and not delta["removed"], "not one package")
     catalog = json.loads((tmp / "catalog.json").read_bytes())

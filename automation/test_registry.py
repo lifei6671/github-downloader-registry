@@ -21,6 +21,20 @@ def state_zip(state, name="state.json"):
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_failed_candidate_cooldown(self):
+        from discovery_state import Budget
+        budget = Budget()
+        with tempfile.TemporaryDirectory() as folder:
+            base = Path(folder)
+            def command(_, operation, *args, **kwargs):
+                if operation == "resolve":
+                    (base/"state.json").write_text('{"cooldown":12345}')
+                    raise subprocess.CalledProcessError(1, operation)
+                return b"{}"
+            with patch("registry.command", side_effect=command), self.assertRaises(subprocess.CalledProcessError):
+                registry.run_cli("tool", ".", "--init", base, "base", True, None, budget)
+            self.assertEqual(budget.cooldown, 12345)
+
     def test_tool_gate(self):
         lock = json.loads(registry.LOCK.read_bytes())
         registry.verify_lock(lock)

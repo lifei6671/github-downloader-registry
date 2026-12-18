@@ -1,5 +1,7 @@
 # 工具版本锁
 
+[发现与受限投稿](discovery.md)和发布共用这一份锁。发现只生成候选。只有合并后的 master 定义才能进入发布流程。
+
 正式锁为 [tool-version.json](tool-version.json)，字段见 [Schema](../schemas/tool-version.schema.json)。勿在 master 放入测试锁、二进制或候选目录。
 
 维护者独立审核工具升级。来源固定为 lifei6671/github-downloader 的正式发行附件，tag 必须等于 v 加 version，commit 必须等于构建提交，附件文件名中的版本和目标平台也要一致。每个平台的 SHA-256 从受信任构建记录独立核对。禁止从投稿目录读取锁、工具路径、脚本或取件地址。
