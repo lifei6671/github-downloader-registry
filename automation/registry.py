@@ -181,7 +181,10 @@ def validate_pr(tmp):
     tool = acquire(tmp, json.loads(LOCK.read_bytes()))
     branch = pr["head"]["ref"]
     bot_id = int(os.environ.get("BOT_ID") or 0)
-    if branch.startswith("bot/discover/") or bot_id and pr["user"]["id"] == bot_id:
+    if branch.startswith("bot/repair/"):
+        from repair import validate_repair
+        validate_repair(pr, package, base, head, tree, tool, bot_id)
+    elif branch.startswith("bot/discover/") or bot_id and pr["user"]["id"] == bot_id:
         from submit import validate_bot
         validate_bot(pr, package, base, head, tree, tool, bot_id)
     _, delta = run_cli(tool, tree, old, tmp, head, True, None)

@@ -17,6 +17,8 @@ STATE = "discovery-state.json"
 REPORT = "discovery-report.json"
 MAX_AGE = 14 * DAY
 PREFIX = "bot/discover/"
+REPAIR_PREFIX = "bot/repair/"
+REPAIR_STAMP = "Repair-v1 "
 OWNER = 3665700
 PAGE_SIZE = 100
 WINDOW = 12
@@ -161,7 +163,16 @@ def record(api, pr, bot_id):
             invalid.append(f["filename"])
     if bot:
         check(head["repo"]["id"] == int(SOURCE) and len(ids) == len(files) == 1 and
-              branch in (PREFIX+ids[0], "bot/repair/"+ids[0]), "unexpected bot diff")
+              branch in (PREFIX+ids[0], REPAIR_PREFIX+ids[0]), "unexpected bot diff")
+    fingerprint = ""
+    if bot and branch.startswith(REPAIR_PREFIX):
+        commit = api("commits/"+head["sha"])
+        footer = commit["commit"]["message"].splitlines()[-1]
+        check(commit["sha"] == head["sha"] and (commit["author"] or {}).get("id") == bot_id
+              and footer.startswith(REPAIR_STAMP), "unverified repair decision")
+        proof = parse(footer[len(REPAIR_STAMP):])
+        fingerprint = proof["fingerprint"]
+        check(proof["id"] == ids[0] and re.fullmatch(r"[a-f0-9]{64}", fingerprint))
     rejected = False
     if any(label["name"] == "rejected" for label in pr["labels"]):
         events = api(f"issues/{number}/events?per_page=100")
@@ -169,8 +180,9 @@ def record(api, pr, bot_id):
         rejected = any(e["event"] == "labeled" and e["label"]["name"] == "rejected"
                        and e["actor"]["id"] == OWNER for e in events)
         check(rejected, "unconfirmed maintainer decision")
-    return dict(ids=ids, invalid=invalid, number=number, bot=bot, author=pr["user"]["id"], branch=branch, base=base["sha"],
+    return dict(fingerprint=fingerprint, ids=ids, invalid=invalid, number=number, bot=bot, author=pr["user"]["id"], branch=branch, base=base["sha"],
                 head=head["sha"], paths=[x["filename"] for x in files],
+                previous_paths=[x["previous_filename"] for x in files if "previous_filename" in x],
                 blobs=[x["sha"] for x in files], created=epoch(pr["created_at"]),
                 closed=epoch(pr["closed_at"]) if pr["closed_at"] else 0,
                 open=pr["state"] == "open", merged=bool(pr["merged_at"]),
