@@ -74,6 +74,62 @@ class Approval(unittest.TestCase):
         with self.assertRaises(ValueError):
             submit.trusted_run(lambda _: run(), dict(run=123), BASE)
 
+    @patch("submit.time.time", return_value=NOW)
+    def test_bot_check_freshness(self, clock):
+        p = plan()
+        pr = dict(user=dict(type="Bot", id=BOT),
+                  head=dict(repo={"id":int(SOURCE)}, ref=PREFIX+RID))
+        def git(operation, *args):
+            if operation == "diff":
+                return p["path"]
+            if "--format=%P" in args:
+                return BASE
+            return submit.stamp(p)
+        ident = dict(repo=SOURCE, run=123, attempt=1, base=BASE,
+                     policy=submit.digest(submit.POLICY), tool=submit.digest(submit.LOCK))
+        report = dict(identity=ident, plans=[p], counts={})
+        def api(path, raw=False):
+            if raw:
+                return state_zip(report, submit.REPORT)
+            if "artifacts?" in path:
+                return dict(artifacts=[dict(name="discovery-report", expired=False, id=1,
+                                             workflow_run={"id":123}, size_in_bytes=1024)])
+            return run()
+        with (tempfile.TemporaryDirectory() as root, patch("submit.git", side_effect=git),
+              patch("submit.Budget.api", side_effect=api), patch("discover.cli") as cli):
+            tree = Path(root)
+            dest = tree/p["path"]
+            dest.parent.mkdir(parents=True)
+            dest.write_bytes(p["package"].encode())
+            def check(base=BASE):
+                submit.validate_bot(pr, "github:"+RID, base, HEAD, tree, "tool", BOT)
+            cli.return_value = dict(p, status="ready")
+            check()
+            with self.assertRaises(ValueError):
+                check(HEAD)
+            for status, evidence in (("deferred", p["evidence"]), ("ready", "changed")):
+                cli.return_value = dict(p, status=status, evidence=evidence)
+                with self.assertRaises(ValueError):
+                    check()
+            cli.return_value = dict(p, status="ready")
+            for key in ("definition", "id", "origin", "evidence"):
+                report["plans"] = [dict(p, **{key:"other"})]
+                with self.assertRaises(ValueError):
+                    check()
+            report["plans"] = [p]
+            ident["run"] += 1
+            with self.assertRaises(ValueError):
+                check()
+            ident["run"] -= 1
+            clock.return_value += MAX_AGE+1
+            with self.assertRaises(ValueError):
+                check()
+            clock.return_value = NOW
+            check()
+            pr["user"]["type"] = "User"
+            with self.assertRaises(ValueError):
+                check()
+
     def test_escape(self):
         text = submit.body(plan())
         self.assertIn("未入选", text)

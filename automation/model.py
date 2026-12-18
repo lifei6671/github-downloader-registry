@@ -41,6 +41,10 @@ def verify(data, categories, cfg):
     return data
 
 
+class ModelLimited(Exception):
+    """The provider refused this round. Do not send further prompts."""
+
+
 def infer(cfg, payload):
     conn = http.client.HTTPSConnection("models.github.ai", timeout=cfg["timeout_seconds"])
     body = dict(model=cfg["model"], messages=[dict(role="system", content=PROMPT),
@@ -50,6 +54,8 @@ def infer(cfg, payload):
         conn.request("POST", "/inference/chat/completions", encode(body).encode(),
                      {"Authorization": "Bearer "+os.environ["MODEL_TOKEN"], "Content-Type": "application/json"})
         res = conn.getresponse()
+        if res.status == 429:
+            raise ModelLimited()
         check(res.status == 200)
         data = res.read(MAX_BODY+1)
         check(len(data) <= MAX_BODY)
@@ -59,7 +65,7 @@ def infer(cfg, payload):
 
 
 def enrich(cfg, inputs, call):
-    out = dict(model=cfg["model"], calls=0, hits=0, failures=0, suggestions={}, cache={})
+    out = dict(model=cfg["model"], calls=0, reserved_micros=0, hits=0, failures=0, suggestions={}, cache={})
     if not cfg["enabled"] or not call:
         return out
     for row in inputs["rows"]:
@@ -77,9 +83,13 @@ def enrich(cfg, inputs, call):
                         (out["calls"]+1)*cfg["per_call_micros"] > cfg["budget_micros"]):
                     continue
                 out["calls"] += 1
+                out["reserved_micros"] += cfg["per_call_micros"]
                 answer = verify(call(cfg, payload), categories, cfg)
             out["suggestions"][row["id"]] = answer
             out["cache"][key] = answer
+        except ModelLimited:
+            out["failures"] += 1
+            break
         except (ValueError, OSError, KeyError, IndexError, TypeError, http.client.HTTPException):
             out["failures"] += 1
     return out
