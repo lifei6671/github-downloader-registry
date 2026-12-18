@@ -1,0 +1,166 @@
+name: Discover packages
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 0 * * *'
+    # Temporary acceptance window. Read-only and scoped to 2026-12-18 UTC.
+    - cron: '23 4 18 12 *'
+permissions: {}
+concurrency:
+  group: registry-discovery
+  cancel-in-progress: false
+env:
+  BOT_ID: ${{ vars.DISCOVERY_BOT_ID }}
+  TEST_ID: ${{ vars.DISCOVERY_TEST_ID }}
+  DISCOVERY_WRITE: ${{ vars.DISCOVERY_WRITE }}
+jobs:
+  scan:
+    if: github.repository == 'lifei6671/github-downloader-registry' && github.ref == 'refs/heads/master' && github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || vars.DISCOVERY_ACTIVE == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      issues: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Exercise isolated review cases
+        run: python3 -m unittest discover -v -s automation
+      - name: Discover
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 automation/discover.py scan
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: failure()
+        with:
+          name: discovery-state
+          path: ${{ runner.temp }}/discovery/discovery-state.json
+          retention-days: 14
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: discovery-scan
+          path: ${{ runner.temp }}/discovery
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: model-input
+          path: ${{ runner.temp }}/prompt.json
+          retention-days: 1
+  model:
+    needs: scan
+    if: vars.DISCOVERY_MODEL == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: discovery-model
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: model-input
+          path: ${{ runner.temp }}
+      - env:
+          MODEL_TOKEN: ${{ secrets.MODEL_TOKEN }}
+        run: python3 automation/model.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: discovery-suggestions
+          path: ${{ runner.temp }}/suggestions.json
+          retention-days: 1
+  review:
+    needs: [scan, model]
+    if: always() && !cancelled() && needs.scan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      ready: ${{ steps.review.outputs.ready }}
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      issues: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: discovery-scan
+          path: ${{ runner.temp }}/discovery
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        if: needs.model.result == 'success'
+        with:
+          name: discovery-suggestions
+          path: ${{ runner.temp }}
+      - id: review
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 automation/discover.py finalize
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always()
+        with:
+          name: discovery-state
+          path: ${{ runner.temp }}/discovery/discovery-state.json
+          retention-days: 14
+          if-no-files-found: error
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: discovery-report
+          path: ${{ runner.temp }}/discovery/discovery-report.json
+          retention-days: 14
+          if-no-files-found: error
+  submit:
+    needs: review
+    if: always() && !cancelled() && needs.review.result == 'success' && needs.review.outputs.ready == 'true' && vars.DISCOVERY_WRITE == 'true' && github.event_name == 'schedule' && github.event.schedule == '17 0 * * *'
+    concurrency:
+      group: registry-submissions
+      cancel-in-progress: false
+    environment: discovery-submission
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      issues: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: discovery-report
+          path: ${{ runner.temp }}/discovery
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: discovery-state
+          path: ${{ runner.temp }}/discovery
+      - name: Recheck before issuing write token
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 automation/submit.py prepare
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        id: app
+        with:
+          app-id: ${{ vars.DISCOVERY_APP_ID }}
+          private-key: ${{ secrets.DISCOVERY_PRIVATE_KEY }}
+          owner: lifei6671
+          repositories: github-downloader-registry
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Submit reviewed candidate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 automation/submit.py submit

@@ -1,0 +1,39 @@
+{
+  "repos": [
+    [
+      "example-owner/editor",
+      "987654321",
+      "new"
+    ],
+    [
+      "example-owner/first",
+      "2",
+      "one-release"
+    ],
+    [
+      "example-owner/app",
+      "3",
+      "renamed"
+    ],
+    [
+      "example-owner/app",
+      "4",
+      "different-id"
+    ],
+    [
+      "example-owner/rejected",
+      "5",
+      "rejected"
+    ],
+    [
+      "example-owner/pending",
+      "6",
+      "merged-unpublished"
+    ],
+    [
+      "example-owner/community",
+      "7",
+      "community-open"
+    ]
+  ]
+}

@@ -1,0 +1,70 @@
+import unittest
+from collections import Counter
+from candidates import DAY, eligible, query, remaining, rotate
+from policy import load
+
+
+class Candidates(unittest.TestCase):
+    def setUp(self):
+        self.policy = load()
+        self.cfg = self.policy["discovery"]
+        self.now = 1800000000
+
+    def test_pages(self):
+        calls = []
+        def search(q):
+            calls.append(q)
+            return {"search": [dict(name="tool/item", id=str(i), stars=1, license="MIT")
+                               for i in range(101)]}
+        state = {}
+        counts = Counter()
+        batch = rotate(self.cfg, state, search, set(), counts, self.now)
+        self.assertEqual((len(batch), len(state["queue"])), (100, 101))
+        self.assertEqual(len(calls), 12)
+        self.assertEqual(counts["duplicate"], 11 * 101)
+        self.assertLessEqual(max(Counter(q["topic"] for q in calls).values()), 2)
+        cursor = state["cursor"]
+        self.assertNotEqual(query(self.cfg, 0, self.now), query(self.cfg, cursor, self.now))
+        rotate(self.cfg, state, lambda q: {"partial": True}, set(), counts, self.now)
+        self.assertEqual(cursor, state["cursor"])
+        self.assertEqual(len(state["queue"]), 101)
+        rotate(self.cfg, state, lambda q: {}, {"5"}, counts, self.now)
+        self.assertEqual(len(state["queue"]), 100)
+        self.assertEqual({query(self.cfg, i, self.now)["page"] for i in range(42)}, {1, 2})
+
+    def test_history(self):
+        row = dict(open=True, ids=["1"], merged=False, bot=False, rejected=False, created=self.now)
+        history = dict(complete=True, known=[], records={"1": row})
+        def reason():
+            return eligible(self.policy, "1", self.now, history)
+        self.assertEqual(reason(), "open")
+        row.update(open=False, closed=self.now-30*DAY+1)
+        self.assertEqual(reason(), "cooldown")
+        row["closed"] -= 1
+        self.assertEqual(reason(), "eligible")
+        row["rejected"] = True
+        self.assertEqual(reason(), "rejected")
+        self.cfg["excluded"] = ["1"]
+        row["rejected"] = False
+        self.assertEqual(reason(), "excluded")
+        self.cfg["excluded"] = []
+        row["merged"] = True
+        self.assertEqual(reason(), "merged or removed")
+
+    def test_limits(self):
+        cfg = self.policy["submission"]
+        history = dict(complete=False, records={})
+        slots = lambda: remaining(cfg, history, self.now)
+        self.assertEqual(slots(), 0)
+        history["complete"] = True
+        for i in range(3):
+            self.assertEqual(slots(), 3-i)
+            history["records"][i] = dict(bot=True, created=self.now, open=False)
+        self.assertEqual(slots(), 0)
+        self.now += DAY
+        self.assertEqual(slots(), 3)
+        for i in range(10):
+            history["records"][i] = dict(bot=True, created=self.now-DAY, open=True)
+        self.assertEqual(slots(), 0)
+        history["records"][0]["open"] = False
+        self.assertEqual(slots(), 1)
