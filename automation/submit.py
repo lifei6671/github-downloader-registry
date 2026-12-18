@@ -172,8 +172,9 @@ def request(path, data, token, budget):
 
 
 def find_branch(api, base, branch, plan):
-    refs = api("git/matching-refs/heads/"+branch)
-    sha = next((ref["object"]["sha"] for ref in refs if ref["ref"] == "refs/heads/"+branch), None)
+    # Ask for one exact ref. The REST prefix listing has a long polling interval.
+    check(BOT.fullmatch(branch))
+    sha = remote("refs/heads/"+branch)
     if not sha:
         return None
     check(re.fullmatch(SHA, sha))

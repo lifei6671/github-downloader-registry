@@ -216,8 +216,18 @@ class Approval(unittest.TestCase):
         self.assertIsNone(proposal(None, p, answer, categories, self.policy, Budget()))
         cli.assert_not_called()
 
+    @patch("submit.remote", return_value="")
+    def test_absent_branch(self, lookup):
+        api = Mock(side_effect=AssertionError("unexpected REST polling"))
+        self.assertIsNone(submit.find_branch(api, BASE, PREFIX+RID, plan()))
+        lookup.assert_called_once_with("refs/heads/"+PREFIX+RID)
+        with self.assertRaises(ValueError):
+            submit.find_branch(api, BASE, "master", plan())
+        api.assert_not_called()
+
+    @patch("submit.remote", return_value=HEAD)
     @patch("submit.time.time", return_value=NOW)
-    def test_orphan(self, clock):
+    def test_orphan(self, clock, lookup):
         p = plan()
         def api(path, raw=False):
             if raw:
@@ -229,8 +239,6 @@ class Approval(unittest.TestCase):
                                              workflow_run={"id":123}, size_in_bytes=1024)])
             if path.startswith("actions/"):
                 return run()
-            if "matching-refs" in path:
-                return [dict(ref="refs/heads/"+PREFIX+RID, object=dict(sha=HEAD))]
             if "blobs" in path:
                 return dict(content=base64.b64encode(p["package"].encode()))
             return dict(author=dict(id=BOT), parents=[dict(sha=BASE)],
