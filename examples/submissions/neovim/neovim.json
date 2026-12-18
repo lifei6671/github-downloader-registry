@@ -1,0 +1,93 @@
+{
+  "id": "github:16408992",
+  "repository": {
+    "id": "16408992",
+    "owner": "neovim",
+    "name": "neovim"
+  },
+  "name": "Neovim editor",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "include_prerelease"
+  },
+  "description": "可扩展的文本编辑器",
+  "profiles": [
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "max_exclusive": "0.10.4"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "extension": "tar.gz",
+              "include_keywords": [
+                "nvim-linux64."
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.10.4"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "extension": "tar.gz",
+              "include_keywords": [
+                "nvim-linux-x86_64."
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "nightly",
+          "selector": {
+            "tag": "nightly"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "extension": "tar.gz",
+              "include_keywords": [
+                "nvim-linux-x86_64."
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "nvim-win64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
