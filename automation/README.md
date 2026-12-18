@@ -1,6 +1,6 @@
 # 工具版本锁
 
-[发现与受限投稿](discovery.md)和发布共用这一份锁。发现只生成候选。只有合并后的 master 定义才能进入发布流程。
+[发现与受限投稿](discovery.md)、[健康检查与修复](health.md)和发布共用这一份锁。发现只生成候选。只有合并后的 master 定义才能进入发布流程。
 
 正式锁为 [tool-version.json](tool-version.json)，字段见 [Schema](../schemas/tool-version.schema.json)。勿在 master 放入测试锁、二进制或候选目录。
 
