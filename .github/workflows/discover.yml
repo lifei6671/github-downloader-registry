@@ -3,6 +3,7 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '17 0 * * *'
+    - cron: '3-53/10 * * * *'
 permissions: {}
 concurrency:
   group: registry-discovery
@@ -13,7 +14,12 @@ env:
   DISCOVERY_WRITE: ${{ vars.DISCOVERY_WRITE }}
 jobs:
   scan:
-    if: github.repository == 'lifei6671/github-downloader-registry' && github.ref == 'refs/heads/master' && github.run_attempt == 1 && (github.event_name == 'workflow_dispatch' || vars.DISCOVERY_ACTIVE == 'true')
+    if: >-
+      github.repository == 'lifei6671/github-downloader-registry' && github.ref == 'refs/heads/master' && github.run_attempt == 1 &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'schedule' && vars.DISCOVERY_ACTIVE == 'true' &&
+      (github.event.schedule == '17 0 * * *' ||
+      (vars.READ_ONLY_OBSERVATION == github.sha && vars.DISCOVERY_MODEL != 'true' && vars.DISCOVERY_WRITE != 'true'))))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
