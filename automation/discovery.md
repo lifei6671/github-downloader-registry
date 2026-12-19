@@ -16,7 +16,7 @@
 ## 只读运行
 
 1. 在根目录执行 `python3 -m unittest discover -s automation`，检查 [策略](policy.json) 和 [Schema](../schemas/policy.schema.json)。修改策略、锁、代码分别经维护 PR 审核。使用 Linux AMD64 正式工具。校验日志须与锁中的版本、提交、目标和两项协议一致。
-2. 选择 master 的 Discover packages 手动运行。无参数，始终只读。日常调度需显式设 `DISCOVERY_ACTIVE=true`，每日 UTC 00:17，可能延迟。漏跑后按真实时间恢复，不补发过去的名额。整个发现阶段串行，投稿共用 `registry-submissions`。不要重跑旧尝试，发起新运行。
+2. 选择 master 的 Discover packages 手动运行。无参数，始终只读。日常调度需显式设 `DISCOVERY_ACTIVE=true`，每日 UTC 00:17，可能延迟。漏跑后按真实时间恢复，不补发过去的名额。整个发现阶段串行，投稿共用 `registry-submissions`。不要重跑旧尝试，发起新运行。 单次只读验收见[定时检查排查](health.md#schedule)。
 3. 空 `test_ids` 使用轮转搜索。受限验收期间只检查明确列出的数字 ID，`DISCOVERY_TEST_ID` 可将范围缩到一个。检查 discovery-report 中的逐项原因、四版样本、定义和聚合，核对剩余名额、预算及游标。单轮上限 500 次、15 分钟，编排预留 30 次，冷却期间停查。历史无法读取、审核状态有歧义或额度不足时禁止写入。
 4. 状态保留 14 天。只接受本仓 master 可信工作流的已完成运行。过期、损坏、取消或跨策略状态不会推进游标，失败时仍尊重冷却。无状态时从真实 PR 逐页对账。超过 5 MiB 优先舍弃可重建的历史，报告超过 1 MiB 中止。查看有效 PR、当日机器人投稿和维护者标签。不得直接修改检查点来重置限制。
 5. 可选整理仅在独立 discovery-model 环境配置 MODEL_TOKEN，策略启用、有正的调用成本上界和费用预算且 `DISCOVERY_MODEL=true` 时执行。只接受既有分类或 null 及中文短简介。失败仍用确定性结果，分类冲突交人工。禁止将模型凭据放入投稿环境。

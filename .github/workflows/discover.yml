@@ -1,9 +1,9 @@
 name: Discover packages
+run-name: Discover packages / ${{ github.event.schedule || github.event_name }} / run ${{ github.run_number }}
 on:
   workflow_dispatch:
   schedule:
     - cron: '17 0 * * *'
-    - cron: '3-53/10 * * * *'
 permissions: {}
 concurrency:
   group: registry-discovery
@@ -17,9 +17,10 @@ jobs:
     if: >-
       github.repository == 'lifei6671/github-downloader-registry' && github.ref == 'refs/heads/master' && github.run_attempt == 1 &&
       (github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'schedule' && vars.DISCOVERY_ACTIVE == 'true' &&
-      (github.event.schedule == '17 0 * * *' ||
-      (vars.READ_ONLY_OBSERVATION == github.sha && vars.DISCOVERY_MODEL != 'true' && vars.DISCOVERY_WRITE != 'true'))))
+      (github.event_name == 'schedule' && github.event.schedule == '17 0 * * *' &&
+      (vars.DISCOVERY_ACTIVE == 'true' ||
+      (vars.DISCOVERY_ACTIVE == format('{0}/{1}', github.sha, github.run_number) &&
+      vars.DISCOVERY_MODEL != 'true' && vars.DISCOVERY_WRITE != 'true'))))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -125,7 +126,7 @@ jobs:
           if-no-files-found: error
   submit:
     needs: review
-    if: always() && !cancelled() && needs.review.result == 'success' && needs.review.outputs.ready == 'true' && vars.DISCOVERY_WRITE == 'true' && github.event_name == 'schedule' && github.event.schedule == '17 0 * * *'
+    if: always() && !cancelled() && needs.review.result == 'success' && needs.review.outputs.ready == 'true' && vars.DISCOVERY_ACTIVE == 'true' && vars.DISCOVERY_WRITE == 'true' && github.event_name == 'schedule' && github.event.schedule == '17 0 * * *'
     concurrency:
       group: registry-submissions
       cancel-in-progress: false

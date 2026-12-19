@@ -13,6 +13,32 @@
 3. `HEALTH_ACTIVE=true` 开启每日 UTC 09:17 小源轮检。超过 100 包再设 `HEALTH_LARGE=true`，补充其余每三小时的第 17 分。发布轮转优先。检查在发布运行中停止，稍后发起新运行。定时被跳过、延迟或停用时核对实际事件与最后成功时间，不重跑旧尝试，不为保活制造提交。
 4. 检查进度仅从同源受信工作流成功运行恢复。旧工具、损坏、过期或不匹配时有限重建，保留可信冷却。发布轮转只读提供当前快照的完整官方观测，同一观测不能重复计数。产物保留 14 天，报告每份最多 1 MiB，状态最多 5 MiB。截短报告不能驱动修复。
 
+<a id="schedule"></a>
+## 定时检查排查
+
+先确认默认分支为 master，工作流处于 active，Actions 事件策略允许 schedule。两份工作流的运行标题包含触发表达式或手动事件名及序号。时间以 UTC 为准。按工作流分别查询，避免把正常发布或手动检查算作定时验收。
+
+```sh
+gh run list --workflow discover.yml --event schedule --branch master --limit 10
+gh run list --workflow health-check.yml --event schedule --branch master --limit 10
+```
+
+没有记录时先核对 cron 合入时间和下一时段。GitHub [可能延迟或丢弃定时事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。运行创建时间并非计划时间，创建到作业开始才是运行队列等待。已跳过时核对开关、仓库、分支、尝试次数和时段。运行失败先查日志、限流及同期发布，再决定是否另发手动只读检查。手动结果不能证明定时触发。
+
+### 单次只读验收
+
+日常开关仍用 `true` 和 `false`。仅在日常调度关闭、获授权进行一次只读验收时，将相应的 `DISCOVERY_ACTIVE` 或 `HEALTH_ACTIVE` 临时设为 `完整 master SHA/下一运行序号`。以下命令仅读取目标值，在源仓目录执行。
+
+```sh
+gh api 'repos/{owner}/{repo}/commits/master' --jq .sha
+gh run list --workflow discover.yml --limit 1 --json number --jq '.[0].number + 1'
+gh run list --workflow health-check.yml --limit 1 --json number --jq '.[0].number + 1'
+```
+
+序号按工作流分别计算，包含手动和跳过的运行，不是运行 ID。发现仍用 UTC 00:17，必须保持 DISCOVERY_MODEL 和 DISCOVERY_WRITE 关闭。单次健康验收接受下一次已有的三小时定时事件，无须打开 HEALTH_LARGE。任一工作流的提交变更、序号被占用或重跑都不会放行后续定时检查。首次运行失败或被跳过也不自动顺延。该值限制运行次数，没有按时间到期的含义。窗口结束务必改回 `false` 并回读，特别是没有事件到达时。不得为等候延迟事件频繁改 cron 或依赖本机轮询停写。
+
+验收取受保护 master 的首轮 schedule 和相应状态、报告，核对工具锁、目录修订、上一轮状态及用量。发现应另核对模型和投稿均跳过、PR 与引用未变。健康检查按包对比到期状态，未到期不代表故障消失。
+
 ## 规则复核与授权
 
 - 手动运行 Review package repairs。普通入口仅出建议。没有最近成功目标、两次独立到期确认、完整三版历史以及必要的分界和例外时，维护者自行调查。首次检查、提前重检及首次遇见的失效规则都不直接修复。健康检查只读，不创建 Issue 或主动变更目录。
