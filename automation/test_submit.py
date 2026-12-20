@@ -18,12 +18,19 @@ from test_discovery_state import BASE, HEAD, BOT, RID, NOW, execution, OWNER
 from test_registry import state_zip
 
 
+def legacy_policy():
+    policy = load()
+    policy["quality"]["mode"] = policy["classification"]["mode"] = "off"
+    return policy
+
+
 def plan():
     package = encode(dict(id="github:"+RID, repository=dict(id=RID, owner="test", name="tool"),
                           description="@user ![x](https://example.org)", category_id="cli"))
-    return dict(id=RID, definition=hashlib.sha256(package.encode()).hexdigest(),
+    sample = dict(license="MIT", topics=["cli"], description=parse(package)["description"])
+    return dict(id=RID, class_proof=discover.decide(legacy_policy(), sample)[1], definition=hashlib.sha256(package.encode()).hexdigest(),
                 evidence="d"*64, origin="upstream", path="packages/test/tool.json",
-                sample=dict(license="MIT", topics=["cli"]), name="test/tool",
+                sample=sample, name="test/tool",
                 category_source="topic", package=package, reviews=[
                     dict(id="arm64", tag="v1", group="", target=None, hits=None)])
 
@@ -45,7 +52,11 @@ def simulated_env():
 @patch.dict(os.environ, simulated_env())
 class Approval(unittest.TestCase):
     def setUp(self):
-        self.policy = load()
+        self.policy = legacy_policy()
+        for target in ("discover.load", "submit.load"):
+            stub = patch(target, side_effect=legacy_policy)
+            stub.start()
+            self.addCleanup(stub.stop)
         self.policy["submission"].update(dry_run=False, test_ids=[RID])
 
     @patch("discover.git", return_value=BASE)
@@ -112,7 +123,7 @@ class Approval(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     check()
             cli.return_value = dict(p, status="ready")
-            for key in ("definition", "id", "origin", "evidence"):
+            for key in ("definition", "id", "origin", "evidence", "class_proof"):
                 report["plans"] = [dict(p, **{key:"other"})]
                 with self.assertRaises(ValueError):
                     check()
@@ -169,6 +180,8 @@ class Approval(unittest.TestCase):
         state = dict(history=dict(known=[], records={}, complete=True))
         selected, counts = collect(None, self.policy, Budget(), state, NOW, [])
         self.assertEqual(selected[0]["category"], "cli")
+        self.assertEqual(state["queue"], [row])
+        discover.evaluated(state, [RID], NOW)
         self.assertEqual(state["queue"], [])
         self.assertEqual(collect(None, self.policy, Budget(), state, NOW+1, [])[0], [])
         state["history"]["records"]["1"] = dict(bot=False, ids=[RID], open=True)
@@ -199,7 +212,7 @@ class Approval(unittest.TestCase):
                     if req["mode"] == "inspect":
                         return sample
                     if scenario == "model":
-                        self.assertEqual(req["description"], "终端工具")
+                        self.assertNotIn("description", req)
                     return dict(plan(), status="ready")
                 cli.side_effect = reply
                 with (patch.dict(os.environ, env), patch("discover.WORK", directory),
@@ -220,7 +233,7 @@ class Approval(unittest.TestCase):
                 self.assertEqual(report["counts"].get("incomplete", 0), int(scenario == "partial"))
                 self.assertEqual(report["model"].get("calls", 0), int(scenario=="model"))
                 if report["plans"]:
-                    self.assertEqual(report["plans"][0]["origin"], scenario)
+                    self.assertEqual(report["plans"][0]["origin"], "upstream")
 
     @patch("discover.cli")
     def test_model_conflict(self, cli):

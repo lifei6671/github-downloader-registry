@@ -9,9 +9,11 @@ import sys
 import tempfile
 import time
 
-from candidates import category, eligible, remaining, rotate, DAY
+from classification import decide, metadata, verify_decision
+from quality import capacity, read_quality, reschedule, select
+from candidates import defer, eligible, evaluated, remaining, rotate
 from discovery_state import Budget, ledger, restore, STATE, REPORT, RECORD_VERSION, WORKFLOW, TEST_WORKFLOW
-from model import encode, verify
+from model import encode
 from policy import load, check, parse
 from registry import (HEAD, REPO, SOURCE, CAT, LOCK, LIMIT, STATE_LIMIT, PACKAGE, acquire, command,
                       digest, fetch, git, remote, blob, run_cli)
@@ -22,6 +24,7 @@ WORK = TEMP / "discovery"
 POLICY = Path("automation/policy.json")
 SOURCE_FILE = Path("catalog.source.json")
 MAX_REPORT = 1 << 20
+SUBMISSION_RESERVE = 40
 ALLOWED = ("workflow_dispatch", "schedule")
 
 
@@ -29,6 +32,25 @@ def save(path, obj, limit=LIMIT):
     body = encode(obj).encode()
     check(len(body) <= limit, "report too large")
     path.write_bytes(body)
+
+
+def save_report(report):
+    if len(encode(report).encode()) > MAX_REPORT:
+        for plan in report["plans"] + report["pool"]:
+            plan.pop("media", None)
+            plan.pop("excerpt", None)
+        for item in report["decisions"]:
+            # These details already exist on the verified pool entries.
+            item.pop("comparison", None)
+            item.pop("quality", None)
+    save(WORK/REPORT, report, MAX_REPORT)
+
+
+def can_expand(budget, slots, verified, now):
+    # Preserve rechecks for the existing pool, submission and final ledger calls.
+    reserve = 25 * verified + 15 * slots + 10
+    return (slots > 0 and budget.cooldown <= now and budget.left >= reserve + 45
+            and budget.deadline - now >= reserve + 90)
 
 
 def binding(base, catalog):
@@ -77,6 +99,7 @@ def cli(tool, request, budget):
         report = parse((out/"report.json").read_bytes())
         check(summary["requests"] == report["requests"] and report["version"] == 1)
         if not offline:
+            check(0 <= report["requests"] <= budget.left)
             budget.left -= report["requests"]
             budget.cooldown = max(budget.cooldown, report.get("cooldown", 0))
             budget.last = time.monotonic()
@@ -86,6 +109,15 @@ def cli(tool, request, budget):
         row = report["rows"][0]
         if (out/"replay.json").exists():
             row["sample"] = parse((out/"replay.json").read_bytes())["samples"][0]
+        if request.get("quality") and (out/"quality-input.json").is_file():
+            path = out/"quality-input.json"
+            try:
+                check(path.stat().st_size <= LIMIT)
+                row["observation"] = read_quality(path.read_bytes(), row["sample"])
+            except (ValueError, TypeError, KeyError, OSError, OverflowError, RecursionError):
+                # Active selection requires the observation below. A broken
+                # optional sidecar must not invalidate the legacy inspection.
+                print("Quality observation unavailable", row.get("id"))
         if "path" in row:
             check(re.fullmatch(PACKAGE, row["path"]))
             p = out/row["path"]
@@ -94,11 +126,16 @@ def cli(tool, request, budget):
         return row
 
 
-def collect(tool, policy, budget, state, now, targeted):
+def collect(tool, policy, budget, state, now, targeted, capture=None):
     cfg = policy["discovery"]
     history = state["history"]
     slots = remaining(policy["submission"], history, now)
+    ranking = policy["quality"]["mode"] == "active"
+    limit = capacity(slots, policy["quality"])
     counts = Counter()
+    if not history.get("complete"):
+        counts["incomplete"] = 1
+        return [], counts
     blocked = set(history["known"]) | {rid for p in history["records"].values()
                                      for rid in p["ids"] if eligible(policy, rid, now, history) != "eligible"}
     if targeted:
@@ -108,7 +145,8 @@ def collect(tool, policy, budget, state, now, targeted):
                    blocked | {x["id"] for x in targeted}, counts, now)
         candidates = targeted
     elif slots:
-        candidates = rotate(cfg, state, lambda q: cli(tool, q, budget), blocked, counts, now)
+        candidates = rotate(cfg, state, lambda q: cli(tool, q, budget), blocked, counts, now,
+                            policy["classification"], ranking, single_slot=limit == 1)
     else:
         candidates = []
     rows = []
@@ -116,48 +154,78 @@ def collect(tool, policy, budget, state, now, targeted):
     counts["input"] = len(candidates)
     for item in candidates:
         rid = item["id"]
-        decision = dict(id=rid, name=item["name"])
+        decision = dict(id=rid, name=item["name"], reason="inspection interrupted")
         decisions.append(decision)
         reason = eligible(policy, rid, now, history)
         if reason != "eligible":
             decision["reason"] = reason
             counts[reason] += 1
             continue
-        if (slots <= 0 or budget.left < 45 + 25*len(rows) or budget.cooldown > now or
+        expanding = ranking and len(rows) >= slots
+        if (len(rows) >= limit or expanding and not can_expand(budget, slots, len(rows), time.time())
+                or budget.left < 45 + 25*len(rows) or budget.cooldown > now or
                 time.monotonic()-budget.started > 680):
             decision["reason"] = "pending"
             counts["pending"] += len(candidates) - len(decisions) + 1
             break
-        result = cli(tool, dict(version=1, mode="inspect", repositories=[item["name"]],
-                                graphql=cfg["graphql"], materials=policy["ai"]["enabled"]), budget)
+        request = dict(version=1, mode="inspect", repositories=[item["name"]],
+                       graphql=cfg["graphql"], materials=policy["ai"]["enabled"])
+        if ranking or policy["quality"]["mode"] == "report":
+            request["quality"] = True
+        result = cli(tool, request, budget)
         decision["reason"] = result.get("reason", result["status"])
         sample = result.get("sample", {})
         if result["status"] == "deferred":
             counts["deferred"] += 1
-            item["due"] = max(now+3600, budget.cooldown)
+            defer(item, now, budget.cooldown)
             continue
-        if not targeted:
-            state["evaluated"][rid] = now + DAY
-            state["queue"].remove(item)
+        if ranking and result.get("package") and "observation" not in result:
+            counts["incomplete"] += 1
+            decision["reason"] = "missing quality evidence"
+            break
         if result.get("id") != rid or sample.get("license") not in cfg["licenses"]:
             decision["reason"] = "identity_or_license"
             counts["identity_or_license"] += 1
+            if not targeted:
+                evaluated(state, [rid], now)
             continue
         counts[result["status"]] += 1
-        choices = {cfg["categories"][t] for t in sample.get("topics", []) if t in cfg["categories"]}
+        prediction, proof = decide(policy, sample)
+        decision["classification"] = prediction
+        classifier = policy["classification"]
+        if classifier["mode"] == "active":
+            decision["metadata"] = metadata(sample)
+        if capture is not None:
+            entry = {}
+            if classifier["mode"] != "off":
+                entry["metadata"] = metadata(sample)
+            if policy["quality"]["mode"] == "report":
+                entry.update(observation=result.get("observation"), stars=item.get("stars"))
+            capture[rid] = entry
         row = dict(name=result["name"], id=rid, sample=sample, topics=sample.get("topics", []),
                    description=sample.get("description", ""), excerpt=result.get("excerpt", ""),
-                   media=result.get("media", []), category=category(cfg, sample.get("topics", [])),
-                   conflict=len(choices)>1, reason=result.get("reason"), status=result["status"])
-        if result.get("package") and not row["conflict"] and (row["category"] or policy["ai"]["enabled"]):
+                   media=result.get("media", []), category=prediction["category"], class_proof=proof,
+                   conflict=prediction.get("reason") == "conflict", reason=result.get("reason"), status=result["status"])
+        if result.get("package") and not row["conflict"] and row["category"]:
+            # Keep these IDs in the checkpoint until the whole batch verifies.
             decision["reason"] = "awaiting verification"
+            if ranking:
+                row.update(observation=result["observation"], candidate=item)
             rows.append(row)
-            slots -= 1
         else:
             counts["manual_review"] += 1
+            if not targeted:
+                evaluated(state, [rid], now)
         if len(rows) >= 10:
             break
+    if counts["incomplete_pages"] or budget.cooldown > now:
+        counts["incomplete"] += 1
+    counts["inspected"] = sum("classification" in d for d in decisions) + counts["deferred"] + counts["identity_or_license"]
     return rows, counts
+
+
+def reporting(policy):
+    return any(policy[key]["mode"] == "report" for key in ("classification", "quality"))
 
 
 def scan(tmp, policy):
@@ -174,6 +242,7 @@ def scan(tmp, policy):
     state.update(timestamp=now, revision=old["revision"], snapshot=digest(previous), catalog_sha=sha)
     rows, counts = [], Counter()
     state["run_number"] = int(os.environ["GITHUB_RUN_NUMBER"])
+    capture = {} if reporting(policy) else None
     initial_cursor = 0
     try:
         state.update(restore(budget.api, identity, now, current, bool(policy["submission"]["test_ids"])))
@@ -191,7 +260,7 @@ def scan(tmp, policy):
                 item = budget.get("repositories/"+rid)
                 check(not item["private"] and str(item["id"]) == rid)
                 pinned.append(dict(id=rid, name=item["full_name"]))
-            rows, counts = collect(tool, policy, budget, state, now, pinned)
+            rows, counts = collect(tool, policy, budget, state, now, pinned, capture)
             state["last_success"] = now
     except (ValueError, KeyError, TypeError, subprocess.SubprocessError, OSError) as exc:
         print("Discovery paused", type(exc).__name__)
@@ -201,6 +270,10 @@ def scan(tmp, policy):
         state["cooldown"] = max(state["cooldown"], budget.cooldown)
         if counts.get("incomplete"):
             state["cursor"] = initial_cursor
+            for decision in state.get("decisions", []):
+                if decision["reason"] == "awaiting verification":
+                    decision["reason"] = "batch incomplete"
+            rows = []
         for item in state["queue"]:
             if len(encode(item)) > 4096:
                 item.pop("topics", None)
@@ -213,6 +286,12 @@ def scan(tmp, policy):
     save(TEMP/"prompt.json", prompt)
     save(WORK/"input.json", dict(identity=identity, rows=rows, counts=counts, left=budget.left,
                                  deadline=budget.deadline))
+    if capture is not None:
+        try:
+            shutil.copyfile(previous, WORK/"comparison-catalog.json")
+            save(WORK/"comparison-input.json", dict(identity=identity, entries=capture))
+        except (OSError, ValueError) as error:
+            print("Comparison inputs unavailable", type(error).__name__)
     print("scan", dict(counts), "selected", len(rows), "remaining", budget.left)
 
 
@@ -220,21 +299,24 @@ def proposal(tool, row, suggestion, categories, policy, budget):
     rid = row["id"]
     category_id = row["category"]
     req = dict(mode="replay", version=1, samples=[row["sample"]])
-    if suggestion:
-        verify(suggestion, categories, policy["ai"])
-        if category_id and suggestion["category_id"] not in (category_id, None):
-            return None
-        category_id = category_id or suggestion["category_id"]
-        req["description"] = suggestion["description"]
-    if not category_id or row["conflict"]:
+    # Model output cannot supply a description or authorize a category.
+    if not category_id or row["conflict"] or suggestion and suggestion.get("category_id") not in (category_id, None):
         return None
+    choice, proof = decide(policy, row["sample"])
+    check(choice["category"] == category_id and row["class_proof"] == proof)
+    if choice["tags"]:
+        req["tags"] = choice["tags"]
     req["category_id"] = category_id
     result = cli(tool, req, budget)
     if result["status"] != "ready" or result["id"] != rid:
         return None
-    result["origin"] = "model" if suggestion else "upstream"
-    result["category_source"] = "topic" if row["category"] else "model"
+    verify_decision(policy, row["sample"], parse(result["package"]), proof)
+    result["class_proof"] = proof
+    result["origin"] = "upstream"
+    result["category_source"] = choice["rule"]
     result["media"] = row.get("media", [])
+    if "observation" in row:
+        result.update(observation=row["observation"], stars=row["candidate"].get("stars"))
     return result
 
 
@@ -250,21 +332,19 @@ def recheck(tool, plan, old_file, budget):
     request = dict(version=1, mode="verify", repositories=[name], candidate=p, category_id=p["category_id"])
     policy = load()
     cfg = policy["discovery"]
-    check(plan["origin"] in ("upstream", "model"))
-    if plan["origin"] == "model":
-        check(policy["ai"]["enabled"])
-        verify(dict(description=p["description"], category_id=p["category_id"]),
-               parse(SOURCE_FILE.read_bytes())["categories"], policy["ai"])
-        request["description"] = p["description"]
+    check(plan["origin"] == "upstream")
+    if p.get("tags"):
+        request["tags"] = p["tags"]
     result = cli(tool, request, budget)
     check(result["status"] == "ready" and result["evidence"] == plan["evidence"]
           and result["definition"] == plan["definition"], "official evidence changed")
-    topics = result["sample"].get("topics", [])
+    verify_decision(policy, result["sample"], p, plan["class_proof"])
     check(result["sample"]["license"] in cfg["licenses"] and plan["id"] not in cfg["excluded"]
-          and result["reviews"] == plan["reviews"] and result["package"] == plan["package"]
-          and (category(cfg, topics) == p["category_id"] or plan["origin"] == "model"
-               and not any(t in cfg["categories"] for t in topics)), "unapproved suggestion")
-    plan["sample"] = result["sample"]
+          and result["reviews"] == plan["reviews"] and result["package"] == plan["package"], "unapproved suggestion")
+    # Keep the inspection timestamp paired with its counters. Definition and
+    # four-release evidence were independently rechecked above.
+    if "observation" not in plan:
+        plan["sample"] = result["sample"]
     plan["uncovered"] = result.get("uncovered", [])
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
@@ -311,11 +391,11 @@ def finalize(tmp, policy):
             plan["aggregate"] = recheck(tool, plan, previous, budget)
             decision["reason"] = "verified"
             plans.append(plan)
-        except (ValueError, subprocess.SubprocessError) as exc:
+        except (ValueError, KeyError, TypeError, subprocess.SubprocessError, OSError) as exc:
             print("Verification deferred", row["id"], type(exc).__name__)
             decision["reason"] = "verification deferred"
             request["counts"]["incomplete"] = request["counts"].get("incomplete", 0) + 1
-            if isinstance(exc, subprocess.SubprocessError):
+            if isinstance(exc, (subprocess.SubprocessError, OSError)):
                 break
         finally:
             state["cooldown"] = max(state["cooldown"], budget.cooldown)
@@ -323,28 +403,69 @@ def finalize(tmp, policy):
     history = state.get("history", {})
     slots = remaining(policy["submission"], history, int(time.time()))
     request["counts"].update(verified=len(plans), submitted=0)
+    if plans and (not slots or budget.left <= SUBMISSION_RESERVE or not budget.cooldown <= time.time() < budget.deadline):
+        request["counts"]["incomplete"] = request["counts"].get("incomplete", 0) + 1
+    rotating = not policy["submission"]["test_ids"]
+    if rotating and request["rows"] and not request["counts"].get("incomplete"):
+        evaluated(state, (row["id"] for row in request["rows"]), state["timestamp"])
+    pool = []
+    if policy["quality"]["mode"] == "active" and plans and not request["counts"].get("incomplete"):
+        ranked = select(plans, policy, history, state["timestamp"], old, slots)
+        candidates = {r["id"]: r["candidate"] for r in request["rows"]}
+        for entry in plans:
+            rid = entry["id"]
+            if rotating:
+                reschedule(state, entry, candidates[rid], state["timestamp"], policy["quality"])
+            decisions[rid].update(reason=entry["selection"], quality=entry["quality"],
+                                  comparison=entry["comparison"], original_rank=entry["original_rank"],
+                                  rank=entry["rank"])
+        pool = [entry for entry in plans if entry["selection"] != "selected"]
+        plans = ranked
+    if request["counts"].get("incomplete"):
+        request["counts"]["blocked"] = len(plans)
+        for plan in plans:
+            decisions[plan["id"]]["reason"] = "batch incomplete"
+        pool.extend(plans)
+        plans = []
+    request["counts"].update(scoreable=sum(p.get("quality", {}).get("total") is not None for p in plans + pool),
+                             selected=len(plans))
     report = dict(identity=request["identity"], catalog_sha=sha, counts=request["counts"],
+                  pool=pool, observed=state["timestamp"], revision=old["revision"],
                   model=model, remaining=budget.left, cursor=state["cursor"], plans=plans,
                   deadline=budget.deadline, slots=slots, requests=470-budget.left,
                   cooldown=state["cooldown"], decisions=list(decisions.values()))
-    save(WORK/REPORT, report, MAX_REPORT)
+    save_report(report)
     save(WORK/STATE, state, STATE_LIMIT)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as f:
         print("## Discovery", file=f)
         print("Revision", old["revision"], "Candidates", len(plans), "Cursor", state["cursor"],
               "Remaining", budget.left, "Cooldown", state["cooldown"], file=f)
         print(encode(request["counts"]), encode(model), file=f)
-        print("Slots", slots, file=f)
+        print("Slots", slots, "requests", report["requests"], "snapshot", sha, file=f)
+        for item in plans + pool:
+            if "quality" in item:
+                q = item["quality"]
+                print("-", item["id"], item["original_rank"], "->", item["rank"],
+                      q["grade"], q["interval"], q["parts"], "missing", q["missing"],
+                      "additional", item["comparison"]["additional"], file=f)
         for item in decisions.values():
-            print("-", item["id"], item["reason"], file=f)
+            result = item.get("classification", {})
+            if "confidence" in result:
+                print("-", item["id"], item["reason"], "classification", result["confidence"],
+                      result["category"] or result["suggestion"] or "manual", file=f)
+            else:
+                print("-", item["id"], item["reason"], file=f)
         for plan in plans:
             print("-", plan["id"], plan["name"], plan["definition"], plan["aggregate"]["bytes"], file=f)
     with open(os.environ["GITHUB_OUTPUT"], "a") as f:
         test = os.environ["GITHUB_WORKFLOW_REF"].endswith("/test-submission.yml@refs/heads/master")
-        ready = (bool(plans) and slots >= len(plans) and not policy["submission"]["dry_run"]
+        ready = ((test or os.environ["GITHUB_EVENT_NAME"] == "schedule")
+                 and bool(plans) and slots >= len(plans) and not policy["submission"]["dry_run"]
                  and bool(policy["submission"]["test_ids"]) == test and not request["counts"].get("incomplete")
-                 and budget.cooldown <= time.time() < budget.deadline and budget.left > 40)
+                 and budget.cooldown <= time.time() < budget.deadline and budget.left > SUBMISSION_RESERVE)
         print("ready="+str(ready).lower(), file=f)
+        if reporting(policy):
+            print("compare=true", file=f)
 
 
 if __name__ == "__main__":

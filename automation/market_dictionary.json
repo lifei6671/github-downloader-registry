@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "categories": {
+    "ai": {
+      "zh": "AI 工具",
+      "en": "AI Tools",
+      "icon": "robot-2",
+      "color": "Violet"
+    },
+    "development": {
+      "zh": "开发工具",
+      "en": "Development",
+      "icon": "code-s-slash",
+      "color": "Blue"
+    },
+    "editors": {
+      "zh": "代码编辑器",
+      "en": "Code Editors",
+      "icon": "edit",
+      "color": "Cyan"
+    },
+    "cli": {
+      "zh": "终端与命令行",
+      "en": "Terminal & Shell",
+      "icon": "terminal",
+      "color": "Indigo"
+    },
+    "system": {
+      "zh": "系统工具",
+      "en": "System Tools",
+      "icon": "settings-3",
+      "color": "Slate"
+    },
+    "files": {
+      "zh": "文件管理",
+      "en": "File Management",
+      "icon": "folder",
+      "color": "Amber"
+    },
+    "transfer": {
+      "zh": "文件传输与同步",
+      "en": "File Transfer & Sync",
+      "icon": "folder-transfer",
+      "color": "Teal"
+    },
+    "downloads": {
+      "zh": "下载工具",
+      "en": "Download Managers",
+      "icon": "download",
+      "color": "Blue"
+    },
+    "network": {
+      "zh": "网络工具",
+      "en": "Networking",
+      "icon": "global",
+      "color": "Cyan"
+    },
+    "remote": {
+      "zh": "远程控制",
+      "en": "Remote Access",
+      "icon": "computer",
+      "color": "Indigo"
+    },
+    "security": {
+      "zh": "安全与隐私",
+      "en": "Security & Privacy",
+      "icon": "shield-check",
+      "color": "Green"
+    },
+    "audio": {
+      "zh": "音乐与音频",
+      "en": "Music & Audio",
+      "icon": "music-2",
+      "color": "Pink"
+    },
+    "video": {
+      "zh": "视频与直播",
+      "en": "Video & Streaming",
+      "icon": "movie-2",
+      "color": "Violet"
+    },
+    "capture": {
+      "zh": "截图与录屏",
+      "en": "Screen Capture",
+      "icon": "camera",
+      "color": "Orange"
+    },
+    "design": {
+      "zh": "图像与设计",
+      "en": "Graphics & Design",
+      "icon": "palette",
+      "color": "Pink"
+    },
+    "documents": {
+      "zh": "办公与文档",
+      "en": "Office & Documents",
+      "icon": "file-text",
+      "color": "Blue"
+    },
+    "productivity": {
+      "zh": "效率工具",
+      "en": "Productivity",
+      "icon": "speed-up",
+      "color": "Orange"
+    },
+    "games": {
+      "zh": "游戏与娱乐",
+      "en": "Games & Entertainment",
+      "icon": "gamepad",
+      "color": "Green"
+    }
+  },
+  "purposes": {
+    "ai-coding": [
+      "ai编程",
+      "智能编程",
+      "coding-agent"
+    ],
+    "local-development": [
+      "本地开发"
+    ],
+    "git-diff": [
+      "差异比较"
+    ],
+    "repository-management": [
+      "仓库管理"
+    ],
+    "unit-testing": [
+      "单元测试"
+    ],
+    "structured-data": [
+      "结构化数据"
+    ],
+    "code-editor": [
+      "代码编辑器"
+    ],
+    "fuzzy-finder": [
+      "模糊搜索"
+    ],
+    "shell-prompt": [
+      "命令提示符"
+    ],
+    "terminal-emulator": [
+      "终端模拟器"
+    ],
+    "shell": [
+      "命令解释器"
+    ],
+    "desktop-utilities": [
+      "桌面工具"
+    ],
+    "operating-system": [
+      "操作系统"
+    ],
+    "file-viewer": [
+      "文件查看"
+    ],
+    "directory-navigation": [
+      "目录跳转"
+    ],
+    "file-search": [
+      "文件搜索"
+    ],
+    "directory-listing": [
+      "目录列表"
+    ],
+    "file-sync": [
+      "文件同步",
+      "文件同步工具",
+      "file-synchronization"
+    ],
+    "file-transfer": [
+      "文件传输"
+    ],
+    "video-downloader": [
+      "视频下载"
+    ],
+    "turn-server": [
+      "turn服务器"
+    ],
+    "device-control": [
+      "设备控制"
+    ],
+    "remote-desktop": [
+      "远程桌面"
+    ],
+    "password-manager": [
+      "密码管理"
+    ],
+    "podcast-player": [
+      "播客",
+      "播客播放器"
+    ],
+    "live-streaming": [
+      "直播"
+    ],
+    "video-player": [
+      "视频播放"
+    ],
+    "screenshot-tool": [
+      "截图",
+      "屏幕截图",
+      "screenshot"
+    ],
+    "typesetting": [
+      "排版"
+    ],
+    "markdown-viewer": [
+      "markdown阅读"
+    ],
+    "screen-mirroring": [
+      "投屏"
+    ],
+    "authenticator": [
+      "身份验证器"
+    ],
+    "text-editor": [
+      "文本编辑器"
+    ],
+    "music-player": [
+      "音乐播放"
+    ],
+    "screen-recorder": [
+      "录屏",
+      "屏幕录制"
+    ],
+    "system-utilities": [
+      "系统工具"
+    ],
+    "file-manager": [
+      "文件管理"
+    ],
+    "image-editor": [
+      "图像编辑"
+    ],
+    "vector-graphics": [
+      "矢量图形"
+    ],
+    "download-manager": [
+      "下载管理"
+    ],
+    "app-launcher": [
+      "启动器",
+      "launcher",
+      "application-launcher"
+    ],
+    "clipboard-manager": [
+      "剪贴板管理"
+    ],
+    "network-monitor": [
+      "网络监控"
+    ],
+    "game-launcher": [
+      "游戏启动器"
+    ],
+    "game-emulator": [
+      "游戏模拟器"
+    ]
+  },
+  "forms": {
+    "cli": [
+      "命令行",
+      "command-line"
+    ],
+    "gui": [
+      "图形界面",
+      "graphical-interface"
+    ]
+  },
+  "legacy": {
+    "mobile": [
+      "video",
+      "cli",
+      "audio"
+    ],
+    "media": [
+      "video",
+      "capture"
+    ],
+    "cli": [
+      "cli"
+    ],
+    "network": [
+      "network",
+      "transfer"
+    ]
+  }
+}

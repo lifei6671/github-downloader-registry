@@ -8,7 +8,7 @@ import sys
 import tempfile
 import time
 
-from candidates import enforce_active
+from candidates import enforce_active, remaining
 from discover import WORK, binding, guard, known, recheck, snapshot, save, TEMP, MAX_REPORT, POLICY
 from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER
 from model import encode
@@ -36,7 +36,7 @@ def scope(policy, rid):
 
 
 def validate_bot(pr, package, base, head, tree, tool, bot_id):
-    from candidates import category
+    from classification import verify_decision
     from discover import cli
     check(bot_id and pr["user"]["type"] == "Bot" and pr["user"]["id"] == bot_id
           and pr["head"]["repo"]["id"] == int(SOURCE) and pr["head"]["ref"] == PREFIX+package.removeprefix("github:")
@@ -50,24 +50,20 @@ def validate_bot(pr, package, base, head, tree, tool, bot_id):
     proposal = parse((tree/path).read_bytes())
     rid = proposal["repository"]["id"]
     check(not Path(path).exists() and evidence["id"] == rid and
-          digest(tree/path) == evidence["definition"] and evidence["origin"] in ("model", "upstream"),
+          digest(tree/path) == evidence["definition"] and evidence["origin"] == "upstream",
           "bot may only add a new definition")
     request = dict(version=1, mode="verify", repositories=[path[len("packages/"):-len(".json")]],
                    candidate=proposal, category_id=proposal["category_id"])
     policy = load()
-    if evidence["origin"] == "model":
-        check(policy["ai"]["enabled"], "model disabled")
-        request["description"] = proposal["description"]
+    if proposal.get("tags"):
+        request["tags"] = proposal["tags"]
     result = cli(tool, request, Budget())
     check(result["status"] == "ready" and result["evidence"] == evidence["evidence"]
           and result["definition"] == evidence["definition"], "official evidence changed")
     cfg = policy["discovery"]
     sample = result["sample"]
-    topics = sample.get("topics", [])
-    mapped = category(cfg, topics)
-    check(rid not in cfg["excluded"] and sample["license"] in cfg["licenses"] and
-          (mapped == proposal["category_id"] or not any(t in cfg["categories"] for t in topics)
-           and evidence["origin"] == "model"), "policy changed")
+    verify_decision(policy, sample, proposal, evidence["class_proof"])
+    check(rid not in cfg["excluded"] and sample["license"] in cfg["licenses"], "policy changed")
 
 
 def prepare(tmp):
@@ -86,6 +82,13 @@ def prepare(tmp):
     budget.cooldown = state["cooldown"]
     now = int(time.time())
     history = ledger(budget.api, known(old), state["history"], int(os.environ["BOT_ID"]), now)
+    if policy["quality"]["mode"] == "active":
+        from quality import select
+        pool = sorted(report["plans"] + report["pool"], key=lambda p: p["original_rank"])
+        selected = [p["id"] for p in report["plans"]]
+        verified = select(pool, policy, history, report["observed"], old, report["slots"])
+        check(selected == [p["id"] for p in verified], "selection changed")
+        check(len(selected) <= remaining(policy["submission"], history, now), "quota reduced")
     for plan in report["plans"]:
         rid = plan["id"]
         scope(policy, rid)
@@ -112,10 +115,13 @@ def body(plan):
     lines = [f"[{clean(plan['name'])}](https://github.com/{plan['name']})",
              f"仓库 ID {plan['id']}，许可 {clean(s['license'])}",
              "原简介 " + clean(s.get("description", "")),
-             "建议 " + clean(p.get("description", "")),
              "分类 " + clean(p["category_id"]) + " / " + plan["category_source"],
-             "中文待补" if plan["origin"] == "upstream" else "模型建议，需核对原文",
+             "保留上游简介",
              "## 附件验证", "模板 | 组 | 版本 | 目标 | 实际命中 | 漏选 | 多选", "---|---|---|---|---|---|---"]
+    if "quality" in plan:
+        quality = plan["quality"]
+        lines[1:1] = [f"审核优先级 {quality['total']}/100，观察时间 {clean(quality['observed_at'])}",
+                      "请核对签名、公证、依赖与权限，摘要仅用于文件比对。"]
     for row in plan["reviews"]:
         lines.append(" | ".join(clean(x) or "无" for x in [row["id"], row.get("group") or "未入选", row["tag"],
                      *[", ".join(row.get(k) or []) for k in ("target", "hits", "missing", "extra")]]))
@@ -128,7 +134,7 @@ def body(plan):
 
 
 def attestation(plan):
-    return {k: plan[k] for k in ("id", "definition", "evidence", "origin")}
+    return {k: plan[k] for k in ("id", "definition", "evidence", "origin", "class_proof")}
 
 
 def stamp(plan):
@@ -223,6 +229,7 @@ def send(plan, base, catalog_sha, budget, history, token):
     created = request("pulls", dict(base="master", head=branch, title=title, body=content, draft=True), token, budget)
     check(created["user"]["id"] == int(os.environ["BOT_ID"]) and created["head"]["sha"] == existing)
     print("Submitted", created["number"], created["head"]["sha"])
+    return created["number"]
 
 
 def submit():
@@ -232,13 +239,17 @@ def submit():
     policy = load()
     check(ticket["identity"] == binding(base, parse(Path("catalog.source.json").read_bytes())))
     budget = Budget(ticket["remaining"], ticket["deadline"])
+    submitted = []
     for plan in ticket["plans"]:
         scope(policy, plan["id"])
         now = int(time.time())
         history = ledger(budget.api, ticket["history"]["known"], ticket["history"],
                          int(os.environ["BOT_ID"]), now)
         enforce_active(policy, plan["id"], history, now)
-        send(plan, base, ticket["catalog_sha"], budget, history, os.environ["APP_TOKEN"])
+        number = send(plan, base, ticket["catalog_sha"], budget, history, os.environ["APP_TOKEN"])
+        submitted.append(dict(id=plan["id"], number=number))
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
+            print("Submitted", len(submitted), "repository", plan["id"], "PR", number, file=summary)
 
 
 if __name__ == "__main__":

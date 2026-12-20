@@ -61,6 +61,39 @@ class Checkpoints(unittest.TestCase):
         self.assertEqual(restore(api, IDENTITY, NOW+MAX_AGE+1, 9)["cursor"], 0)
         self.assertEqual(restore(lambda _: {"workflow_runs": []}, IDENTITY, NOW, 9)["queue"], [])
 
+    def test_manual_run_cannot_advance_production_checkpoint(self):
+        def api(path, raw=False):
+            if "workflows/" in path:
+                return dict(workflow_runs=[dict(execution(5), event="workflow_dispatch"), execution(4)])
+            n = int(path.split("/")[2])
+            if raw:
+                obj = dict(IDENTITY, run=n, timestamp=NOW, cooldown=NOW+n, queue=[dict(id=str(n))],
+                           cursor=n, evaluated={str(n): NOW+n})
+                return state_zip(obj, STATE)
+            return dict(artifacts=[dict(id=n, name="discovery-state", expired=False,
+                                        size_in_bytes=100, workflow_run=dict(id=n))])
+        result = restore(api, IDENTITY, NOW, 6)
+        self.assertEqual((result["cursor"], result["queue"], result["evaluated"], result["cooldown"]),
+                         (4, [{"id": "4"}], {"4": NOW+4}, NOW+5))
+
+    def test_manual_burst_does_not_hide_scheduled_checkpoint(self):
+        from discovery_state import WINDOW
+        def api(path, raw=False):
+            if "workflows/" in path:
+                if "event=schedule" in path:
+                    return dict(workflow_runs=[execution(1)])
+                return dict(workflow_runs=[dict(execution(n), event="workflow_dispatch")
+                                           for n in range(2, WINDOW+2)])
+            n = int(path.split("/")[2])
+            if raw:
+                return state_zip(dict(IDENTITY, run=n, timestamp=NOW, cooldown=NOW+n,
+                                      queue=[dict(id=str(n))], cursor=n), STATE)
+            return dict(artifacts=[dict(id=n, name="discovery-state", expired=False,
+                                        size_in_bytes=100, workflow_run=dict(id=n))])
+        result = restore(api, IDENTITY, NOW, WINDOW+2)
+        self.assertEqual((result["cursor"], result["queue"], result["cooldown"]),
+                         (1, [{"id": "1"}], NOW+WINDOW+1))
+
     def test_cross_workflow_cooldown(self):
         def api(path, raw=False):
             if "workflows/" in path:

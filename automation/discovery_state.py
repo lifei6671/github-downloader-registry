@@ -93,8 +93,15 @@ def restore(api, identity, now, current, include_test=False):
     workflows = [WORKFLOW, TEST_WORKFLOW] if include_test else [WORKFLOW]
     for path in workflows:
         name = path.split("/")[-1]
-        page = api(f"actions/workflows/{name}/runs?branch=master&status=completed&per_page={WINDOW}")
-        for run in page["workflow_runs"]:
+        query = f"actions/workflows/{name}/runs?branch=master&status=completed&per_page={WINDOW}"
+        recent = api(query)["workflow_runs"]
+        # Keep manual cooldowns without letting a burst of dry runs displace
+        # the scheduled checkpoint. At most one extra page, on the same budget.
+        if path == WORKFLOW and len(recent) == WINDOW and any(r["event"] == "workflow_dispatch" for r in recent):
+            seen = {r["id"] for r in recent}
+            scheduled = api(query + "&event=schedule")["workflow_runs"]
+            recent = recent + [r for r in scheduled if r["event"] == "schedule" and r["id"] not in seen]
+        for run in recent:
             if run["path"] != path:
                 continue
             if path == WORKFLOW and run["run_number"] >= current:
@@ -122,7 +129,10 @@ def restore(api, identity, now, current, include_test=False):
         except (ValueError, KeyError, TypeError, zipfile.BadZipFile):
             continue
         result["cooldown"] = max(obj["cooldown"], result["cooldown"])
-        if run["path"] == WORKFLOW and run["conclusion"] == "success" and obj["policy"] == identity["policy"] and obj["tool"] == identity["tool"]:
+        # A manual dry run can observe a real rate limit, but cannot consume
+        # the scheduled queue, cursor, history or evaluated IDs.
+        if (run["path"] == WORKFLOW and run["event"] == "schedule" and run["conclusion"] == "success"
+                and obj["policy"] == identity["policy"] and obj["tool"] == identity["tool"]):
             for k in ("queue", "cursor", "history", "last_success", "cache", "evaluated"):
                 if k in obj:
                     result[k] = obj[k]
