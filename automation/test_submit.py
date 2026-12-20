@@ -130,6 +130,20 @@ class Approval(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check()
 
+    def test_daily_submission_scope(self):
+        policy = load()
+        policy["submission"].update(dry_run=False, test_ids=[])
+        workflow = REPO + "/.github/workflows/discover.yml@" + MASTER
+        with patch.dict(os.environ, GITHUB_WORKFLOW_REF=workflow, GITHUB_EVENT_NAME="schedule", TEST_ID=""):
+            submit.scope(policy, RID)
+            for change in (dict(GITHUB_EVENT_NAME="workflow_dispatch"), dict(DISCOVERY_WRITE="false"),
+                           dict(TEST_ID=RID), dict(BOT_ID="")):
+                with self.subTest(change=change), patch.dict(os.environ, change), self.assertRaises(ValueError):
+                    submit.scope(policy, RID)
+            for change in (dict(dry_run=True), dict(test_ids=[RID])):
+                with patch.dict(policy["submission"], change), self.assertRaises(ValueError):
+                    submit.scope(policy, RID)
+
     def test_escape(self):
         text = submit.body(plan())
         self.assertIn("未入选", text)
