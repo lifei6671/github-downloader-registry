@@ -8,7 +8,7 @@
 
 ## 运行次序
 
-1. 在 master 手动运行 Check published packages。留空检查到期批次，或输入用逗号分隔的已发布 ID，例如 `github:219616873,github:2325298`。不能输入上游 URL。单批最多 150 包，总计 500 次 REST、15 分钟。CLI 保留上限 470 次、13 分钟。匿名目录读取与认证上游均计入本轮请求。
+1. 在 master 手动运行 Check published packages。留空检查到期批次，或输入用逗号分隔的已发布 ID，例如 `github:219616873,github:2325298`。不能输入上游 URL。单批最多 150 包，总计 500 次 REST、15 分钟。CLI 保留上限 470 次、13 分钟。工作流使用只读 GITHUB_TOKEN 核验固定源仓的身份、catalog 分支引用和指定提交的 catalog.json，随后检查上游。两阶段共用请求预算和冷却，认证失败时不切换到匿名请求。
 2. 下载同一运行的 health-state、health-report 和 health-markdown。核对提交、修订及清单字节摘要，确认 checker_version 与工具锁一致。分开记录 healthy、abnormal、unknown、deferred、not_due、outside。浏览包 no_release 可以正常。未知或缺页不作为故障确认。报告中的 Unix 时间用 UTC 解释，0 表示没有对应记录。
 3. `HEALTH_ACTIVE=true` 开启每日 UTC 09:17 小源轮检。超过 100 包再设 `HEALTH_LARGE=true`，补充其余每三小时的第 17 分。发布轮转优先。检查在发布运行中停止，稍后发起新运行。定时被跳过、延迟或停用时核对实际事件与最后成功时间，不重跑旧尝试，不为保活制造提交。
 4. 检查进度仅从同源受信工作流成功运行恢复。旧工具、损坏、过期或不匹配时有限重建，保留可信冷却。发布轮转只读提供当前快照的完整官方观测，同一观测不能重复计数。产物保留 14 天，报告每份最多 1 MiB，状态最多 5 MiB。截短报告不能驱动修复。
@@ -22,6 +22,8 @@
 gh run list --workflow discover.yml --event schedule --branch master --limit 10
 gh run list --workflow health-check.yml --event schedule --branch master --limit 10
 ```
+
+在线检查成功时，确认工具日志包含 `verified published catalog authenticated=true requests=4`。核验失败时根据 `authenticated`、`requests`、`remaining` 和 `cooldown_until` 区分请求预算、配额预留和冷却。旧版日志仅有预算错误时无法还原具体余额。
 
 没有记录时先核对 cron 合入时间和下一时段。GitHub [可能延迟或丢弃定时事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)。运行创建时间并非计划时间，创建到作业开始才是运行队列等待。已跳过时核对开关、仓库、分支、尝试次数和时段。运行失败先查日志、限流及同期发布，再决定是否另发手动只读检查。手动结果不能证明定时触发。
 
