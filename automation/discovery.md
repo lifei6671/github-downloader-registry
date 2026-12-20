@@ -1,6 +1,6 @@
 # 候选发现权限与样本
 
-本地使用锁定工具，需要时提供只读凭据。默认分支的定时作业和手动试跑是可信入口。默认关闭定时和写入。发现、模型、写入和发布互不继承环境。
+本地使用锁定工具，需要时提供只读凭据。默认分支的定时作业和手动试跑是可信入口。日常发现和投稿分别由仓库变量控制。发现、模型、写入和发布互不继承环境。
 
 | 作业 | 允许 | 负例及拒绝位置 |
 | --- | --- | --- |
@@ -24,7 +24,8 @@
 ## 投稿开关
 
 - 使用仅安装在本仓的私有 GitHub App，Contents 和 Pull requests 读写，其他写权限关闭。维护者核验安装范围、分支规则、CODEOWNERS 和专用环境只允许 master 后，在 discovery-submission 配置变量 DISCOVERY_APP_ID、密钥 DISCOVERY_PRIVATE_KEY，仓库变量 DISCOVERY_BOT_ID 取 App 机器人账户数字 ID。App 不得加入绕过名单。Contents 权限本身不能限定文件路径。
-- 默认 `dry_run=true` 且 `DISCOVERY_WRITE=false`。启用前先完成只读对账、审查并单独授权。受限测试需要维护 PR 设定 `test_ids` 和 `dry_run=false`，选择其中一个 DISCOVERY_TEST_ID，开启 DISCOVERY_WRITE，由维护者在 master 单独触发 Test reviewed submission。手动 Discover packages 永不写入。长期定时投稿还需独立确认，清空测试名单后只允许每日正常时段。测试结束立即关写入，恢复只读策略和关闭定时。
+- 日常策略为 `dry_run=false`、`test_ids=[]`。只在每日正常时段且 `DISCOVERY_ACTIVE=true` 和 `DISCOVERY_WRITE=true` 时提交草稿 PR。手动 Discover packages 永不写入。与修复共享每个 UTC 日最多 3 条、同时打开最多 10 条机器人 PR 的额度，收录仍需人工审核合并。
+- 开启投稿前先完成只读对账、审查并单独授权。受限测试前关闭日常调度，通过维护 PR 设定 `test_ids` 和 `dry_run=false`，选择其中一个 DISCOVERY_TEST_ID，开启 DISCOVERY_WRITE，由维护者在 master 单独触发 Test reviewed submission。测试结束立即关写入，清除测试 ID。恢复长期投稿需另行确认并清空测试名单。
 - 准备步骤先重新验锁、复查官方样本、模拟聚合并检查实际 PR 和目标分支。只有最后一个步骤使用短期安装令牌。PR 为草稿，提交尾部带有生成运行和定义、样本摘要。必需检查从可信基线独立复核，不执行投稿代码。过期或基线前移时用新运行重新采样，由维护者核清旧 PR 和分支再审核。禁止自动清理分支或修改他人投稿。
 
 ## 停用与故障处理
