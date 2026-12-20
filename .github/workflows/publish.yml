@@ -24,7 +24,7 @@ jobs:
       contents: read
       actions: read
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 17
     outputs:
       source: ${{ steps.generate.outputs.source }}
       manifest: ${{ steps.generate.outputs.manifest }}
@@ -55,6 +55,7 @@ jobs:
           path: |
             ${{ runner.temp }}/publication/manifest.json
             ${{ runner.temp }}/publication/catalog.json
+            ${{ runner.temp }}/publication/icons.json
           if-no-files-found: error
           retention-days: 7
 

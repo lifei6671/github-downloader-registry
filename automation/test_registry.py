@@ -93,6 +93,80 @@ class WorkflowTest(unittest.TestCase):
                 publish.push("candidate", "old", "master")
             self.assertEqual(git.call_count, 3)
 
+    def test_icon_only_publication(self):
+        with tempfile.TemporaryDirectory() as folder, patch("publish.OUT", Path(folder)), \
+                patch("publish.fetch"), patch("publish.git") as git, \
+                patch("publish.remote", side_effect=lambda ref: "old" if ref == registry.CAT else "main"), \
+                patch("publish.blob") as blob, patch.dict("os.environ", GITHUB_RUN_ID="1",
+                                                         GITHUB_RUN_ATTEMPT="1") as env:
+            data = b'{"catalog_id":"test","revision":4}'
+            catalog = publish.OUT / publish.FILE
+            catalog.write_bytes(data)
+            icons = publish.OUT / publish.ICONS
+            icons.write_text(json.dumps(dict(catalog_id="test", snapshot_hash=registry.digest(catalog),
+                                             icons=[])))
+            manifest = publish.OUT / "manifest.json"
+            manifest.write_text(json.dumps(dict(source="main", prior="old", revision=4, changed=False,
+                                                sha256=registry.digest(catalog), run="1", attempt="1",
+                                                lock=registry.digest(registry.LOCK),
+                                                icons_sha256=registry.digest(icons))))
+            env["EXPECTED"] = registry.digest(manifest)
+            git.side_effect = lambda cmd, *_: "main" if cmd == "rev-parse" else publish.FILE
+            blob.side_effect = lambda _, name, limit: data if name == publish.FILE else icons.read_bytes()
+            _, files, parents = publish.check_manifest()
+            self.assertEqual(files, {publish.FILE: data, publish.ICONS: icons.read_bytes()})
+            self.assertEqual(parents, ["old"])
+            git.side_effect = lambda cmd, *_: "main" if cmd == "rev-parse" else "catalog.json\nicons.json"
+            self.assertIsNone(publish.check_manifest())
+            icons.write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "icon bytes"):
+                publish.check_manifest()
+            git.side_effect = None
+            git.return_value = "catalog.json\nextra"
+            with self.assertRaisesRegex(ValueError, "invalid publication tree"):
+                publish.previous_icons("old")
+
+    def test_bind_icons(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / publish.FILE
+            repo = dict(owner="org", name="one", id="1")
+            data = dict(catalog_id="id", packages=[dict(id="p", repository=repo)],
+                        display=[dict(package_id="p", release={"tag": "v2"})])
+            path.write_text(json.dumps(data))
+            pack = dict(catalog_id="id", snapshot_hash="old",
+                        icons=[dict(repository=repo), dict(repository={"id": "2"})],
+                        apps=[dict(package_id="p", repository=repo, release={"tag": "v1"})])
+            result = publish.bind_icons(json.dumps(pack).encode(), path)
+            self.assertEqual(json.loads(result)["apps"], [])
+            self.assertEqual(json.loads(result)["icons"], pack["icons"][:1])
+            self.assertEqual(json.loads(result)["snapshot_hash"], registry.digest(path))
+            self.assertEqual(publish.bind_icons(result, path), result)
+            pack["apps"][0]["release"] = data["display"][0]["release"]
+            result = publish.bind_icons(json.dumps(pack).encode(), path)
+            self.assertEqual(json.loads(result)["apps"], pack["apps"])
+            pack["catalog_id"] = "other"
+            with self.assertRaisesRegex(ValueError, "identity"):
+                publish.bind_icons(json.dumps(pack).encode(), path)
+
+    def test_pinned_migration(self):
+        with tempfile.TemporaryDirectory() as folder, patch("publish.fetch") as fetch, \
+                patch("publish.blob", return_value=b"catalog"), \
+                patch("publish.previous_icons", return_value=b"icons"), \
+                patch("publish.command") as command:
+            args = ("tool", Path(folder), "old")
+            with self.assertRaisesRegex(ValueError, "unreviewed"):
+                publish.migrate(*args)
+            fetch.assert_called_once_with(publish.V6, publish.V6)
+            command.assert_not_called()
+            with patch("publish.V6_HASH", hashlib.sha256(b"catalog").hexdigest()), \
+                    patch("publish.V6_ICONS", hashlib.sha256(b"icons").hexdigest()):
+                delta = dict(changed=True, source_changed=False, definitions=[], removed=[])
+                command.return_value = json.dumps(delta)
+                self.assertEqual(publish.migrate(*args)[1:], (b"icons", delta))
+                command.return_value = json.dumps(dict(delta, definitions=["p"]))
+                with self.assertRaisesRegex(ValueError, "definition"):
+                    publish.migrate(*args)
+
     def test_delayed_daily_slot(self):
         daily, other = "47 12 * * *", "47 0,3,6,9,15,18,21 * * *"
         deadline = 1800000000
