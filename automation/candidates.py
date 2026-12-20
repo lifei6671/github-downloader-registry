@@ -8,6 +8,7 @@ ORDERS = ("stars", "created", "updated")
 PAGES = 2
 LIMIT = 100
 DAY = 86400
+HOUR = DAY // 24
 REPO_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100}")
 QUEUE_LIMIT = 1500
 
@@ -32,15 +33,21 @@ def category(config, topics):
     return next(iter(options)) if len(options) == 1 else None
 
 
-def prioritize(config, candidate):
+def prioritize(config, candidate, classifier=None):
     topics = candidate.get("topics", [])
-    return (bool(category(config, topics)), candidate.get("matched", False),
+    chosen = category(config, topics)
+    if classifier and classifier["mode"] == "active":
+        from classification import classify
+        chosen = classify(classifier, candidate)["category"]
+    return ("due" not in candidate, bool(chosen), candidate.get("matched", False),
             candidate.get("complete", False), candidate.get("updated", ""),
             candidate.get("stars", 0) >= config["star_reference"], -int(candidate["id"]))
 
 
-def rotate(config, state, search, blocked, counts, now):
+def rotate(config, state, search, blocked, counts, now, classifier=None, fair=False, single_slot=False):
     queue = {x["id"]: x for x in state.get("queue", []) if x["id"] not in blocked}
+    # Preserve results from completed pages even if the next request fails.
+    state["queue"] = list(queue.values())
     state["evaluated"] = {k: due for k, due in state.get("evaluated", {}).items() if due > now}
     cursor = state.get("cursor", 0)
     visited = {}
@@ -68,13 +75,43 @@ def rotate(config, state, search, blocked, counts, now):
                 counts["license"] += 1
             else:
                 queue[key] = x
+                state["queue"].append(x)
         cursor = (cursor + 1) % (PAGES * len(ORDERS) * len(config["topics"]))
         state["cursor"] = cursor
         if report.get("cooldown"):
             break
-    state["queue"] = sorted(queue.values(), key=lambda x: prioritize(config, x), reverse=True)
-    due = (x for x in state["queue"] if x.get("due", 0) <= now)
-    return list(due)[:config["max_candidates_per_run"]]
+    state["queue"] = sorted(queue.values(), key=lambda x: prioritize(config, x, classifier), reverse=True)
+    due = [x for x in state["queue"] if x.get("due", 0) <= now]
+    if fair and due:
+        for x in state["queue"]:
+            x.setdefault("first_seen", now)
+        oldest = min(due, key=lambda item: (item.get("due", item["first_seen"]), int(item["id"])))
+        due.remove(oldest)
+        due.insert(0, oldest)
+    # Keep the leading discovery slot, but give the oldest overdue retry
+    # a place in the daily batch even when new pages keep filling the queue.
+    retry = min((item for item in due if "due" in item),
+                key=lambda item: (item["due"], int(item["id"])), default=None)
+    # With one slot, a successful first inspection ends the batch. After one
+    # full day overdue, inspect the retry first. Another deferral uses no slot.
+    if retry is not None:
+        position = 0 if single_slot and now - retry["due"] >= DAY else 1
+        if retry not in due[:position + 1]:
+            due.remove(retry)
+            due.insert(position, retry)
+    return due[:config["max_candidates_per_run"]]
+
+
+def defer(item, now, cooldown):
+    # A disappeared repository can stay unavailable across daily runs.
+    delay = min(7 * DAY, item["backoff"] * 2 if "backoff" in item else HOUR)
+    item.update(backoff=delay, due=max(now + delay, cooldown))
+
+
+def evaluated(state, ids, now):
+    ids = set(ids)
+    state["queue"] = [item for item in state["queue"] if item["id"] not in ids]
+    state["evaluated"].update(dict.fromkeys(ids, now + DAY))
 
 
 def eligible(policy, rid, now, history):

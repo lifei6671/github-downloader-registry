@@ -4,7 +4,9 @@
   "required": [
     "discovery",
     "submission",
-    "ai"
+    "ai",
+    "classification",
+    "quality"
   ],
   "additionalProperties": false,
   "properties": {
@@ -182,6 +184,301 @@
           "type": "integer",
           "minimum": 0,
           "maximum": 10000000
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "mode",
+        "dictionary_sha256",
+        "strong",
+        "weak",
+        "synonyms",
+        "phrases",
+        "threshold",
+        "margin",
+        "sources",
+        "purpose_categories",
+        "corroboration"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "report",
+            "active"
+          ]
+        },
+        "dictionary_sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "strong": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]{1,50}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,50}$"
+          }
+        },
+        "weak": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]{1,50}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,50}$"
+          }
+        },
+        "synonyms": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]{1,50}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,50}$"
+          }
+        },
+        "phrases": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9一-龥-]{1,60}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,50}$"
+          }
+        },
+        "threshold": {
+          "const": 6
+        },
+        "margin": {
+          "const": 3
+        },
+        "sources": {
+          "const": 2
+        },
+        "purpose_categories": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]{1,50}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]{1,50}$"
+          }
+        },
+        "corroboration": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9-]{1,50}$"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 8,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z0-9-]{1,50}( [a-z0-9-]{1,50}){0,3}$"
+            }
+          }
+        }
+      }
+    },
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "mode",
+        "priority",
+        "regular",
+        "maintenance",
+        "age",
+        "downloads",
+        "cadence",
+        "digest",
+        "max_pool",
+        "cooldown_days"
+      ],
+      "properties": {
+        "version": {
+          "const": 1
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "off",
+            "report",
+            "active"
+          ]
+        },
+        "priority": {
+          "const": 80
+        },
+        "regular": {
+          "const": 65
+        },
+        "maintenance": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "30",
+            "90",
+            "180",
+            "365"
+          ],
+          "properties": {
+            "30": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "90": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "180": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "365": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            }
+          }
+        },
+        "age": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "365",
+            "180",
+            "90",
+            "30",
+            "14"
+          ],
+          "properties": {
+            "365": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "180": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "90": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "30": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "14": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            }
+          }
+        },
+        "downloads": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "1000",
+            "100",
+            "30",
+            "10",
+            "1"
+          ],
+          "properties": {
+            "1000": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "100": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "30": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "10": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "1": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            }
+          }
+        },
+        "cadence": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "4",
+            "3",
+            "2",
+            "1"
+          ],
+          "properties": {
+            "4": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "3": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "2": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            },
+            "1": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 25
+            }
+          }
+        },
+        "digest": {
+          "const": 15
+        },
+        "max_pool": {
+          "const": 6
+        },
+        "cooldown_days": {
+          "const": 7
         }
       }
     }

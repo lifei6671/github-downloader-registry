@@ -1,6 +1,6 @@
 import unittest
 from collections import Counter
-from candidates import DAY, eligible, query, remaining, rotate
+from candidates import DAY, HOUR, defer, eligible, query, remaining, rotate
 from policy import load
 
 
@@ -50,6 +50,42 @@ class Candidates(unittest.TestCase):
         self.cfg["excluded"] = []
         row["merged"] = True
         self.assertEqual(reason(), "merged or removed")
+
+    def test_deferred_repository_yields_first_position_and_backs_off(self):
+        stale = dict(id="1", name="old/tool", topics=["cli"], first_seen=1)
+        fresh = dict(id="2", name="new/tool", first_seen=2)
+        state = dict(queue=[stale, fresh])
+        now = self.now
+        for step in range(10):
+            defer(stale, now, 0)
+            self.assertEqual(stale["due"] - now, min(HOUR * (2 ** step), 7 * DAY))
+            for fair in (False, True):
+                self.assertEqual(rotate(self.cfg, state, lambda q: {}, set(), Counter(), now, fair=fair),
+                                 [fresh])
+                self.assertEqual(rotate(self.cfg, state, lambda q: {}, set(), Counter(), stale["due"], fair=fair),
+                                 [fresh, stale])
+            now = stale["due"]
+        defer(stale, now, now + 8 * DAY)
+        self.assertEqual(stale["due"], now + 8 * DAY)
+
+    def test_due_retry_survives_continuous_new_search_results(self):
+        for fair in (False, True):
+            retry = dict(id="1", name="old/tool")
+            state = dict(queue=[retry])
+            cfg = dict(self.cfg, max_search_pages_per_run=1)
+            defer(retry, self.now, 0)
+            for step in range(1, 5):
+                now = self.now + step * DAY
+                def search(q):
+                    return {"search": [dict(name="tool/item", id=str(i + step * 100),
+                                            topics=["cli"], license="MIT")
+                                       for i in range(100)]}
+                batch = rotate(cfg, state, search, set(), Counter(), now, fair=fair)
+                self.assertIn(retry, batch[:3])
+                self.assertEqual(len({item["id"] for item in batch}), len(batch))
+                defer(retry, now, 0)
+                state["queue"] = [item for item in state["queue"]
+                                  if item == retry or item not in batch[:3]]
 
     def test_limits(self):
         cfg = self.policy["submission"]

@@ -2,11 +2,37 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
-from policy import load, parse
+from policy import ROOT, dictionary, load, parse
 
 
 class PolicyTest(unittest.TestCase):
+    def test_mode_matrix(self):
+        cfg = load()
+        source = dict(categories=[dict(id=k) for k in dictionary()["categories"]])
+        cfg["discovery"]["categories"] = {"cli": "cli"}
+        lock = dict(version="0.4.6")
+        fixtures = {ROOT/"automation/policy.json": cfg, ROOT/"automation/tool-version.json": lock,
+                    ROOT/"catalog.source.json": source}
+        read = Path.read_bytes
+
+        def read_fixture(path):
+            return json.dumps(fixtures[path]).encode() if path in fixtures else read(path)
+
+        with patch.object(Path, "read_bytes", read_fixture):
+            for classification in ("off", "report", "active"):
+                for quality in ("off", "report", "active"):
+                    with self.subTest(classification=classification, quality=quality):
+                        cfg["classification"]["mode"] = classification
+                        cfg["quality"]["mode"] = quality
+                        self.assertEqual(load(), cfg)
+                        if classification != "off" or quality != "off":
+                            with patch.dict(lock, version="0.4.5"), self.assertRaisesRegex(ValueError, "upgrade"):
+                                load()
+            with patch.dict(source, categories=[dict(id="cli")]), self.assertRaisesRegex(ValueError, "migrated"):
+                load()
+
     def test_policy(self):
         policy = load()["submission"]
         self.assertLessEqual(policy["max_new_prs_per_utc_day"], 3)

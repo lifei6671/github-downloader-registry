@@ -1,4 +1,5 @@
 """Strictly check the reviewed discovery policy before reading any credential."""
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -57,4 +58,57 @@ def load(path=ROOT / "automation/policy.json"):
     check(set(policy["discovery"]["categories"].values()) <= {c["id"] for c in categories})
     ai = policy["ai"]
     check(not ai["enabled"] or 0 < ai["per_call_micros"] <= ai["budget_micros"])
+    validate_classification(policy["classification"], categories)
+    validate_quality(policy["quality"])
+    if any(policy[key]["mode"] != "off" for key in ("classification", "quality")):
+        lock = parse((ROOT / "automation/tool-version.json").read_bytes())
+        check(tuple(map(int, lock["version"].split("."))) > (0, 4, 5), "upgrade discovery CLI first")
     return policy
+
+
+def validate_quality(cfg):
+    maxima = {"maintenance": 25, "age": 20, "downloads": 25, "cadence": 15}
+    for key, target in maxima.items():
+        values = cfg[key]
+        order = sorted(values, key=int, reverse=key != "maintenance")
+        scores = [values[k] for k in order]
+        check(scores == sorted(set(scores), reverse=True) and scores[0] == target)
+    check(sum(maxima.values()) + cfg["digest"] == 100)
+
+
+def dictionary():
+    return parse((ROOT / "automation/market_dictionary.json").read_bytes())
+
+
+def validate_classification(cfg, categories):
+    raw = (ROOT / "automation/market_dictionary.json").read_bytes().replace(b"\r\n", b"\n")
+    check(hashlib.sha256(raw).hexdigest() == cfg["dictionary_sha256"])
+    data = parse(raw)
+    ids = set(data["categories"])
+    purposes = set(data["purposes"])
+    strong, aliases = cfg["strong"], cfg["synonyms"]
+    check(len(ids) == 18 and data["version"] == cfg["version"])
+    check(not purposes.intersection(data["forms"]))
+    check(set(strong.values()) == ids and set(cfg["weak"].values()) <= ids)
+    check(not strong.keys() & cfg["weak"].keys())
+    check(aliases.keys() <= strong.keys() and not aliases.keys() & purposes)
+    mapping = cfg["purpose_categories"]
+    check(mapping.keys() == purposes and set(mapping.values()) == ids)
+    check(all(mapping.get(aliases.get(key, key)) == cat for key, cat in strong.items()))
+    # Search aliases may be broader than classification evidence. Only use reviewed
+    # phrases, and require a single meaning wherever both vocabularies overlap.
+    vocabulary = {key: key for key in purposes}
+    for key, names in data["purposes"].items():
+        for alias in names:
+            check(vocabulary.setdefault(alias, key) == key)
+    for terms in (aliases, cfg["phrases"]):
+        for term, target in terms.items():
+            check(target in purposes and vocabulary.get(term, target) == target)
+            vocabulary[term] = target
+    for purpose, groups in cfg["corroboration"].items():
+        check(purpose in cfg["phrases"].values())
+        for group in groups:
+            topics = group.split()
+            check(len(topics) == len(set(topics)) and not strong.keys() & set(topics))
+    if cfg["mode"] == "active":
+        check({c["id"] for c in categories} == ids, "classification requires migrated source")

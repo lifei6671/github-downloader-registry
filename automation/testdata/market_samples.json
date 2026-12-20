@@ -1,0 +1,547 @@
+[
+  {
+    "id": "1087925615",
+    "name": "NeuralNomadsAI/CodeNomad",
+    "description": "The Native Rust OpenCode Client for Developers",
+    "topics": [
+      "agentic-coding",
+      "ai",
+      "ai-coding",
+      "coding-agent",
+      "desktop-app",
+      "developer-tools",
+      "electron",
+      "llm",
+      "opencode",
+      "solidjs",
+      "tauri",
+      "typescript"
+    ]
+  },
+  {
+    "id": "111583593",
+    "name": "Genymobile/scrcpy",
+    "description": "Display and control your Android device",
+    "topics": [
+      "android",
+      "c",
+      "libav",
+      "ffmpeg",
+      "screen",
+      "mirroring",
+      "recording",
+      "camera",
+      "sdl3",
+      "virtualdisplay"
+    ]
+  },
+  {
+    "id": "130464961",
+    "name": "sharkdp/bat",
+    "description": "A cat(1) clone with wings.",
+    "topics": [
+      "command-line",
+      "tool",
+      "syntax-highlighting",
+      "git",
+      "terminal",
+      "cli",
+      "rust",
+      "hacktoberfest"
+    ]
+  },
+  {
+    "id": "13233158",
+    "name": "obsproject/obs-studio",
+    "description": "OBS Studio - Free and open source software for live streaming and screen recording",
+    "topics": [
+      "c",
+      "c-plus-plus",
+      "live-streaming",
+      "video-recording",
+      "screen-capture",
+      "game-capture",
+      "directshow",
+      "ffmpeg",
+      "twitch-tv",
+      "facebook-live",
+      "youtube-live"
+    ]
+  },
+  {
+    "id": "13428264",
+    "name": "ShareX/ShareX",
+    "description": "ShareX is a free and open-source application that enables users to capture or record any area of their screen with a single keystroke. It also supports uploading images, text, and various file types to a wide range of destinations.",
+    "topics": [
+      "screen-capture",
+      "screen-recorder",
+      "file-sharing",
+      "file-upload",
+      "url-shortener",
+      "color-picker",
+      "region-capture",
+      "dropbox",
+      "gif",
+      "gif-recorder",
+      "ocr",
+      "productivity",
+      "image-annotation",
+      "ftp",
+      "share",
+      "screenshot",
+      "sharex",
+      "capture",
+      "csharp",
+      "avalonia"
+    ]
+  },
+  {
+    "id": "13807606",
+    "name": "junegunn/fzf",
+    "description": ":cherry_blossom: A command-line fuzzy finder",
+    "topics": [
+      "fzf",
+      "go",
+      "bash",
+      "zsh",
+      "fish",
+      "vim",
+      "neovim",
+      "cli",
+      "unix",
+      "tmux"
+    ]
+  },
+  {
+    "id": "14712850",
+    "name": "syncthing/syncthing",
+    "description": "Open Source Continuous File Synchronization",
+    "topics": [
+      "synchronization",
+      "go",
+      "peer-to-peer",
+      "p2p"
+    ]
+  },
+  {
+    "id": "1475861404",
+    "name": "islandboymv/devtop",
+    "description": "Press Start, and your whole project runs. A free Mac app for local development: HTTPS .test domains, logs, email, databases, and an MCP server for coding agents.",
+    "topics": [
+      "developer-productivity",
+      "developer-tools",
+      "docker",
+      "localhost",
+      "mac-app",
+      "macos",
+      "macos-app",
+      "menubar-app",
+      "ports",
+      "swift",
+      "swiftui",
+      "coding-agents",
+      "dev-server",
+      "https",
+      "local-development",
+      "mcp",
+      "mcp-server",
+      "claude-code",
+      "laravel",
+      "nextjs"
+    ]
+  },
+  {
+    "id": "16408992",
+    "name": "neovim/neovim",
+    "description": "Vim-fork focused on extensibility and usability",
+    "topics": [
+      "neovim",
+      "c",
+      "vim",
+      "lua",
+      "nvim",
+      "text-editor",
+      "api"
+    ]
+  },
+  {
+    "id": "17803236",
+    "name": "rclone/rclone",
+    "description": "\"rsync for cloud storage\" - Google Drive, S3, Dropbox, Backblaze B2, One Drive, Swift, Hubic, Wasabi, Google Cloud Storage, Azure Blob, Azure Files, Yandex Files",
+    "topics": [
+      "golang",
+      "go",
+      "cloud-storage",
+      "s3",
+      "openstack-swift",
+      "google-drive",
+      "azure-blob",
+      "backblaze-b2",
+      "sftp",
+      "ftp",
+      "rclone",
+      "dropbox",
+      "google-cloud-storage",
+      "onedrive",
+      "sync",
+      "fuse-filesystem",
+      "encryption",
+      "webdav",
+      "azure-blob-storage",
+      "azure-files"
+    ]
+  },
+  {
+    "id": "178991158",
+    "name": "starship/starship",
+    "description": "☄🌌️  The minimal, blazing-fast, and infinitely customizable prompt for any shell!",
+    "topics": [
+      "zsh-theme",
+      "fish-theme",
+      "zsh-prompt",
+      "fish-prompt",
+      "shell-prompt",
+      "oh-my-zsh",
+      "rust",
+      "starship",
+      "zsh",
+      "powershell",
+      "fish",
+      "bash"
+    ]
+  },
+  {
+    "id": "184456251",
+    "name": "microsoft/PowerToys",
+    "description": "Microsoft PowerToys is a collection of utilities that supercharge productivity and customization on Windows",
+    "topics": [
+      "powertoys",
+      "desktop",
+      "windows",
+      "fancyzones",
+      "microsoft-powertoys",
+      "powerrename",
+      "keyboard-manager",
+      "color-picker",
+      "command-palette",
+      "windows-10",
+      "windows-11",
+      "advanced-paste"
+    ]
+  },
+  {
+    "id": "193526915",
+    "name": "dandavison/delta",
+    "description": "An interface for git, diff, blame, grep/ripgrep, and local code review",
+    "topics": [
+      "git",
+      "diff",
+      "pager",
+      "rust",
+      "delta",
+      "git-delta",
+      "color-themes",
+      "syntax-highlighter",
+      "tui"
+    ]
+  },
+  {
+    "id": "210702427",
+    "name": "typst/typst",
+    "description": "A markup-based typesetting system that is powerful and easy to learn.",
+    "topics": [
+      "typesetting",
+      "compiler",
+      "markup",
+      "typst"
+    ]
+  },
+  {
+    "id": "212613049",
+    "name": "cli/cli",
+    "description": "GitHub’s official command line tool",
+    "topics": [
+      "github-api-v4",
+      "cli",
+      "git",
+      "golang"
+    ]
+  },
+  {
+    "id": "219616873",
+    "name": "charmbracelet/glow",
+    "description": "Render markdown on the CLI, with pizzazz! 💅🏻",
+    "topics": [
+      "markdown",
+      "cli",
+      "excitement",
+      "hacktoberfest"
+    ]
+  },
+  {
+    "id": "2325298",
+    "name": "torvalds/linux",
+    "description": "Linux kernel source tree",
+    "topics": []
+  },
+  {
+    "id": "245166720",
+    "name": "ajeetdsouza/zoxide",
+    "description": "A smarter cd command. Supports all major shells.",
+    "topics": [
+      "z",
+      "command-line",
+      "rust",
+      "zsh",
+      "autojump",
+      "bash",
+      "powershell",
+      "shell",
+      "fish",
+      "xonsh",
+      "xontrib",
+      "fzf",
+      "fasd",
+      "jump",
+      "command-line-tool",
+      "cli",
+      "nushell",
+      "elvish",
+      "fish-shell",
+      "hacktoberfest"
+    ]
+  },
+  {
+    "id": "268424739",
+    "name": "helix-editor/helix",
+    "description": "A post-modern modal text editor.",
+    "topics": [
+      "text-editor",
+      "vim",
+      "rust",
+      "kakoune"
+    ]
+  },
+  {
+    "id": "299354207",
+    "name": "rustdesk/rustdesk",
+    "description": "An open-source remote desktop application designed for self-hosting, as an alternative to TeamViewer.",
+    "topics": [
+      "remote-control",
+      "remote-desktop",
+      "teamviewer",
+      "anydesk",
+      "vnc",
+      "rdp",
+      "rust",
+      "p2p",
+      "flutter",
+      "flutter-apps",
+      "dart",
+      "rust-lang",
+      "wayland",
+      "linux",
+      "android",
+      "flatpak",
+      "ios",
+      "macos",
+      "windows"
+    ]
+  },
+  {
+    "id": "307260205",
+    "name": "yt-dlp/yt-dlp",
+    "description": "A feature-rich command-line audio/video downloader",
+    "topics": [
+      "youtube-dl",
+      "python",
+      "sponsorblock",
+      "yt-dlp",
+      "youtube-downloader",
+      "cli",
+      "downloader"
+    ]
+  },
+  {
+    "id": "39242894",
+    "name": "coturn/coturn",
+    "description": "coturn TURN server project",
+    "topics": [
+      "networking",
+      "server",
+      "turn"
+    ]
+  },
+  {
+    "id": "39840932",
+    "name": "google/googletest",
+    "description": "GoogleTest - Google Testing and Mocking Framework",
+    "topics": []
+  },
+  {
+    "id": "41889031",
+    "name": "TeamNewPipe/NewPipe",
+    "description": "A libre lightweight streaming front-end for Android.",
+    "topics": [
+      "youtube-video",
+      "video",
+      "newpipe",
+      "watch",
+      "translation",
+      "download-videos",
+      "android",
+      "soundcloud",
+      "peertube",
+      "bandcamp",
+      "4k"
+    ]
+  },
+  {
+    "id": "43225113",
+    "name": "mikefarah/yq",
+    "description": "yq is a portable command-line YAML, JSON, XML, CSV, TOML, HCL  and properties processor",
+    "topics": [
+      "yaml-processor",
+      "yaml",
+      "cli",
+      "golang",
+      "splat",
+      "devops-tools",
+      "portable",
+      "bash",
+      "xml",
+      "json",
+      "csv",
+      "properties",
+      "toml",
+      "hcl",
+      "terraform"
+    ]
+  },
+  {
+    "id": "44804216",
+    "name": "termux/termux-app",
+    "description": "Termux - a terminal emulator application for Android OS extendible by variety of packages.",
+    "topics": [
+      "android",
+      "terminal",
+      "termux",
+      "linux",
+      "hacktoberfest"
+    ]
+  },
+  {
+    "id": "49609581",
+    "name": "PowerShell/PowerShell",
+    "description": "PowerShell for every system!",
+    "topics": [
+      "powershell",
+      "windows",
+      "macos",
+      "linux",
+      "command-line",
+      "shell",
+      "netcore",
+      "hacktoberfest"
+    ]
+  },
+  {
+    "id": "5101141",
+    "name": "jqlang/jq",
+    "description": "Command-line JSON processor",
+    "topics": [
+      "jq"
+    ]
+  },
+  {
+    "id": "5244445",
+    "name": "AntennaPod/AntennaPod",
+    "description": "A podcast manager for Android",
+    "topics": [
+      "podcast-manager",
+      "android",
+      "apps",
+      "podcasting20"
+    ]
+  },
+  {
+    "id": "52729242",
+    "name": "keepassxreboot/keepassxc",
+    "description": "KeePassXC is a cross-platform community-driven port of the Windows application “KeePass Password Safe”.",
+    "topics": [
+      "keepassxc",
+      "keepass",
+      "password-manager",
+      "linux",
+      "windows",
+      "cross-platform",
+      "yubikey",
+      "macos",
+      "password",
+      "security",
+      "privacy",
+      "hacktoberfest"
+    ]
+  },
+  {
+    "id": "53631945",
+    "name": "BurntSushi/ripgrep",
+    "description": "ripgrep recursively searches directories for a regex pattern while respecting your gitignore",
+    "topics": [
+      "ripgrep",
+      "recursively-search",
+      "search",
+      "regex",
+      "gitignore",
+      "grep",
+      "command-line-tool",
+      "command-line",
+      "cli",
+      "rust"
+    ]
+  },
+  {
+    "id": "578822531",
+    "name": "localsend/localsend",
+    "description": "An open-source cross-platform alternative to AirDrop",
+    "topics": [
+      "flutter",
+      "file-sharing",
+      "dart",
+      "flutter-apps"
+    ]
+  },
+  {
+    "id": "671832156",
+    "name": "eza-community/eza",
+    "description": "A modern alternative to ls",
+    "topics": [
+      "color",
+      "command-line",
+      "files",
+      "icons",
+      "ls",
+      "nerd-fonts",
+      "rust",
+      "terminal",
+      "tools",
+      "hacktoberfest"
+    ]
+  },
+  {
+    "id": "90793418",
+    "name": "sharkdp/fd",
+    "description": "A simple, fast and user-friendly alternative to 'find'",
+    "topics": [
+      "command-line",
+      "tool",
+      "filesystem",
+      "search",
+      "regex",
+      "rust",
+      "cli",
+      "terminal",
+      "hacktoberfest"
+    ]
+  }
+]

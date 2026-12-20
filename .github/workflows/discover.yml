@@ -88,6 +88,7 @@ jobs:
     timeout-minutes: 15
     outputs:
       ready: ${{ steps.review.outputs.ready }}
+      compare: ${{ steps.review.outputs.compare }}
     permissions:
       contents: read
       actions: read
@@ -122,6 +123,34 @@ jobs:
         with:
           name: discovery-report
           path: ${{ runner.temp }}/discovery/discovery-report.json
+          retention-days: 14
+          if-no-files-found: error
+  compare:
+    needs: review
+    if: always() && !cancelled() && needs.review.result == 'success' && needs.review.outputs.compare == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    continue-on-error: true
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: discovery-scan
+          path: ${{ runner.temp }}/comparison
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: discovery-report
+          path: ${{ runner.temp }}/comparison
+      - name: Compare frozen observations offline
+        run: python3 automation/comparison.py "$RUNNER_TEMP/comparison"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: discovery-comparison
+          path: ${{ runner.temp }}/comparison/comparison.json
           retention-days: 14
           if-no-files-found: error
   submit:

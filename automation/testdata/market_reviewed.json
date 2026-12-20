@@ -1,0 +1,355 @@
+{
+  "1087925615": {
+    "name": "CodeNomad",
+    "previous": "development",
+    "category_id": "ai",
+    "tags": [
+      "ai-coding"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "1475861404": {
+    "name": "Devtop",
+    "previous": "development",
+    "category_id": "development",
+    "tags": [
+      "local-development"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "193526915": {
+    "name": "Delta",
+    "previous": "cli",
+    "category_id": "development",
+    "tags": [
+      "git-diff",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "212613049": {
+    "name": "GitHub CLI",
+    "previous": "cli",
+    "category_id": "development",
+    "tags": [
+      "repository-management",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "39840932": {
+    "name": "GoogleTest",
+    "previous": "development",
+    "category_id": "development",
+    "tags": [
+      "unit-testing"
+    ],
+    "browse_only": true,
+    "display": "ready"
+  },
+  "43225113": {
+    "name": "yq",
+    "previous": "cli",
+    "category_id": "development",
+    "tags": [
+      "structured-data",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "5101141": {
+    "name": "jq",
+    "previous": "cli",
+    "category_id": "development",
+    "tags": [
+      "structured-data",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "16408992": {
+    "name": "Neovim",
+    "previous": "development",
+    "category_id": "editors",
+    "tags": [
+      "code-editor"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "268424739": {
+    "name": "Helix",
+    "previous": "development",
+    "category_id": "editors",
+    "tags": [
+      "code-editor"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "13807606": {
+    "name": "fzf",
+    "previous": "cli",
+    "category_id": "cli",
+    "tags": [
+      "fuzzy-finder",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "178991158": {
+    "name": "Starship",
+    "previous": "cli",
+    "category_id": "cli",
+    "tags": [
+      "shell-prompt",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "44804216": {
+    "name": "Termux",
+    "previous": "mobile",
+    "category_id": "cli",
+    "tags": [
+      "terminal-emulator"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "49609581": {
+    "name": "PowerShell",
+    "previous": "system",
+    "category_id": "cli",
+    "tags": [
+      "shell"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "184456251": {
+    "name": "PowerToys",
+    "previous": "system",
+    "category_id": "system",
+    "tags": [
+      "desktop-utilities"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "2325298": {
+    "name": "Linux",
+    "previous": "system",
+    "category_id": "system",
+    "tags": [
+      "operating-system"
+    ],
+    "browse_only": true,
+    "display": "no_release"
+  },
+  "130464961": {
+    "name": "bat",
+    "previous": "cli",
+    "category_id": "files",
+    "tags": [
+      "file-viewer",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "245166720": {
+    "name": "zoxide",
+    "previous": "cli",
+    "category_id": "files",
+    "tags": [
+      "directory-navigation",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "53631945": {
+    "name": "ripgrep",
+    "previous": "cli",
+    "category_id": "files",
+    "tags": [
+      "file-search",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "671832156": {
+    "name": "eza",
+    "previous": "cli",
+    "category_id": "files",
+    "tags": [
+      "directory-listing",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "90793418": {
+    "name": "fd",
+    "previous": "cli",
+    "category_id": "files",
+    "tags": [
+      "file-search",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "14712850": {
+    "name": "Syncthing",
+    "previous": "network",
+    "category_id": "transfer",
+    "tags": [
+      "file-sync"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "17803236": {
+    "name": "rclone",
+    "previous": "network",
+    "category_id": "transfer",
+    "tags": [
+      "file-sync"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "578822531": {
+    "name": "LocalSend",
+    "previous": "network",
+    "category_id": "transfer",
+    "tags": [
+      "file-transfer"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "307260205": {
+    "name": "yt-dlp",
+    "previous": "cli",
+    "category_id": "downloads",
+    "tags": [
+      "video-downloader",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "39242894": {
+    "name": "coturn",
+    "previous": "network",
+    "category_id": "network",
+    "tags": [
+      "turn-server"
+    ],
+    "browse_only": true,
+    "display": "ready"
+  },
+  "111583593": {
+    "name": "scrcpy",
+    "previous": "system",
+    "category_id": "remote",
+    "tags": [
+      "device-control"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "299354207": {
+    "name": "RustDesk",
+    "previous": "network",
+    "category_id": "remote",
+    "tags": [
+      "remote-desktop"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "52729242": {
+    "name": "KeePassXC",
+    "previous": "system",
+    "category_id": "security",
+    "tags": [
+      "password-manager"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "5244445": {
+    "name": "AntennaPod",
+    "previous": "mobile",
+    "category_id": "audio",
+    "tags": [
+      "podcast-player"
+    ],
+    "browse_only": true,
+    "display": "ready"
+  },
+  "13233158": {
+    "name": "OBS Studio",
+    "previous": "media",
+    "category_id": "video",
+    "tags": [
+      "live-streaming"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "41889031": {
+    "name": "NewPipe",
+    "previous": "mobile",
+    "category_id": "video",
+    "tags": [
+      "video-player"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "13428264": {
+    "name": "ShareX",
+    "previous": "media",
+    "category_id": "capture",
+    "tags": [
+      "screenshot-tool"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "210702427": {
+    "name": "Typst",
+    "previous": "development",
+    "category_id": "documents",
+    "tags": [
+      "typesetting"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  },
+  "219616873": {
+    "name": "glow",
+    "previous": "cli",
+    "category_id": "documents",
+    "tags": [
+      "markdown-viewer",
+      "cli"
+    ],
+    "browse_only": false,
+    "display": "ready"
+  }
+}

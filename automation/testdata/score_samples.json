@@ -1,0 +1,64 @@
+{
+  "observed_at": "2026-12-20T11:12:00Z",
+  "pre_admission": [
+    {
+      "name": "CodeNomad",
+      "created": "2025-11-01",
+      "latest": "v2.0.3",
+      "history": [
+        18,
+        33,
+        111
+      ],
+      "days": 2,
+      "expected": [
+        25,
+        20,
+        15,
+        8,
+        15
+      ],
+      "total": 83
+    },
+    {
+      "name": "Devtop",
+      "created": "2026-11-28",
+      "latest": "v1.0.2",
+      "history": [
+        12,
+        4,
+        71
+      ],
+      "days": 3,
+      "expected": [
+        25,
+        5,
+        10,
+        12,
+        15
+      ],
+      "total": 67
+    },
+    {
+      "name": "Real",
+      "created": "2026-12-05",
+      "latest": "v0.10.1",
+      "history": [
+        12,
+        7,
+        4
+      ],
+      "days": 2,
+      "expected": [
+        25,
+        5,
+        5,
+        8,
+        15
+      ],
+      "total": 58
+    }
+  ],
+  "latest_within_days": 30,
+  "all_matches_have_digest": true
+}

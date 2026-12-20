@@ -136,7 +136,15 @@ def run_cli(tool, tree, previous, directory, source, checking, state, budget=Non
         env["REGISTRY_STATE"] = str(state)
 
     def cli(*args):
-        data = json.loads(command(tool, *args, timeout=800, env=env))
+        timeout = 800
+        if budget:
+            timeout = min(timeout, int(budget.deadline - time.time()))
+            require(timeout > 0, "deadline reached")
+            if args[0] == "resolve":
+                budget.charge(0)
+                require(budget.left > 0, "request budget exhausted")
+                env["REGISTRY_REQUEST_LIMIT"] = str(budget.left)
+        data = json.loads(command(tool, *args, timeout=timeout, env=env))
         print(args[0], json.dumps(data, ensure_ascii=True), flush=True)
         return data
 
