@@ -38,13 +38,8 @@
         {
           "rule_id": "binary",
           "enabled": true,
-          "extension": "tar.gz",
-          "include_keywords": [
-            "linux-x64"
-          ],
-          "match_policy": "unique",
-          "os": "linux",
-          "arch": "amd64"
+          "pattern": "powershell-{version}-linux-x64.tar.gz",
+          "match_policy": "unique"
         }
       ]
     }

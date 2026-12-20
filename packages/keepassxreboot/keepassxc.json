@@ -22,11 +22,24 @@
         {
           "rule_id": "binary",
           "enabled": true,
-          "extension": "msi",
-          "include_keywords": [
-            "x64"
-          ],
+          "pattern": "keepassxc-{version}-x64.msi",
           "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "win-before-28",
+          "selector": {
+            "max_exclusive": "2.8.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "keepassxc-{version}-win64.msi",
+              "match_policy": "unique"
+            }
+          ]
         }
       ]
     },
@@ -39,11 +52,38 @@
         {
           "rule_id": "binary",
           "enabled": true,
-          "extension": "AppImage",
-          "include_keywords": [
-            "x86_64"
-          ],
+          "pattern": "keepassxc-{version}-x86_64.appimage",
           "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "repack-2-7-11",
+          "selector": {
+            "tag": "2.7.11"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "keepassxc-{version}-1-x86_64.appimage",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "repack-2-8-0",
+          "selector": {
+            "tag": "2.8.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "keepassxc-{version}-1-x86_64.appimage",
+              "match_policy": "unique"
+            }
+          ]
         }
       ]
     }

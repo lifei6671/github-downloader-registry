@@ -22,10 +22,7 @@
         {
           "rule_id": "binary",
           "enabled": true,
-          "extension": "apk",
-          "include_keywords": [
-            "newpipe"
-          ],
+          "pattern": "newpipe_{version}.apk",
           "match_policy": "unique"
         }
       ]

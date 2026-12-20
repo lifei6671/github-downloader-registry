@@ -11,21 +11,5 @@
     "mode": "latest",
     "channel": "stable"
   },
-  "description": "Android 播客播放器",
-  "profiles": [
-    {
-      "id": "android-any",
-      "name": "Android",
-      "os": "android",
-      "arch": "any",
-      "rules": [
-        {
-          "rule_id": "binary",
-          "enabled": true,
-          "extension": "apk",
-          "match_policy": "unique"
-        }
-      ]
-    }
-  ]
+  "description": "Android 播客播放器"
 }
