@@ -6,6 +6,12 @@
 
 主仓 internal/catalog/testdata/maintenance.json 的 LF 字节 SHA-256 为 079070e04fc6e2c05b87a2ae1793faaa736a7ceef88c009bfa4382f0b0a2aede。Editor v2.1 有两个旧命中，排除 debug 后一个。v2.0、v1.9、v1.8 和 portable 例外仍各命中原有目标。缺少 portable、同产品多候选、目标平台变化均不能写入。主仓测试 TestHealthRepair、TestRepairConstraints，发行工具离线 check.json 样本完整检查 1 包、0 次请求。仅接受 packages 下原有定义文件一份，拒绝改工作流、来源和工具锁。
 
+## 传输故障诊断
+
+从 CLI 0.4.5 起，临时传输故障会在 Actions 日志留下 `registry GET` 记录。`stage` 和 `cause` 标明失败阶段和原因，`status=0` 表示未收到 HTTP 状态，`elapsed_ms` 是本次请求的耗时。`attempt=1` 后可能恢复，最终结果以核验摘要和健康报告为准。
+
+同一只读 GET 最多再试一次，重试计入 `requests`，共用原有时间、请求预算和冷却限制。HTTP 错误、证书验证失败或调用方取消不触发重试。不要因单次传输故障更换令牌或切到匿名额度。
+
 ## 运行次序
 
 1. 在 master 手动运行 Check published packages。留空检查到期批次，或输入用逗号分隔的已发布 ID，例如 `github:219616873,github:2325298`。不能输入上游 URL。单批最多 150 包，总计 500 次 REST、15 分钟。CLI 保留上限 470 次、13 分钟。工作流使用只读 GITHUB_TOKEN 核验固定源仓的身份、catalog 分支引用和指定提交的 catalog.json，随后检查上游。两阶段共用请求预算和冷却，认证失败时不切换到匿名请求。
