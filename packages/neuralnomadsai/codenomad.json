@@ -1,0 +1,257 @@
+{
+  "id": "github:1087925615",
+  "repository": {
+    "id": "1087925615",
+    "owner": "NeuralNomadsAI",
+    "name": "CodeNomad"
+  },
+  "name": "CodeNomad",
+  "description": "OpenCode 图形客户端，支持多项目会话、Git 差异查看和远程访问。使用时需要 OpenCode V2。",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "codenomad-windows-amd64-exe-installer",
+      "name": "Windows x64 客户端",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "CodeNomad",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "codenomad-windows-x64-{version}-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "codenomad"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codenomad-app-darwin-amd64-tar.gz",
+      "name": "macOS x64 客户端",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "CodeNomad",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "codenomad-macos-x64-{version}.app.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "codenomad",
+            "app"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codenomad-app-darwin-arm64-tar.gz",
+      "name": "macOS ARM64 客户端",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "CodeNomad",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "codenomad-macos-arm64-{version}.app.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "codenomad",
+            "app"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codenomad-linux-amd64-appimage",
+      "name": "Linux x64 客户端",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "CodeNomad",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "codenomad-linux-x64-{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "codenomad"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codenomad-linux-arm64-appimage",
+      "name": "Linux ARM64 客户端",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "CodeNomad",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "codenomad-linux-arm64-{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "codenomad"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codenomad-android-arm64-apk",
+      "name": "Android ARM64 客户端",
+      "os": "android",
+      "arch": "arm64",
+      "product": "CodeNomad",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "codenomad-android-arm64-{version}.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "codenomad"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codenomad-server-windows-amd64-zip",
+      "name": "Windows x64 服务端",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "CodeNomad Server",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "codenomad-server-windows-x64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "codenomad",
+            "server"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codenomad-server-darwin-amd64-tar.gz",
+      "name": "macOS x64 服务端",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "CodeNomad Server",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "codenomad-server-macos-x64-{version}.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "codenomad",
+            "server"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codenomad-server-darwin-arm64-tar.gz",
+      "name": "macOS ARM64 服务端",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "CodeNomad Server",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "codenomad-server-macos-arm64-{version}.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "codenomad",
+            "server"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codenomad-server-linux-amd64-tar.gz",
+      "name": "Linux x64 服务端",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "CodeNomad Server",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "codenomad-server-linux-x64-{version}.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "codenomad",
+            "server"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codenomad-server-linux-arm64-tar.gz",
+      "name": "Linux ARM64 服务端",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "CodeNomad Server",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "codenomad-server-linux-arm64-{version}.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "codenomad",
+            "server"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
