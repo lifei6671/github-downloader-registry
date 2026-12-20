@@ -19,6 +19,13 @@ OUT = Path(os.environ.get("RUNNER_TEMP", ".")) / "publication"
 WORKFLOW = ".github/workflows/publish.yml"
 NAME = "rotation"
 FILE = "catalog.json"
+ICONS = "icons.json"
+ICONS_LIMIT = 1 << 20
+# One-time v5 to v6 migration. Only the read-only job reads the two pinned blobs.
+V5 = "d911460ebd5b2fd2919ab98b93f8bcd0e73ccbc6691a6a45815af99638265d16"
+V6 = "284e238896060abe821d7dd321a7f381161bc4a5c15b1c70ff824060a4a42fe3"
+V6_HASH = "8e5d79daa9a465ef86a97a658cd22670ac278f690c9d70b2467dbfdaed020346"
+V6_ICONS = "d5f3efbd1c4394539f9aa01f2f019a6b2d5f9010684230ed2541966cc2ac2064"
 STATE = "state.json"
 MAX_AGE = 14 * 86400
 RUN_WINDOW = 12  # Include the seven extra schedule slots on small sources.
@@ -104,6 +111,47 @@ def rotation_due(schedule, count, state, now):
     return any(item["next_due_at"] <= now for item in entries)
 
 
+def previous_icons(prior):
+    names = git("ls-tree", "--name-only", prior).splitlines()
+    require(names in ([FILE], [FILE, ICONS]), "invalid publication tree")
+    return blob(prior, ICONS, ICONS_LIMIT) if ICONS in names else None
+
+
+def migrate(tool, tmp, previous):
+    fetch(V6, V6)
+    reviewed = tmp / "reviewed.json"
+    reviewed.write_bytes(blob(V6, FILE, LIMIT))
+    artwork = previous_icons(V6)
+    require(digest(reviewed) == V6_HASH and artwork and
+            hashlib.sha256(artwork).hexdigest() == V6_ICONS, "unreviewed migration")
+    command(tool, "validate", reviewed)
+    delta = json.loads(command(tool, "diff", previous, reviewed))
+    require(delta["changed"] and not delta["source_changed"] and not delta["definitions"]
+            and not delta["removed"], "unexpected definition change")
+    return reviewed, artwork, delta
+
+
+def bind_icons(artwork, path):
+    data = json.loads(path.read_bytes())
+    snapshot = digest(path)
+    if not artwork:
+        return json.dumps(dict(catalog_id=data["catalog_id"], snapshot_hash=snapshot,
+                               icons=[])).encode()
+    pack = json.loads(artwork)
+    require(pack["catalog_id"] == data["catalog_id"], "wrong marketplace identity")
+    if pack["snapshot_hash"] == snapshot:
+        return artwork
+    # CLI 0.4.3 cannot refresh artwork. Never transfer attachments to another release.
+    repos = {p["id"]: p["repository"] for p in data["packages"]}
+    releases = {d["package_id"]: d.get("release") for d in data["display"]}
+    pack["icons"] = [i for i in pack["icons"] if i["repository"] in repos.values()]
+    pack["apps"] = [a for a in pack.get("apps", [])
+                    if repos.get(a["package_id"]) == a["repository"]
+                    and releases.get(a["package_id"]) == a.get("release")]
+    pack["snapshot_hash"] = snapshot
+    return (json.dumps(pack, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+
+
 def generate(tmp):
     require(os.environ["GITHUB_RUN_ATTEMPT"] == "1", "start a new dispatch instead of re-running")
     source = git("rev-parse", "HEAD")
@@ -116,10 +164,14 @@ def generate(tmp):
         require(not prior, "catalog already initialized")
     old = b""
     previous = "--init"
+    artwork = None
     if prior:
         fetch(CAT, prior)
-        require(git("ls-tree", "--name-only", prior) == FILE, "invalid publication tree")
+        artwork = previous_icons(prior)
         old = blob(prior, FILE, LIMIT)
+        if artwork:
+            require(json.loads(artwork)["snapshot_hash"] == hashlib.sha256(old).hexdigest(),
+                    "invalid prior snapshot")
         previous = tmp / "previous-catalog.json"
         previous.write_bytes(old)
     state = restore(tmp, old)
@@ -130,8 +182,17 @@ def generate(tmp):
         return
     tool = acquire(tmp, json.loads(LOCK.read_bytes()))
     OUT.mkdir()
+    if prior == V5:
+        previous, artwork, migration_delta = migrate(tool, tmp, previous)
+        state = None  # Recheck every upstream against the reviewed snapshot.
     try:
         report, delta = run_cli(tool, ".", previous, tmp, source, False, state)
+        if prior == V5:
+            progress = json.loads((tmp / STATE).read_bytes())["entries"]
+            require(report["sha256"] == V6_HASH and len(progress) == report["packages"]
+                    and all(e["next_due_at"] and not e["failures"] for e in progress),
+                    "reviewed snapshot no longer matches upstream")
+            delta = migration_delta
     except Exception:
         # A failed run never supplies new progress. Carry over only the
         # global cooldown on the old snapshot and its previously committed entries.
@@ -143,10 +204,12 @@ def generate(tmp):
                 value["snapshot_hash"] = ""
                 (OUT / STATE).write_text(json.dumps(value, separators=(",", ":")))
         raise
+    (OUT / ICONS).write_bytes(bind_icons(artwork, tmp / FILE))
     shutil.copyfile(tmp / FILE, OUT / FILE)
     shutil.copyfile(tmp / STATE, OUT / STATE)
     manifest = dict(source=source, prior=prior, lock=digest(LOCK), changed=delta["changed"],
                     revision=report["revision"], sha256=report["sha256"],
+                    icons_sha256=digest(OUT / ICONS),
                     run=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"])
     print(json.dumps(manifest))
     path = OUT / "manifest.json"
@@ -183,6 +246,13 @@ def check_manifest():
     require(path.stat().st_size <= LIMIT and digest(path) == m["sha256"], "bytes changed")
     data = path.read_bytes()
     c = json.loads(data)
+    path = OUT / ICONS
+    require(path.stat().st_size <= ICONS_LIMIT and digest(path) == m["icons_sha256"],
+            "icon bytes changed")
+    icons = path.read_bytes()
+    pack = json.loads(icons)
+    require(pack["catalog_id"] == c["catalog_id"] and pack["snapshot_hash"] == m["sha256"],
+            "wrong icon snapshot")
     revision = 0
     parent = []
     if prior:
@@ -194,12 +264,14 @@ def check_manifest():
         parent = [prior]
         if not m["changed"]:
             require(data == old, "unexpected publication")
-            print("unchanged", prior, revision)
-            return
+            if previous_icons(prior) == icons:
+                print("unchanged", prior, revision)
+                return
     else:
         require(os.environ.get("INIT_COMMIT") == source, "initialization not authorized")
-    require(c["revision"] == m["revision"] == revision + 1, "unexpected revision")
-    return m, data, parent
+    require(c["revision"] == m["revision"] == revision + int(not prior or m["changed"]),
+            "unexpected revision")
+    return m, {FILE: data, ICONS: icons}, parent
 
 
 def create(endpoint, **body):
@@ -211,16 +283,20 @@ def stage():
     result = check_manifest()
     if result is None:
         return
-    m, data, parents = result
-    tree = create("trees", tree=[dict(path=FILE, mode="100644", type="blob", content=data.decode())])
+    m, files, parents = result
+    tree = create("trees", tree=[dict(path=name, mode="100644", type="blob", content=data.decode())
+                                 for name, data in files.items()])
     commit = create("commits", tree=tree, parents=parents,
                     message=f"chore: publish revision {m['revision']} from {m['source']}")
     details = api(f"git/commits/{commit}")
     require([p["sha"] for p in details["parents"]] == parents and details["tree"]["sha"] == tree,
             "commit changed")
     entries = api(f"git/trees/{tree}")["tree"]
-    require(len(entries) == 1 and entries[0]["path"] == FILE and entries[0]["mode"] == "100644"
-            and entries[0]["sha"] == git("hash-object", "--stdin", data=data), "invalid tree")
+    require([entry["path"] for entry in entries] == sorted(files), "unexpected tree paths")
+    for entry in entries:
+        require(entry["type"] == "blob" and entry["mode"] == "100644" and
+                entry["sha"] == git("hash-object", "--stdin", data=files[entry["path"]]),
+                "invalid tree")
     output("commit", commit)
     output("prior", m["prior"])
 
