@@ -1,0 +1,37 @@
+{
+  "id": "github:1475861404",
+  "repository": {
+    "id": "1475861404",
+    "owner": "islandboymv",
+    "name": "devtop"
+  },
+  "name": "Devtop",
+  "description": "在 macOS 上启动本地开发项目，管理域名、日志、数据库和测试。支持 macOS 14 及以上版本。",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "devtop-macos-dmg",
+      "name": "macOS 通用安装包",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "Devtop",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "devtop-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "devtop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
