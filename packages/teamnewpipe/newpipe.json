@@ -6,7 +6,10 @@
     "name": "NewPipe"
   },
   "name": "NewPipe",
-  "category_id": "mobile",
+  "category_id": "video",
+  "tags": [
+    "video-player"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

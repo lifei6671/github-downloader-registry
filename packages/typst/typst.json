@@ -6,7 +6,10 @@
     "name": "typst"
   },
   "name": "Typst",
-  "category_id": "development",
+  "category_id": "documents",
+  "tags": [
+    "typesetting"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

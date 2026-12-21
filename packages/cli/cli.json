@@ -6,7 +6,11 @@
     "name": "cli"
   },
   "name": "GitHub CLI",
-  "category_id": "cli",
+  "category_id": "development",
+  "tags": [
+    "repository-management",
+    "cli"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

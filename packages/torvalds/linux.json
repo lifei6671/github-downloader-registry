@@ -7,6 +7,9 @@
   },
   "name": "Linux",
   "category_id": "system",
+  "tags": [
+    "operating-system"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

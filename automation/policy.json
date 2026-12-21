@@ -14,9 +14,7 @@
       "shell": "cli",
       "developer-tools": "development",
       "networking": "network",
-      "multimedia": "media",
-      "system-utilities": "system",
-      "android-app": "mobile"
+      "system-utilities": "system"
     },
     "excluded": [],
     "licenses": [

@@ -6,7 +6,11 @@
     "name": "yt-dlp"
   },
   "name": "yt-dlp",
-  "category_id": "cli",
+  "category_id": "downloads",
+  "tags": [
+    "video-downloader",
+    "cli"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

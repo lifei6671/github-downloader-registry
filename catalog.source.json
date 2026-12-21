@@ -6,11 +6,19 @@
   "description": "公开 GitHub 项目的发行版和附件索引",
   "categories": [
     {
+      "name": "AI 工具",
+      "id": "ai"
+    },
+    {
       "name": "开发工具",
       "id": "development"
     },
     {
-      "name": "命令行工具",
+      "name": "代码编辑器",
+      "id": "editors"
+    },
+    {
+      "name": "终端与命令行",
       "id": "cli"
     },
     {
@@ -18,16 +26,56 @@
       "id": "system"
     },
     {
-      "name": "多媒体",
-      "id": "media"
+      "name": "文件管理",
+      "id": "files"
     },
     {
-      "name": "网络与传输",
+      "name": "文件传输与同步",
+      "id": "transfer"
+    },
+    {
+      "name": "下载工具",
+      "id": "downloads"
+    },
+    {
+      "name": "网络工具",
       "id": "network"
     },
     {
-      "name": "移动应用",
-      "id": "mobile"
+      "name": "远程控制",
+      "id": "remote"
+    },
+    {
+      "name": "安全与隐私",
+      "id": "security"
+    },
+    {
+      "name": "音乐与音频",
+      "id": "audio"
+    },
+    {
+      "name": "视频与直播",
+      "id": "video"
+    },
+    {
+      "name": "截图与录屏",
+      "id": "capture"
+    },
+    {
+      "name": "图像与设计",
+      "id": "design"
+    },
+    {
+      "name": "办公与文档",
+      "id": "documents"
+    },
+    {
+      "name": "效率工具",
+      "id": "productivity"
+    },
+    {
+      "name": "游戏与娱乐",
+      "id": "games"
     }
   ]
 }

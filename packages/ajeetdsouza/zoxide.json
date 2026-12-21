@@ -6,7 +6,11 @@
     "name": "zoxide"
   },
   "name": "zoxide",
-  "category_id": "cli",
+  "category_id": "files",
+  "tags": [
+    "directory-navigation",
+    "cli"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

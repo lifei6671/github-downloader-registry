@@ -6,7 +6,10 @@
     "name": "obs-studio"
   },
   "name": "OBS Studio",
-  "category_id": "media",
+  "category_id": "video",
+  "tags": [
+    "live-streaming"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

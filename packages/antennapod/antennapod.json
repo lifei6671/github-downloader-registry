@@ -6,7 +6,10 @@
     "name": "AntennaPod"
   },
   "name": "AntennaPod",
-  "category_id": "mobile",
+  "category_id": "audio",
+  "tags": [
+    "podcast-player"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

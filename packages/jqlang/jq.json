@@ -6,7 +6,11 @@
     "name": "jq"
   },
   "name": "jq",
-  "category_id": "cli",
+  "category_id": "development",
+  "tags": [
+    "structured-data",
+    "cli"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

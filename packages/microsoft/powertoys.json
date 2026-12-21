@@ -7,6 +7,9 @@
   },
   "name": "PowerToys",
   "category_id": "system",
+  "tags": [
+    "desktop-utilities"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

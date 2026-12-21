@@ -6,7 +6,11 @@
     "name": "ripgrep"
   },
   "name": "ripgrep",
-  "category_id": "cli",
+  "category_id": "files",
+  "tags": [
+    "file-search",
+    "cli"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

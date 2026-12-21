@@ -8,6 +8,9 @@
   "name": "Devtop",
   "description": "在 macOS 上启动本地开发项目，管理域名、日志、数据库和测试。支持 macOS 14 及以上版本。",
   "category_id": "development",
+  "tags": [
+    "local-development"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

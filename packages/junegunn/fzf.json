@@ -7,6 +7,10 @@
   },
   "name": "fzf",
   "category_id": "cli",
+  "tags": [
+    "fuzzy-finder",
+    "cli"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"
