@@ -54,7 +54,7 @@
   },
   "classification": {
     "version": 1,
-    "mode": "report",
+    "mode": "active",
     "dictionary_sha256": "46909f1f8e3b0113c0e578b0a615dc81c55c79d5b3f0ccd2a7347ef7acfb13cf",
     "strong": {
       "ai-coding": "ai",
