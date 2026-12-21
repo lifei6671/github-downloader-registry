@@ -49,6 +49,246 @@
           "match_policy": "unique"
         }
       ]
+    },
+    {
+      "id": "windows-386",
+      "name": "Windows x86",
+      "os": "windows",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-windows-i386.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-windows-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64",
+      "name": "macOS x64",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-macos-amd64",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64",
+      "name": "macOS ARM64",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-macos-arm64",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-386",
+      "name": "Linux x86",
+      "os": "linux",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-linux-i386",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-linux-arm64",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-armel",
+      "name": "Linux ARMel",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-linux-armel",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-armhf",
+      "name": "Linux ARMhf",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-linux-armhf",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-riscv64",
+      "name": "Linux RISC-V 64",
+      "os": "linux",
+      "arch": "riscv64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-linux-riscv64",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-powerpc",
+      "name": "Linux POWERPC",
+      "os": "linux",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-linux-powerpc",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-ppc64el",
+      "name": "Linux PPC64EL",
+      "os": "linux",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-linux-ppc64el",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-s390x",
+      "name": "Linux s390x",
+      "os": "linux",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jq-linux-s390x",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-mips",
+      "name": "Linux mips / mipsel / mipsr6 / mipsr6el",
+      "os": "linux",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "mips",
+          "enabled": true,
+          "pattern": "jq-linux-mips",
+          "match_policy": "unique",
+          "name": "mips"
+        },
+        {
+          "rule_id": "mipsel",
+          "enabled": true,
+          "pattern": "jq-linux-mipsel",
+          "match_policy": "unique",
+          "name": "mipsel"
+        },
+        {
+          "rule_id": "mipsr6",
+          "enabled": true,
+          "pattern": "jq-linux-mipsr6",
+          "match_policy": "unique",
+          "name": "mipsr6"
+        },
+        {
+          "rule_id": "mipsr6el",
+          "enabled": true,
+          "pattern": "jq-linux-mipsr6el",
+          "match_policy": "unique",
+          "name": "mipsr6el"
+        }
+      ]
+    },
+    {
+      "id": "linux-mips64",
+      "name": "Linux mips64 / mips64el / mips64r6 / mips64r6el",
+      "os": "linux",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "mips64",
+          "enabled": true,
+          "pattern": "jq-linux-mips64",
+          "match_policy": "unique",
+          "name": "mips64"
+        },
+        {
+          "rule_id": "mips64el",
+          "enabled": true,
+          "pattern": "jq-linux-mips64el",
+          "match_policy": "unique",
+          "name": "mips64el"
+        },
+        {
+          "rule_id": "mips64r6",
+          "enabled": true,
+          "pattern": "jq-linux-mips64r6",
+          "match_policy": "unique",
+          "name": "mips64r6"
+        },
+        {
+          "rule_id": "mips64r6el",
+          "enabled": true,
+          "pattern": "jq-linux-mips64r6el",
+          "match_policy": "unique",
+          "name": "mips64r6el"
+        }
+      ]
     }
   ]
 }

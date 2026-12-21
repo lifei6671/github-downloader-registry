@@ -1,1 +1,408 @@
-{"id":"github:219616873","repository":{"id":"219616873","owner":"charmbracelet","name":"glow"},"name":"glow","description":"Render markdown on the CLI, with pizzazz! 💅🏻","category_id":"documents","tags":["markdown-viewer","cli"],"release":{"mode":"latest","channel":"stable"},"profiles":[{"id":"glow-armv7hl-linux--rpm","name":"glow-armv7hl-linux--rpm","os":"linux","arch":"any","product":"glow-armv7hl","rules":[{"os":"linux","pattern":"glow-{version}-1.armv7hl.rpm","rule_id":"candidate-1","enabled":true,"extension":"rpm","include_keywords":["glow","armv7hl"],"match_policy":"unique"}]},{"id":"glow-darwin-amd64-tar.gz","name":"glow-darwin-amd64-tar.gz","os":"darwin","arch":"amd64","product":"glow","rules":[{"os":"darwin","arch":"amd64","pattern":"glow_{version}_darwin_x86_64.tar.gz","rule_id":"candidate-1","enabled":true,"extension":"tar.gz","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-darwin-arm64-tar.gz","name":"glow-darwin-arm64-tar.gz","os":"darwin","arch":"arm64","product":"glow","rules":[{"os":"darwin","arch":"arm64","pattern":"glow_{version}_darwin_arm64.tar.gz","rule_id":"candidate-1","enabled":true,"extension":"tar.gz","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-freebsd-386-tar.gz","name":"glow-freebsd-386-tar.gz","os":"other","arch":"other","product":"glow","rules":[{"os":"freebsd","arch":"386","pattern":"glow_{version}_freebsd_i386.tar.gz","rule_id":"candidate-1","enabled":true,"extension":"tar.gz","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-freebsd-amd64-tar.gz","name":"glow-freebsd-amd64-tar.gz","os":"other","arch":"other","product":"glow","rules":[{"os":"freebsd","arch":"amd64","pattern":"glow_{version}_freebsd_x86_64.tar.gz","rule_id":"candidate-1","enabled":true,"extension":"tar.gz","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-freebsd-arm-tar.gz","name":"glow-freebsd-arm-tar.gz","os":"other","arch":"other","product":"glow","rules":[{"os":"freebsd","arch":"arm","pattern":"glow_{version}_freebsd_arm.tar.gz","rule_id":"candidate-1","enabled":true,"extension":"tar.gz","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-freebsd-arm64-tar.gz","name":"glow-freebsd-arm64-tar.gz","os":"other","arch":"other","product":"glow","rules":[{"os":"freebsd","arch":"arm64","pattern":"glow_{version}_freebsd_arm64.tar.gz","rule_id":"candidate-1","enabled":true,"extension":"tar.gz","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-linux-386-deb","name":"glow-linux-386-deb","os":"linux","arch":"386","product":"glow","rules":[{"os":"linux","arch":"386","pattern":"glow_{version}_i386.deb","rule_id":"candidate-1","enabled":true,"extension":"deb","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-linux-386-rpm","name":"glow-linux-386-rpm","os":"linux","arch":"386","product":"glow","rules":[{"os":"linux","arch":"386","pattern":"glow-{version}-1.i386.rpm","rule_id":"candidate-1","enabled":true,"extension":"rpm","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-linux-386-tar.gz","name":"glow-linux-386-tar.gz","os":"linux","arch":"386","product":"glow","rules":[{"os":"linux","arch":"386","pattern":"glow_{version}_linux_i386.tar.gz","rule_id":"candidate-1","enabled":true,"extension":"tar.gz","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-linux-amd64-deb","name":"glow-linux-amd64-deb","os":"linux","arch":"amd64","product":"glow","rules":[{"os":"linux","arch":"amd64","pattern":"glow_{version}_amd64.deb","rule_id":"candidate-1","enabled":true,"extension":"deb","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-linux-amd64-rpm","name":"glow-linux-amd64-rpm","os":"linux","arch":"amd64","product":"glow","rules":[{"os":"linux","arch":"amd64","pattern":"glow-{version}-1.x86_64.rpm","rule_id":"candidate-1","enabled":true,"extension":"rpm","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-linux-amd64-tar.gz","name":"glow-linux-amd64-tar.gz","os":"linux","arch":"amd64","product":"glow","rules":[{"os":"linux","arch":"amd64","pattern":"glow_{version}_linux_x86_64.tar.gz","rule_id":"candidate-1","enabled":true,"extension":"tar.gz","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-linux-arm-tar.gz","name":"glow-linux-arm-tar.gz","os":"linux","arch":"arm","product":"glow","rules":[{"os":"linux","arch":"arm","pattern":"glow_{version}_linux_arm.tar.gz","rule_id":"candidate-1","enabled":true,"extension":"tar.gz","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-linux-arm64-deb","name":"glow-linux-arm64-deb","os":"linux","arch":"arm64","product":"glow","rules":[{"os":"linux","arch":"arm64","pattern":"glow_{version}_arm64.deb","rule_id":"candidate-1","enabled":true,"extension":"deb","include_keywords":["glow"],"match_policy":"unique"}]},{"id":"glow-linux-arm64-rpm","name":"glow-linux-arm64-rpm","os":"linux","arch":"arm64","product":"glow","rules":[{"os":"linux","arch":"arm64","pattern":"glow-{version}-1.aarch64.rpm","rule_id":"candidate-1","enabled":true,"extension":"rpm","include_keywords":["glow"],"match_policy":"unique"}]}]}
+{
+  "id": "github:219616873",
+  "repository": {
+    "id": "219616873",
+    "owner": "charmbracelet",
+    "name": "glow"
+  },
+  "name": "glow",
+  "description": "Render markdown on the CLI, with pizzazz! 💅🏻",
+  "category_id": "documents",
+  "tags": [
+    "markdown-viewer",
+    "cli"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "glow-armv7hl-linux--rpm",
+      "name": "Linux ARMv7 RPM",
+      "os": "linux",
+      "arch": "arm",
+      "product": "glow-armv7hl",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "glow-{version}-1.armv7hl.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "glow",
+            "armv7hl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "glow-darwin-amd64-tar.gz",
+      "name": "glow-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "glow",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "glow_{version}_darwin_x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "glow"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "glow-darwin-arm64-tar.gz",
+      "name": "glow-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "glow",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "glow_{version}_darwin_arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "glow"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "glow-linux-386-deb",
+      "name": "glow-linux-386-deb",
+      "os": "linux",
+      "arch": "386",
+      "product": "glow",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "glow_{version}_i386.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "glow"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "glow-linux-386-rpm",
+      "name": "glow-linux-386-rpm",
+      "os": "linux",
+      "arch": "386",
+      "product": "glow",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "glow-{version}-1.i386.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "glow"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "glow-linux-386-tar.gz",
+      "name": "glow-linux-386-tar.gz",
+      "os": "linux",
+      "arch": "386",
+      "product": "glow",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "glow_{version}_linux_i386.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "glow"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "glow-linux-amd64-deb",
+      "name": "glow-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "glow",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "glow_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "glow"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "glow-linux-amd64-rpm",
+      "name": "glow-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "glow",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "glow-{version}-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "glow"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "glow-linux-amd64-tar.gz",
+      "name": "glow-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "glow",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "glow_{version}_linux_x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "glow"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "glow-linux-arm-tar.gz",
+      "name": "glow-linux-arm-tar.gz",
+      "os": "linux",
+      "arch": "arm",
+      "product": "glow",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm",
+          "pattern": "glow_{version}_linux_arm.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "glow"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "glow-linux-arm64-deb",
+      "name": "glow-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "glow",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "glow_{version}_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "glow"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "glow-linux-arm64-rpm",
+      "name": "glow-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "glow",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "glow-{version}-1.aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "glow"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bsd-builds",
+      "name": "FreeBSD / NetBSD / OpenBSD (x86, x64, ARM, ARM64)",
+      "os": "other",
+      "arch": "other",
+      "product": "glow",
+      "rules": [
+        {
+          "rule_id": "freebsd-386",
+          "enabled": true,
+          "pattern": "glow_{version}_freebsd_i386.tar.gz",
+          "match_policy": "unique",
+          "name": "freebsd-386"
+        },
+        {
+          "rule_id": "freebsd-amd64",
+          "enabled": true,
+          "pattern": "glow_{version}_freebsd_x86_64.tar.gz",
+          "match_policy": "unique",
+          "name": "freebsd-amd64"
+        },
+        {
+          "rule_id": "freebsd-arm",
+          "enabled": true,
+          "pattern": "glow_{version}_freebsd_arm.tar.gz",
+          "match_policy": "unique",
+          "name": "freebsd-arm"
+        },
+        {
+          "rule_id": "freebsd-arm64",
+          "enabled": true,
+          "pattern": "glow_{version}_freebsd_arm64.tar.gz",
+          "match_policy": "unique",
+          "name": "freebsd-arm64"
+        },
+        {
+          "rule_id": "netbsd-386",
+          "enabled": true,
+          "pattern": "glow_{version}_netbsd_i386.tar.gz",
+          "match_policy": "unique",
+          "name": "netbsd-386"
+        },
+        {
+          "rule_id": "netbsd-amd64",
+          "enabled": true,
+          "pattern": "glow_{version}_netbsd_x86_64.tar.gz",
+          "match_policy": "unique",
+          "name": "netbsd-amd64"
+        },
+        {
+          "rule_id": "netbsd-arm",
+          "enabled": true,
+          "pattern": "glow_{version}_netbsd_arm.tar.gz",
+          "match_policy": "unique",
+          "name": "netbsd-arm"
+        },
+        {
+          "rule_id": "netbsd-arm64",
+          "enabled": true,
+          "pattern": "glow_{version}_netbsd_arm64.tar.gz",
+          "match_policy": "unique",
+          "name": "netbsd-arm64"
+        },
+        {
+          "rule_id": "openbsd-386",
+          "enabled": true,
+          "pattern": "glow_{version}_openbsd_i386.tar.gz",
+          "match_policy": "unique",
+          "name": "openbsd-386"
+        },
+        {
+          "rule_id": "openbsd-amd64",
+          "enabled": true,
+          "pattern": "glow_{version}_openbsd_x86_64.tar.gz",
+          "match_policy": "unique",
+          "name": "openbsd-amd64"
+        },
+        {
+          "rule_id": "openbsd-arm",
+          "enabled": true,
+          "pattern": "glow_{version}_openbsd_arm.tar.gz",
+          "match_policy": "unique",
+          "name": "openbsd-arm"
+        },
+        {
+          "rule_id": "openbsd-arm64",
+          "enabled": true,
+          "pattern": "glow_{version}_openbsd_arm64.tar.gz",
+          "match_policy": "unique",
+          "name": "openbsd-arm64"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "glow_{version}_windows_x86_64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "glow_{version}_windows_arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-386",
+      "name": "Windows x86",
+      "os": "windows",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "glow_{version}_windows_i386.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

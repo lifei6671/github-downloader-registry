@@ -51,6 +51,146 @@
           "arch": "amd64"
         }
       ]
+    },
+    {
+      "id": "darwin-amd64",
+      "name": "macOS x64",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zoxide-{version}-x86_64-apple-darwin.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zoxide-{version}-aarch64-pc-windows-msvc.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zoxide-{version}-x86_64-unknown-linux-musl.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zoxide-{version}-aarch64-unknown-linux-musl.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-386",
+      "name": "Linux x86",
+      "os": "linux",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zoxide-{version}-i686-unknown-linux-musl.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-riscv64",
+      "name": "Linux RISC-V 64",
+      "os": "linux",
+      "arch": "riscv64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zoxide-{version}-riscv64gc-unknown-linux-musl.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm",
+      "name": "Linux ARM",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zoxide-{version}-arm-unknown-linux-musleabihf.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-armv7",
+      "name": "Linux ARMv7",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zoxide-{version}-armv7-unknown-linux-musleabihf.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64",
+      "name": "Android ARM64",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zoxide-{version}-aarch64-linux-android.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-armv7",
+      "name": "Android ARMv7",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zoxide-{version}-armv7-linux-androideabi.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
     }
   ]
 }

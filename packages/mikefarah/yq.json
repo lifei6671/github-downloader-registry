@@ -18,23 +18,6 @@
   "description": "在命令行处理 YAML 和 JSON",
   "profiles": [
     {
-      "id": "any-any",
-      "name": "全平台",
-      "os": "any",
-      "arch": "any",
-      "rules": [
-        {
-          "rule_id": "binary",
-          "enabled": true,
-          "extension": "tar.gz",
-          "include_keywords": [
-            "yq_"
-          ],
-          "match_policy": "all"
-        }
-      ]
-    },
-    {
       "id": "darwin-arm64",
       "name": "macOS ARM64",
       "os": "darwin",
@@ -47,6 +30,292 @@
           "match_policy": "unique",
           "os": "darwin",
           "arch": "arm64"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64",
+      "name": "macOS x64",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yq_darwin_amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-386",
+      "name": "Windows x86",
+      "os": "windows",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yq_windows_386.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yq_windows_amd64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yq_windows_arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-386",
+      "name": "Linux x86",
+      "os": "linux",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yq_linux_386.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yq_linux_amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm",
+      "name": "Linux ARM",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yq_linux_arm.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yq_linux_arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-riscv64",
+      "name": "Linux RISC-V 64",
+      "os": "linux",
+      "arch": "riscv64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yq_linux_riscv64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-mips",
+      "name": "Linux mips / mipsle / mips64 / mips64le",
+      "os": "linux",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "mips",
+          "enabled": true,
+          "pattern": "yq_linux_mips.tar.gz",
+          "match_policy": "unique",
+          "name": "mips"
+        },
+        {
+          "rule_id": "mipsle",
+          "enabled": true,
+          "pattern": "yq_linux_mipsle.tar.gz",
+          "match_policy": "unique",
+          "name": "mipsle"
+        },
+        {
+          "rule_id": "mips64",
+          "enabled": true,
+          "pattern": "yq_linux_mips64.tar.gz",
+          "match_policy": "unique",
+          "name": "mips64"
+        },
+        {
+          "rule_id": "mips64le",
+          "enabled": true,
+          "pattern": "yq_linux_mips64le.tar.gz",
+          "match_policy": "unique",
+          "name": "mips64le"
+        }
+      ]
+    },
+    {
+      "id": "linux-ppc64",
+      "name": "Linux ppc64 / PPC64LE",
+      "os": "linux",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "ppc64",
+          "enabled": true,
+          "pattern": "yq_linux_ppc64.tar.gz",
+          "match_policy": "unique",
+          "name": "ppc64"
+        },
+        {
+          "rule_id": "ppc64le",
+          "enabled": true,
+          "pattern": "yq_linux_ppc64le.tar.gz",
+          "match_policy": "unique",
+          "name": "ppc64le"
+        }
+      ]
+    },
+    {
+      "id": "linux-other",
+      "name": "Linux Loong64 / s390x",
+      "os": "linux",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "loong64",
+          "enabled": true,
+          "pattern": "yq_linux_loong64.tar.gz",
+          "match_policy": "unique",
+          "name": "loong64"
+        },
+        {
+          "rule_id": "s390x",
+          "enabled": true,
+          "pattern": "yq_linux_s390x.tar.gz",
+          "match_policy": "unique",
+          "name": "s390x"
+        }
+      ]
+    },
+    {
+      "id": "freebsd-builds",
+      "name": "FreeBSD x86 / x64 / ARM",
+      "os": "other",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "386",
+          "enabled": true,
+          "pattern": "yq_freebsd_386.tar.gz",
+          "match_policy": "unique",
+          "name": "386"
+        },
+        {
+          "rule_id": "amd64",
+          "enabled": true,
+          "pattern": "yq_freebsd_amd64.tar.gz",
+          "match_policy": "unique",
+          "name": "amd64"
+        },
+        {
+          "rule_id": "arm",
+          "enabled": true,
+          "pattern": "yq_freebsd_arm.tar.gz",
+          "match_policy": "unique",
+          "name": "arm"
+        }
+      ]
+    },
+    {
+      "id": "netbsd-builds",
+      "name": "NetBSD x86 / x64 / ARM",
+      "os": "other",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "386",
+          "enabled": true,
+          "pattern": "yq_netbsd_386.tar.gz",
+          "match_policy": "unique",
+          "name": "386"
+        },
+        {
+          "rule_id": "amd64",
+          "enabled": true,
+          "pattern": "yq_netbsd_amd64.tar.gz",
+          "match_policy": "unique",
+          "name": "amd64"
+        },
+        {
+          "rule_id": "arm",
+          "enabled": true,
+          "pattern": "yq_netbsd_arm.tar.gz",
+          "match_policy": "unique",
+          "name": "arm"
+        }
+      ]
+    },
+    {
+      "id": "openbsd-builds",
+      "name": "OpenBSD x86 / x64",
+      "os": "other",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "386",
+          "enabled": true,
+          "pattern": "yq_openbsd_386.tar.gz",
+          "match_policy": "unique",
+          "name": "386"
+        },
+        {
+          "rule_id": "amd64",
+          "enabled": true,
+          "pattern": "yq_openbsd_amd64.tar.gz",
+          "match_policy": "unique",
+          "name": "amd64"
         }
       ]
     }

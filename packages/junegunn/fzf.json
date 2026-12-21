@@ -64,6 +64,203 @@
           "arch": "amd64"
         }
       ]
+    },
+    {
+      "id": "darwin-amd64",
+      "name": "macOS x64",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-darwin_amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64",
+      "name": "macOS ARM64",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-darwin_arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freebsd-amd64",
+      "name": "FreeBSD x64",
+      "os": "other",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-freebsd_amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openbsd-amd64",
+      "name": "OpenBSD x64",
+      "os": "other",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-openbsd_amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64",
+      "name": "Android ARM64",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-android_arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-linux_arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-armv5",
+      "name": "Linux ARMv5",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-linux_armv5.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-armv6",
+      "name": "Linux ARMv6",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-linux_armv6.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-armv7",
+      "name": "Linux ARMv7",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-linux_armv7.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-riscv64",
+      "name": "Linux RISC-V 64",
+      "os": "linux",
+      "arch": "riscv64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-linux_riscv64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-other",
+      "name": "Linux Loong64 / PPC64LE / s390x",
+      "os": "linux",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "loong64",
+          "enabled": true,
+          "pattern": "fzf-{version}-linux_loong64.tar.gz",
+          "match_policy": "unique",
+          "name": "loong64"
+        },
+        {
+          "rule_id": "ppc64le",
+          "enabled": true,
+          "pattern": "fzf-{version}-linux_ppc64le.tar.gz",
+          "match_policy": "unique",
+          "name": "ppc64le"
+        },
+        {
+          "rule_id": "s390x",
+          "enabled": true,
+          "pattern": "fzf-{version}-linux_s390x.tar.gz",
+          "match_policy": "unique",
+          "name": "s390x"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-windows_arm64.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "portable-arm64",
+      "name": "Windows ARM64 ZIP",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fzf-{version}-windows_arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
     }
   ]
 }

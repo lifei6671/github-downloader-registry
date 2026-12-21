@@ -35,6 +35,141 @@
         }
       ],
       "build": "debug"
+    },
+    {
+      "id": "android-7-armv7",
+      "name": "Android 7+ ARMv7 调试版",
+      "os": "android",
+      "arch": "arm",
+      "build": "debug",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "termux-app_{version}+apt-android-7-github-debug_armeabi-v7a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-7-amd64",
+      "name": "Android 7+ x64 调试版",
+      "os": "android",
+      "arch": "amd64",
+      "build": "debug",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "termux-app_{version}+apt-android-7-github-debug_x86_64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-7-386",
+      "name": "Android 7+ x86 调试版",
+      "os": "android",
+      "arch": "386",
+      "build": "debug",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "termux-app_{version}+apt-android-7-github-debug_x86.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-7-universal",
+      "name": "Android 7+ Universal 调试版",
+      "os": "android",
+      "arch": "universal",
+      "build": "debug",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "termux-app_{version}+apt-android-7-github-debug_universal.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-5-arm64",
+      "name": "Android 5+ ARM64 调试版",
+      "os": "android",
+      "arch": "arm64",
+      "build": "debug",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "termux-app_{version}+apt-android-5-github-debug_arm64-v8a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-5-armv7",
+      "name": "Android 5+ ARMv7 调试版",
+      "os": "android",
+      "arch": "arm",
+      "build": "debug",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "termux-app_{version}+apt-android-5-github-debug_armeabi-v7a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-5-amd64",
+      "name": "Android 5+ x64 调试版",
+      "os": "android",
+      "arch": "amd64",
+      "build": "debug",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "termux-app_{version}+apt-android-5-github-debug_x86_64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-5-386",
+      "name": "Android 5+ x86 调试版",
+      "os": "android",
+      "arch": "386",
+      "build": "debug",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "termux-app_{version}+apt-android-5-github-debug_x86.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-5-universal",
+      "name": "Android 5+ Universal 调试版",
+      "os": "android",
+      "arch": "universal",
+      "build": "debug",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "termux-app_{version}+apt-android-5-github-debug_universal.apk",
+          "match_policy": "unique"
+        }
+      ]
     }
   ]
 }

@@ -20,6 +20,36 @@
         "name": "scrcpy-win64-v5.1.zip",
         "size": 11573911,
         "sha256": "c605b06a5875f54dcceecc499dcee0eca0e3102ecfacf738660c12dbcbdc78d4"
+      },
+      {
+        "asset_id": "867802883",
+        "name": "scrcpy-win32-v5.1.zip",
+        "size": 10444872,
+        "sha256": "cc2a110e7caa93f32aa2c9a0cc2d5e8158fabfb07e30e38a276f04839986b641"
+      },
+      {
+        "asset_id": "867803012",
+        "name": "scrcpy-winarm64-v5.1.zip",
+        "size": 10029478,
+        "sha256": "d8ef91552640f896fd79a8d09e0ed7b8dac7fc43263e26e4203b680c7a287ddc"
+      },
+      {
+        "asset_id": "867802784",
+        "name": "scrcpy-macos-x86_64-v5.1.tar.gz",
+        "size": 13835553,
+        "sha256": "54a6b3184c72d6fb1a0dda7cb1f38cc6c83ea76f1d8d5ff221fe1a6870a2af93"
+      },
+      {
+        "asset_id": "867802735",
+        "name": "scrcpy-macos-aarch64-v5.1.tar.gz",
+        "size": 12909236,
+        "sha256": "7b7a3323ab4936bcfee60b4312c58406a8367339f528f5d3a0b871798a8eaa26"
+      },
+      {
+        "asset_id": "867802611",
+        "name": "scrcpy-linux-x86_64-v5.1.tar.gz",
+        "size": 18210935,
+        "sha256": "2baf9aa7ce484f23fea9acde48dc9d339a271c04ba36df301a6741ffa96e769e"
       }
     ]
   },
@@ -38,6 +68,76 @@
           "include_keywords": [
             "scrcpy-win64"
           ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-386",
+      "name": "Windows x86",
+      "os": "windows",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "scrcpy-win32-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "scrcpy-winarm64-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64",
+      "name": "macOS x64",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "scrcpy-macos-x86_64-{version}.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64",
+      "name": "macOS ARM64",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "scrcpy-macos-aarch64-{version}.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "scrcpy-linux-x86_64-{version}.tar.gz",
           "match_policy": "unique"
         }
       ]
