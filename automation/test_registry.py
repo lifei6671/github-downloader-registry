@@ -148,24 +148,97 @@ class WorkflowTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "identity"):
                 publish.bind_icons(json.dumps(pack).encode(), path)
 
-    def test_pinned_migration(self):
-        with tempfile.TemporaryDirectory() as folder, patch("publish.fetch") as fetch, \
-                patch("publish.blob", return_value=b"catalog"), \
-                patch("publish.previous_icons", return_value=b"icons"), \
-                patch("publish.command") as command:
-            args = ("tool", Path(folder), "old")
-            with self.assertRaisesRegex(ValueError, "unreviewed"):
-                publish.migrate(*args)
-            fetch.assert_called_once_with(publish.V6, publish.V6)
-            command.assert_not_called()
-            with patch("publish.V6_HASH", hashlib.sha256(b"catalog").hexdigest()), \
-                    patch("publish.V6_ICONS", hashlib.sha256(b"icons").hexdigest()):
-                delta = dict(changed=True, source_changed=False, definitions=[], removed=[])
-                command.return_value = json.dumps(delta)
-                self.assertEqual(publish.migrate(*args)[1:], (b"icons", delta))
-                command.return_value = json.dumps(dict(delta, definitions=["p"]))
-                with self.assertRaisesRegex(ValueError, "definition"):
-                    publish.migrate(*args)
+    def test_publication_with_legacy_and_icon_tools(self):
+        for version in ("0.4.3", "0.4.5", "0.4.6"):
+            with self.subTest(version=version), tempfile.TemporaryDirectory() as folder:
+                tmp = Path(folder)
+                out = tmp / "output"
+                lock = tmp / "lock"
+                lock.write_text(json.dumps(dict(version=version)))
+                old = b'{"catalog_id":"test","revision":1}'
+                pack = dict(catalog_id="test", snapshot_hash=hashlib.sha256(old).hexdigest(),
+                            icons=[], apps=[dict(package_id="old", repository={}, release={})])
+                def resolve(*args):
+                    (tmp / publish.FILE).write_text(json.dumps(dict(catalog_id="test", revision=2,
+                                                                  packages=[], display=[])))
+                    (tmp / publish.STATE).write_text(json.dumps(dict(cooldown=9999999999,
+                                                                   snapshot_hash="new", entries=[1])))
+                    return dict(revision=2, sha256=registry.digest(tmp / publish.FILE)), dict(changed=True)
+                with patch("publish.OUT", out), patch("publish.LOCK", lock), patch("publish.fetch"), \
+                        patch("publish.git", return_value="main"), patch("publish.restore", return_value=None), \
+                        patch("publish.remote", return_value="main"), patch("publish.acquire"), \
+                        patch("publish.previous_icons", return_value=json.dumps(pack).encode()), \
+                        patch("publish.blob", return_value=old), patch("publish.output"), \
+                        patch("publish.run_cli", side_effect=resolve), \
+                        patch("publish.command", side_effect=subprocess.CalledProcessError(1, "icons")) as cmd, \
+                        patch.dict("os.environ", GITHUB_RUN_ID="1", GITHUB_EVENT_NAME="push",
+                                   GITHUB_RUN_ATTEMPT="1", INITIALIZE="false", GH_TOKEN="fake"):
+                    if version == "0.4.6":
+                        with self.assertRaises(subprocess.CalledProcessError):
+                            publish.generate(tmp)
+                        self.assertNotIn("GH_TOKEN", cmd.call_args.kwargs["env"])
+                        state = json.loads((out / publish.STATE).read_bytes())
+                        self.assertEqual(state, dict(cooldown=9999999999, entries=[], snapshot_hash=""))
+                        self.assertFalse((out / "manifest.json").exists())
+                    else:
+                        publish.generate(tmp)
+                        cmd.assert_not_called()
+                        saved = json.loads((out / publish.ICONS).read_bytes())
+                        self.assertEqual(saved["apps"], [])
+                        self.assertEqual(saved["snapshot_hash"], registry.digest(out / publish.FILE))
+                        self.assertEqual(json.loads((out / publish.STATE).read_bytes())["entries"], [1])
+
+    def test_backfill_without_catalog_change(self):
+        with tempfile.TemporaryDirectory() as folder:
+            tmp = Path(folder)
+            out = tmp / "output"
+            state = tmp / "prior.json"
+            old = b'{"catalog_id":"test","revision":9}'
+            sha = hashlib.sha256(old).hexdigest()
+            pack = dict(catalog_id="test", snapshot_hash=sha, icons=[],
+                        apps=[dict(package_id="known", stars=0, language="")])
+            entries = [dict(package_id=name, next_due_at=200, failures=0)
+                       for name in ("known", "missing", "retry", "deferred", "overdue")]
+            entries[2]["failures"] = 1
+            entries[3]["poll_at"] = 150
+            entries[4]["next_due_at"] = 50
+            state.write_text(json.dumps(dict(entries=entries)))
+            lock = tmp / "lock"
+            lock.write_text(json.dumps(dict(version="0.4.6")))
+            app = dict(package_id="missing", stars=42, language="Rust")
+
+            def cli(tool, operation, *args, env, **kwargs):
+                if operation == "resolve":
+                    prior = json.loads(Path(env["REGISTRY_STATE"]).read_bytes())
+                    self.assertEqual([e["next_due_at"] for e in prior["entries"]], [200, 100, 200, 200, 50])
+                    Path(env["REGISTRY_MARKET_DATA"]).write_text(json.dumps({"missing": app}))
+                    Path(env["REGISTRY_NEXT_STATE"]).write_text("{}")
+                    return b'{"source_commit":"main"}'
+                if operation == "build":
+                    args[-1].write_bytes(old)
+                    return json.dumps(dict(revision=9, sha256=sha))
+                if operation == "diff":
+                    return b'{"changed":false}'
+                if operation == "icons":
+                    self.assertTrue({"GH_TOKEN", "GITHUB_TOKEN"}.isdisjoint(env))
+                    saved = json.loads(args[1].read_bytes())
+                    saved["apps"].extend(json.loads(Path(env["REGISTRY_MARKET_DATA"]).read_bytes()).values())
+                    args[2].write_text(json.dumps(saved))
+                return b"{}"
+
+            with patch("publish.OUT", out), patch("publish.LOCK", lock), patch("publish.fetch"), \
+                    patch("publish.git", return_value="main"), patch("publish.restore", return_value=state), \
+                    patch("publish.remote", return_value="main"), patch("publish.acquire"), \
+                    patch("publish.previous_icons", return_value=json.dumps(pack).encode()), \
+                    patch("publish.blob", return_value=old), patch("publish.output"), \
+                    patch("registry.command", side_effect=cli), patch("publish.command", side_effect=cli), \
+                    patch("time.time", return_value=100), patch.dict("os.environ", GITHUB_RUN_ID="1",
+                        GITHUB_EVENT_NAME="push", GITHUB_RUN_ATTEMPT="1", INITIALIZE="false",
+                        GH_TOKEN="fake", GITHUB_TOKEN="fake"):
+                publish.generate(tmp)
+            self.assertEqual((out / publish.FILE).read_bytes(), old)
+            self.assertEqual(json.loads((out / publish.ICONS).read_bytes())["apps"], pack["apps"] + [app])
+            self.assertFalse(json.loads((out / "manifest.json").read_bytes())["changed"])
 
     def test_delayed_daily_slot(self):
         daily, other = "47 12 * * *", "47 0,3,6,9,15,18,21 * * *"

@@ -21,11 +21,6 @@ NAME = "rotation"
 FILE = "catalog.json"
 ICONS = "icons.json"
 ICONS_LIMIT = 1 << 20
-# One-time v5 to v6 migration. Only the read-only job reads the two pinned blobs.
-V5 = "d911460ebd5b2fd2919ab98b93f8bcd0e73ccbc6691a6a45815af99638265d16"
-V6 = "284e238896060abe821d7dd321a7f381161bc4a5c15b1c70ff824060a4a42fe3"
-V6_HASH = "8e5d79daa9a465ef86a97a658cd22670ac278f690c9d70b2467dbfdaed020346"
-V6_ICONS = "d5f3efbd1c4394539f9aa01f2f019a6b2d5f9010684230ed2541966cc2ac2064"
 STATE = "state.json"
 MAX_AGE = 14 * 86400
 RUN_WINDOW = 12  # Include the seven extra schedule slots on small sources.
@@ -117,31 +112,17 @@ def previous_icons(prior):
     return blob(prior, ICONS, ICONS_LIMIT) if ICONS in names else None
 
 
-def migrate(tool, tmp, previous):
-    fetch(V6, V6)
-    reviewed = tmp / "reviewed.json"
-    reviewed.write_bytes(blob(V6, FILE, LIMIT))
-    artwork = previous_icons(V6)
-    require(digest(reviewed) == V6_HASH and artwork and
-            hashlib.sha256(artwork).hexdigest() == V6_ICONS, "unreviewed migration")
-    command(tool, "validate", reviewed)
-    delta = json.loads(command(tool, "diff", previous, reviewed))
-    require(delta["changed"] and not delta["source_changed"] and not delta["definitions"]
-            and not delta["removed"], "unexpected definition change")
-    return reviewed, artwork, delta
-
-
 def bind_icons(artwork, path):
     data = json.loads(path.read_bytes())
     snapshot = digest(path)
-    if not artwork:
+    if artwork is None:
         return json.dumps(dict(catalog_id=data["catalog_id"], snapshot_hash=snapshot,
                                icons=[])).encode()
     pack = json.loads(artwork)
     require(pack["catalog_id"] == data["catalog_id"], "wrong marketplace identity")
     if pack["snapshot_hash"] == snapshot:
         return artwork
-    # CLI 0.4.3 cannot refresh artwork. Never transfer attachments to another release.
+    # Older locked tools cannot refresh artwork. Never transfer attachments to another release.
     repos = {p["id"]: p["repository"] for p in data["packages"]}
     releases = {d["package_id"]: d.get("release") for d in data["display"]}
     pack["icons"] = [i for i in pack["icons"] if i["repository"] in repos.values()]
@@ -150,6 +131,25 @@ def bind_icons(artwork, path):
                     and releases.get(a["package_id"]) == a.get("release")]
     pack["snapshot_hash"] = snapshot
     return (json.dumps(pack, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
+
+
+def backfill_missing_apps(state, artwork, now):
+    # Older publishers recorded successful polls without emitting app metadata.
+    # Reuse the normal CLI request budget, validators and upstream backoff.
+    if state is None:
+        return
+    apps = json.loads(artwork).get("apps", []) if artwork is not None else []
+    known = {app["package_id"] for app in apps}
+    progress = json.loads(state.read_bytes())
+    missing = []
+    for entry in progress["entries"]:
+        if (entry["package_id"] not in known and not entry["failures"]
+                and entry.get("poll_at", 0) <= now < entry["next_due_at"]):
+            entry["next_due_at"] = now
+            missing.append(entry["package_id"])
+    if missing:
+        print("backfill", missing)
+        state.write_bytes(json.dumps(progress, ensure_ascii=False, separators=(",", ":")).encode())
 
 
 def generate(tmp):
@@ -163,13 +163,16 @@ def generate(tmp):
     if init:
         require(not prior, "catalog already initialized")
     old = b""
-    previous = "--init"
     artwork = None
+    previous = previous_pack = "--init"
     if prior:
         fetch(CAT, prior)
         artwork = previous_icons(prior)
+        if artwork is not None:
+            previous_pack = tmp / "previous-icons.json"
+            previous_pack.write_bytes(artwork)
         old = blob(prior, FILE, LIMIT)
-        if artwork:
+        if artwork is not None:
             require(json.loads(artwork)["snapshot_hash"] == hashlib.sha256(old).hexdigest(),
                     "invalid prior snapshot")
         previous = tmp / "previous-catalog.json"
@@ -180,19 +183,26 @@ def generate(tmp):
             state, int(time.time())):
         print("small source, no overdue packages")
         return
-    tool = acquire(tmp, json.loads(LOCK.read_bytes()))
+    lock = json.loads(LOCK.read_bytes())
+    legacy = lock["version"] in ("0.4.3", "0.4.4", "0.4.5")
+    if not legacy:
+        backfill_missing_apps(state, artwork, int(time.time()))
+    tool = acquire(tmp, lock)
     OUT.mkdir()
-    if prior == V5:
-        previous, artwork, migration_delta = migrate(tool, tmp, previous)
-        state = None  # Recheck every upstream against the reviewed snapshot.
     try:
         report, delta = run_cli(tool, ".", previous, tmp, source, False, state)
-        if prior == V5:
-            progress = json.loads((tmp / STATE).read_bytes())["entries"]
-            require(report["sha256"] == V6_HASH and len(progress) == report["packages"]
-                    and all(e["next_due_at"] and not e["failures"] for e in progress),
-                    "reviewed snapshot no longer matches upstream")
-            delta = migration_delta
+        if legacy:
+            # No icons command on these releases. Rebind only compatible artwork.
+            (OUT / ICONS).write_bytes(bind_icons(artwork, tmp / FILE))
+        else:
+            env = os.environ.copy()
+            for key in ("GITHUB_TOKEN", "GH_TOKEN"):
+                env.pop(key, None)
+            env["REGISTRY_MARKET_DATA"] = str(tmp / "market.json")
+            result = command(tool, "icons", tmp / FILE, previous_pack, OUT / ICONS, env=env)
+            print("icons", json.loads(result))
+        shutil.copyfile(tmp / FILE, OUT / FILE)
+        shutil.copyfile(tmp / STATE, OUT / STATE)
     except Exception:
         # A failed run never supplies new progress. Carry over only the
         # global cooldown on the old snapshot and its previously committed entries.
@@ -204,9 +214,6 @@ def generate(tmp):
                 value["snapshot_hash"] = ""
                 (OUT / STATE).write_text(json.dumps(value, separators=(",", ":")))
         raise
-    (OUT / ICONS).write_bytes(bind_icons(artwork, tmp / FILE))
-    shutil.copyfile(tmp / FILE, OUT / FILE)
-    shutil.copyfile(tmp / STATE, OUT / STATE)
     manifest = dict(source=source, prior=prior, lock=digest(LOCK), changed=delta["changed"],
                     revision=report["revision"], sha256=report["sha256"],
                     icons_sha256=digest(OUT / ICONS),
