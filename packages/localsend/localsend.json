@@ -6,7 +6,10 @@
     "name": "localsend"
   },
   "name": "LocalSend",
-  "category_id": "network",
+  "category_id": "transfer",
+  "tags": [
+    "file-transfer"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

@@ -6,7 +6,10 @@
     "name": "PowerShell"
   },
   "name": "PowerShell",
-  "category_id": "system",
+  "category_id": "cli",
+  "tags": [
+    "shell"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

@@ -6,7 +6,10 @@
     "name": "rustdesk"
   },
   "name": "RustDesk",
-  "category_id": "network",
+  "category_id": "remote",
+  "tags": [
+    "remote-desktop"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

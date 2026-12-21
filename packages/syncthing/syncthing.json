@@ -6,7 +6,10 @@
     "name": "syncthing"
   },
   "name": "Syncthing",
-  "category_id": "network",
+  "category_id": "transfer",
+  "tags": [
+    "file-sync"
+  ],
   "release": {
     "mode": "latest",
     "channel": "include_prerelease"

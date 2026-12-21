@@ -7,6 +7,9 @@
   },
   "name": "coturn",
   "category_id": "network",
+  "tags": [
+    "turn-server"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

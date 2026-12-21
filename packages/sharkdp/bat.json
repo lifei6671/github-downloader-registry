@@ -6,7 +6,11 @@
     "name": "bat"
   },
   "name": "bat",
-  "category_id": "cli",
+  "category_id": "files",
+  "tags": [
+    "file-viewer",
+    "cli"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

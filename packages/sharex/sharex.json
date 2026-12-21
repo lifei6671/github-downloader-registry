@@ -6,7 +6,10 @@
     "name": "ShareX"
   },
   "name": "ShareX",
-  "category_id": "media",
+  "category_id": "capture",
+  "tags": [
+    "screenshot-tool"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

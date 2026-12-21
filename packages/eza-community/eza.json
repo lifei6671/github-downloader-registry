@@ -6,7 +6,11 @@
     "name": "eza"
   },
   "name": "eza",
-  "category_id": "cli",
+  "category_id": "files",
+  "tags": [
+    "directory-listing",
+    "cli"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

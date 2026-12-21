@@ -6,7 +6,10 @@
     "name": "rclone"
   },
   "name": "rclone",
-  "category_id": "network",
+  "category_id": "transfer",
+  "tags": [
+    "file-sync"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

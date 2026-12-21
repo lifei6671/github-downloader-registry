@@ -6,7 +6,10 @@
     "name": "neovim"
   },
   "name": "Neovim",
-  "category_id": "development",
+  "category_id": "editors",
+  "tags": [
+    "code-editor"
+  ],
   "release": {
     "mode": "latest",
     "channel": "include_prerelease"

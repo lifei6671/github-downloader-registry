@@ -7,6 +7,10 @@
   },
   "name": "Starship",
   "category_id": "cli",
+  "tags": [
+    "shell-prompt",
+    "cli"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

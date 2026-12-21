@@ -6,7 +6,11 @@
     "name": "delta"
   },
   "name": "Delta",
-  "category_id": "cli",
+  "category_id": "development",
+  "tags": [
+    "git-diff",
+    "cli"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"

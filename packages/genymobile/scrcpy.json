@@ -6,7 +6,10 @@
     "name": "scrcpy"
   },
   "name": "scrcpy",
-  "category_id": "system",
+  "category_id": "remote",
+  "tags": [
+    "device-control"
+  ],
   "release": {
     "mode": "pinned",
     "release_id": "478997326",

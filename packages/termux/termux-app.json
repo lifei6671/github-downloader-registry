@@ -6,7 +6,10 @@
     "name": "termux-app"
   },
   "name": "Termux",
-  "category_id": "mobile",
+  "category_id": "cli",
+  "tags": [
+    "terminal-emulator"
+  ],
   "release": {
     "mode": "latest",
     "channel": "include_prerelease"

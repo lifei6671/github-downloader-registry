@@ -6,7 +6,10 @@
     "name": "keepassxc"
   },
   "name": "KeePassXC",
-  "category_id": "system",
+  "category_id": "security",
+  "tags": [
+    "password-manager"
+  ],
   "release": {
     "mode": "latest",
     "channel": "stable"
