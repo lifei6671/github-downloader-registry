@@ -125,12 +125,13 @@ jobs:
           path: ${{ runner.temp }}/discovery/discovery-report.json
           retention-days: 14
           if-no-files-found: error
+      - name: Check discovery completeness
+        run: python3 automation/discover.py status
   compare:
     needs: review
     if: always() && !cancelled() && needs.review.result == 'success' && needs.review.outputs.compare == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    continue-on-error: true
     permissions:
       contents: read
     steps:
@@ -153,6 +154,11 @@ jobs:
           path: ${{ runner.temp }}/comparison/comparison.json
           retention-days: 14
           if-no-files-found: error
+      - name: Report comparison failure
+        if: failure()
+        run: |
+          echo "::error title=Discovery comparison failed::The read-only comparison is invalid. Check the submit job separately for actual draft PRs."
+          echo "Comparison failed. This run cannot count as an observation day. Check the submit job for actual draft PRs." >> "$GITHUB_STEP_SUMMARY"
   submit:
     needs: review
     if: always() && !cancelled() && needs.review.result == 'success' && needs.review.outputs.ready == 'true' && vars.DISCOVERY_ACTIVE == 'true' && vars.DISCOVERY_WRITE == 'true' && github.event_name == 'schedule' && github.event.schedule == '17 0 * * *'

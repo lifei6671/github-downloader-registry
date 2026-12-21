@@ -49,3 +49,9 @@
 扫描复用同一次 inspect 返回的观测，在 discovery-scan 保存 comparison-input.json 和 comparison-catalog.json。review 仍按原规则核验。compare 作业只下载同一运行的 discovery-scan 和 discovery-report，使用恢复前后一致的目录摘要、扫描时间、策略、工具及运行身份做离线对照。没有模型或投稿凭据，不扩池，不新增 GitHub API 采样。已审核的 34 项分类仅覆盖副本中仍匹配的开发基线，不能用于标注新候选。
 
 独立产物 discovery-comparison 保留 14 天，comparison.json 的 actual 是复验后的原顺序，suggested 只模拟固定复验池、固定名额的质量排序，均非实际创建 PR 的记录。双报告时，分类未决或冲突的候选仍可在原池计算质量，保留原主类并清空模拟用途标签，不奖励平台增量。它们单列在 classification_pending，须人工确认，模拟名次不能作为同时启用两项规则时的投稿资格。分类反馈使用 decisions，评分依据见 ranking。缺少整份观测时列出 missing_observations，整批不输出模拟名次。单项计数缺失按分数区间处理。compare 失败时该次对照无效，不修改原审核或写入条件。旧锁回退前先双关闭。
+
+### 发现任务失败时
+
+- Registry CLI 0.4.7 将未归类的 DNS 解析错误记为 `resolver_error`，无可用地址记为 `no_usable_address`。只读 GET 首次遇到这两类错误时，在原预算和截止时间内最多重试一次。每次重新解析并核验地址。域名不存在、证书错误、取消及 API 冷却不会触发这种重试。
+- 搜索分页、扫描或复验不完整，或受冷却阻止时，review 在保存 discovery-state 和 discovery-report 后明确失败，compare 和 submit 不运行。查看 Discover 步骤的失败阶段、尝试次数及 review 摘要的剩余额度与冷却时间。完整扫描没有候选时可正常成功。
+- 独立对照失败会让整轮标红，原投稿仍由 review 单独授权。核对 submit、实际草稿和当日名额，不能据此断定没有投稿。失败轮次不计有效日，下一轮沿用上次成功的兼容检查点、尊重冷却并重新对账。不要重跑旧尝试。

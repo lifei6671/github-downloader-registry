@@ -14,6 +14,28 @@ from test_submit import BASE, simulated_env
 
 
 class Recovery(unittest.TestCase):
+    def test_scheduled_status_differentiates_empty_search_from_run_17(self):
+        with tempfile.TemporaryDirectory() as root:
+            folder = Path(root)
+            summary = folder/"summary"
+            with patch("discover.WORK", folder), patch.dict(os.environ, GITHUB_STEP_SUMMARY=str(summary)):
+                report = dict(counts=dict(input=0, inspected=0), observed=100, remaining=378, cooldown=0)
+                discover.save_report(report)
+                discover.check_batch()
+                self.assertFalse(summary.exists())
+                for counts, reason in ((dict(incomplete=1, incomplete_pages=1), "Search page incomplete"),
+                                       (dict(cooldown=1), "API cooldown"),
+                                       (dict(incomplete=1), "verification incomplete")):
+                    report.update(counts=counts, cooldown=150 if counts.get("cooldown") else 0)
+                    discover.save_report(report)
+                    with self.subTest(reason=reason), redirect_stdout(io.StringIO()) as out:
+                        with self.assertRaises(SystemExit) as failure:
+                            discover.check_batch()
+                        self.assertEqual(failure.exception.code, 1)
+                        self.assertIn(reason, out.getvalue())
+                        self.assertIn(reason, summary.read_text())
+                        self.assertEqual(parse((folder/discover.REPORT).read_bytes()), report)
+
     def test_single_slot_inspects_overdue_retry_before_new_candidate(self):
         from candidates import DAY
         from time import time
@@ -114,6 +136,15 @@ class Recovery(unittest.TestCase):
                 discover.scan(folder, policy)
                 self.assertEqual([x["id"] for x in parse((folder/discover.STATE).read_bytes())["queue"]], ["1", "2"])
                 discover.finalize(folder, policy)
+                counts = parse((folder/discover.REPORT).read_bytes())["counts"]
+                if counts.get("incomplete") or counts.get("cooldown"):
+                    with redirect_stdout(io.StringIO()) as notices, self.assertRaises(SystemExit) as failure:
+                        discover.check_batch()
+                    self.assertEqual(failure.exception.code, 1)
+                    self.assertIn("::error title=Discovery incomplete::", notices.getvalue())
+                    self.assertIn("No draft submission", (folder/"summary").read_text())
+                else:
+                    discover.check_batch()
             state = parse((folder/discover.STATE).read_bytes())
             report = parse((folder/discover.REPORT).read_bytes())
             outputs = (folder/"output").read_text().splitlines()
@@ -134,6 +165,7 @@ class Recovery(unittest.TestCase):
                 with self.subTest(mode=mode, scenario=scenario):
                     state, report, ready = self.exercise(mode, scenario)
                     self.assertTrue(report["counts"]["incomplete"])
+                    self.assertNotIn("last_success", state)
                     self.assertEqual((report["plans"], ready), ([], "ready=false"))
                     self.assertEqual([x["id"] for x in state["queue"]], ["1", "2"])
                     self.assertEqual(state["evaluated"], {})
@@ -150,4 +182,5 @@ class Recovery(unittest.TestCase):
                     self.assertEqual([x["id"] for x in report["plans"]], [selected])
                     self.assertEqual(report["counts"][scenario], 1)
                     self.assertFalse(report["counts"].get("incomplete"))
+                    self.assertEqual(state["last_success"], state["timestamp"])
                     self.assertEqual(ready, "ready=true")
