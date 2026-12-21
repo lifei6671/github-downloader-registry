@@ -150,6 +150,14 @@ class ComparisonTests(unittest.TestCase):
     def test_workflow_isolation(self):
         workflow = (comparison.ROOT.parent/".github/workflows/discover.yml").read_text()
         compare, submit = workflow.split("  compare:\n", 1)[1].split("  submit:\n", 1)
+        review = workflow.split("  review:\n", 1)[1].split("  compare:\n", 1)[0]
+        status = review.index("python3 automation/discover.py status")
+        for artifact in ("discovery-state", "discovery-report"):
+            self.assertLess(review.index("name: " + artifact), status)
+        self.assertNotIn("continue-on-error", review + compare)
+        self.assertIn("needs.review.result == 'success'", compare)
+        self.assertIn("needs.review.result == 'success'", submit)
+        self.assertIn("::error title=Discovery comparison failed", compare)
         self.assertIn("contents: read", compare)
         self.assertIn("persist-credentials: false", compare)
         for token in ("secrets.", "APP_TOKEN", ": write", "environment:", "create-github-app-token"):

@@ -261,7 +261,6 @@ def scan(tmp, policy):
                 check(not item["private"] and str(item["id"]) == rid)
                 pinned.append(dict(id=rid, name=item["full_name"]))
             rows, counts = collect(tool, policy, budget, state, now, pinned, capture)
-            state["last_success"] = now
     except (ValueError, KeyError, TypeError, subprocess.SubprocessError, OSError) as exc:
         print("Discovery paused", type(exc).__name__)
         counts["incomplete"] += 1
@@ -434,6 +433,8 @@ def finalize(tmp, policy):
                   model=model, remaining=budget.left, cursor=state["cursor"], plans=plans,
                   deadline=budget.deadline, slots=slots, requests=470-budget.left,
                   cooldown=state["cooldown"], decisions=list(decisions.values()))
+    if not request["counts"].get("incomplete") and not request["counts"].get("cooldown"):
+        state["last_success"] = state["timestamp"]
     save_report(report)
     save(WORK/STATE, state, STATE_LIMIT)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as f:
@@ -468,7 +469,29 @@ def finalize(tmp, policy):
             print("compare=true", file=f)
 
 
+def check_batch():
+    """Run after uploading both artifacts so an incomplete batch stays inspectable."""
+    report = parse((WORK/REPORT).read_bytes())
+    counts = report["counts"]
+    if counts.get("incomplete_pages"):
+        reason = "Search page incomplete. Check the Discover step for DNS, HTTP and retry diagnostics."
+    elif counts.get("cooldown") or counts.get("incomplete") and report["cooldown"] > report["observed"]:
+        reason = "Discovery interrupted by API cooldown. Respect the recorded retry time."
+    elif counts.get("incomplete"):
+        reason = "Scan or verification incomplete. Check discovery-report and the remaining request budget."
+    else:
+        return
+    message = f"{reason} No draft submission. Remaining requests: {report['remaining']}, cooldown: {report['cooldown']}."
+    print("::error title=Discovery incomplete::" + message)
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
+        print("## Discovery incomplete", message, sep="\n\n", file=summary)
+    raise SystemExit(1)
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "status":
+        check_batch()
+        sys.exit(0)
     WORK.mkdir(exist_ok=True)
     with tempfile.TemporaryDirectory() as dest:
         {"scan": scan, "finalize": finalize}[sys.argv[1]](Path(dest), load())
