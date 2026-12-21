@@ -132,6 +132,8 @@ def run_cli(tool, tree, previous, directory, source, checking, state, budget=Non
     rows, output = directory / "rows.json", directory / "catalog.json"
     env.update(REGISTRY_SOURCE_ID=SOURCE, REGISTRY_COMMIT=source,
                REGISTRY_UPDATED_AT=now, REGISTRY_NEXT_STATE=str(directory / "state.json"))
+    if not checking:
+        env["REGISTRY_MARKET_DATA"] = str(directory / "market.json")
     if state:
         env["REGISTRY_STATE"] = str(state)
 
