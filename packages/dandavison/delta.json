@@ -48,6 +48,62 @@
           "arch": "amd64"
         }
       ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "delta-{version}-aarch64-unknown-linux-gnu.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm",
+      "name": "Linux ARM",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "delta-{version}-arm-unknown-linux-gnueabihf.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-386",
+      "name": "Linux x86",
+      "os": "linux",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "delta-{version}-i686-unknown-linux-gnu.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "delta-{version}-x86_64-unknown-linux-gnu.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
     }
   ]
 }

@@ -47,6 +47,90 @@
           "arch": "amd64"
         }
       ]
+    },
+    {
+      "id": "darwin-amd64",
+      "name": "macOS x64",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "typst-x86_64-apple-darwin.tar.xz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "typst-aarch64-pc-windows-msvc.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "typst-aarch64-unknown-linux-musl.tar.xz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "typst-x86_64-unknown-linux-musl.tar.xz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-armv7",
+      "name": "Linux ARMv7",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "typst-armv7-unknown-linux-musleabi.tar.xz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-riscv64",
+      "name": "Linux RISC-V 64",
+      "os": "linux",
+      "arch": "riscv64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "typst-riscv64gc-unknown-linux-gnu.tar.xz",
+          "match_policy": "unique"
+        }
+      ]
     }
   ]
 }

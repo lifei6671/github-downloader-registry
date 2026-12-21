@@ -55,6 +55,62 @@
           "arch": "amd64"
         }
       ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "obs-studio-{version}-windows-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64",
+      "name": "macOS x64",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "obs-studio-{version}-macos-intel.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64",
+      "name": "macOS ARM64",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "obs-studio-{version}-macos-apple.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "obs-studio-{version}-ubuntu-26.04-x86_64.deb",
+          "match_policy": "unique"
+        }
+      ]
     }
   ]
 }

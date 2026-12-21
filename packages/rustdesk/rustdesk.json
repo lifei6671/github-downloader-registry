@@ -49,6 +49,160 @@
           "match_policy": "unique"
         }
       ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rustdesk-{version}-aarch64.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-386",
+      "name": "Windows x86",
+      "os": "windows",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rustdesk-{version}-x86-sciter.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64",
+      "name": "macOS ARM64",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rustdesk-{version}-aarch64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rustdesk-{version}-x86_64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rustdesk-{version}-aarch64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-armv7",
+      "name": "Linux ARMv7",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rustdesk-{version}-armv7-sciter.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-riscv64",
+      "name": "Linux RISC-V 64",
+      "os": "linux",
+      "arch": "riscv64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rustdesk-{version}-riscv64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-amd64",
+      "name": "Android x64",
+      "os": "android",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rustdesk-{version}-x86_64-signed.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64",
+      "name": "Android ARM64",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rustdesk-{version}-aarch64-signed.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-armv7",
+      "name": "Android ARMv7",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rustdesk-{version}-armv7-signed.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-universal",
+      "name": "Android Universal",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rustdesk-{version}-universal-signed.apk",
+          "match_policy": "unique"
+        }
+      ]
     }
   ]
 }

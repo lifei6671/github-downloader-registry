@@ -72,6 +72,169 @@
           "match_policy": "unique"
         }
       ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "LocalSend",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "localsend-{version}-windows-arm-64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-any",
+      "name": "macOS",
+      "os": "darwin",
+      "arch": "any",
+      "product": "LocalSend",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "localsend-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-armv7",
+      "name": "Android ARMv7",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "localsend-{version}-android-arm32v7.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-amd64",
+      "name": "Android x64",
+      "os": "android",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "localsend-{version}-android-x64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "LocalSend",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "localsend-{version}-linux-arm-64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cli-windows-arm64",
+      "name": "Windows ARM64 命令行版",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "LocalSend CLI",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "localsend-cli-{version}-windows-arm-64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cli-linux-arm64",
+      "name": "Linux ARM64 命令行版",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "LocalSend CLI",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "localsend-cli-{version}-linux-arm-64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cli-darwin-arm64",
+      "name": "macOS ARM64 命令行版",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "LocalSend CLI",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "localsend-cli-{version}-macos-arm-64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "LocalSend",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "localsend-{version}-linux-x86-64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cli-linux-amd64",
+      "name": "Linux x64 命令行版",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "LocalSend CLI",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "localsend-cli-{version}-linux-x86-64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cli-darwin-amd64",
+      "name": "macOS x64 命令行版",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "LocalSend CLI",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "localsend-cli-{version}-macos-x86-64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
     }
   ]
 }

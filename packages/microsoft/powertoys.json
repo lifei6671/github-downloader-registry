@@ -33,6 +33,20 @@
           "match_policy": "unique"
         }
       ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "powertoysusersetup-{version}.0-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
     }
   ]
 }

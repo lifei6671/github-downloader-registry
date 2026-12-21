@@ -89,6 +89,110 @@
           ]
         }
       ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "keepassxc-{version}-arm64.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "keepassxc-{version}-aarch64.appimage",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "repack-2-8-0",
+          "selector": {
+            "tag": "2.8.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "keepassxc-{version}-1-aarch64.appimage",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64",
+      "name": "macOS x64",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "keepassxc-{version}-x86_64.dmg",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "repack-2-8-0",
+          "selector": {
+            "tag": "2.8.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "keepassxc-{version}-1-x86_64.dmg",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64",
+      "name": "macOS ARM64",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "keepassxc-{version}-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "repack-2-8-0",
+          "selector": {
+            "tag": "2.8.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "keepassxc-{version}-1-arm64.dmg",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

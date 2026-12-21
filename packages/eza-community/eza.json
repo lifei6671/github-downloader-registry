@@ -51,6 +51,34 @@
           "arch": "amd64"
         }
       ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "eza_aarch64-unknown-linux-gnu.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm",
+      "name": "Linux ARM",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "eza_arm-unknown-linux-gnueabihf.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
     }
   ]
 }

@@ -29,6 +29,20 @@
           "match_policy": "unique"
         }
       ]
+    },
+    {
+      "id": "android-apksigner31",
+      "name": "Android apksigner31",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "newpipe_{version}_apksigner31.apk",
+          "match_policy": "unique"
+        }
+      ]
     }
   ]
 }
