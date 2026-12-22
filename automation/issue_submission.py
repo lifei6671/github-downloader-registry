@@ -91,7 +91,7 @@ def review(tmp):
     if not name:
         return "invalid"
     budget = Budget()
-    sha, previous_catalog, old = snapshot(tmp)
+    sha, previous_catalog, old = snapshot(tmp, for_submission=True)
     identity = binding(git("rev-parse", "HEAD"), old)
     now = int(time.time())
     state = dict(identity, timestamp=now, catalog_sha=sha)

@@ -121,6 +121,22 @@ class SubmissionForm(unittest.TestCase):
         with patch("issue_submission.event_issue", return_value=self.live.return_value):
             self.assertEqual(form.review(self.tmp), "category")
 
+    def test_exact_lgpl_licenses(self):
+        for license_id in ("LGPL-3.0", "LGPL-2.1", "LGPL-2.0", "NOASSERTION"):
+            with self.subTest(license=license_id):
+                self.candidate["sample"]["license"] = license_id
+                expected = "ready" if license_id in ("LGPL-3.0", "LGPL-2.1") else "license"
+                self.assertEqual(form.review(self.tmp), expected)
+
+    def test_unpublished_master_stops_before_inspection(self):
+        source = parse(discover.SOURCE_FILE.read_bytes())
+        with (patch("issue_submission.snapshot", discover.snapshot), patch("discover.fetch"),
+              patch("discover.blob", return_value=json.dumps(dict(source, packages=[])).encode()),
+              self.assertRaisesRegex(ValueError, "catalog is behind master")):
+            form.review(self.tmp)
+        self.inspect.assert_not_called()
+        self.assertFalse((self.work/REPORT).exists())
+
     def test_setup_matches_issue_trigger_and_cli(self):
         workflow = Path(ISSUE_WORKFLOW).read_text(encoding="utf-8")
         self.assertIn("  issues:\n    types: [opened, reopened]", workflow)
@@ -135,10 +151,16 @@ class SubmissionForm(unittest.TestCase):
 
     def test_submission_queues_preserve_pending_jobs(self):
         workflows = Path(ISSUE_WORKFLOW).parent
-        for name in ("issue-submission", "discover", "test-submission", "repair"):
+        for name in ("publish", "issue-submission", "discover", "test-submission", "repair"):
             source = (workflows/(name+".yml")).read_text(encoding="utf-8")
             groups = re.findall(r"(?m)^([ ]*)group: (.*registry-(?:discovery|submissions).*)$", source)
-            self.assertEqual(len(groups), 1 if name == "repair" else 2, name)
+            self.assertEqual(len(groups), 1 if name in ("publish", "repair") else 2, name)
+            if name != "repair":
+                if name == "issue-submission":
+                    self.assertIn("'registry-discovery'", groups[0][1])
+                else:
+                    self.assertEqual(groups[0][1], "registry-discovery")
+                self.assertIn("  group: " + groups[0][1], source.split("jobs:")[0])
             for indent, group in groups:
                 block = source.split(indent+"group: "+group+"\n", 1)[1].splitlines()[:2]
                 self.assertCountEqual(block, [indent+"queue: max", indent+"cancel-in-progress: false"], name)

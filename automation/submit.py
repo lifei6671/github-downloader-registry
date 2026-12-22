@@ -84,7 +84,7 @@ def prepare(tmp):
     report = parse((WORK/REPORT).read_bytes())
     sha, previous, old = snapshot(tmp)
     identity = binding(git("rev-parse", "HEAD"), old)
-    check(report["identity"] == identity and report["catalog_sha"] == sha)
+    check(report["identity"] == identity and report["catalog_sha"] == sha, "review baseline changed")
     check(0 < len(report["plans"]) <= policy["submission"]["max_new_prs_per_utc_day"])
     tool = acquire(tmp, parse(LOCK.read_bytes()))
     state = parse((WORK/STATE).read_bytes())
@@ -129,7 +129,7 @@ def prepare(tmp):
         # Only remove failed members of the original selection. Never promote a reserve.
         check(approved, "no verified candidates remain; no write token requested")
         report["plans"] = approved
-        check(remote(HEAD) == identity["base"] and remote(CAT) == sha)
+        check(remote(HEAD) == identity["base"] and remote(CAT) == sha, "submission baseline changed")
         reserve = PLAN_REQUESTS * len(report["plans"])
         if os.environ["GITHUB_EVENT_NAME"] == "issues":
             reserve = ISSUE_REQUESTS + 2 * (ledger_cost - 1)

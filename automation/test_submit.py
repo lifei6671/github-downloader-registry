@@ -216,6 +216,36 @@ class Approval(unittest.TestCase):
         self.assertNotIn("@user", text)
         self.assertNotIn("https://example.org", text)
 
+    def test_published_definitions_match_before_trial(self):
+        first, second = dict(id="a", name="a"), dict(id="b", name="b")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            owner = root/"owner"
+            owner.mkdir()
+            discover.save(owner/"a.json", dict(first, icon_url="https://example.org/icon.png"))
+            discover.save(owner/"b.json", second)
+            source = dict(categories=["cli"])
+            catalog = dict(source, packages=[second, first], revision=1)
+            discover.check_published(source, catalog, root)
+            for packages in ([first], [first, second, dict(id="c")], [first, dict(second, name="old")]):
+                with self.subTest(packages=packages), self.assertRaisesRegex(ValueError, "catalog is behind"):
+                    discover.check_published(source, dict(catalog, packages=packages), root)
+            with self.assertRaisesRegex(ValueError, "catalog is behind"):
+                discover.check_published(source, dict(catalog, categories=[]), root)
+
+    def test_trial_still_requires_one_candidate_and_no_removals(self):
+        candidate = plan()
+        package = parse(candidate["package"])["id"]
+        with (patch("discover.cli", return_value=dict(candidate, status="ready")),
+              patch("discover.run_cli") as trial, patch("discover.git", return_value=BASE),
+              patch("discover.copy_source", side_effect=lambda tree: (tree/"packages").mkdir(parents=True))):
+            for definitions, removed in (([package, "extra"], []), (["wrong"], []), ([package], ["old"]), ([], [])):
+                trial.return_value = (dict(bytes=123), dict(definitions=definitions, removed=removed))
+                with self.subTest(definitions=definitions, removed=removed), self.assertRaisesRegex(ValueError, "only the candidate"):
+                    recheck(None, candidate, None, Budget())
+            trial.return_value = (dict(bytes=123), dict(definitions=[package], removed=[]))
+            self.assertEqual(recheck(None, candidate, None, Budget()), dict(bytes=123))
+
     @patch("discover.cli")
     def test_reject_before_write(self, cli):
         p = plan()
