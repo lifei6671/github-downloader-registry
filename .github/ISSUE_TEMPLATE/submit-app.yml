@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         标题中请保留「[收录]」并填入应用名。先查看 [已有应用](https://github.com/lifei6671/github-downloader-registry/tree/master/packages) 和 [待审 PR](https://github.com/lifei6671/github-downloader-registry/pulls)。
-        只需填写仓库地址。简介和图标供维护者复核。
+        只需填写仓库地址。简介和图标供维护者复核。低于 500 Star 或无法确认 Star 数时转人工审核，不自动创建 PR。
   - type: input
     id: repository
     attributes:

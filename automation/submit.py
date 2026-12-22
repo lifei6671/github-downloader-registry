@@ -13,7 +13,7 @@ from candidates import enforce_active, remaining
 from discover import (WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT,
                       POLICY, verify_evidence, warn_deferred)
 from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW
-from issue_submission import verify_issue
+from issue_submission import confirmed_stars, verify_issue
 from model import encode
 from policy import check, load, parse
 from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, git, remote, digest, CandidateDeferred
@@ -21,7 +21,8 @@ from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, git, 
 TICKET = TEMP / "proposal.json"
 # Two ledger scans, four live issue checks, parent/tree/commit/ref, five
 # branch checks, duplicate query and PR creation. Each ledger costs at least one.
-ISSUE_REQUESTS = 17
+# Issue submissions also check upstream stars before writing and before opening the PR.
+ISSUE_REQUESTS = 19
 PLAN_REQUESTS = 15
 STAMP = "Discovery-v1 "
 BOT = re.compile(r"bot/discover/([1-9][0-9]{0,18})")
@@ -263,7 +264,9 @@ def send(plan, base, catalog_sha, budget, history, token):
               "old submission branch retained")
     else:
         if "issue" in plan:
-            verify_issue([plan], budget)
+            name = verify_issue([plan], budget)
+            if not confirmed_stars(budget, name, rid):
+                return None
         parent = api("git/commits/"+base)["tree"]["sha"]
         tree = request("git/trees", dict(base_tree=parent, tree=[dict(path=plan["path"],
                        mode="100644", type="blob", content=plan["package"])]), token, budget)
@@ -280,7 +283,9 @@ def send(plan, base, catalog_sha, budget, history, token):
     check(find_branch(api, base, branch, plan) == existing, "head changed")
     check(not api(f"pulls?state=open&base=master&head=lifei6671:{branch}"), "PR already exists")
     if "issue" in plan:
-        verify_issue([plan], budget)
+        name = verify_issue([plan], budget)
+        if not confirmed_stars(budget, name, rid):
+            return None
     check(remote(HEAD) == base and remote(CAT) == catalog_sha)
     # Only production submissions enter review directly. Keep the restricted test run in draft.
     draft = os.environ["GITHUB_EVENT_NAME"] not in ("issues", "schedule")
@@ -314,10 +319,13 @@ def submit():
                 check(budget.left >= ISSUE_REQUESTS - 2 + max(0, before - budget.left - 1),
                       "insufficient submission budget")
             number = send(plan, base, ticket["catalog_sha"], budget, history, os.environ["APP_TOKEN"])
-            submitted.append(dict(id=plan["id"], number=number))
             if "issue" in plan:
                 with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
+                    if number is None:
+                        print("result=stars", file=output)
+                        return
                     print("pr="+str(int(number)), file=output)
+            submitted.append(dict(id=plan["id"], number=number))
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
                 print("Submitted", len(submitted), "repository", plan["id"], "PR", number, file=summary)
 

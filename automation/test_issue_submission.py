@@ -47,6 +47,8 @@ class SubmissionForm(unittest.TestCase):
             self.enterContext(patch(prefix+".git", return_value=BASE))
         self.enterContext(patch("discover.remote", return_value=BASE))
         self.live = self.enterContext(patch("issue_submission.Budget.api", return_value=ISSUE))
+        self.upstream = self.enterContext(patch("issue_submission.Budget.get", return_value=dict(
+            id=int(RID), full_name="Test/Tool", stargazers_count=500)))
         self.enterContext(patch("issue_submission.acquire", return_value="tool"))
         self.enterContext(patch("issue_submission.snapshot", return_value=("commit", None,
                           dict(catalog_id="test", packages=[], categories=[]))))
@@ -60,6 +62,18 @@ class SubmissionForm(unittest.TestCase):
         self.inspect = self.enterContext(patch("issue_submission.cli", return_value=dict(self.candidate, status="manual")))
         self.propose = self.enterContext(patch("issue_submission.proposal", return_value=self.candidate))
 
+    def test_issue_stars_require_live_confirmation(self):
+        self.inspect.return_value["stars"] = 9000
+        for change in (dict(stargazers_count=499), dict(stargazers_count=None), dict(stargazers_count="500"),
+                       dict(id=456), dict(full_name="other/tool")):
+            with self.subTest(change=change):
+                self.upstream.return_value = dict(id=int(RID), full_name="test/tool", stargazers_count=500) | change
+                self.assertEqual(form.review(self.tmp), "stars")
+        self.upstream.side_effect = ValueError("incomplete GitHub response")
+        self.assertEqual(form.review(self.tmp), "stars")
+        self.assertEqual(self.upstream.call_args.args, ("repos/test/tool",))
+        self.propose.assert_not_called()
+        self.assertFalse((self.work/REPORT).exists())
     def test_form(self):
         self.assertEqual(form.repository(BODY), "test/tool")
         self.assertEqual(form.repository(form.FIELD+"\n\n"+URL+"/"), "test/tool")
@@ -233,6 +247,7 @@ class SubmissionForm(unittest.TestCase):
     def test_withdrawal_before_branch(self, request, branch, remote):
         self.candidate["issue"] = ISSUE["number"]
         budget = Mock()
+        budget.get.return_value = self.upstream.return_value
         for early in (True, False):
             request.reset_mock()
             request.return_value = dict(sha=BASE)
@@ -249,6 +264,7 @@ class SubmissionForm(unittest.TestCase):
     def test_issue_pr_ready_for_review(self, request, branch, remote):
         self.candidate["issue"] = ISSUE["number"]
         budget = Mock()
+        budget.get.return_value = self.upstream.return_value
         budget.api.side_effect = lambda path: ISSUE if path == "issues/47" else []
         request.return_value = dict(number=52, user=dict(id=BOT), head=dict(sha=BASE), draft=False)
         with patch("submit.ledger", return_value=self.history):
@@ -290,6 +306,7 @@ class SubmissionForm(unittest.TestCase):
         from test_quality import fixture
         self.policy["quality"]["mode"] = "active"
         plan = fixture()
+        self.upstream.return_value["id"] = int(plan["id"])
         expected = plan.pop("aggregate")
         sample = plan["sample"]
         sample.update(topics=["terminal-emulator"], description="Terminal")
@@ -319,12 +336,12 @@ class SubmissionForm(unittest.TestCase):
               patch("submit.acquire"), patch("submit.known"), patch("submit.ledger", return_value=self.history),
               patch("submit.remote", side_effect=lambda ref: BASE if ref == HEAD else "commit"),
               patch("submit.find_branch", return_value=None), patch("submit.recheck") as trial):
-            for left in (15, 16):
+            for left in (15, 16, 17, 18):
                 (self.work/REPORT).write_text(json.dumps(dict(report, remaining=left)))
                 with self.assertRaisesRegex(ValueError, "insufficient submission budget"):
                     submit.prepare(self.tmp)
                 self.assertFalse(submit.TICKET.exists())
-            (self.work/REPORT).write_text(json.dumps(dict(report, remaining=17)))
+            (self.work/REPORT).write_text(json.dumps(dict(report, remaining=19)))
             trial.side_effect = submit.CandidateDeferred("upstream read incomplete")
             with self.assertRaisesRegex(submit.CandidateDeferred, "upstream read incomplete"):
                 submit.prepare(self.tmp)
@@ -337,9 +354,9 @@ class SubmissionForm(unittest.TestCase):
             trial.side_effect = None
             submit.prepare(self.tmp)
             ticket = parse(submit.TICKET.read_bytes())
-            self.assertEqual(ticket["remaining"], 17)
+            self.assertEqual(ticket["remaining"], 19)
             with patch("submit.binding", return_value=report["identity"]), patch("submit.send") as send:
-                for left in (15, 16):
+                for left in (15, 16, 17, 18):
                     submit.TICKET.write_text(json.dumps(dict(ticket, remaining=left)))
                     with self.assertRaisesRegex(ValueError, "insufficient submission budget"):
                         submit.submit()
@@ -376,9 +393,36 @@ class SubmissionForm(unittest.TestCase):
                 submit.submit()
             send.assert_not_called()
             self.live.return_value = ISSUE
+            send.return_value = None
+            submit.submit()
+            self.assertEqual(output.read_text().strip(), "result=stars")
+            output.write_text("")
+            send.reset_mock()
+            send.return_value = 52
             submit.submit()
             send.assert_called_once()
             self.assertEqual(output.read_text().strip(), "pr=52")
+
+    @patch("submit.remote", return_value=BASE)
+    @patch("submit.ledger")
+    @patch("submit.find_branch")
+    @patch("submit.request")
+    def test_star_drop_prevents_branch_or_pr(self, request, branch, ledger, remote):
+        self.candidate.update(issue=ISSUE["number"])
+        request.return_value = dict(sha=BASE)
+        ledger.return_value = self.history
+        budget = Mock()
+        budget.api.side_effect = lambda path: ISSUE if path.startswith("issues/") else (
+            [] if path.startswith("pulls?") else dict(tree=dict(sha=BASE)))
+        for existing, counts in ((None, [499]), (None, [500, 499]), (BASE, [499])):
+            with self.subTest(existing=existing, counts=counts):
+                request.reset_mock()
+                branch.side_effect = [existing, BASE]
+                budget.get.side_effect = [dict(id=int(RID), full_name="test/tool", stargazers_count=n) for n in counts]
+                self.assertIsNone(submit.send(self.candidate, BASE, BASE, budget, self.history, "fake"))
+                writes = [c.args[0] for c in request.call_args_list]
+                self.assertNotIn("pulls", writes)
+                self.assertEqual("git/refs" in writes, len(counts) > 1)
 
     def test_invalidated_request(self):
         self.candidate["issue"] = 47

@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import time
@@ -14,11 +15,13 @@ from policy import ROOT, check, load, parse
 from quality import select
 from registry import LOCK, SOURCE, STATE_LIMIT, acquire, git
 
+MIN_ISSUE_STARS = 500
 TITLE = "[收录]"
 FIELD = "### GitHub 仓库地址"
 CATEGORY_FIELD = "建议分类"
 URL = re.compile(r"https://github\.com/([A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100})/?")
 REPLIES = {
+    "stars": f"未能确认该仓库达到 {MIN_ISSUE_STARS} Star，已保留申请，等待维护者人工审核。不会自动创建 PR。",
     "invalid": "请在表单第一栏填写一个公开 GitHub 仓库的完整地址，例如 `https://github.com/owner/repo`。",
     "existing": "该仓库已收录，无需重复申请。",
     "open": "已有该仓库的收录 PR，等待维护者审核。",
@@ -79,6 +82,18 @@ def verify_issue(plans, budget):
     current(issue, budget)
     if "issue_category" in plans[0]:
         check(plans[0]["issue_category"] == suggested_category(issue["body"]), "issue category changed")
+    return name
+
+
+def confirmed_stars(budget, name, rid):
+    """Use the live repository behind the validated Issue URL, never applicant or report data."""
+    try:
+        repo = budget.get("repos/" + name)
+    except (ValueError, subprocess.TimeoutExpired):
+        return False
+    return (isinstance(repo, dict) and type(repo.get("id")) is int and str(repo["id"]) == rid
+            and isinstance(repo.get("full_name"), str) and repo["full_name"].lower() == name.lower()
+            and type(repo.get("stargazers_count")) is int and repo["stargazers_count"] >= MIN_ISSUE_STARS)
 
 
 def review(tmp):
@@ -116,6 +131,8 @@ def review(tmp):
         reason = eligible(policy, rid, now, history)
         if reason != "eligible":
             return {"already registered": "existing", "open": "open"}.get(reason, "blocked")
+        if not confirmed_stars(budget, name, rid):
+            return "stars"
         if result["status"] in ("invalid", "deferred"):
             return "failed"
         if sample.get("license") not in policy["discovery"]["licenses"] or sample.get("archived") or sample.get("fork"):

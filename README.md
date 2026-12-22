@@ -6,7 +6,7 @@
 
 保留标题开头的 `[收录]`，填写应用名和公开 GitHub 仓库地址，例如 `https://github.com/iina/iina`。自动分类无法确定时，机器人会使用你填写的[已有分类](catalog.source.json)名称或 ID。简介和 GitHub 图标地址供维护者参考。提交前请先查找[已收录应用](packages)和[待审 PR](https://github.com/lifei6671/github-downloader-registry/pulls)。
 
-启用自动投稿后，机器人会在 Issue 中反馈结果。申请通过投稿前检查后，机器人会直接创建待审 PR。PR 仍需通过独立校验，由维护者审核和合并。需要自行调整版本和平台规则时，可以用 AI 或 CLI 生成单包投稿。
+启用自动投稿后，机器人会在 Issue 中反馈结果。仓库低于 500 Star 或无法确认 Star 数时，申请保留在 Issue 中等待人工审核。达到 500 Star 且通过其他检查后，机器人会创建待审 PR。PR 仍需通过独立校验，由维护者审核和合并。需要自行调整版本和平台规则时，可以用 AI 或 CLI 生成单包投稿。
 
 ## 让 AI 帮你投稿
 
