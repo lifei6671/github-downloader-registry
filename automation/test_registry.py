@@ -71,6 +71,33 @@ class WorkflowTest(unittest.TestCase):
                 registry.run_cli("tool", ".", "--init", base, "base", True, None, budget)
             self.assertEqual(budget.cooldown, 12345)
 
+    def test_tool_release_origin(self):
+        for version, repo, prefix in (("0.4.1", registry.MAIN, "v"),
+                                      ("0.4.10", registry.MAIN, "v"),
+                                      ("0.4.11", registry.REPO, "registry-v")):
+            lock = json.loads(registry.LOCK.read_bytes())
+            for asset in lock["artifacts"].values():
+                asset["name"] = asset["name"].replace(lock["version"], version)
+            lock.update(repository=repo, tag=prefix + version, version=version)
+            with tempfile.TemporaryDirectory() as folder, \
+                    patch("registry.command", side_effect=FileNotFoundError) as cmd:
+                with self.assertRaises(FileNotFoundError):
+                    registry.acquire(Path(folder), lock)
+                cmd.assert_called_once_with("gh", "release", "download", prefix + version,
+                                            "--repo", repo, "--pattern",
+                                            lock["artifacts"][registry.PLATFORM]["name"],
+                                            "--dir", Path(folder))
+                cmd.reset_mock()
+                for server, tag in ((registry.MAIN, "v" + version),
+                                    (registry.REPO, "registry-v" + version),
+                                    (registry.REPO, "v" + version),
+                                    (registry.MAIN, "registry-v" + version),
+                                    ("other/repo", lock["tag"]), (repo, prefix + "0.5.0")):
+                    if (server, tag) != (repo, lock["tag"]):
+                        with self.subTest(server=server, tag=tag), self.assertRaises(ValueError):
+                            registry.acquire(Path(folder), dict(lock, repository=server, tag=tag))
+                cmd.assert_not_called()
+
     def test_tool_gate(self):
         lock = json.loads(registry.LOCK.read_bytes())
         registry.verify_lock(lock)

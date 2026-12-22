@@ -4,7 +4,7 @@
   "additionalProperties": false,
   "properties": {
     "repository": {
-      "const": "lifei6671/github-downloader"
+      "enum": ["lifei6671/github-downloader-registry", "lifei6671/github-downloader"]
     },
     "source": {
       "const": "release"
@@ -15,7 +15,7 @@
     },
     "tag": {
       "type": "string",
-      "pattern": "^v[0-9]+\\.[0-9]+\\.[0-9]+$"
+      "pattern": "^(registry-)?v[0-9]+\\.[0-9]+\\.[0-9]+$"
     },
     "commit": {
       "type": "string",
@@ -93,6 +93,21 @@
       ]
     }
   },
+  "oneOf": [
+    {
+      "properties": {
+        "repository": {"const": "lifei6671/github-downloader"},
+        "tag": {"pattern": "^v0\\.4\\.([1-9]|10)$"}
+      }
+    },
+    {
+      "properties": {
+        "repository": {"const": "lifei6671/github-downloader-registry"},
+        "tag": {"pattern": "^registry-v"},
+        "version": {"not": {"pattern": "^0\\.4\\.([1-9]|10)$"}}
+      }
+    }
+  ],
   "required": [
     "repository",
     "source",
