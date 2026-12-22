@@ -6,9 +6,16 @@
 
 正式锁为 [tool-version.json](tool-version.json)，字段见 [Schema](../schemas/tool-version.schema.json)。勿在 master 放入测试锁、二进制或候选目录。
 
-维护者独立审核工具升级。来源固定为 lifei6671/github-downloader 的正式发行附件，tag 必须等于 v 加 version，commit 必须等于构建提交，附件文件名中的版本和目标平台也要一致。每个平台的 SHA-256 从受信任构建记录独立核对。禁止从投稿目录读取锁、工具路径、脚本或取件地址。
+维护者独立审核工具升级。仅历史版本 0.4.1 至 0.4.10 使用 `lifei6671/github-downloader` 的 `vX.Y.Z` 正式发行附件。新版本固定使用 `lifei6671/github-downloader-registry` 的 `registry-vX.Y.Z` 正式发行附件。两者均要求标签与版本精确匹配，commit 必须等于主仓库构建提交，附件文件名中的版本和目标平台也要一致。每个平台的 SHA-256 从受信任构建记录独立核对。禁止从投稿目录读取锁、工具路径、脚本或取件地址。
 
 先校验最终文件的字节摘要，再赋予执行权限，运行 version 对照 version、commit、platform、schema_version 和 match_version。任何缺失或不一致立即停止。缓存命中也重验，不能改用 latest、源码编译或未验证的备份。在仓库根目录执行 `python3 -m unittest discover -s automation` 检查维护脚本。工作流分流测试需要 Bash、jq 和 PyYAML，缺少依赖时单独跳过。预览、轮转和聚合使用同一把锁。
+
+## 独立发行 Registry CLI
+
+1. 维护者在主仓库审核过的提交上推送 `registry-vX.Y.Z` 标签。核对 [Build Registry CLI](https://github.com/lifei6671/github-downloader/actions/workflows/registry.yml) 的运行编号、完整提交、三平台测试和摘要。手动预览不参与发行。
+2. 在本仓库可信的 master 根目录，用已登录的 GitHub CLI 和 Python 运行 `python3 automation/draft_registry.py RUN_ID MAIN_COMMIT`。脚本下载指定运行的 `registry-bundle`，只读取三个文件和 SHA256SUMS，不执行二进制。逐项对照主仓库构建日志，确认本仓库尚无同名标签或草稿。
+3. 获得发行授权后，用相同参数追加 `--draft`。脚本仅在本仓库创建草稿，标签指向本仓库 master 提交。核对来源、附件和摘要后再公开。无需将本仓库写令牌交给主仓库。
+4. 公开后单独提交工具锁维护 PR。填写本仓库名称、精确标签、主仓库构建提交和独立核对的三平台摘要。草稿和临时制品不得写入正式锁。
 
 ## 审核和权限
 

@@ -63,18 +63,28 @@ def fetch(ref, expected, depth=1):
     require(git("rev-parse", "FETCH_HEAD^{commit}") == expected, "ref moved")
 
 
+def tool_release(version):
+    require(re.fullmatch(r"(0|[1-9][0-9]*)(\.(0|[1-9][0-9]*)){2}", version), "invalid tool version")
+    # Only the original ten releases were distributed by the desktop repository.
+    if re.fullmatch(r"0\.4\.([1-9]|10)", version):
+        return MAIN, "v" + version
+    return REPO, "registry-v" + version
+
+
+def tool_files(version):
+    return {platform: f"github-downloader-registry-{version}-{platform}" + suffix
+            for platform, suffix in ((PLATFORM, ""), ("windows-amd64", ".exe"), ("darwin-universal", ""))}
+
+
 def verify_lock(lock):
     version = lock["version"]
-    require(lock["repository"] == MAIN and lock["source"] == "release" and
-            re.fullmatch(r"(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}", version) and
-            lock["tag"] == "v" + version and re.fullmatch(SHA, lock["commit"]) and
+    require((lock["repository"], lock["tag"]) == tool_release(version) and lock["source"] == "release" and
+            re.fullmatch(SHA, lock["commit"]) and
             lock["schema_version"] == lock["match_version"] == 1, "invalid lock")
-    platforms = {PLATFORM, "windows-amd64", "darwin-universal"}
-    require(set(lock["artifacts"]) == platforms, "incomplete tool matrix")
+    names = tool_files(version)
+    require(set(lock["artifacts"]) == names.keys(), "incomplete tool matrix")
     for platform, artifact in lock["artifacts"].items():
-        name = f"github-downloader-registry-{version}-{platform}"
-        if platform.startswith("windows-"):
-            name += ".exe"
+        name = names[platform]
         require(artifact["name"] == name and re.fullmatch("[a-f0-9]{64}", artifact["sha256"]),
                 "invalid attachment")
 
@@ -84,7 +94,7 @@ def acquire(directory, lock):
     asset = lock["artifacts"][PLATFORM]
     tool = directory / asset["name"]
     if not tool.exists():
-        command("gh", "release", "download", lock["tag"], "--repo", MAIN,
+        command("gh", "release", "download", lock["tag"], "--repo", lock["repository"],
                 "--pattern", asset["name"], "--dir", directory)
     require(not tool.is_symlink() and digest(tool) == asset["sha256"], "tool SHA-256 mismatch")
     tool.chmod(0o700)
