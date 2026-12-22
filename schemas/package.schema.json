@@ -35,6 +35,11 @@
       "maxLength": 128,
       "minLength": 1
     },
+    "icon_url": {
+      "type": "string",
+      "maxLength": 1024,
+      "pattern": "^https://(?!.*?/[.]{1,2}/)(?:raw[.]githubusercontent[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/|github[.]com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(?:blob|raw)/)[A-Za-z0-9_.-]+/(?:[A-Za-z0-9_.-]+/)*[A-Za-z0-9_.-]+[.](?:[pP][nN][gG]|[jJ][pP][eE]?[gG]|[iI][cC][oO]|[sS][vV][gG])$"
+    },
     "description": {
       "type": "string",
       "maxLength": 1024,

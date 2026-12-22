@@ -47,6 +47,7 @@ jobs:
     if: needs.review.outputs.ready == 'true' && vars.REPAIR_WRITE == 'true'
     concurrency:
       group: registry-submissions
+      queue: max
       cancel-in-progress: false
     environment: repair-submission
     runs-on: ubuntu-latest

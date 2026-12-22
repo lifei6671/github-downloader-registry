@@ -12,8 +12,11 @@ from policy import parse, check
 from registry import REPO, SOURCE, STATE_LIMIT, PACKAGE, SHA, command
 
 WORKFLOW = ".github/workflows/discover.yml"
+ISSUE_WORKFLOW = ".github/workflows/issue-submission.yml"
 TEST_WORKFLOW = ".github/workflows/test-submission.yml"
 STATE = "discovery-state.json"
+COOLDOWN = "discovery-cooldown.json"
+COOLDOWN_LIMIT = 4096
 REPORT = "discovery-report.json"
 MAX_AGE = 14 * DAY
 PREFIX = "bot/discover/"
@@ -51,7 +54,9 @@ class Budget:
         self.charge()
         if raw:
             return command("gh", "api", path, timeout=30)
-        result = subprocess.run(["gh", "api", "-i", path], capture_output=True, timeout=30)
+        return self.response(subprocess.run(["gh", "api", "-i", path], capture_output=True, timeout=30))
+
+    def response(self, result):
         headers, _, body = result.stdout.replace(b"\r\n", b"\n").partition(b"\n\n")
         values = {}
         for line in headers.decode(errors="replace").splitlines():
@@ -78,8 +83,8 @@ def unpack(data, name, limit):
             return parse(body)
 
 
-def checkpoint(data, now, run, catalog_id):
-    obj = unpack(data, STATE, STATE_LIMIT)
+def checkpoint(data, now, run, catalog_id, name=STATE):
+    obj = unpack(data, name, COOLDOWN_LIMIT if name == COOLDOWN else STATE_LIMIT)
     check(obj["version"] == RECORD_VERSION and obj["repo"] == SOURCE and
           obj["catalog"] == catalog_id and obj["run"] == run["id"] and
           obj["base"] == run["head_sha"] and obj["attempt"] == run["run_attempt"] == 1 and
@@ -87,10 +92,48 @@ def checkpoint(data, now, run, catalog_id):
     return obj
 
 
+def cooldown_artifacts(api):
+    page = 1
+    while True:
+        items = api(f"actions/artifacts?name=discovery-cooldown&per_page={PAGE_SIZE}&page={page}")["artifacts"]
+        yield from items
+        if len(items) < PAGE_SIZE:
+            return
+        page += 1
+
+
+def submission_cooldown(api, identity, now):
+    # A failed restore can record a shorter limit before it sees a prior one.
+    until = 0
+    allowed = {(ISSUE_WORKFLOW, "issues"), (WORKFLOW, "schedule"), (TEST_WORKFLOW, "workflow_dispatch")}
+    for item in cooldown_artifacts(api):
+        ref = item.get("workflow_run") or {}
+        if (item["expired"] or item["name"] != "discovery-cooldown"
+                or item["size_in_bytes"] > COOLDOWN_LIMIT + 65536
+                or ref.get("head_repository_id") != int(SOURCE) or ref.get("head_branch") != "master"):
+            continue
+        run = api(f"actions/runs/{ref['id']}")
+        if (run["id"] != ref["id"] or (run["path"], run["event"]) not in allowed
+                or run["run_attempt"] != 1 or run["status"] != "completed"
+                or run["conclusion"] not in ("success", "failure")
+                or (run["head_repository"] or {}).get("id") != int(SOURCE)
+                or run["head_branch"] != "master" or not 0 <= now-epoch(run["created_at"]) <= MAX_AGE):
+            continue
+        data = api(f"actions/artifacts/{item['id']}/zip", raw=True)
+        try:
+            obj = checkpoint(data, now, run, identity["catalog"], COOLDOWN)
+        except (ValueError, KeyError, TypeError, zipfile.BadZipFile):
+            continue
+        until = max(until, obj["cooldown"])
+    return until
+
+
 def restore(api, identity, now, current, include_test=False):
-    result = dict(identity, queue=[], cursor=0, cooldown=0)
+    result = dict(identity, queue=[], cursor=0, cooldown=submission_cooldown(api, identity, now))
     runs = []
-    workflows = [WORKFLOW, TEST_WORKFLOW] if include_test else [WORKFLOW]
+    workflows = [WORKFLOW]
+    if include_test:
+        workflows.append(TEST_WORKFLOW)
     for path in workflows:
         name = path.split("/")[-1]
         query = f"actions/workflows/{name}/runs?branch=master&status=completed&per_page={WINDOW}"
@@ -129,8 +172,7 @@ def restore(api, identity, now, current, include_test=False):
         except (ValueError, KeyError, TypeError, zipfile.BadZipFile):
             continue
         result["cooldown"] = max(obj["cooldown"], result["cooldown"])
-        # A manual dry run can observe a real rate limit, but cannot consume
-        # the scheduled queue, cursor, history or evaluated IDs.
+        # Manual and issue runs can extend cooldown, never advance the scheduled queue.
         if (run["path"] == WORKFLOW and run["event"] == "schedule" and run["conclusion"] == "success"
                 and obj["policy"] == identity["policy"] and obj["tool"] == identity["tool"]):
             for k in ("queue", "cursor", "history", "last_success", "cache", "evaluated"):

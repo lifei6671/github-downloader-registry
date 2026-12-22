@@ -222,6 +222,7 @@ class LimitTests(unittest.TestCase):
         from unittest.mock import patch
         from datetime import datetime
         cfg = load()
+        cfg["submission"].update(dry_run=False, test_ids=[])
         cfg["quality"]["mode"] = cfg["classification"]["mode"] = "active"
         seed = fixture()
         sample = seed["sample"]

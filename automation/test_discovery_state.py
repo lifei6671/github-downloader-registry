@@ -3,9 +3,10 @@ import json
 import subprocess
 import unittest
 from unittest.mock import patch
+from urllib.parse import parse_qs, urlsplit
 
 from candidates import DAY, eligible, remaining
-from discovery_state import (Budget, STATE, MAX_AGE, OWNER, PREFIX, WORKFLOW, checkpoint,
+from discovery_state import (Budget, COOLDOWN, ISSUE_WORKFLOW, STATE, MAX_AGE, OWNER, PREFIX, WORKFLOW, checkpoint,
                              epoch, ledger, record, restore)
 from policy import load
 from registry import SOURCE, STATE_LIMIT
@@ -35,6 +36,57 @@ def proposal():
 
 
 class Checkpoints(unittest.TestCase):
+    def test_newer_short_limit_cannot_shorten_an_active_cooldown(self):
+        limits = {6: NOW+900, 7: NOW+60}
+        def api(path, raw=False):
+            if path.startswith("actions/artifacts?"):
+                query = parse_qs(urlsplit(path).query)
+                size = int(query["per_page"][0])
+                page = int(query["page"][0])
+                ids = sorted(limits, reverse=True)[(page-1)*size:page*size]
+                return dict(artifacts=[dict(id=n, name="discovery-cooldown", expired=False, size_in_bytes=100,
+                                      workflow_run=dict(id=n, head_branch="master", head_repository_id=int(SOURCE)))
+                                      for n in ids])
+            if "workflows/" in path:
+                return dict(workflow_runs=[])
+            n = int(path.split("/")[2])
+            if raw:
+                return state_zip(dict(IDENTITY, run=n, timestamp=NOW, cooldown=limits[n]), COOLDOWN)
+            return dict(execution(n, "failure"), path=ISSUE_WORKFLOW, event="issues")
+        for elapsed in (30, 90):
+            self.assertEqual(restore(api, IDENTITY, NOW+elapsed, 8)["cooldown"], NOW+900)
+        with patch("discovery_state.PAGE_SIZE", 1):
+            self.assertEqual(restore(api, IDENTITY, NOW+90, 8)["cooldown"], NOW+900)
+        limits[7] = NOW+1800
+        self.assertEqual(restore(api, IDENTITY, NOW+90, 8)["cooldown"], NOW+1800)
+
+    def test_issue_cooldown_survives_burst_without_replacing_history(self):
+        from discovery_state import WINDOW
+        def api(path, raw=False):
+            if path.startswith("actions/artifacts?"):
+                self.assertIn("name=discovery-cooldown", path)
+                return dict(artifacts=[dict(id=n, name="discovery-cooldown", expired=False, size_in_bytes=100,
+                                            workflow_run=dict(id=n, head_branch="master", head_repository_id=int(SOURCE)))
+                                       for n in (24, 25)])
+            if "workflows/" in path:
+                # The most recent full page contains no state. Do not use it to find limits.
+                if "issue-submission" in path:
+                    return dict(workflow_runs=[dict(execution(n), path=ISSUE_WORKFLOW, event="issues")
+                                               for n in range(26, 26+WINDOW)])
+                return dict(workflow_runs=[execution(5)])
+            n = int(path.split("/")[2])
+            if path == f"actions/runs/{n}":
+                return dict(execution(n, "failure"), path=ISSUE_WORKFLOW, event="issues" if n == 24 else "schedule")
+            self.assertIn(n, (24, 5))
+            if raw:
+                return state_zip(dict(IDENTITY, run=n, timestamp=NOW, cooldown=NOW+n, cursor=n,
+                                      history=dict(sync=n), queue=[n]), COOLDOWN if n == 24 else STATE)
+            return dict(artifacts=[dict(id=n, name="discovery-state", expired=False,
+                                        size_in_bytes=100, workflow_run=dict(id=n))])
+        result = restore(api, IDENTITY, NOW, 6)
+        self.assertEqual(result["cooldown"], NOW+24)
+        self.assertEqual((result["cursor"], result["history"], result["queue"]), (5, dict(sync=5), [5]))
+
     def test_restore(self):
         runs = [execution(9), execution(8), execution(7, "failure"), execution(6), execution(5)]
         runs[1]["run_attempt"] = 2
@@ -44,6 +96,8 @@ class Checkpoints(unittest.TestCase):
             n = run["id"]
             rows[n] = dict(IDENTITY, run=n, timestamp=NOW, cooldown=NOW+n, queue=[], cursor=n)
         def api(path, raw=False):
+            if path.startswith("actions/artifacts?"):
+                return dict(artifacts=[])
             if raw:
                 return state_zip(rows[int(path.split("/")[2])], STATE)
             if "workflows" in path:
@@ -59,10 +113,12 @@ class Checkpoints(unittest.TestCase):
         rows[6]["base"] = HEAD
         self.assertEqual(restore(api, IDENTITY, NOW, 9)["cursor"], 0)
         self.assertEqual(restore(api, IDENTITY, NOW+MAX_AGE+1, 9)["cursor"], 0)
-        self.assertEqual(restore(lambda _: {"workflow_runs": []}, IDENTITY, NOW, 9)["queue"], [])
+        self.assertEqual(restore(lambda _: {"workflow_runs": [], "artifacts": []}, IDENTITY, NOW, 9)["queue"], [])
 
     def test_manual_run_cannot_advance_production_checkpoint(self):
         def api(path, raw=False):
+            if path.startswith("actions/artifacts?"):
+                return dict(artifacts=[])
             if "workflows/" in path:
                 return dict(workflow_runs=[dict(execution(5), event="workflow_dispatch"), execution(4)])
             n = int(path.split("/")[2])
@@ -79,6 +135,8 @@ class Checkpoints(unittest.TestCase):
     def test_manual_burst_does_not_hide_scheduled_checkpoint(self):
         from discovery_state import WINDOW
         def api(path, raw=False):
+            if path.startswith("actions/artifacts?"):
+                return dict(artifacts=[])
             if "workflows/" in path:
                 if "event=schedule" in path:
                     return dict(workflow_runs=[execution(1)])
@@ -96,6 +154,8 @@ class Checkpoints(unittest.TestCase):
 
     def test_cross_workflow_cooldown(self):
         def api(path, raw=False):
+            if path.startswith("actions/artifacts?"):
+                return dict(artifacts=[])
             if "workflows/" in path:
                 if "test-submission" in path:
                     item = dict(execution(4), event="workflow_dispatch",

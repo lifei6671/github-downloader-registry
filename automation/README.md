@@ -1,5 +1,7 @@
 # 工具版本锁
 
+表单申请的权限、配置和重试见[Issue 自动投稿](discovery.md#issue-自动投稿)。
+
 [发现与受限投稿](discovery.md)、[健康检查与修复](health.md)和发布共用这一份锁。发现只生成候选。只有合并后的 master 定义才能进入发布流程。
 
 正式锁为 [tool-version.json](tool-version.json)，字段见 [Schema](../schemas/tool-version.schema.json)。勿在 master 放入测试锁、二进制或候选目录。
@@ -10,13 +12,14 @@
 
 ## 审核和权限
 
-本仓使用仓库级 Actions 事件策略，仅允许 pull_request、pull_request_target、push、workflow_dispatch 和 schedule。公开仓库的[默认策略](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)可能在作业启动前拦截可信检查。请先核对基线代码、权限及未受信任输入的处理，再配置策略。启动失败不能作为投稿已通过或已拒绝的依据。
+本仓使用仓库级 Actions 事件策略，允许 `pull_request`、`pull_request_target`、`push`、`workflow_dispatch` 和 `schedule`。启用自动投稿还需在 Settings → Actions → Policies 的事件白名单中允许 `issues`，核对触发者范围覆盖普通申请人。公开仓库的[默认策略](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)可能在作业启动前拦截可信检查。请先核对基线代码、权限及未受信任输入的处理，再配置策略。启动失败不能作为投稿已通过或已拒绝的依据。
 
 - master 禁删、禁强推，所有变更经 PR。普通投稿只改一份定义，必须基于最新 master，重新提交须重新审核。必需检查 `registry/validated` 限 GitHub Actions 应用。基线作业只读、检查回报作业只能写状态。普通反馈不提供可信结果。所有 Action 版本固定完整提交。
 - CODEOWNERS 由维护者审核。单人维护期间，管理员只能在 PR 上豁免人工批准，仍须独立核对差异和验证记录。首批工作流、锁和样本通过引导 PR 合入，随后启用必需检查。其他人不能自行确认自己的变更。
 - 维护 PR 仅适用于维护者本人在本仓库的 `dev/maintenance-*` 分支。锁升级或回退先用双方工具回读已发布清单、重放相同输入、比较语义差异。先将 PR 转为待审，等待普通校验结束。重开 PR 或重新提交后也要等新一轮校验结束，再次审核。核验源码、工作流权限和附件哈希后，维护者在 master 手动运行 Approve maintenance，填写 PR 编号、完整 head 和独立审核测试记录。该作业只读 PR 信息并为对应 SHA 回报状态，不能改写分支。后续提交必须重验。
 - catalog 禁删、禁强推，要求 GitHub Actions 对目标提交回报 `registry/publication`。catalog 环境只接受 master。只读作业生成清单，写入作业校验同次产物、锁、修订和父提交，在同一提交写入 `catalog.json` 和 `icons.json`。独立身份回报状态后执行普通快进推送。发布作业不运行 Registry CLI，不读 PR 产物。
-- CLI 0.4.6 起，发布时通过 `REGISTRY_MARKET_DATA` 把本轮采集的 Star、主要语言、检查时间和附件交给 `registry icons`。仅在生成作业中使用临时文件，图标采集不传递 GitHub 令牌。未轮到的应用沿用仓库和版本匹配的资料。仅元数据变化时更新同一修订的发布提交。回退到 0.4.3 至 0.4.5 时只继承兼容数据。
+- 发布时通过 `REGISTRY_MARKET_DATA` 把本轮采集的 Star、主要语言、检查时间和附件交给 `registry icons`。仅在生成作业中使用临时文件，图标采集不传递 GitHub 令牌。未轮到的应用沿用仓库和版本匹配的资料。仅元数据变化时更新同一修订的发布提交。
+- 启用 [icon_url](../icons/README.md) 前需先发布支持该字段的 CLI 并升级工具锁，0.4.7 无法读取带此字段的源定义。校验单包投稿时只复制基线已审核的图标。生成作业将 `REGISTRY_ICON_SOURCE` 设为当前可信检出目录，供 `icons` 读取定义和收录文件。只改图标时沿用原清单及修订号，仅图标包变化时也会发布。缓存图片不符合当前校验时直接丢弃该图片，按本轮规则重新采集。
 - 旧发布流程可能已记录轮询成功却没有生成对应的 `apps` 条目。发布时将这些缺失项提前加入本轮，遵守上游轮询限制、失败退避和原有请求预算。已收录元数据的应用仍按正常周期检查。
 
 ## 初始化、轮转和恢复

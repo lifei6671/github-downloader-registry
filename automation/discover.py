@@ -1,5 +1,6 @@
 """Run only on the reviewed master. Candidate data never changes the working tree."""
 from collections import Counter
+from contextlib import contextmanager
 import hashlib
 import subprocess
 import os
@@ -12,10 +13,11 @@ import time
 from classification import decide, metadata, verify_decision
 from quality import capacity, read_quality, reschedule, select
 from candidates import defer, eligible, evaluated, remaining, rotate
-from discovery_state import Budget, ledger, restore, STATE, REPORT, RECORD_VERSION, WORKFLOW, TEST_WORKFLOW
+from discovery_state import (Budget, ledger, restore, STATE, REPORT, RECORD_VERSION, WORKFLOW, TEST_WORKFLOW,
+                             ISSUE_WORKFLOW, COOLDOWN, COOLDOWN_LIMIT)
 from model import encode
 from policy import load, check, parse
-from registry import (HEAD, REPO, SOURCE, CAT, LOCK, LIMIT, STATE_LIMIT, PACKAGE, acquire, command,
+from registry import (HEAD, REPO, SOURCE, CAT, LOCK, LIMIT, STATE_LIMIT, PACKAGE, acquire, command, copy_source,
                       digest, fetch, git, remote, blob, run_cli)
 import re
 
@@ -25,7 +27,7 @@ POLICY = Path("automation/policy.json")
 SOURCE_FILE = Path("catalog.source.json")
 MAX_REPORT = 1 << 20
 SUBMISSION_RESERVE = 40
-ALLOWED = ("workflow_dispatch", "schedule")
+ALLOWED = ("workflow_dispatch", "schedule", "issues")
 
 
 def save(path, obj, limit=LIMIT):
@@ -34,12 +36,23 @@ def save(path, obj, limit=LIMIT):
     path.write_bytes(body)
 
 
+@contextmanager
+def record_limit(directory, identity, budget):
+    try:
+        yield
+    finally:
+        now = int(time.time())
+        if budget.cooldown > now:
+            directory.mkdir(exist_ok=True)
+            save(directory/COOLDOWN, dict(identity, timestamp=now, cooldown=budget.cooldown), COOLDOWN_LIMIT)
+
+
 def save_report(report):
     if len(encode(report).encode()) > MAX_REPORT:
         for plan in report["plans"] + report["pool"]:
             plan.pop("media", None)
             plan.pop("excerpt", None)
-        for item in report["decisions"]:
+        for item in report.get("decisions", []):
             # These details already exist on the verified pool entries.
             item.pop("comparison", None)
             item.pop("quality", None)
@@ -61,6 +74,8 @@ def binding(base, catalog):
 
 def guard():
     allowed = [REPO+"/"+WORKFLOW+"@"+HEAD]
+    if os.environ["GITHUB_EVENT_NAME"] == "issues":
+        allowed = [REPO+"/"+ISSUE_WORKFLOW+"@"+HEAD]
     if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
         allowed.append(REPO+"/"+TEST_WORKFLOW+"@"+HEAD)
     check(os.environ["GITHUB_WORKFLOW_REF"] in allowed and os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REPOSITORY_ID"] == SOURCE
@@ -348,8 +363,7 @@ def recheck(tool, plan, old_file, budget):
     with tempfile.TemporaryDirectory() as d:
         tmp = Path(d)
         tree = tmp/"source"
-        shutil.copytree("packages", tree/"packages", symlinks=True)
-        shutil.copyfile(SOURCE_FILE, tree/SOURCE_FILE)
+        copy_source(tree)
         target = tree/rel
         target.parent.mkdir(exist_ok=True)
         check(target.resolve().is_relative_to(tree.resolve()) and not target.is_symlink())

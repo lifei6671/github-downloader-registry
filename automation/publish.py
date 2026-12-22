@@ -112,29 +112,7 @@ def previous_icons(prior):
     return blob(prior, ICONS, ICONS_LIMIT) if ICONS in names else None
 
 
-def bind_icons(artwork, path):
-    data = json.loads(path.read_bytes())
-    snapshot = digest(path)
-    if artwork is None:
-        return json.dumps(dict(catalog_id=data["catalog_id"], snapshot_hash=snapshot,
-                               icons=[])).encode()
-    pack = json.loads(artwork)
-    require(pack["catalog_id"] == data["catalog_id"], "wrong marketplace identity")
-    if pack["snapshot_hash"] == snapshot:
-        return artwork
-    # Older locked tools cannot refresh artwork. Never transfer attachments to another release.
-    repos = {p["id"]: p["repository"] for p in data["packages"]}
-    releases = {d["package_id"]: d.get("release") for d in data["display"]}
-    pack["icons"] = [i for i in pack["icons"] if i["repository"] in repos.values()]
-    pack["apps"] = [a for a in pack.get("apps", [])
-                    if repos.get(a["package_id"]) == a["repository"]
-                    and releases.get(a["package_id"]) == a.get("release")]
-    pack["snapshot_hash"] = snapshot
-    return (json.dumps(pack, ensure_ascii=False, separators=(",", ":")) + "\n").encode()
-
-
 def backfill_missing_apps(state, artwork, now):
-    # Older publishers recorded successful polls without emitting app metadata.
     # Reuse the normal CLI request budget, validators and upstream backoff.
     if state is None:
         return
@@ -184,23 +162,18 @@ def generate(tmp):
         print("small source, no overdue packages")
         return
     lock = json.loads(LOCK.read_bytes())
-    legacy = lock["version"] in ("0.4.3", "0.4.4", "0.4.5")
-    if not legacy:
-        backfill_missing_apps(state, artwork, int(time.time()))
+    backfill_missing_apps(state, artwork, int(time.time()))
     tool = acquire(tmp, lock)
     OUT.mkdir()
     try:
         report, delta = run_cli(tool, ".", previous, tmp, source, False, state)
-        if legacy:
-            # No icons command on these releases. Rebind only compatible artwork.
-            (OUT / ICONS).write_bytes(bind_icons(artwork, tmp / FILE))
-        else:
-            env = os.environ.copy()
-            for key in ("GITHUB_TOKEN", "GH_TOKEN"):
-                env.pop(key, None)
-            env["REGISTRY_MARKET_DATA"] = str(tmp / "market.json")
-            result = command(tool, "icons", tmp / FILE, previous_pack, OUT / ICONS, env=env)
-            print("icons", json.loads(result))
+        env = os.environ.copy()
+        for key in ("GITHUB_TOKEN", "GH_TOKEN"):
+            env.pop(key, None)
+        env["REGISTRY_MARKET_DATA"] = str(tmp / "market.json")
+        env["REGISTRY_ICON_SOURCE"] = str(Path.cwd())
+        result = command(tool, "icons", tmp / FILE, previous_pack, OUT / ICONS, env=env)
+        print("icons", json.loads(result))
         shutil.copyfile(tmp / FILE, OUT / FILE)
         shutil.copyfile(tmp / STATE, OUT / STATE)
     except Exception:

@@ -165,6 +165,7 @@ class ClassTests(unittest.TestCase):
         from unittest.mock import patch
         from discover import collect, Budget
         policy = load()
+        policy["submission"].update(dry_run=False, test_ids=[])
         policy["quality"]["mode"] = "off"
         sample = dict(license="MIT", topics=["developer-tools"], description="JSON processor")
         candidate = dict(id="101", name="example/tool")

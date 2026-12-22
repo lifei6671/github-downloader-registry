@@ -7,6 +7,7 @@ on:
 permissions: {}
 concurrency:
   group: registry-discovery
+  queue: max
   cancel-in-progress: false
 env:
   BOT_ID: ${{ vars.DISCOVERY_BOT_ID }}
@@ -164,6 +165,7 @@ jobs:
     if: always() && !cancelled() && needs.review.result == 'success' && needs.review.outputs.ready == 'true' && vars.DISCOVERY_ACTIVE == 'true' && vars.DISCOVERY_WRITE == 'true' && github.event_name == 'schedule' && github.event.schedule == '17 0 * * *'
     concurrency:
       group: registry-submissions
+      queue: max
       cancel-in-progress: false
     environment: discovery-submission
     runs-on: ubuntu-latest
@@ -204,3 +206,10 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           APP_TOKEN: ${{ steps.app.outputs.token }}
         run: python3 automation/submit.py submit
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: always() && !cancelled()
+        with:
+          name: discovery-cooldown
+          path: ${{ runner.temp }}/discovery/discovery-cooldown.json
+          retention-days: 14
+          if-no-files-found: ignore
