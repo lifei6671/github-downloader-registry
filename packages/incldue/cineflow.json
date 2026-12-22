@@ -1,0 +1,119 @@
+{
+  "id": "github:1291137700",
+  "repository": {
+    "id": "1291137700",
+    "owner": "incldue",
+    "name": "CineFlow"
+  },
+  "name": "CineFlow",
+  "description": "桌面影视播放器，支持自然语言搜索和多片源管理。",
+  "category_id": "video",
+  "tags": [
+    "video-player"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/incldue/CineFlow/faf345bd8fdb2c1758b3ae3022e74fb0fc3fc8a7/build/icon-readme.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "cineflow-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cineflow-{version}-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cineflow-arm64-zip",
+      "name": "macOS ARM64 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cineflow-{version}-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cineflow-setup-exe",
+      "name": "Windows 安装包",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cineflow-{version}-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cineflow-win-zip",
+      "name": "Windows ZIP",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cineflow-{version}-win.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cineflow-x64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cineflow-{version}-x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cineflow-x64-zip",
+      "name": "macOS x64 ZIP",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cineflow-{version}-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cineflow-x86-64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cineflow-{version}-x86_64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

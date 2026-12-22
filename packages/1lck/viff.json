@@ -1,0 +1,105 @@
+{
+  "id": "github:1445485047",
+  "repository": {
+    "id": "1445485047",
+    "owner": "1lck",
+    "name": "viff"
+  },
+  "name": "Viff",
+  "description": "原生 Git 和 Subversion 桌面客户端，用于查看代码变更和管理本地仓库。",
+  "category_id": "development",
+  "tags": [
+    "repository-management"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/1lck/viff/603dc5e5921a0d0f9bfbfa83b46b2b739ba0a7a7/assets/branding/icon-48.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "viff-darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "viff-{version}-darwin-amd64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "viff-darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "viff-{version}-darwin-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "viff-linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "viff-{version}-linux-amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "viff-linux-amd64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "viff-{version}-linux-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "viff-windows-amd64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "viff-{version}-windows-amd64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "viff-windows-amd64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "viff-{version}-windows-amd64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

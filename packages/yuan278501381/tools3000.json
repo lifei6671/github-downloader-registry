@@ -1,0 +1,49 @@
+{
+  "id": "github:1274193533",
+  "repository": {
+    "id": "1274193533",
+    "owner": "yuan278501381",
+    "name": "Tools3000"
+  },
+  "name": "Tools3000",
+  "description": "Windows 工具集，提供文件检索、窗口分区、工作区和剪贴板管理。",
+  "category_id": "productivity",
+  "tags": [
+    "desktop-utilities"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/yuan278501381/Tools3000/027a9495e04428288a3dfe5f3c5bd977ea4e268f/resources/logo.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "tools3000-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "tools3000-{version}-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "tools3000-win-x64-portable-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "tools3000-{version}-win-x64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

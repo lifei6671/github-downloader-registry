@@ -1,0 +1,49 @@
+{
+  "id": "github:1204908370",
+  "repository": {
+    "id": "1204908370",
+    "owner": "momenbasel",
+    "name": "PureMac"
+  },
+  "name": "PureMac",
+  "description": "macOS 清理工具，可定时清理缓存和开发工具产生的临时文件。",
+  "category_id": "system",
+  "tags": [
+    "system-utilities"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/momenbasel/PureMac/0bfabbac93fa33383c7c4ba5f3bb4d35535fb7b2/PureMac/Assets.xcassets/AppIcon.appiconset/icon_32.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "puremac-dmg",
+      "name": "macOS 通用 DMG",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "puremac-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "puremac-zip",
+      "name": "macOS 通用 ZIP",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "puremac-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

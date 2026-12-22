@@ -1,0 +1,147 @@
+{
+  "id": "github:1467445483",
+  "repository": {
+    "id": "1467445483",
+    "owner": "aoxzh",
+    "name": "lekis-music"
+  },
+  "name": "Lekis Music",
+  "description": "播放本地和 NAS 上的无损音乐，支持多种文件共享协议和媒体服务器。",
+  "category_id": "audio",
+  "tags": [
+    "music-player"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/aoxzh/lekis-music/d2f18b41465a8105e2d9a7e1b0b4d557d7d4a681/fastlane/metadata/android/en-US/images/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "lekis-1-x86-64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lekis-{version}-1.x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lekis-android-arm64-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lekis-{version}-android-arm64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lekis-linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lekis-{version}-linux-amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lekis-linux-x64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lekis-{version}-linux-x64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lekis-macos-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lekis-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lekis-macos-arm64-zip",
+      "name": "macOS ARM64 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lekis-{version}-macos-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lekis-windows-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lekis-{version}-windows-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lekis-windows-x64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lekis-{version}-windows-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lekis-x86-64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lekis-{version}-x86_64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

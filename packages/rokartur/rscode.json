@@ -1,0 +1,231 @@
+{
+  "id": "github:1471593203",
+  "repository": {
+    "id": "1471593203",
+    "owner": "rokartur",
+    "name": "rscode"
+  },
+  "name": "RSCode",
+  "description": "用 Rust 重新实现的跨平台 Visual Studio Code 编辑器。",
+  "category_id": "editors",
+  "tags": [
+    "code-editor"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/rokartur/rscode/96107f5a18e43140714fda9aa93fc79d430db353/port/assets/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "rscode-darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-darwin-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-darwin-arm64-zip",
+      "name": "macOS ARM64 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-darwin-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-darwin-x64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-darwin-x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-darwin-x64-zip",
+      "name": "macOS x64 ZIP",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-darwin-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-linux-arm64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-linux-arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-linux-arm64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-linux-arm64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-linux-arm64-tar-gz",
+      "name": "Linux ARM64 tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-linux-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-linux-x64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-linux-x64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-linux-x64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-linux-x64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-linux-x64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-linux-x64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-linux-x64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-linux-x64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscode-win32-x64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscode-{version}-win32-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscodesystemsetup-x64-exe",
+      "name": "Windows x64 系统安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscodesystemsetup-x64-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rscodeusersetup-x64-exe",
+      "name": "Windows x64 用户安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rscodeusersetup-x64-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

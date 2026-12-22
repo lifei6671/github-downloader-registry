@@ -1,0 +1,116 @@
+{
+  "id": "github:594155488",
+  "repository": {
+    "id": "594155488",
+    "owner": "Stirling-Tools",
+    "name": "Stirling-PDF"
+  },
+  "name": "Stirling PDF",
+  "description": "编辑、合并、拆分和转换 PDF 文件，支持桌面和自托管使用。",
+  "category_id": "documents",
+  "icon_url": "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/cb1274f4d695757bcf6731028892b96ac2b9271b/app/core/src/main/resources/static/favicon-32x32.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "stirling-pdf-linux-x86-64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "stirling-pdf-linux-x86_64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-linux-x86-64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "stirling-pdf-linux-x86_64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-linux-x86-64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "stirling-pdf-linux-x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-macos-universal-dmg",
+      "name": "macOS 通用 DMG",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "stirling-pdf-macos-universal.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-server-jar",
+      "name": "Java 服务端 JAR",
+      "os": "other",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "stirling-pdf-server.jar",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-windows-arm64-setup-exe",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "stirling-pdf-windows-arm64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "stirling-pdf-windows-x86-64-msi",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "stirling-pdf-windows-x86_64.msi",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

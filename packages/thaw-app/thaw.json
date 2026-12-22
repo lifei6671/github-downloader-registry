@@ -1,0 +1,49 @@
+{
+  "id": "github:1145374818",
+  "repository": {
+    "id": "1145374818",
+    "owner": "thaw-app",
+    "name": "Thaw"
+  },
+  "name": "Thaw",
+  "description": "整理 macOS 菜单栏图标，隐藏不常用的菜单项。",
+  "category_id": "system",
+  "tags": [
+    "desktop-utilities"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/thaw-app/brand-assets/6d3485dc55a3b4055ef38a194854d086cf5b2bff/icons/app.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "thaw-dmg",
+      "name": "macOS DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "thaw.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "thaw-zip",
+      "name": "macOS ZIP",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "thaw_{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

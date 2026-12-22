@@ -1,0 +1,77 @@
+{
+  "id": "github:1473475459",
+  "repository": {
+    "id": "1473475459",
+    "owner": "sol1560",
+    "name": "Captae"
+  },
+  "name": "Captae",
+  "description": "下载媒体文件并管理本地媒体库，支持浏览器扩展。",
+  "category_id": "downloads",
+  "tags": [
+    "video-downloader"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/sol1560/Captae/8da32cc16738da78ce08ca816ea35561cfcc07b7/apps/desktop/src-tauri/icons/32x32.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "captae-aarch64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "captae_{version}_aarch64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "captae-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "captae_{version}_amd64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "captae-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "captae_{version}_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "captae-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "captae_{version}_x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

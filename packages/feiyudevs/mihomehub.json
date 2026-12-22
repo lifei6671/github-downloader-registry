@@ -1,0 +1,77 @@
+{
+  "id": "github:1455328053",
+  "repository": {
+    "id": "1455328053",
+    "owner": "Feiyudevs",
+    "name": "MiHomeHub"
+  },
+  "name": "MiHomeHub",
+  "description": "在 Windows 桌面集中查看和控制米家智能设备。",
+  "category_id": "remote",
+  "tags": [
+    "device-control"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Feiyudevs/MiHomeHub/90b850d9f4a4744c2ba38bfd496420805ceb1063/Assets/logo-256.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "mihomehub-setup-osx-arm64-dmg",
+      "name": "macOS ARM64 安装包",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "mihomehub-setup-{version}-osx-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mihomehub-setup-osx-x64-dmg",
+      "name": "macOS x64 安装包",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "mihomehub-setup-{version}-osx-x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mihomehub-setup-win-arm64-exe",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "mihomehub-setup-{version}-win-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mihomehub-setup-win-x64-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "mihomehub-setup-{version}-win-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,203 @@
+{
+  "id": "github:465844859",
+  "repository": {
+    "id": "465844859",
+    "owner": "podman-desktop",
+    "name": "podman-desktop"
+  },
+  "name": "Podman Desktop",
+  "description": "通过图形界面管理容器、镜像和 Kubernetes 工作负载。",
+  "category_id": "development",
+  "tags": [
+    "local-development"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/podman-desktop/podman-desktop/bbf0987159d516098c30236eedc46e42d7f3309c/buildResources/icon.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "podman-desktop-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-arm64-exe",
+      "name": "Windows ARM64 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-arm64-tar-gz",
+      "name": "Linux ARM64 tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-arm64-zip",
+      "name": "macOS ARM64 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-setup-arm64-exe",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-setup-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-setup-x64-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-setup-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-universal-dmg",
+      "name": "macOS 通用 DMG",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-universal.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-universal-zip",
+      "name": "macOS 通用 ZIP",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-universal.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-x64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-x64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-x64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-x64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-x64-zip",
+      "name": "macOS x64 ZIP",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "podman-desktop-flatpak",
+      "name": "Linux FLATPAK",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "podman-desktop-{version}.flatpak",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

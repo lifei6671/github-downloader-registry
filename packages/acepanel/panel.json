@@ -1,0 +1,49 @@
+{
+  "id": "github:572922963",
+  "repository": {
+    "id": "572922963",
+    "owner": "acepanel",
+    "name": "panel"
+  },
+  "name": "AcePanel",
+  "description": "服务器运维面板，用于管理网站、数据库和服务。",
+  "category_id": "system",
+  "tags": [
+    "system-utilities"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/acepanel/panel/35853f40586a2f6552e1bc20997cebe9292853a4/web/public/favicon.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "panel-linux-amd64-zip",
+      "name": "Linux x64 ZIP",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "panel_{version}_linux_amd64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "panel-linux-arm64-zip",
+      "name": "Linux ARM64 ZIP",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "panel_{version}_linux_arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

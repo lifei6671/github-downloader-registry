@@ -1,0 +1,63 @@
+{
+  "id": "github:1480781204",
+  "repository": {
+    "id": "1480781204",
+    "owner": "huladabang",
+    "name": "luci-theme-maofan"
+  },
+  "name": "猫点饭",
+  "description": "适用于 OpenWrt 和 ImmortalWrt 的 LuCI 主题与家庭网络仪表盘。",
+  "category_id": "network",
+  "tags": [
+    "network-monitor"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/huladabang/luci-theme-maofan/b462e42bf99ee4f79a8592eab0c0f06af734decb/packages/luci-theme-maofan/htdocs/luci-static/maofan/cat-logo.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "luci-app-maofan-r1-all-ipk",
+      "name": "OpenWrt 应用",
+      "os": "other",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "luci-app-maofan_{version}-r1_all.ipk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "luci-theme-maofan-r1-all-ipk",
+      "name": "OpenWrt 主题",
+      "os": "other",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "luci-theme-maofan_{version}-r1_all.ipk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "maofan-data-r1-all-ipk",
+      "name": "OpenWrt 数据包",
+      "os": "other",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "maofan-data_{version}-r1_all.ipk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,245 @@
+{
+  "id": "github:1445237330",
+  "repository": {
+    "id": "1445237330",
+    "owner": "DEEIX-AI",
+    "name": "Winc"
+  },
+  "name": "Winc",
+  "description": "轻量级桌面文本编辑器，支持快速打开和编辑大文件。",
+  "category_id": "editors",
+  "tags": [
+    "text-editor"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/DEEIX-AI/Winc/813ddf1dc553550c82826dc2e4258e26b968589e/crates/winc-app/assets/icon.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "winc-1-aarch64-pkg-tar-zst",
+      "name": "Linux ARM64 Arch Linux",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-1-aarch64.pkg.tar.zst",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-1-x86-64-pkg-tar-zst",
+      "name": "Linux x64 Arch Linux",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-1-x86_64.pkg.tar.zst",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-linux-arm64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-linux-arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-linux-arm64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-linux-arm64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-linux-x64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-linux-x64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-linux-x64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-linux-x64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-linux-x64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-linux-x64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-macos-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-macos-x64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-macos-x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-windows-arm64-portable-zip",
+      "name": "Windows ARM64 便携版",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-windows-arm64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-windows-arm64-setup-exe",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-windows-arm64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-windows-arm64-msi",
+      "name": "Windows ARM64 MSI",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-windows-arm64.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-windows-x64-portable-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-windows-x64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-windows-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-windows-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winc-windows-x64-msi",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winc-{version}-windows-x64.msi",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "github:1416343721",
+  "repository": {
+    "id": "1416343721",
+    "owner": "lifei6671",
+    "name": "video-downloader"
+  },
+  "name": "映取",
+  "description": "从抖音、TikTok 和 YouTube 等平台下载视频。",
+  "category_id": "downloads",
+  "tags": [
+    "video-downloader"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/lifei6671/video-downloader/3407a39d133c136a7bfaf15ed6565035f8cc7121/src-tauri/icons/64x64.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "yingqu-darwin-aarch64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yingqu-darwin-aarch64-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yingqu-darwin-x64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yingqu-darwin-x64-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yingqu-windows-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yingqu-windows-x64-setup-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

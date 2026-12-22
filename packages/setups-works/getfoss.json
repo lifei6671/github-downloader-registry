@@ -1,0 +1,32 @@
+{
+  "id": "github:1486609802",
+  "repository": {
+    "id": "1486609802",
+    "owner": "Setups-Works",
+    "name": "getfoss"
+  },
+  "name": "GetFoss",
+  "description": "浏览和查找适用于手机、桌面和网页的开源应用。",
+  "category_id": "downloads",
+  "icon_url": "https://raw.githubusercontent.com/Setups-Works/getfoss/23d43d2647285d125d2b6463ea6b5d0fefe1b3cc/apps/mobile/assets/images/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "getfoss-apk",
+      "name": "Android APK",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "getfoss-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

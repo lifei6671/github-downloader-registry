@@ -1,0 +1,134 @@
+{
+  "id": "github:939207877",
+  "repository": {
+    "id": "939207877",
+    "owner": "mg-chao",
+    "name": "snow-shot"
+  },
+  "name": "Snow Shot",
+  "description": "截图和录屏工具，支持滚动截图与标注。",
+  "category_id": "capture",
+  "tags": [
+    "screenshot-tool",
+    "screen-recorder"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/mg-chao/snow-shot/d2d7e97ce0dca1d21bf21aa5f2d6275edefd12e5/snow_shot/resources/app-icon.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "snow-shot-macos-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "snow-shot-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "snow-shot-macos-x86-64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "snow-shot-{version}-macos-x86_64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "snow-shot-windows-arm64-offline-exe",
+      "name": "Windows ARM64 离线安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "snow-shot-{version}-windows-arm64-offline.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "snow-shot-windows-arm64-online-exe",
+      "name": "Windows ARM64 在线安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "snow-shot-{version}-windows-arm64-online.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "snow-shot-windows-arm64-portable-zip",
+      "name": "Windows ARM64 便携版",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "snow-shot-{version}-windows-arm64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "snow-shot-windows-x64-offline-exe",
+      "name": "Windows x64 离线安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "snow-shot-{version}-windows-x64-offline.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "snow-shot-windows-x64-online-exe",
+      "name": "Windows x64 在线安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "snow-shot-{version}-windows-x64-online.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "snow-shot-windows-x64-portable-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "snow-shot-{version}-windows-x64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

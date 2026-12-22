@@ -1,0 +1,19 @@
+{
+  "id": "github:41881900",
+  "repository": {
+    "id": "41881900",
+    "owner": "microsoft",
+    "name": "vscode"
+  },
+  "name": "Visual Studio Code",
+  "description": "微软开发的跨平台代码编辑器，支持调试、版本控制和扩展。",
+  "category_id": "editors",
+  "tags": [
+    "code-editor"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/microsoft/vscode/1c91914aed890a383db08033967cda600038c34a/resources/server/favicon.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  }
+}

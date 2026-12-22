@@ -1,0 +1,49 @@
+{
+  "id": "github:1502156542",
+  "repository": {
+    "id": "1502156542",
+    "owner": "WhiteBr1ck",
+    "name": "MyPlayerGO"
+  },
+  "name": "MyPlayerGO",
+  "description": "基于 mpv 的桌面播放器，支持海报墙、网络共享和多种媒体服务器。",
+  "category_id": "video",
+  "tags": [
+    "video-player"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/WhiteBr1ck/MyPlayerGO/a25c895a1b75e1655a7790121433fb4b6b13bd18/assets/brand/icon/icon-48.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "myplayergo-macos-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "myplayergo-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "myplayergo-windows-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "myplayergo-{version}-windows-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

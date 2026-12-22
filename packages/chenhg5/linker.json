@@ -1,0 +1,242 @@
+{
+  "id": "github:1478016664",
+  "repository": {
+    "id": "1478016664",
+    "owner": "chenhg5",
+    "name": "linker"
+  },
+  "name": "Linker",
+  "description": "基于 sing-box 的代理客户端，支持按应用和网站分流。",
+  "category_id": "network",
+  "icon_url": "https://raw.githubusercontent.com/chenhg5/linker/0ff85e0a178f5d4a5f2c3d57e24c2afcead09727/cmd/linker-app/build/windows-icon/icon.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "linker-android-arm64-v8a-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_android_arm64-v8a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-android-universal-apk",
+      "name": "Android 通用 APK",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_android_universal.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-android-x86-64-apk",
+      "name": "Android x64 APK",
+      "os": "android",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_android_x86_64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_linux_amd64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_linux_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-linux-amd64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_linux_amd64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_linux_arm64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_linux_arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-linux-arm64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_linux_arm64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-macos-dmg",
+      "name": "macOS DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_macos.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-macos-amd64-zip",
+      "name": "macOS x64 ZIP",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_macos_amd64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-macos-arm64-zip",
+      "name": "macOS ARM64 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_macos_arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-windows-amd64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_windows_amd64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-windows-amd64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_windows_amd64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-windows-arm64-exe",
+      "name": "Windows ARM64 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_windows_arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linker-windows-arm64-zip",
+      "name": "Windows ARM64 ZIP",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "linker_{version}_windows_arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "github:1496321747",
+  "repository": {
+    "id": "1496321747",
+    "owner": "Wy2926",
+    "name": "nodelane-island"
+  },
+  "name": "NodeLane Island",
+  "description": "在 Windows 桌面集中显示音乐、计时、天气和网速，支持插件。",
+  "category_id": "system",
+  "tags": [
+    "desktop-utilities"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Wy2926/nodelane-island/49d3d3e2a57383000119ce2c2f6dbb1be4ec7a5c/crates/island/island.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "island-windows-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "island-{version}-windows-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "island-windows-x64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "island-{version}-windows-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

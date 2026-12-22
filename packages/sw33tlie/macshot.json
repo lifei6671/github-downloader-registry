@@ -1,0 +1,50 @@
+{
+  "id": "github:1179087934",
+  "repository": {
+    "id": "1179087934",
+    "owner": "sw33tLie",
+    "name": "macshot"
+  },
+  "name": "MacShot",
+  "description": "macOS 截图与录屏工具，支持标注、隐私遮挡、文字识别和翻译。",
+  "category_id": "capture",
+  "tags": [
+    "screenshot-tool",
+    "screen-recorder"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/sw33tLie/macshot/01bff4022cfd67945d59bf0891dc6ef93c772801/website/favicon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "macshot-offline-dmg",
+      "name": "macOS 离线版 DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "macshot-offline.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "macshot-dmg",
+      "name": "macOS DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "macshot.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

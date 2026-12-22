@@ -1,0 +1,35 @@
+{
+  "id": "github:119637215",
+  "repository": {
+    "id": "119637215",
+    "owner": "p0deje",
+    "name": "Maccy"
+  },
+  "name": "Maccy",
+  "description": "轻量级 macOS 剪贴板管理器，可搜索和复用复制历史。",
+  "category_id": "productivity",
+  "tags": [
+    "clipboard-manager"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/p0deje/Maccy/4f63376667ef8f104f3e211d615551b1983df0ef/Maccy/Assets.xcassets/StatusBarMenuImage.imageset/LightMenuBar-32w.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "maccy-app-zip",
+      "name": "macOS ZIP",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "maccy.app.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

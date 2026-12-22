@@ -1,0 +1,49 @@
+{
+  "id": "github:1338239416",
+  "repository": {
+    "id": "1338239416",
+    "owner": "jimmgreen",
+    "name": "pulse"
+  },
+  "name": "Pulse",
+  "description": "Windows 文件管理器，用于浏览、搜索和整理文件。",
+  "category_id": "files",
+  "tags": [
+    "file-manager"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/jimmgreen/pulse/fea5d2ff043a949c38679894e4bffc7644d33f3f/assets/pulse-logo.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "pulsesetup-win81-exe",
+      "name": "Windows 8.1 x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "pulsesetup-{version}-win81.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pulsesetup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "pulsesetup-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
