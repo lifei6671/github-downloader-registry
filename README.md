@@ -39,7 +39,7 @@
 
 ### 用 Registry CLI 添加应用
 
-投稿需要同时支持 `add` 和 `icon_url` 的 Registry CLI。工具锁更新前请使用 Issue 提交申请。
+Registry CLI 从 [v0.4.8](https://github.com/lifei6671/github-downloader/releases/tag/v0.4.8) 起支持 `add` 和 `icon_url`。
 
 从[主仓库发行页](https://github.com/lifei6671/github-downloader/releases)下载[工具锁](automation/tool-version.json)指定的平台附件，按[说明](automation/README.md)核验。下文用 `registry` 代指已核验的可执行文件路径。在源仓库最新 `master` 的干净副本根目录运行，替换为尚未收录的项目地址。
 
