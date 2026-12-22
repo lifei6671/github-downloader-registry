@@ -84,13 +84,29 @@ def guard():
           os.environ["GITHUB_SHA"] == remote(HEAD), "not current trusted master")
 
 
-def snapshot(directory):
+def check_published(source, catalog, packages):
+    # v1 publishes icon_url separately in icons.json. All other definition
+    # fields must already be public before we can trial a single addition.
+    definitions = []
+    for path in packages.glob("*/*.json"):
+        package = parse(path.read_bytes())
+        package.pop("icon_url", None)
+        definitions.append(package)
+    check(all(catalog.get(k) == v for k, v in source.items())
+          and sorted(definitions, key=lambda p: p["id"]) == sorted(catalog["packages"], key=lambda p: p["id"]),
+          "catalog is behind master; check Publish catalog before starting a new submission")
+
+
+def snapshot(directory, *, for_submission=False):
     sha = remote(CAT)
     fetch(CAT, sha)
     path = directory / "previous.json"
     path.write_bytes(blob(sha, "catalog.json", LIMIT))
     old = parse(path.read_bytes())
-    check(old["catalog_id"] == parse(SOURCE_FILE.read_bytes())["catalog_id"])
+    source = parse(SOURCE_FILE.read_bytes())
+    check(old["catalog_id"] == source["catalog_id"])
+    if for_submission:
+        check_published(source, old, Path("packages"))
     return sha, path, old
 
 
@@ -245,9 +261,9 @@ def reporting(policy):
 
 def scan(tmp, policy):
     guard()
-    tool = acquire(tmp, parse(LOCK.read_bytes()))
     base = git("rev-parse", "HEAD")
-    sha, previous, old = snapshot(tmp)
+    sha, previous, old = snapshot(tmp, for_submission=True)
+    tool = acquire(tmp, parse(LOCK.read_bytes()))
     command(tool, "validate", previous)
     identity = binding(base, old)
     budget, now = Budget(), int(time.time())
@@ -389,7 +405,9 @@ def recheck(tool, plan, old_file, budget):
         check(budget.left > 10 and budget.cooldown <= time.time())
         report, delta = run_cli(tool, tree, old_file, tmp, git("rev-parse", "HEAD"), True, None, budget,
                                 candidate_id=p["id"])
-        check(delta["definitions"] == [p["id"]] and not delta["removed"] and report["bytes"] <= LIMIT)
+        check(delta["definitions"] == [p["id"]] and not delta["removed"],
+              "trial must change only the candidate definition and remove no packages")
+        check(report["bytes"] <= LIMIT, "trial catalog exceeds size limit")
         return report
 
 
