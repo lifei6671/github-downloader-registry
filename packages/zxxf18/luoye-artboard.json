@@ -1,0 +1,67 @@
+{
+  "id": "github:1360276406",
+  "repository": {
+    "id": "1360276406",
+    "owner": "zxxf18",
+    "name": "luoye-artboard"
+  },
+  "name": "落叶画板",
+  "description": "面向儿童的绘画工具，支持多种画笔、趣味填色、贴纸拼贴和离线创作。",
+  "category_id": "design",
+  "tags": [
+    "image-editor"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "icon_url": "https://raw.githubusercontent.com/zxxf18/luoye-artboard/4652806a35d0680b075ba85a80c1a0254ef43d55/public/branding/web-app-icon-192.png",
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "zip",
+          "enabled": true,
+          "extension": "zip",
+          "pattern": "windows-amd64-installer-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64",
+      "name": "macOS Apple Silicon",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "zip",
+          "enabled": true,
+          "extension": "zip",
+          "pattern": "macos-arm64-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android",
+      "name": "Android APK",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "extension": "apk",
+          "pattern": "android-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
