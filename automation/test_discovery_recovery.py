@@ -102,6 +102,8 @@ class Recovery(unittest.TestCase):
             return dict(id=row["id"], name=row["name"], definition="d"*64)
 
         def recheck(tool, plan, previous, budget):
+            if scenario == "all-deferred" or scenario == "one-deferred" and plan["id"] == "1":
+                discover.verify_evidence({"status": "deferred"}, plan)
             if plan["id"] == "2":
                 if scenario == "verify-error":
                     raise ValueError
@@ -161,7 +163,7 @@ class Recovery(unittest.TestCase):
     def test_interrupted_batch_keeps_each_candidate_once(self):
         for mode in ("off", "report", "active"):
             for scenario in ("partial", "search-error", "inspect-error", "rate-limit",
-                             "verify-error", "verify-timeout", "budget"):
+                             "verify-error", "verify-timeout", "budget", "all-deferred"):
                 with self.subTest(mode=mode, scenario=scenario):
                     state, report, ready = self.exercise(mode, scenario)
                     self.assertTrue(report["counts"]["incomplete"])
@@ -171,6 +173,17 @@ class Recovery(unittest.TestCase):
                     self.assertEqual(state["evaluated"], {})
                     if scenario == "rate-limit":
                         self.assertGreater(state["cooldown"], state["timestamp"])
+
+    def test_recheck_defers_only_unavailable_repository_and_preserves_queue(self):
+        for mode in ("off", "report", "active"):
+            with self.subTest(mode=mode):
+                state, report, ready = self.exercise(mode, "one-deferred")
+                self.assertEqual([p["id"] for p in report["plans"]], ["2"])
+                self.assertEqual(report["counts"]["recheck_deferred"], 1)
+                self.assertEqual(ready, "ready=true")
+                self.assertEqual(set(state["evaluated"]), {"2"})
+                self.assertEqual([p["id"] for p in state["queue"]], ["1"])
+                self.assertGreater(state["queue"][0]["due"], state["timestamp"])
 
     def test_local_deferral_and_uninspected_tail_do_not_block_verified_plan(self):
         for mode in ("off", "report", "active"):

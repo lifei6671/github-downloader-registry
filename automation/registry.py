@@ -22,6 +22,10 @@ STATE_LIMIT = 5 << 20
 PLATFORM = "linux-amd64"
 
 
+class CandidateDeferred(ValueError):
+    """A known upstream failure confined to a single new package."""
+
+
 def require(ok, message):
     if not ok:
         raise ValueError(message)
@@ -133,7 +137,7 @@ def current_pr(pr):
     return base, head
 
 
-def run_cli(tool, tree, previous, directory, source, checking, state, budget=None):
+def run_cli(tool, tree, previous, directory, source, checking, state, budget=None, candidate_id=None):
     env = os.environ.copy()
     now = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
     rows, output = directory / "rows.json", directory / "catalog.json"
@@ -173,7 +177,10 @@ def run_cli(tool, tree, previous, directory, source, checking, state, budget=Non
         require(budget.left >= 0, "request budget exhausted")
     require(summary["source_commit"] == source, "resolution commit mismatch")
     if checking:
-        require(not summary["identity_changed"] and not summary["retry"], "upstream not confirmed")
+        require(not summary["identity_changed"], "upstream identity changed")
+        if candidate_id and summary["retry"] == [candidate_id]:
+            raise CandidateDeferred("upstream read incomplete during trial build")
+        require(not summary["retry"], "upstream not confirmed")
     if previous == "--init":
         require(not summary["identity_changed"] and not summary["retry"], "incomplete initialization")
     report = cli("build", tree, previous, rows, now, output)

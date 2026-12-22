@@ -141,6 +141,58 @@ class Approval(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check()
 
+    def test_scheduled_prepare_isolates_only_known_candidate_failures(self):
+        original = plan()
+        other = dict(original, id="987654321", name="test/second")
+        catalog = dict(catalog_id="test", packages=[])
+        history = dict(complete=True, known=[], records={})
+        scenarios = ("read", "changed", "all", "cooldown", "definition", "branch", "incomplete", "baseline")
+        for case in scenarios:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as root:
+                folder = Path(root)
+                ticket = folder/"ticket"
+                env = dict(GITHUB_EVENT_NAME="schedule", TEST_ID="", GITHUB_STEP_SUMMARY=str(folder/"summary"),
+                           GITHUB_WORKFLOW_REF=REPO+"/"+discover.WORKFLOW+"@"+MASTER)
+                identity = discover.binding(BASE, catalog)
+                counts = dict(incomplete=int(case == "incomplete"))
+                discover.save(folder/submit.REPORT, dict(identity=identity, catalog_sha="catalog", counts=counts,
+                              plans=[original, other], remaining=150, deadline=Budget().deadline))
+                discover.save(folder/submit.STATE, dict(identity, catalog_sha="catalog", history=history, cooldown=0))
+
+                def trial(tool, entry, previous, budget):
+                    if entry["id"] != RID and case != "all":
+                        return
+                    if case == "cooldown":
+                        budget.cooldown = budget.deadline
+                    if case in ("read", "all", "cooldown"):
+                        discover.verify_evidence(dict(status="deferred"), entry)
+                    if case in ("changed", "definition"):
+                        field = "evidence" if case == "changed" else "definition"
+                        discover.verify_evidence(dict(entry, status="ready", **{field: "different"}), entry)
+
+                def remote(ref):
+                    return BASE if ref == MASTER else ("moved" if case == "baseline" else "catalog")
+
+                with (patch.dict(os.environ, env), patch("submit.WORK", folder), patch("submit.TICKET", ticket),
+                      patch("discover.remote", side_effect=remote), patch("submit.remote", side_effect=remote),
+                      patch("discover.git", return_value=BASE), patch("submit.git", return_value=BASE),
+                      patch("submit.snapshot", return_value=("catalog", None, catalog)), patch("submit.acquire"),
+                      patch("submit.ledger", return_value=history), patch("submit.recheck", side_effect=trial),
+                      patch("submit.find_branch", return_value=None) as branch):
+                    if case == "branch":
+                        branch.side_effect = ValueError("branch differs")
+                    if case in ("read", "changed"):
+                        submit.prepare(folder)
+                        self.assertEqual(parse(ticket.read_bytes())["plans"], [other])
+                        self.assertEqual(branch.call_count, 1)
+                        notice = (folder/"summary").read_text()
+                        self.assertIn(original["name"], notice)
+                        self.assertIn("read incomplete" if case == "read" else "release evidence changed", notice)
+                    else:
+                        with self.assertRaises(ValueError):
+                            submit.prepare(folder)
+                        self.assertFalse(ticket.exists())
+
     def test_daily_submission_scope(self):
         policy = load()
         policy["submission"].update(dry_run=False, test_ids=[])
