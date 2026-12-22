@@ -315,7 +315,9 @@ class SubmissionForm(unittest.TestCase):
         self.assertEqual(self.inspect.call_args.args[1]["repositories"], ["test/tool"])
         report = parse((self.work/REPORT).read_bytes())
         self.assertNotIn("$(ignored)", str(report))
-        self.assertIn("#47", submit.body(report["plans"][0]))
+        body = submit.body(report["plans"][0]).splitlines()
+        self.assertIn("来自收录申请 #47", body)
+        self.assertEqual([line for line in body if line.startswith("Closes ")], ["Closes #47"])
         (self.tmp/"previous.json").write_text('{"catalog_id":"test"}')
         with (patch("submit.snapshot", return_value=("commit", self.tmp/"previous.json", dict(catalog_id="test"))),
               patch("submit.acquire", return_value="tool"), patch("submit.known", return_value=set()),
