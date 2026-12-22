@@ -31,7 +31,7 @@ class ClassTests(unittest.TestCase):
         mapping = self.cfg["purpose_categories"]
         self.assertEqual(mapping.keys(), dictionary()["purposes"].keys())
         for topic, tag in [("yaml-processor", "structured-data"), ("youtube-downloader", "video-downloader"),
-                           ("podcast-manager", "podcast-player")]:
+                           ("podcast-manager", "podcast-player"), ("wrong-notebook", "mistake-notebook")]:
             result = classify(self.cfg, dict(topics=[topic]))
             self.assertEqual((result["category"], result["tags"]), (mapping[tag], [tag]))
         for word in ["file-synchronization", "文件同步"]:

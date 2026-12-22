@@ -57,7 +57,7 @@
   "classification": {
     "version": 1,
     "mode": "active",
-    "dictionary_sha256": "46909f1f8e3b0113c0e578b0a615dc81c55c79d5b3f0ccd2a7347ef7acfb13cf",
+    "dictionary_sha256": "43519006ca0cc51deb70768e1b16ed842af26de97c0a4745135abc8278f938e0",
     "strong": {
       "ai-coding": "ai",
       "coding-agent": "ai",
@@ -93,6 +93,8 @@
       "clipboard-manager": "productivity",
       "network-monitor": "network",
       "turn-server": "network",
+      "mistake-notebook": "education",
+      "wrong-notebook": "education",
       "game-launcher": "games",
       "game-emulator": "games",
       "screenshot": "capture",
@@ -109,6 +111,7 @@
       "networking": "network"
     },
     "synonyms": {
+      "wrong-notebook": "mistake-notebook",
       "coding-agent": "ai-coding",
       "agentic-coding": "ai-coding",
       "screenshot": "screenshot-tool",
@@ -151,6 +154,9 @@
       "clipboard-manager": "clipboard-manager",
       "network-monitor": "network-monitor",
       "turn-server": "turn-server",
+      "mistake-notebook": "mistake-notebook",
+      "wrong-notebook": "mistake-notebook",
+      "错题本": "mistake-notebook",
       "game-launcher": "game-launcher",
       "game-emulator": "game-emulator",
       "launcher": "app-launcher",
@@ -255,6 +261,7 @@
       "app-launcher": "productivity",
       "clipboard-manager": "productivity",
       "network-monitor": "network",
+      "mistake-notebook": "education",
       "game-launcher": "games",
       "game-emulator": "games"
     },
