@@ -10,13 +10,13 @@ from candidates import eligible, remaining
 from classification import decide
 from discover import (WORK, binding, cli, guard, known, proposal, recheck, record_limit, save, save_report, snapshot)
 from discovery_state import Budget, STATE, ledger, restore
-from policy import check, load, parse
+from policy import ROOT, check, load, parse
 from quality import select
 from registry import LOCK, SOURCE, STATE_LIMIT, acquire, git
 
 TITLE = "[收录]"
 FIELD = "### GitHub 仓库地址"
-# Only this single field is machine input. Other fields are reviewer notes.
+CATEGORY_FIELD = "建议分类"
 URL = re.compile(r"https://github\.com/([A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100})/?")
 REPLIES = {
     "invalid": "请在表单第一栏填写一个公开 GitHub 仓库的完整地址，例如 `https://github.com/owner/repo`。",
@@ -26,7 +26,7 @@ REPLIES = {
     "quota": "自动投稿名额已用完，请等待维护者处理。",
     "cooldown": "GitHub 请求正在冷却，本轮已暂停。请稍后重新打开申请。",
     "license": "仓库状态或许可未满足自动投稿条件，需要人工核对。",
-    "category": "暂时无法可靠判断分类，请维护者参考申请中的建议进行复核。",
+    "category": "未能自动判断分类，请在「建议分类」中填写已有分类的名称或 ID，再重新打开申请。",
     "manual": "暂时无法验证稳定版附件或下载规则，请维护者人工复核。",
     "failed": "本轮自动处理未完成，请维护者检查工作流记录和现有 PR。",
 }
@@ -52,6 +52,18 @@ def repository(body):
     return match[1]
 
 
+def suggested_category(body):
+    sections = body.replace("\r\n", "\n").split("\n### ")[1:]
+    values = [value.strip() for heading, _, value in (s.partition("\n") for s in sections)
+              if heading.strip() == CATEGORY_FIELD]
+    if len(values) != 1 or not values[0] or values[0] == "_No response_":
+        return None
+    value = values[0].casefold()
+    categories = parse((ROOT/"catalog.source.json").read_bytes())["categories"]
+    matches = {c["id"] for c in categories if value in (c["id"].casefold(), c["name"].casefold())}
+    return matches.pop() if len(matches) == 1 else None
+
+
 def current(issue, budget):
     live = budget.api("issues/"+str(issue["number"]))
     check(live["state"] == "open" and "pull_request" not in live
@@ -65,6 +77,8 @@ def verify_issue(plans, budget):
     check(len(plans) == 1 and plans[0]["issue"] == issue["number"]
           and name and name.lower() == plans[0]["name"].lower(), "wrong issue candidate")
     current(issue, budget)
+    if "issue_category" in plans[0]:
+        check(plans[0]["issue_category"] == suggested_category(issue["body"]), "issue category changed")
 
 
 def review(tmp):
@@ -108,23 +122,27 @@ def review(tmp):
             return "license"
         if not result.get("package") or ranking and "observation" not in result:
             return "manual"
-        decision, proof = decide(policy, sample)
+        decision, proof = decide(policy, sample, suggested_category(issue["body"]))
         if not decision["category"]:
             return "category"
         slots = remaining(policy["submission"], history, now)
         if not slots:
             return "quota"
         row = dict(id=rid, sample=sample, category=decision["category"], class_proof=proof, conflict=False)
+        if decision["rule"] == "issue":
+            row["issue_category"] = decision["category"]
         if ranking:
             row.update(observation=result["observation"], candidate={})
         plan = proposal(tool, row, None, old["categories"], policy, budget)
         if not plan:
             return "manual"
+        plan["issue"] = issue["number"]
+        if "issue_category" in row:
+            plan["issue_category"] = row["issue_category"]
         if ranking:
             plan["aggregate"] = recheck(tool, plan, previous_catalog, budget)
             if not select([plan], policy, history, now, old, slots):
                 return "manual"
-        plan["issue"] = issue["number"]
         verify_issue([plan], budget)
         if budget.cooldown > time.time():
             return "cooldown"

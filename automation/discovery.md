@@ -2,7 +2,9 @@
 
 ## Issue 自动投稿
 
-[表单](../.github/ISSUE_TEMPLATE/submit-app.yml)只要求提供一个公开仓库地址。[工作流](../.github/workflows/issue-submission.yml)在主仓库收到以 `[收录]` 开头的 Issue 时处理首次打开和重新打开事件。用户补充的分类、简介和图标只供人工复核。脚本读取事件文件，仅读取第一栏的 HTTPS 仓库根地址作为采集输入。
+[表单](../.github/ISSUE_TEMPLATE/submit-app.yml)只要求提供一个公开仓库地址。[工作流](../.github/workflows/issue-submission.yml)在主仓库收到以 `[收录]` 开头的 Issue 时处理首次打开和重新打开事件。脚本使用第一栏的 HTTPS 仓库根地址采集，简介和图标只供人工复核。
+
+先按上游资料自动分类。若没有确定的分类，才使用「建议分类」中唯一匹配[现有分类](../catalog.source.json)的名称或 ID。未填、重复或无法识别时仍需人工复核。采用建议时，草稿标明来源，不从建议生成标签。写入前核对申请原文和分类 ID，校验 PR 时通过审核报告和上游资料复验。定时发现不使用表单建议。
 
 1. 先将工具锁更新到支持 `add` 和 `icon_url` 的正式 CLI。核验附件后在源仓根目录执行 `registry add --help` 和 `registry validate .`，均通过后再启用。执行 `python3 -m unittest discover -s automation` 和 `actionlint .github/workflows/issue-submission.yml`。
 2. 在源仓开启 Issues。在 Settings → Actions → Policies 的事件白名单中允许 `issues`，并确认触发者范围覆盖普通申请人。参见[审核和权限](README.md#审核和权限)。沿用下文的 `discovery-submission` 受保护环境、`DISCOVERY_APP_ID`、`DISCOVERY_PRIVATE_KEY` 和 `DISCOVERY_BOT_ID`，环境只接受 master。配置仓库变量 `ISSUE_SUBMISSIONS=true` 启用，删除或设为 false 停止处理新申请。该开关独立于定时发现和定时写入，无需启用定时投稿。策略的 dry_run 或非空 test_ids 会阻止写入。

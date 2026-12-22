@@ -316,7 +316,8 @@ def proposal(tool, row, suggestion, categories, policy, budget):
     # Model output cannot supply a description or authorize a category.
     if not category_id or row["conflict"] or suggestion and suggestion.get("category_id") not in (category_id, None):
         return None
-    choice, proof = decide(policy, row["sample"])
+    issue_category = row.get("issue_category")
+    choice, proof = decide(policy, row["sample"], issue_category)
     check(choice["category"] == category_id and row["class_proof"] == proof)
     if choice["tags"]:
         req["tags"] = choice["tags"]
@@ -324,7 +325,7 @@ def proposal(tool, row, suggestion, categories, policy, budget):
     result = cli(tool, req, budget)
     if result["status"] != "ready" or result["id"] != rid:
         return None
-    verify_decision(policy, row["sample"], parse(result["package"]), proof)
+    verify_decision(policy, row["sample"], parse(result["package"]), proof, issue_category)
     result["class_proof"] = proof
     result["origin"] = "upstream"
     result["category_source"] = choice["rule"]
@@ -352,7 +353,7 @@ def recheck(tool, plan, old_file, budget):
     result = cli(tool, request, budget)
     check(result["status"] == "ready" and result["evidence"] == plan["evidence"]
           and result["definition"] == plan["definition"], "official evidence changed")
-    verify_decision(policy, result["sample"], p, plan["class_proof"])
+    verify_decision(policy, result["sample"], p, plan["class_proof"], plan.get("issue_category"))
     check(result["sample"]["license"] in cfg["licenses"] and plan["id"] not in cfg["excluded"]
           and result["reviews"] == plan["reviews"] and result["package"] == plan["package"], "unapproved suggestion")
     # Keep the inspection timestamp paired with its counters. Definition and
