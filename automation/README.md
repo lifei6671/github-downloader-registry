@@ -8,7 +8,7 @@
 
 维护者独立审核工具升级。来源固定为 lifei6671/github-downloader 的正式发行附件，tag 必须等于 v 加 version，commit 必须等于构建提交，附件文件名中的版本和目标平台也要一致。每个平台的 SHA-256 从受信任构建记录独立核对。禁止从投稿目录读取锁、工具路径、脚本或取件地址。
 
-先校验最终文件的字节摘要，再赋予执行权限，运行 version 对照 version、commit、platform、schema_version 和 match_version。任何缺失或不一致立即停止。缓存命中也重验，不能改用 latest、源码编译或未验证的备份。在仓库根目录执行 `python3 -m unittest discover -s automation` 检查维护脚本。预览、轮转和聚合使用同一把锁。
+先校验最终文件的字节摘要，再赋予执行权限，运行 version 对照 version、commit、platform、schema_version 和 match_version。任何缺失或不一致立即停止。缓存命中也重验，不能改用 latest、源码编译或未验证的备份。在仓库根目录执行 `python3 -m unittest discover -s automation` 检查维护脚本。工作流分流测试需要 Bash、jq 和 PyYAML，缺少依赖时单独跳过。预览、轮转和聚合使用同一把锁。
 
 ## 审核和权限
 
@@ -16,7 +16,7 @@
 
 - master 禁删、禁强推，所有变更经 PR。普通投稿只改一份定义，必须基于最新 master，重新提交须重新审核。必需检查 `registry/validated` 限 GitHub Actions 应用。基线作业只读、检查回报作业只能写状态。普通反馈不提供可信结果。所有 Action 版本固定完整提交。
 - CODEOWNERS 由维护者审核。单人维护期间，管理员只能在 PR 上豁免人工批准，仍须独立核对差异和验证记录。首批工作流、锁和样本通过引导 PR 合入，随后启用必需检查。其他人不能自行确认自己的变更。
-- 维护 PR 仅适用于维护者本人在本仓库的 `dev/maintenance-*` 分支。锁升级或回退先用双方工具回读已发布清单、重放相同输入、比较语义差异。先将 PR 转为待审，等待普通校验结束。重开 PR 或重新提交后也要等新一轮校验结束，再次审核。核验源码、工作流权限和附件哈希后，维护者在 master 手动运行 Approve maintenance，填写 PR 编号、完整 head 和独立审核测试记录。该作业只读 PR 信息并为对应 SHA 回报状态，不能改写分支。后续提交必须重验。
+- 维护 PR 仅适用于维护者本人在本仓库的 `dev/maintenance-*` 分支。锁升级或回退先用双方工具回读已发布清单、重放相同输入、比较语义差异。先将 PR 转为待审。工作流核对目标仓库和分支、作者及来源仓库的数字 ID，并区分大小写检查分支前缀。仅符合条件的维护 PR 跳过单包路径和内容校验，必需状态 `registry/validated` 置为 `pending`。等待 Trusted package check 回报该状态后再审核。重新打开、推送新提交或从草稿转为待审都会重新等待审核。来自其他作者、分叉仓库或其他分支的 PR 仍需通过完整的单包校验。核验源码、工作流权限和附件哈希后，维护者在 master 手动运行 Approve maintenance，填写 PR 编号、完整 head 和独立审核测试记录。该作业只读 PR 信息并为对应 SHA 回报状态，不能改写分支。后续提交必须重验。
 - catalog 禁删、禁强推，要求 GitHub Actions 对目标提交回报 `registry/publication`。catalog 环境只接受 master。只读作业生成清单，写入作业校验同次产物、锁、修订和父提交，在同一提交写入 `catalog.json` 和 `icons.json`。独立身份回报状态后执行普通快进推送。发布作业不运行 Registry CLI，不读 PR 产物。
 - 发布时通过 `REGISTRY_MARKET_DATA` 把本轮采集的 Star、主要语言、检查时间和附件交给 `registry icons`。仅在生成作业中使用临时文件，图标采集不传递 GitHub 令牌。未轮到的应用沿用仓库和版本匹配的资料。仅元数据变化时更新同一修订的发布提交。
 - 启用 [icon_url](../icons/README.md) 前需先发布支持该字段的 CLI 并升级工具锁，0.4.7 无法读取带此字段的源定义。校验单包投稿时只复制基线已审核的图标。生成作业将 `REGISTRY_ICON_SOURCE` 设为当前可信检出目录，供 `icons` 读取定义和收录文件。只改图标时沿用原清单及修订号，仅图标包变化时也会发布。缓存图片不符合当前校验时直接丢弃该图片，按本轮规则重新采集。

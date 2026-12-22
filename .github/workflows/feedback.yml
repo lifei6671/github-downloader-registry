@@ -9,7 +9,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - env:
+      - id: route
+        run: |
+          jq -r '.pull_request |
+            if .state == "open" and .base.ref == "master" and .base.repo.id == 1500376503 and
+               .user.id == 3665700 and .head.repo.id == 1500376503 and
+               (.head.ref | startswith("dev/maintenance-"))
+            then "kind=maintenance" else "kind=package" end' "$GITHUB_EVENT_PATH" >> "$GITHUB_OUTPUT"
+      - name: Check single package path
+        if: steps.route.outputs.kind != 'maintenance'
+        env:
           GH_TOKEN: ${{ github.token }}
           NUMBER: ${{ github.event.pull_request.number }}
         run: |
