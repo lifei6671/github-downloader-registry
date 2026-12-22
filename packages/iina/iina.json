@@ -1,0 +1,36 @@
+{
+  "id": "github:76838017",
+  "repository": {
+    "id": "76838017",
+    "owner": "iina",
+    "name": "iina"
+  },
+  "name": "IINA",
+  "description": "基于 mpv 的 macOS 视频播放器，支持画中画、在线字幕和插件扩展。",
+  "category_id": "video",
+  "tags": [
+    "video-player"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "iina-macos-dmg",
+      "name": "macOS 通用安装包",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "IINA",
+      "rules": [
+        {
+          "rule_id": "dmg",
+          "enabled": true,
+          "extension": "dmg",
+          "pattern": "iina.{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
