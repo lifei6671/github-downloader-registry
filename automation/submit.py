@@ -152,7 +152,9 @@ def body(plan):
               "请核对产品归属、平台、许可和模板。历史命中不能保证后续版本或软件安全。",
               "样本摘要 " + plan["evidence"]]
     if "issue" in plan:
-        lines.insert(0, "来自收录申请 #"+str(int(plan["issue"])))
+        issue = int(plan["issue"])
+        lines.insert(0, f"来自收录申请 #{issue}")
+        lines.extend(["", f"Closes #{issue}"])
         if "issue_category" in plan:
             lines.insert(1, "自动分类未能确定类别，已采用申请人建议的分类，请复核。")
     text = "\n".join(lines)

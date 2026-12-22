@@ -155,6 +155,9 @@ class Approval(unittest.TestCase):
                 with patch.dict(policy["submission"], change), self.assertRaises(ValueError):
                     submit.scope(policy, RID)
 
+    def test_discovery_does_not_close_issues(self):
+        self.assertNotIn("Closes #", submit.body(plan()))
+
     def test_escape(self):
         text = submit.body(plan())
         self.assertIn("未入选", text)
