@@ -1,0 +1,31 @@
+name: 申请收录应用
+description: 提供公开 GitHub 仓库地址，由机器人核对版本和下载文件。
+title: "[收录] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        标题中请保留「[收录]」并填入应用名。先查看 [已有应用](https://github.com/lifei6671/github-downloader-registry/tree/master/packages) 和 [待审 PR](https://github.com/lifei6671/github-downloader-registry/pulls)。
+        只需要填写仓库地址。下方选填项供维护者复核，不会直接写入软件源。
+  - type: input
+    id: repository
+    attributes:
+      label: GitHub 仓库地址
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+  - type: input
+    id: category
+    attributes:
+      label: 建议分类
+      placeholder: 例如视频与直播
+  - type: input
+    id: description
+    attributes:
+      label: 应用简介
+      placeholder: 用一句话介绍应用的主要功能
+  - type: input
+    id: icon
+    attributes:
+      label: GitHub 图标地址
+      description: 仅填写 GitHub 仓库中的图片地址。留空则自动采集。

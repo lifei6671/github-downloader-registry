@@ -1,0 +1,39 @@
+# 应用图标
+
+单包定义可省略 `icon_url`。发布器会保留已有图标，缺图时按内置路径和项目 README 自动查找。填写地址后优先采集指定文件。远程获取失败时先沿用已有图标，没有缓存再尝试自动采集。图标采集受每轮时间、次数和图标包容量限制。
+
+允许的 HTTPS 地址格式如下，建议用固定提交代替分支。
+
+- `https://raw.githubusercontent.com/owner/repo/ref/path/icon.png`
+- `https://github.com/owner/repo/blob/ref/path/icon.svg`
+- `https://github.com/owner/repo/raw/ref/path/icon.png`
+
+文件类型支持 PNG、JPEG、ICO 和静态 SVG。路径段仅使用英文字母、数字、下划线、点和短横线。禁止凭据、端口、查询参数、片段、目录跳转和外部资源引用。采集器只访问 GitHub Raw，不跟随重定向。发布的 `icons.json` 内嵌图像，客户端不访问投稿地址。
+
+## 收录外站图标
+
+维护者先确认图标来源和使用权限，核对文件内容，保存为 `icons/<repository.id>.png` 或 `icons/<repository.id>.svg`，每个文件最多 128 KiB。在下表记录来源。应用定义引用本仓库 master 上的 GitHub 地址，例如 [IINA](../packages/iina/iina.json)。
+
+```json
+{
+  "icon_url": "https://raw.githubusercontent.com/lifei6671/github-downloader-registry/master/icons/76838017.png"
+}
+```
+
+校验和发布直接读取对应检出的文件，文件缺失、身份不符或无效时校验失败。新增文件走[维护 PR](../automation/README.md)。普通单包 PR 可以引用已收录的图标。
+
+## 图标来源
+
+| 应用 | 文件 | 来源 |
+| --- | --- | --- |
+| IINA | [76838017.png](76838017.png) | [IINA 官网图标](https://iina.io/img/icon.png) |
+| Typst | [210702427.png](210702427.png) | [Typst 组织头像](https://avatars.githubusercontent.com/typst?s=128) |
+| GitHub CLI | [212613049.png](212613049.png) | [GitHub CLI 组织头像](https://avatars.githubusercontent.com/cli?s=128) |
+| Glow | [219616873.png](219616873.png) | [Charm 组织头像](https://avatars.githubusercontent.com/charmbracelet?s=128) |
+| eza | [671832156.png](671832156.png) | [eza 社区头像](https://avatars.githubusercontent.com/eza-community?s=128) |
+| CodeNomad | [定义](../packages/neuralnomadsai/codenomad.json) | [项目图标](https://github.com/NeuralNomadsAI/CodeNomad/blob/9856da8913b07638a601a17711ad81eefc1f3f21/images/CodeNomad-Icon.png) |
+| Linux | [定义](../packages/torvalds/linux.json) | [Dashboard Icons 收录的 Tux](https://github.com/homarr-labs/dashboard-icons/blob/a3b1928ca23eb004d33577c7473474aeb0d58bef/png/tux.png)，Tux 原作者 Larry Ewing |
+
+以下静态 SVG 是为本目录绘制的非官方图标，用于在小尺寸下辨识工具。
+
+[bat](130464961.svg)、[fzf](13807606.svg)、[delta](193526915.svg)、[coturn](39242894.svg)、[GoogleTest](39840932.svg)、[yq](43225113.svg)、[ripgrep](53631945.svg)。

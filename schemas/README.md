@@ -5,7 +5,7 @@
 | 文件 | 必填 | 可以省略 |
 | --- | --- | --- |
 | catalog.source.json | schema_version、match_version、catalog_id（小写随机 UUID）、name | min_client_version、description、publisher、categories（id、name） |
-| 单包 | id 为 github: 加 repository.id，repository 含 id、owner、name，name，release | description、tags、category_id、profiles |
+| 单包 | id 为 github: 加 repository.id，repository 含 id、owner、name，name，release | description、tags、category_id、profiles、icon_url |
 | catalog.json | 源头字段加 revision（1～2147483647）、updated_at、packages 和 display 两个等长数组，按 package_id 关联 | 同源头。0 包时两个数组都写 [] |
 | facts.json | catalog_id、observations。每项含 package_id、repository、policy（同 release 策略）、observed_at、status、complete、assets | ready 必带 release，其余无 release。资产含 asset_id、name、size，可带官方 sha256。只记已核对的完整上传项，未完成时不可得出唯一命中 |
 
@@ -16,5 +16,7 @@
 - 规则必填 rule_id、enabled 和 match_policy（all/unique）。可选 name、extension、other_extensions、os、arch、build、other_os、other_arch、other_build、pattern、include_keywords、any_keyword、exclude_keywords。须有正向条件。仅规则决定匹配。
 - display 项含 package_id、observed_at、status 和 profiles。ready 带 release（release_id、tag、prerelease、published_at），其余 no_release 或 unavailable 只带空模板列表。每模板含 profile_id、可选 group_id、status（no_rule/no_match/ambiguous/matched）、有效去重 count 和按文件名、ID 排序的前 3 个 assets（asset_id、name、size、format）。无后缀时 format 为空串。
 - 发布按包 ID 排序，模板按定义顺序。紧凑 UTF-8 JSON 末尾单 LF。上限 8 MiB、16 层、1000 包、64 分类，每包 16 标签及 16 模板，每模板 16 个版本组、共 128 条规则，每组 32 条。格式、包含词、排除词各 16 项。标识、名称、关键词、模式 128 字符，简介 1024 字符，发行标签与附件名 1024 字节。达到总预算 80% 预警。
+
+`icon_url` 仅用于源定义，最多 1024 个 ASCII 字符，只接受 [GitHub 仓库图片地址](../icons/README.md)。省略时保留自动采集。发布器只向客户端提供图标数据，`catalog.json` 的 packages 不包含该字段。
 
 桌面端的三类产物和正反例见[互通演练](../examples/README.md)。投稿对象只按目标目录的协议组合校验。

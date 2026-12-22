@@ -98,6 +98,15 @@ def blob(rev, name, maximum):
     return command("git", "cat-file", "blob", obj)
 
 
+def copy_source(path):
+    # Only trusted base artwork is available to single-file submissions.
+    path.mkdir()
+    shutil.copyfile("catalog.source.json", path / "catalog.source.json")
+    shutil.copytree("packages", path / "packages", symlinks=True)
+    if Path("icons").is_dir():
+        shutil.copytree("icons", path / "icons", symlinks=True)
+
+
 def candidate(path, base, head):
     # Local tree diff covers every path, independent of REST pagination.
     changed = command("git", "diff-tree", "--no-commit-id", "-r", "--no-renames",
@@ -106,15 +115,13 @@ def candidate(path, base, head):
     name = changed[0].decode("ascii")
     require(re.fullmatch(PACKAGE, name), "only one package definition may change")
     content = blob(head, name, 256 << 10)
-    path.mkdir()
-    shutil.copyfile("catalog.source.json", path / "catalog.source.json")
-    shutil.copytree("packages", path / "packages", symlinks=True)
+    copy_source(path)
     target = path / name
     require(target.resolve().is_relative_to(path.resolve()) and not target.is_symlink(), "invalid path")
     target.parent.mkdir(exist_ok=True)
     target.write_bytes(content)
     print("checking", name, base, head)
-    return json.loads(content)["id"]
+    return json.loads(content)["id"], name
 
 
 def current_pr(pr):
@@ -176,6 +183,13 @@ def run_cli(tool, tree, previous, directory, source, checking, state, budget=Non
     return report, delta
 
 
+def icon_only_change(before, after):
+    return (after.get("icon_url") != "" and
+            before.get("icon_url") != after.get("icon_url") and
+            {k: v for k, v in before.items() if k != "icon_url"} ==
+            {k: v for k, v in after.items() if k != "icon_url"})
+
+
 def validate_pr(tmp):
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
     pr = event["pull_request"]
@@ -183,7 +197,7 @@ def validate_pr(tmp):
     require(git("rev-parse", "HEAD") == base, "wrong trusted checkout")
     fetch(f"refs/pull/{int(pr['number'])}/head", head, depth=2)
     tree = tmp / "source"
-    package = candidate(tree, base, head)
+    package, name = candidate(tree, base, head)
     old = tmp / "old.json"
     prior = remote(CAT)
     fetch(CAT, prior)
@@ -198,7 +212,12 @@ def validate_pr(tmp):
         from submit import validate_bot
         validate_bot(pr, package, base, head, tree, tool, bot_id)
     _, delta = run_cli(tool, tree, old, tmp, head, True, None)
-    require(delta["definitions"] == [package] and not delta["removed"], "not one package")
+    # The strict v1 snapshot deliberately excludes publisher-only icon URLs.
+    if not delta["changed"]:
+        require(icon_only_change(json.loads(blob(base, name, 256 << 10)),
+                                 json.loads((tree / name).read_bytes())), "no icon change")
+    else:
+        require(delta["definitions"] == [package] and not delta["removed"], "not one package")
     catalog = json.loads((tmp / "catalog.json").read_bytes())
     row = next(item for item in catalog["display"] if item["package_id"] == package)
     print("official preview", json.dumps(row, ensure_ascii=True)[:8192])

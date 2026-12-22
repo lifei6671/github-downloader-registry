@@ -1,5 +1,18 @@
 # 候选发现权限与样本
 
+## Issue 自动投稿
+
+[表单](../.github/ISSUE_TEMPLATE/submit-app.yml)只要求提供一个公开仓库地址。[工作流](../.github/workflows/issue-submission.yml)在主仓库收到以 `[收录]` 开头的 Issue 时处理首次打开和重新打开事件。用户补充的分类、简介和图标只供人工复核。脚本读取事件文件，仅读取第一栏的 HTTPS 仓库根地址作为采集输入。
+
+1. 先将工具锁更新到支持 `add` 和 `icon_url` 的正式 CLI。核验附件后在源仓根目录执行 `registry add --help` 和 `registry validate .`，均通过后再启用。执行 `python3 -m unittest discover -s automation` 和 `actionlint .github/workflows/issue-submission.yml`。
+2. 在源仓开启 Issues。在 Settings → Actions → Policies 的事件白名单中允许 `issues`，并确认触发者范围覆盖普通申请人。参见[审核和权限](README.md#审核和权限)。沿用下文的 `discovery-submission` 受保护环境、`DISCOVERY_APP_ID`、`DISCOVERY_PRIVATE_KEY` 和 `DISCOVERY_BOT_ID`，环境只接受 master。配置仓库变量 `ISSUE_SUBMISSIONS=true` 启用，删除或设为 false 停止处理新申请。该开关独立于定时发现和定时写入，无需启用定时投稿。策略的 dry_run 或非空 test_ids 会阻止写入。
+3. 只读任务按官方仓库 ID 检查源文件、已发布目录、待审和历史 PR，复用许可、分类、四版附件验证、拒绝和冷却规则以及每日和在审配额。签发 App 令牌前重新校验申请、基线、候选及聚合结果。写入任务只允许创建一个 `bot/discover/<数字 ID>` 分支和单包草稿 PR，仍由独立的 `registry/validated` 复核。评论任务只使用工作流自身的 Issues 写权限。
+4. 写入任务在创建分支和发起 PR 前分别复核申请。申请内容变化、关闭、上游数据变化或基线移动会阻止继续提交。编辑不会自动重跑。修正问题后先查找同一仓库的 PR 和残留分支，确认无重复后关闭并重新打开申请。内容不确定、额度用完或作业失败时由维护者处理，禁止通过强推覆盖分支。
+
+收录申请与定时发现、测试投稿共用 `registry-discovery` 队列，所有写入任务共用 `registry-submissions` 队列。每组最多保留 100 个等待项，超出后检查被取消的运行。发现任务与收录申请共用 GitHub 请求冷却时间。初审、复验和写入阶段新收到的限流信息单独保存到 `discovery-cooldown`。恢复时按产物名查找，核实来源后取所有可信记录中最晚的截止时间。无产物的运行不会覆盖限流记录，申请也不会推进定时发现的队列或游标。
+
+## 定时发现
+
 本地使用锁定工具，需要时提供只读凭据。默认分支的定时作业和手动试跑是可信入口。日常发现和投稿分别由仓库变量控制。发现、模型、写入和发布互不继承环境。
 
 | 作业 | 允许 | 负例及拒绝位置 |
@@ -38,7 +51,7 @@
 
 分类为 `active`，质量评分为 `report`。分类器使用仓库名、原始简介和 Topics，确定的主类和标签用于生成草稿。未决或冲突的候选交人工复核。所有草稿仍需人工审核合并。质量评分只做独立对照，不扩充候选池、不改变投稿顺序。四版及试聚合通过后才可计分，平台和框架不参与用途交集。未知分数只报告区间。
 
-本次经维护者确认提前启用分类，尚未完成 14 个有效运行日和 30 个独立候选的人工评估。如需恢复旧主题映射，将分类单独切回 `report`，保留质量评分观察模式。若回退至 0.4.5，须先将两项切回 `off`。详见[切换矩阵](market-modes.md)。
+本次经维护者确认提前启用分类，尚未完成 14 个有效运行日和 30 个独立候选的人工评估。如需恢复旧主题映射，将分类单独切回 `report`，保留质量评分观察模式。详见[切换矩阵](market-modes.md)。
 
 在本仓根目录运行 `python -m unittest discover -s automation` 和 `python automation/market_replay.py`。testdata 中的 34 个仓库、迁移目标和历史计分数据仅用于开发回归，不计入正式观察。正式观察只统计可复查的有效日，手动演练不替代默认分支定时运行。出现旧草稿时须重新取得包含 class_proof 的可信报告。
 

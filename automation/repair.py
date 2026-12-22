@@ -5,7 +5,6 @@ import hashlib
 import os
 from pathlib import Path
 import re
-import shutil
 import sys
 import tempfile
 import time
@@ -17,7 +16,7 @@ from health import (REPAIR, MIN_INTERVAL, artifact, base_request, checker, guard
                     invoke, trusted, validate_state)
 from model import encode
 from policy import load, check, parse
-from registry import (HEAD, CAT, LOCK, SOURCE, PACKAGE, SHA, acquire, digest, git,
+from registry import (HEAD, CAT, LOCK, SOURCE, PACKAGE, SHA, acquire, digest, git, copy_source,
                       remote, run_cli)
 from submit import clean, request
 
@@ -105,6 +104,10 @@ def evidence(api, base, binding, now, run_id=None):
     return run["id"], state, list(confirmed(state, report, now))
 
 
+def published_fields(package):
+    return {k: v for k, v in package.items() if k != "icon_url"}
+
+
 def location(old, selection):
     package = next(p for p in old["packages"] if p["id"] == selection["package"])
     repo = package["repository"]
@@ -112,7 +115,7 @@ def location(old, selection):
     path = "packages/"+name.lower()+".json"
     check(re.fullmatch(PACKAGE, path) and Path(path).is_file() and not Path(path).is_symlink())
     original = parse(Path(path).read_bytes())
-    check(original == package and original["id"] == package["id"] == "github:"+repo["id"] and original["repository"] == repo
+    check(published_fields(original) == package and original["id"] == package["id"] == "github:"+repo["id"] and original["repository"] == repo
           and original["release"]["mode"] == "latest")
     return repo["id"], name, path, original
 
@@ -139,7 +142,7 @@ def build_plan(tmp, tool, binding, previous, state, selection, run, budget, cand
                package_ids=[selection["package"]], profile_id=selection["profile"],
                fingerprint=selection["fingerprint"])
     if candidate is not None:
-        req["candidate"] = candidate
+        req["candidate"] = published_fields(candidate)
     result = invoke(tool, "repair", previous, req, budget, tmp/"result", state)
     if "candidate" not in result:
         print("no change", rid, result["reason"])
@@ -151,9 +154,7 @@ def build_plan(tmp, tool, binding, previous, state, selection, run, budget, cand
     if candidate is not None:
         check(candidate == updated, "non-rule fields changed")
     tree = tmp/"source"
-    tree.mkdir()
-    shutil.copyfile("catalog.source.json", tree/"catalog.source.json")
-    shutil.copytree("packages", tree/"packages", symlinks=True)
+    copy_source(tree)
     check((tree/path).resolve().is_relative_to(tree.resolve()))
     content = (encode(updated)+"\n").encode()
     check(len(content) <= 256*1024)
