@@ -496,7 +496,7 @@ def check_batch():
         reason = "Scan or verification incomplete. Check discovery-report and the remaining request budget."
     else:
         return
-    message = f"{reason} No draft submission. Remaining requests: {report['remaining']}, cooldown: {report['cooldown']}."
+    message = f"{reason} No submission. Remaining requests: {report['remaining']}, cooldown: {report['cooldown']}."
     print("::error title=Discovery incomplete::" + message)
     with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
         print("## Discovery incomplete", message, sep="\n\n", file=summary)

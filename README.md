@@ -6,7 +6,7 @@
 
 保留标题开头的 `[收录]`，填写应用名和公开 GitHub 仓库地址，例如 `https://github.com/iina/iina`。自动分类无法确定时，机器人会使用你填写的[已有分类](catalog.source.json)名称或 ID。简介和 GitHub 图标地址供维护者参考。提交前请先查找[已收录应用](packages)和[待审 PR](https://github.com/lifei6671/github-downloader-registry/pulls)。
 
-启用自动投稿后，机器人会在 Issue 中反馈结果。通过检查的申请会生成草稿 PR，等待维护者审核。需要自行调整版本和平台规则时，可以用 AI 或 CLI 生成单包投稿。
+启用自动投稿后，机器人会在 Issue 中反馈结果。申请通过投稿前检查后，机器人会直接创建待审 PR。PR 仍需通过独立校验，由维护者审核和合并。需要自行调整版本和平台规则时，可以用 AI 或 CLI 生成单包投稿。
 
 ## 让 AI 帮你投稿
 
@@ -55,7 +55,7 @@ registry add https://github.com/OWNER/REPO
 
 只生成一个文件，已有定义不会被覆盖。要保留自己的编辑，请执行 `registry validate .` 后按 [PR 模板](.github/pull_request_template.md)发起单文件 PR。
 
-可用 `--browse` 明确选择只浏览，或用 `--category video --yes` 跳过交互。`--pr` 额外生成预填仓库地址的申请链接。提交链接中的 Issue 后，机器人独立采集并发起草稿 PR，不会上传你的本地文件。两种投稿途径选一种即可。
+可用 `--browse` 明确选择只浏览，或用 `--category video --yes` 跳过交互。`--pr` 额外生成预填仓库地址的申请链接。提交链接中的 Issue 后，机器人独立采集并在检查通过后发起待审 PR，不会上传你的本地文件。两种投稿途径选一种即可。
 
 更多示例见[投稿说明](CONTRIBUTING.md)和[字段约定](schemas/README.md)。
 

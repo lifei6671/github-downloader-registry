@@ -281,6 +281,20 @@ class Approval(unittest.TestCase):
 
     @patch("submit.remote", return_value=BASE)
     @patch("submit.find_branch", return_value=HEAD)
+    def test_scheduled_pr_ready_but_manual_test_stays_draft(self, branch, remote):
+        budget = Mock()
+        budget.api.return_value = []
+        history = dict(complete=True, records={}, known=[], bot_id=BOT)
+        for event, draft in (("schedule", False), ("workflow_dispatch", True)):
+            with self.subTest(event=event), patch.dict(os.environ, GITHUB_EVENT_NAME=event), patch("submit.request") as request:
+                request.return_value = dict(number=52, user=dict(id=BOT), head=dict(sha=HEAD), draft=draft)
+                submit.send(plan(), BASE, BASE, budget, history, "test")
+                request.assert_called_once()
+                self.assertEqual(request.call_args.args[0], "pulls")
+                self.assertIs(request.call_args.args[1]["draft"], draft)
+
+    @patch("submit.remote", return_value=BASE)
+    @patch("submit.find_branch", return_value=HEAD)
     @patch("submit.request")
     def test_reconcile(self, request, branch, remote):
         budget = Mock()

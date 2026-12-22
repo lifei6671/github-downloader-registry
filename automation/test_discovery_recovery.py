@@ -142,7 +142,7 @@ class Recovery(unittest.TestCase):
                         discover.check_batch()
                     self.assertEqual(failure.exception.code, 1)
                     self.assertIn("::error title=Discovery incomplete::", notices.getvalue())
-                    self.assertIn("No draft submission", (folder/"summary").read_text())
+                    self.assertIn("No submission", (folder/"summary").read_text())
                 else:
                     discover.check_batch()
             state = parse((folder/discover.STATE).read_bytes())

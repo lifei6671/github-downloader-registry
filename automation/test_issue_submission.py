@@ -221,6 +221,22 @@ class SubmissionForm(unittest.TestCase):
             self.assertEqual([call.args[0] for call in request.call_args_list],
                              [] if early else ["git/trees", "git/commits"])
 
+    @patch("submit.remote", return_value=BASE)
+    @patch("submit.find_branch", return_value=BASE)
+    @patch("submit.request")
+    def test_issue_pr_ready_for_review(self, request, branch, remote):
+        self.candidate["issue"] = ISSUE["number"]
+        budget = Mock()
+        budget.api.side_effect = lambda path: ISSUE if path == "issues/47" else []
+        request.return_value = dict(number=52, user=dict(id=BOT), head=dict(sha=BASE), draft=False)
+        with patch("submit.ledger", return_value=self.history):
+            self.assertEqual(submit.send(self.candidate, BASE, BASE, budget, self.history, "fake"), 52)
+        request.assert_called_once()
+        endpoint, payload = request.call_args.args[:2]
+        self.assertEqual(endpoint, "pulls")
+        self.assertIs(payload["draft"], False)
+        self.assertIn("Closes #47", payload["body"].splitlines())
+
     def test_scope_and_evidence(self):
         discover.guard()
         submit.scope(self.policy, RID)
@@ -369,7 +385,7 @@ class SubmissionForm(unittest.TestCase):
 
     @patch("submit.request")
     def test_response_is_fixed(self, request):
-        for result, pr, expected in (("ready", "52", "#52"), ("ready", "bad", form.REPLIES["failed"]),
+        for result, pr, expected in (("ready", "52", "已创建收录 PR #52，请等待维护者审核。"), ("ready", "bad", form.REPLIES["failed"]),
                                      ("existing", "", form.REPLIES["existing"]), ("@untrusted", "", form.REPLIES["failed"])):
             with patch.dict(os.environ, GH_TOKEN="fake", RESULT=result, PR_NUMBER=pr):
                 form.respond()

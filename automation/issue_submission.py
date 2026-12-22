@@ -160,7 +160,7 @@ def respond():
     status = os.environ.get("RESULT")
     pr = os.environ.get("PR_NUMBER", "")
     if status == "ready" and re.fullmatch("[1-9][0-9]*", pr):
-        message = "已创建草稿 PR #"+pr+"，请等待维护者审核。"
+        message = "已创建收录 PR #"+pr+"，请等待维护者审核。"
     else:
         message = REPLIES.get(status, REPLIES["failed"])
     budget = Budget()

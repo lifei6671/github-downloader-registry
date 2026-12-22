@@ -270,7 +270,9 @@ def send(plan, base, catalog_sha, budget, history, token):
     if "issue" in plan:
         verify_issue([plan], budget)
     check(remote(HEAD) == base and remote(CAT) == catalog_sha)
-    created = request("pulls", dict(base="master", head=branch, title=title, body=content, draft=True), token, budget)
+    # Only production submissions enter review directly. Keep the restricted test run in draft.
+    draft = os.environ["GITHUB_EVENT_NAME"] not in ("issues", "schedule")
+    created = request("pulls", dict(base="master", head=branch, title=title, body=content, draft=draft), token, budget)
     check(created["user"]["id"] == int(os.environ["BOT_ID"]) and created["head"]["sha"] == existing)
     print("Submitted", created["number"], created["head"]["sha"])
     return created["number"]
