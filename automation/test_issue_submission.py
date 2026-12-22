@@ -303,6 +303,10 @@ class SubmissionForm(unittest.TestCase):
                     submit.prepare(self.tmp)
                 self.assertFalse(submit.TICKET.exists())
             (self.work/REPORT).write_text(json.dumps(dict(report, remaining=17)))
+            trial.side_effect = submit.CandidateDeferred("upstream read incomplete")
+            with self.assertRaisesRegex(submit.CandidateDeferred, "upstream read incomplete"):
+                submit.prepare(self.tmp)
+            self.assertFalse(submit.TICKET.exists())
             trial.side_effect = limited
             with self.assertRaisesRegex(ValueError, "rate limited"):
                 submit.prepare(self.tmp)

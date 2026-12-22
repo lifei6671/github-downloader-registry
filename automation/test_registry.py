@@ -21,6 +21,20 @@ def state_zip(state, name="state.json"):
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_trial_build_isolates_only_its_own_retry(self):
+        package = "github:123"
+        for candidate, retry, changed, expected in (
+                (package, [package], [], registry.CandidateDeferred),
+                (None, [package], [], ValueError),
+                (package, ["github:456"], [], ValueError),
+                (package, [package], [package], ValueError)):
+            result = dict(source_commit="main", retry=retry, identity_changed=changed)
+            with (self.subTest(result=result, candidate=candidate), tempfile.TemporaryDirectory() as root,
+                  patch("registry.command", side_effect=[b"{}", b"{}", json.dumps(result).encode()]),
+                  self.assertRaises(ValueError) as failure):
+                registry.run_cli("tool", "tree", "old", Path(root), "main", True, None, candidate_id=candidate)
+            self.assertIs(type(failure.exception), expected)
+
     def test_icon_only_submission(self):
         original = dict(id="github:123", name="app")
         first = dict(original, icon_url="https://raw.githubusercontent.com/a/b/main/logo.png")

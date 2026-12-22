@@ -10,12 +10,13 @@ import tempfile
 import time
 
 from candidates import enforce_active, remaining
-from discover import WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT, POLICY
+from discover import (WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT,
+                      POLICY, verify_evidence, warn_deferred)
 from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW
 from issue_submission import verify_issue
 from model import encode
 from policy import check, load, parse
-from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, git, remote, digest
+from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, git, remote, digest, CandidateDeferred
 
 TICKET = TEMP / "proposal.json"
 # Two ledger scans, four live issue checks, parent/tree/commit/ref, five
@@ -70,8 +71,7 @@ def validate_bot(pr, package, base, head, tree, tool, bot_id):
     if proposal.get("tags"):
         request["tags"] = proposal["tags"]
     result = cli(tool, request, Budget())
-    check(result["status"] == "ready" and result["evidence"] == evidence["evidence"]
-          and result["definition"] == evidence["definition"], "official evidence changed")
+    verify_evidence(result, evidence)
     cfg = policy["discovery"]
     sample = result["sample"]
     verify_decision(policy, sample, proposal, evidence["class_proof"], evidence.get("issue_category"))
@@ -108,15 +108,27 @@ def prepare(tmp):
             verified = select(pool, policy, history, report["observed"], old, report["slots"])
             check(selected == [p["id"] for p in verified], "selection changed")
             check(len(selected) <= remaining(policy["submission"], history, now), "quota reduced")
+        approved = []
         for plan in report["plans"]:
             rid = plan["id"]
             scope(policy, rid)
             enforce_active(policy, rid, history, now)
-            recheck(tool, plan, previous, budget)
+            try:
+                recheck(tool, plan, previous, budget)
+            except CandidateDeferred as exc:
+                if os.environ["GITHUB_EVENT_NAME"] != "schedule":
+                    raise
+                warn_deferred(plan, exc)
+                budget.charge(0)
+                continue
             body(plan)
             previous_head = find_branch(budget.api, identity["base"], PREFIX+rid, plan)
             check(not previous_head or not any(p["head"] == previous_head for p in history["records"].values()),
                   "old branch retained")
+            approved.append(plan)
+        # Only remove failed members of the original selection. Never promote a reserve.
+        check(approved, "no verified candidates remain; no write token requested")
+        report["plans"] = approved
         check(remote(HEAD) == identity["base"] and remote(CAT) == sha)
         reserve = PLAN_REQUESTS * len(report["plans"])
         if os.environ["GITHUB_EVENT_NAME"] == "issues":

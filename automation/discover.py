@@ -18,7 +18,7 @@ from discovery_state import (Budget, ledger, restore, STATE, REPORT, RECORD_VERS
 from model import encode
 from policy import load, check, parse
 from registry import (HEAD, REPO, SOURCE, CAT, LOCK, LIMIT, STATE_LIMIT, PACKAGE, acquire, command, copy_source,
-                      digest, fetch, git, remote, blob, run_cli)
+                      digest, fetch, git, remote, blob, run_cli, CandidateDeferred)
 import re
 
 TEMP = Path(os.environ.get("RUNNER_TEMP", tempfile.gettempdir()))
@@ -335,6 +335,22 @@ def proposal(tool, row, suggestion, categories, policy, budget):
     return result
 
 
+def verify_evidence(result, expected):
+    if result["status"] == "deferred":
+        raise CandidateDeferred("upstream read incomplete; check DNS and HTTP diagnostics")
+    check(result["status"] == "ready", "candidate no longer ready")
+    check(result["definition"] == expected["definition"], "package definition changed")
+    if result["evidence"] != expected["evidence"]:
+        raise CandidateDeferred("upstream release evidence changed")
+
+
+def warn_deferred(plan, exc):
+    message = f"Repository {plan['name']} ({plan['id']}): {exc}"
+    print("::warning title=Candidate deferred::" + message)
+    with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
+        print("- Deferred", message, file=summary)
+
+
 def recheck(tool, plan, old_file, budget):
     data = plan["package"].encode()
     p = parse(data)
@@ -351,8 +367,7 @@ def recheck(tool, plan, old_file, budget):
     if p.get("tags"):
         request["tags"] = p["tags"]
     result = cli(tool, request, budget)
-    check(result["status"] == "ready" and result["evidence"] == plan["evidence"]
-          and result["definition"] == plan["definition"], "official evidence changed")
+    verify_evidence(result, plan)
     verify_decision(policy, result["sample"], p, plan["class_proof"], plan.get("issue_category"))
     check(result["sample"]["license"] in cfg["licenses"] and plan["id"] not in cfg["excluded"]
           and result["reviews"] == plan["reviews"] and result["package"] == plan["package"], "unapproved suggestion")
@@ -372,7 +387,8 @@ def recheck(tool, plan, old_file, budget):
             f.write(data)
         budget.charge(0)
         check(budget.left > 10 and budget.cooldown <= time.time())
-        report, delta = run_cli(tool, tree, old_file, tmp, git("rev-parse", "HEAD"), True, None, budget)
+        report, delta = run_cli(tool, tree, old_file, tmp, git("rev-parse", "HEAD"), True, None, budget,
+                                candidate_id=p["id"])
         check(delta["definitions"] == [p["id"]] and not delta["removed"] and report["bytes"] <= LIMIT)
         return report
 
@@ -394,6 +410,7 @@ def finalize(tmp, policy):
     budget = Budget(request["left"], request["deadline"])
     budget.cooldown = state["cooldown"]
     plans = []
+    deferred = set()
     decisions = {d["id"]: d for d in state.pop("decisions", [])}
     for row in request["rows"]:
         decision = decisions[row["id"]]
@@ -405,6 +422,10 @@ def finalize(tmp, policy):
             plan["aggregate"] = recheck(tool, plan, previous, budget)
             decision["reason"] = "verified"
             plans.append(plan)
+        except CandidateDeferred as exc:
+            warn_deferred(row, exc)
+            decision["reason"] = str(exc)
+            deferred.add(row["id"])
         except (ValueError, KeyError, TypeError, subprocess.SubprocessError, OSError) as exc:
             print("Verification deferred", row["id"], type(exc).__name__)
             decision["reason"] = "verification deferred"
@@ -417,11 +438,18 @@ def finalize(tmp, policy):
     history = state.get("history", {})
     slots = remaining(policy["submission"], history, int(time.time()))
     request["counts"].update(verified=len(plans), submitted=0)
+    if deferred:
+        request["counts"]["recheck_deferred"] = len(deferred)
+        if not plans:
+            request["counts"]["incomplete"] = request["counts"].get("incomplete", 0) + 1
     if plans and (not slots or budget.left <= SUBMISSION_RESERVE or not budget.cooldown <= time.time() < budget.deadline):
         request["counts"]["incomplete"] = request["counts"].get("incomplete", 0) + 1
     rotating = not policy["submission"]["test_ids"]
     if rotating and request["rows"] and not request["counts"].get("incomplete"):
-        evaluated(state, (row["id"] for row in request["rows"]), state["timestamp"])
+        for item in state["queue"]:
+            if item["id"] in deferred:
+                defer(item, state["timestamp"], budget.cooldown)
+        evaluated(state, (row["id"] for row in request["rows"] if row["id"] not in deferred), state["timestamp"])
     pool = []
     if policy["quality"]["mode"] == "active" and plans and not request["counts"].get("incomplete"):
         ranked = select(plans, policy, history, state["timestamp"], old, slots)
