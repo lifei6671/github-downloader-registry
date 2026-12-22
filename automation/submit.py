@@ -4,18 +4,24 @@ import hashlib
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import time
 
 from candidates import enforce_active, remaining
-from discover import WORK, binding, guard, known, recheck, snapshot, save, TEMP, MAX_REPORT, POLICY
-from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER
+from discover import WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT, POLICY
+from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW
+from issue_submission import verify_issue
 from model import encode
 from policy import check, load, parse
-from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, command, git, remote, digest
+from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, git, remote, digest
 
 TICKET = TEMP / "proposal.json"
+# Two ledger scans, four live issue checks, parent/tree/commit/ref, five
+# branch checks, duplicate query and PR creation. Each ledger costs at least one.
+ISSUE_REQUESTS = 17
+PLAN_REQUESTS = 15
 STAMP = "Discovery-v1 "
 BOT = re.compile(r"bot/discover/([1-9][0-9]{0,18})")
 
@@ -23,6 +29,12 @@ BOT = re.compile(r"bot/discover/([1-9][0-9]{0,18})")
 def scope(policy, rid):
     cfg = policy["submission"]
     event = os.environ.get("GITHUB_EVENT_NAME")
+    if event == "issues":
+        check(os.environ.get("GITHUB_WORKFLOW_REF") == REPO+"/"+ISSUE_WORKFLOW+"@"+HEAD
+              and os.environ.get("ISSUE_SUBMISSIONS") == "true" and not cfg["dry_run"]
+              and not cfg["test_ids"] and int(os.environ.get("BOT_ID") or 0) > 0,
+              "issue submission disabled")
+        return
     test_run = (event == "workflow_dispatch" and cfg["test_ids"] and
                 os.environ.get("GITHUB_ACTOR_ID") == "3665700" and
                 os.environ.get("GITHUB_WORKFLOW_REF") == REPO+"/.github/workflows/test-submission.yml@refs/heads/master")
@@ -79,30 +91,39 @@ def prepare(tmp):
     check(all(state.get(k) == v for k, v in identity.items()) and state["catalog_sha"] == sha
           and state["history"]["complete"] and not report["counts"].get("incomplete"))
     budget = Budget(report["remaining"], report["deadline"])
-    budget.cooldown = state["cooldown"]
-    now = int(time.time())
-    history = ledger(budget.api, known(old), state["history"], int(os.environ["BOT_ID"]), now)
-    if policy["quality"]["mode"] == "active":
-        from quality import select
-        pool = sorted(report["plans"] + report["pool"], key=lambda p: p["original_rank"])
-        selected = [p["id"] for p in report["plans"]]
-        verified = select(pool, policy, history, report["observed"], old, report["slots"])
-        check(selected == [p["id"] for p in verified], "selection changed")
-        check(len(selected) <= remaining(policy["submission"], history, now), "quota reduced")
-    for plan in report["plans"]:
-        rid = plan["id"]
-        scope(policy, rid)
-        enforce_active(policy, rid, history, now)
-        recheck(tool, plan, previous, budget)
-        body(plan)
-        previous_head = find_branch(budget.api, identity["base"], PREFIX+rid, plan)
-        check(not previous_head or not any(p["head"] == previous_head for p in history["records"].values()),
-              "old branch retained")
-    check(remote(HEAD) == identity["base"] and remote(CAT) == sha)
-    check(budget.left >= 15 * len(report["plans"]) and time.time() < budget.deadline)
-    report["remaining"] = budget.left
-    report["history"] = history
-    save(TICKET, report)
+    with record_limit(WORK, identity, budget):
+        budget.cooldown = state["cooldown"]
+        now = int(time.time())
+        before = budget.left
+        history = ledger(budget.api, known(old), state["history"], int(os.environ["BOT_ID"]), now)
+        ledger_cost = max(1, before - budget.left)
+        if os.environ["GITHUB_EVENT_NAME"] == "issues":
+            verify_issue(report["plans"], budget)
+        if policy["quality"]["mode"] == "active":
+            from quality import select
+            pool = sorted(report["plans"] + report["pool"], key=lambda p: p["original_rank"])
+            selected = [p["id"] for p in report["plans"]]
+            verified = select(pool, policy, history, report["observed"], old, report["slots"])
+            check(selected == [p["id"] for p in verified], "selection changed")
+            check(len(selected) <= remaining(policy["submission"], history, now), "quota reduced")
+        for plan in report["plans"]:
+            rid = plan["id"]
+            scope(policy, rid)
+            enforce_active(policy, rid, history, now)
+            recheck(tool, plan, previous, budget)
+            body(plan)
+            previous_head = find_branch(budget.api, identity["base"], PREFIX+rid, plan)
+            check(not previous_head or not any(p["head"] == previous_head for p in history["records"].values()),
+                  "old branch retained")
+        check(remote(HEAD) == identity["base"] and remote(CAT) == sha)
+        reserve = PLAN_REQUESTS * len(report["plans"])
+        if os.environ["GITHUB_EVENT_NAME"] == "issues":
+            reserve = ISSUE_REQUESTS + 2 * (ledger_cost - 1)
+        check(budget.left >= reserve and budget.cooldown <= time.time() < budget.deadline,
+              "insufficient submission budget")
+        report["remaining"] = budget.left
+        report["history"] = history
+        save(TICKET, report)
 
 
 def clean(value):
@@ -128,13 +149,18 @@ def body(plan):
     lines += ["", "未覆盖或排除 " + clean(", ".join(plan.get("uncovered", [])))[:1500],
               "请核对产品归属、平台、许可和模板。历史命中不能保证后续版本或软件安全。",
               "样本摘要 " + plan["evidence"]]
+    if "issue" in plan:
+        lines.insert(0, "来自收录申请 #"+str(int(plan["issue"])))
     text = "\n".join(lines)
     check(len(text) <= 60000)
     return text
 
 
 def attestation(plan):
-    return {k: plan[k] for k in ("id", "definition", "evidence", "origin", "class_proof")}
+    proof = {k: plan[k] for k in ("id", "definition", "evidence", "origin", "class_proof")}
+    if "issue" in plan:
+        proof["issue"] = plan["issue"]
+    return proof
 
 
 def stamp(plan):
@@ -146,7 +172,9 @@ def trusted_run(read, evidence, base):
     check(run["head_repository"]["id"] == int(SOURCE) and run["head_branch"] == "master"
           and run["head_sha"] == base and run["run_attempt"] == 1
           and (run["event"] != "workflow_dispatch" or run["actor"]["id"] == OWNER)
+          and (run["event"] == "issues") == ("issue" in evidence)
           and (run["path"], run["event"]) in (
+              (ISSUE_WORKFLOW, "issues"),
               (".github/workflows/discover.yml", "schedule"),
               (".github/workflows/test-submission.yml", "workflow_dispatch"))
           and 0 <= time.time()-epoch(run["created_at"]) <= MAX_AGE, "expired or unrelated evidence")
@@ -173,8 +201,9 @@ def request(path, data, token, budget):
     budget.charge()
     env = dict(os.environ, GH_TOKEN=token)
     env.pop("APP_TOKEN", None)
-    return parse(command("gh", "api", "--method", "POST", f"repos/{REPO}/{path}",
-                         "--input", "-", data=encode(data).encode(), env=env, timeout=30))
+    result = subprocess.run(["gh", "api", "-i", "--method", "POST", f"repos/{REPO}/{path}", "--input", "-"],
+                            input=encode(data).encode(), env=env, capture_output=True, timeout=30)
+    return budget.response(result)
 
 
 def find_branch(api, base, branch, plan):
@@ -212,12 +241,16 @@ def send(plan, base, catalog_sha, budget, history, token):
         check(not any(p["branch"] == branch and p["head"] == existing for p in history["records"].values()),
               "old submission branch retained")
     else:
+        if "issue" in plan:
+            verify_issue([plan], budget)
         parent = api("git/commits/"+base)["tree"]["sha"]
         tree = request("git/trees", dict(base_tree=parent, tree=[dict(path=plan["path"],
                        mode="100644", type="blob", content=plan["package"])]), token, budget)
         commit = request("git/commits", dict(message=title+"\n\n"+stamp(plan),
                          tree=tree["sha"], parents=[base]), token, budget)
         check(remote(HEAD) == base and remote(CAT) == catalog_sha)
+        if "issue" in plan:
+            verify_issue([plan], budget)
         request("git/refs", dict(ref="refs/heads/"+branch, sha=commit["sha"]), token, budget)
         existing = commit["sha"]
     now = int(time.time())
@@ -225,6 +258,8 @@ def send(plan, base, catalog_sha, budget, history, token):
     enforce_active(load(), rid, current, now)
     check(find_branch(api, base, branch, plan) == existing, "head changed")
     check(not api(f"pulls?state=open&base=master&head=lifei6671:{branch}"), "PR already exists")
+    if "issue" in plan:
+        verify_issue([plan], budget)
     check(remote(HEAD) == base and remote(CAT) == catalog_sha)
     created = request("pulls", dict(base="master", head=branch, title=title, body=content, draft=True), token, budget)
     check(created["user"]["id"] == int(os.environ["BOT_ID"]) and created["head"]["sha"] == existing)
@@ -239,17 +274,29 @@ def submit():
     policy = load()
     check(ticket["identity"] == binding(base, parse(Path("catalog.source.json").read_bytes())))
     budget = Budget(ticket["remaining"], ticket["deadline"])
-    submitted = []
-    for plan in ticket["plans"]:
-        scope(policy, plan["id"])
-        now = int(time.time())
-        history = ledger(budget.api, ticket["history"]["known"], ticket["history"],
-                         int(os.environ["BOT_ID"]), now)
-        enforce_active(policy, plan["id"], history, now)
-        number = send(plan, base, ticket["catalog_sha"], budget, history, os.environ["APP_TOKEN"])
-        submitted.append(dict(id=plan["id"], number=number))
-        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
-            print("Submitted", len(submitted), "repository", plan["id"], "PR", number, file=summary)
+    with record_limit(WORK, ticket["identity"], budget):
+        if os.environ["GITHUB_EVENT_NAME"] == "issues":
+            check(budget.left >= ISSUE_REQUESTS, "insufficient submission budget")
+            verify_issue(ticket["plans"], budget)
+        submitted = []
+        for plan in ticket["plans"]:
+            scope(policy, plan["id"])
+            now = int(time.time())
+            before = budget.left
+            history = ledger(budget.api, ticket["history"]["known"], ticket["history"],
+                             int(os.environ["BOT_ID"]), now)
+            enforce_active(policy, plan["id"], history, now)
+            if "issue" in plan:
+                # Re-estimate the second scan if PR activity changed after prepare.
+                check(budget.left >= ISSUE_REQUESTS - 2 + max(0, before - budget.left - 1),
+                      "insufficient submission budget")
+            number = send(plan, base, ticket["catalog_sha"], budget, history, os.environ["APP_TOKEN"])
+            submitted.append(dict(id=plan["id"], number=number))
+            if "issue" in plan:
+                with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
+                    print("pr="+str(int(number)), file=output)
+            with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
+                print("Submitted", len(submitted), "repository", plan["id"], "PR", number, file=summary)
 
 
 if __name__ == "__main__":

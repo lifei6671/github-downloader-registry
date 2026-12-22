@@ -120,11 +120,10 @@ def eligible(policy, rid, now, history):
         return "excluded"
     if rid in history["known"]:
         return "already registered"
-    for pr in history["records"].values():
-        if rid not in pr["ids"]:
-            continue
-        if pr["open"]:
-            return "open"
+    matching = [pr for pr in history["records"].values() if rid in pr["ids"]]
+    if any(pr["open"] for pr in matching):
+        return "open"
+    for pr in matching:
         if pr["merged"]:
             return "merged or removed"
         if pr["rejected"]:

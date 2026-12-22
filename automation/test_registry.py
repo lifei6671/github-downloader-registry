@@ -21,6 +21,28 @@ def state_zip(state, name="state.json"):
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_icon_only_submission(self):
+        original = dict(id="github:123", name="app")
+        first = dict(original, icon_url="https://raw.githubusercontent.com/a/b/main/logo.png")
+        second = dict(first, icon_url="https://github.com/a/b/blob/main/logo.svg")
+        for before, after in [(original, first), (first, second), (second, original)]:
+            self.assertTrue(registry.icon_only_change(before, after))
+        self.assertFalse(registry.icon_only_change(first, first))
+        self.assertFalse(registry.icon_only_change(first, dict(second, name="changed")))
+        for before in (original, first):
+            self.assertFalse(registry.icon_only_change(before, dict(original, icon_url="")))
+
+    def test_candidate_uses_base_artwork(self):
+        name = "packages/a/b.json"
+        with tempfile.TemporaryDirectory() as folder:
+            tree = Path(folder) / "source"
+            with patch("registry.command", return_value=name.encode()+b"\0"), \
+                    patch("registry.blob", return_value=b'{"id":"github:123"}'):
+                self.assertEqual(registry.candidate(tree, "base", "head"), ("github:123", name))
+            self.assertEqual((tree/name).read_bytes(), b'{"id":"github:123"}')
+            for icon in Path("icons").iterdir():
+                self.assertEqual((tree/icon).read_bytes(), icon.read_bytes())
+
     def test_failed_candidate_cooldown(self):
         from discovery_state import Budget
         budget = Budget()
@@ -126,67 +148,37 @@ class WorkflowTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "invalid publication tree"):
                 publish.previous_icons("old")
 
-    def test_bind_icons(self):
+    def test_icon_failure_stops_publication_and_preserves_cooldown(self):
         with tempfile.TemporaryDirectory() as folder:
-            path = Path(folder) / publish.FILE
-            repo = dict(owner="org", name="one", id="1")
-            data = dict(catalog_id="id", packages=[dict(id="p", repository=repo)],
-                        display=[dict(package_id="p", release={"tag": "v2"})])
-            path.write_text(json.dumps(data))
-            pack = dict(catalog_id="id", snapshot_hash="old",
-                        icons=[dict(repository=repo), dict(repository={"id": "2"})],
-                        apps=[dict(package_id="p", repository=repo, release={"tag": "v1"})])
-            result = publish.bind_icons(json.dumps(pack).encode(), path)
-            self.assertEqual(json.loads(result)["apps"], [])
-            self.assertEqual(json.loads(result)["icons"], pack["icons"][:1])
-            self.assertEqual(json.loads(result)["snapshot_hash"], registry.digest(path))
-            self.assertEqual(publish.bind_icons(result, path), result)
-            pack["apps"][0]["release"] = data["display"][0]["release"]
-            result = publish.bind_icons(json.dumps(pack).encode(), path)
-            self.assertEqual(json.loads(result)["apps"], pack["apps"])
-            pack["catalog_id"] = "other"
-            with self.assertRaisesRegex(ValueError, "identity"):
-                publish.bind_icons(json.dumps(pack).encode(), path)
-
-    def test_publication_with_legacy_and_icon_tools(self):
-        for version in ("0.4.3", "0.4.5", "0.4.6"):
-            with self.subTest(version=version), tempfile.TemporaryDirectory() as folder:
-                tmp = Path(folder)
-                out = tmp / "output"
-                lock = tmp / "lock"
-                lock.write_text(json.dumps(dict(version=version)))
-                old = b'{"catalog_id":"test","revision":1}'
-                pack = dict(catalog_id="test", snapshot_hash=hashlib.sha256(old).hexdigest(),
-                            icons=[], apps=[dict(package_id="old", repository={}, release={})])
-                def resolve(*args):
-                    (tmp / publish.FILE).write_text(json.dumps(dict(catalog_id="test", revision=2,
-                                                                  packages=[], display=[])))
-                    (tmp / publish.STATE).write_text(json.dumps(dict(cooldown=9999999999,
-                                                                   snapshot_hash="new", entries=[1])))
-                    return dict(revision=2, sha256=registry.digest(tmp / publish.FILE)), dict(changed=True)
-                with patch("publish.OUT", out), patch("publish.LOCK", lock), patch("publish.fetch"), \
-                        patch("publish.git", return_value="main"), patch("publish.restore", return_value=None), \
-                        patch("publish.remote", return_value="main"), patch("publish.acquire"), \
-                        patch("publish.previous_icons", return_value=json.dumps(pack).encode()), \
-                        patch("publish.blob", return_value=old), patch("publish.output"), \
-                        patch("publish.run_cli", side_effect=resolve), \
-                        patch("publish.command", side_effect=subprocess.CalledProcessError(1, "icons")) as cmd, \
-                        patch.dict("os.environ", GITHUB_RUN_ID="1", GITHUB_EVENT_NAME="push",
-                                   GITHUB_RUN_ATTEMPT="1", INITIALIZE="false", GH_TOKEN="fake"):
-                    if version == "0.4.6":
-                        with self.assertRaises(subprocess.CalledProcessError):
-                            publish.generate(tmp)
-                        self.assertNotIn("GH_TOKEN", cmd.call_args.kwargs["env"])
-                        state = json.loads((out / publish.STATE).read_bytes())
-                        self.assertEqual(state, dict(cooldown=9999999999, entries=[], snapshot_hash=""))
-                        self.assertFalse((out / "manifest.json").exists())
-                    else:
-                        publish.generate(tmp)
-                        cmd.assert_not_called()
-                        saved = json.loads((out / publish.ICONS).read_bytes())
-                        self.assertEqual(saved["apps"], [])
-                        self.assertEqual(saved["snapshot_hash"], registry.digest(out / publish.FILE))
-                        self.assertEqual(json.loads((out / publish.STATE).read_bytes())["entries"], [1])
+            tmp = Path(folder)
+            out = tmp / "output"
+            lock = tmp / "lock"
+            lock.write_bytes(registry.LOCK.read_bytes())
+            old = b'{"catalog_id":"test","revision":1}'
+            pack = dict(catalog_id="test", snapshot_hash=hashlib.sha256(old).hexdigest(),
+                        icons=[], apps=[dict(package_id="old", repository={}, release={})])
+            def resolve(*args):
+                (tmp / publish.FILE).write_text(json.dumps(dict(catalog_id="test", revision=2,
+                                                              packages=[], display=[])))
+                (tmp / publish.STATE).write_text(json.dumps(dict(cooldown=9999999999,
+                                                               snapshot_hash="new", entries=[1])))
+                return dict(revision=2, sha256=registry.digest(tmp / publish.FILE)), dict(changed=True)
+            with patch("publish.OUT", out), patch("publish.LOCK", lock), patch("publish.fetch"), \
+                    patch("publish.git", return_value="main"), patch("publish.restore", return_value=None), \
+                    patch("publish.remote", return_value="main"), patch("publish.acquire"), \
+                    patch("publish.previous_icons", return_value=json.dumps(pack).encode()), \
+                    patch("publish.blob", return_value=old), patch("publish.output"), \
+                    patch("publish.run_cli", side_effect=resolve), \
+                    patch("publish.command", side_effect=subprocess.CalledProcessError(1, "icons")) as cmd, \
+                    patch.dict("os.environ", GITHUB_RUN_ID="1", GITHUB_EVENT_NAME="push",
+                               GITHUB_RUN_ATTEMPT="1", INITIALIZE="false", GH_TOKEN="fake"):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    publish.generate(tmp)
+                self.assertNotIn("GH_TOKEN", cmd.call_args.kwargs["env"])
+                self.assertEqual(cmd.call_args.kwargs["env"]["REGISTRY_ICON_SOURCE"], str(Path.cwd()))
+                state = json.loads((out / publish.STATE).read_bytes())
+                self.assertEqual(state, dict(cooldown=9999999999, entries=[], snapshot_hash=""))
+                self.assertFalse((out / "manifest.json").exists())
 
     def test_backfill_without_catalog_change(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -204,7 +196,7 @@ class WorkflowTest(unittest.TestCase):
             entries[4]["next_due_at"] = 50
             state.write_text(json.dumps(dict(entries=entries)))
             lock = tmp / "lock"
-            lock.write_text(json.dumps(dict(version="0.4.6")))
+            lock.write_bytes(registry.LOCK.read_bytes())
             app = dict(package_id="missing", stars=42, language="Rust")
 
             def cli(tool, operation, *args, env, **kwargs):

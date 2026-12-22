@@ -76,6 +76,9 @@ class Repairs(unittest.TestCase):
 
     def test_rebuild(self):
         original = dict(name="preserve", profiles=[dict(id=PROFILE,rules=["old"]),dict(id="second")])
+        published = copy.deepcopy(original)
+        original["icon_url"] = "https://raw.githubusercontent.com/a/b/main/logo.png"
+        self.assertEqual(r.published_fields(original), published)
         new = dict(name="other", profiles=[dict(id=PROFILE,rules=["new"],arch="other")])
         expected = copy.deepcopy(original)
         expected["profiles"][0]["rules"]=["new"]

@@ -9,6 +9,8 @@
 
 普通 PR 限新增或修改一个 JSON 文件。初步反馈只检查路径。必需检查 `registry/validated` 由基线上的只读工作流执行，检查当前 master 和 PR head 的完整 Git 树差异，验证全部包，再单独核验变更仓库并试聚合。上游限流、附件不完整或目录基线变化时应等待后重试。版本分界预览最多取前 5 页和 16 个候选版本，日志中出现 `review_boundaries` 时须人工核对未覆盖边界。合并后在 [发布工作流](.github/workflows/publish.yml) 核对实际发布结果。
 
+可在定义中填写 `icon_url` 指定 GitHub 仓库内的图标，省略时自动采集。外站图标先由维护者收录到本仓库，再引用对应的 GitHub 地址。参见[图标地址与来源](icons/README.md)。
+
 撤包、批量迁移、源头、Schema、工具或工作流变更单独提交维护 PR，按[维护手册](automation/README.md)审核。
 
 ## 复核机器人投稿

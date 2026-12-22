@@ -1,0 +1,323 @@
+import json
+import os
+import re
+import subprocess
+import time
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import Mock, patch
+
+import discover
+import issue_submission as form
+import submit
+from discovery_state import COOLDOWN, ISSUE_WORKFLOW, REPORT, STATE, epoch
+from policy import load, parse
+from registry import HEAD, REPO, SOURCE
+from test_discovery_state import BASE, BOT, NOW, RID, execution
+from test_submit import plan, simulated_env
+
+URL = "https://github.com/test/tool"
+BODY = form.FIELD + "\r\n\r\n" + URL + "\r\n\r\n### 应用简介\r\n\r\n@other $(ignored)"
+ISSUE = dict(number=47, title="[收录] Test", state="open", body=BODY, user=dict(type="User", id=2))
+
+
+class SubmissionForm(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.tmp = Path(temp.name)
+        self.work = self.tmp/"discovery"
+        event = self.tmp/"event.json"
+        event.write_text(json.dumps(dict(repository=dict(id=int(SOURCE)), issue=ISSUE, action="opened")))
+        env = dict(simulated_env(), GITHUB_EVENT_NAME="issues", GITHUB_WORKFLOW_REF=REPO+"/"+ISSUE_WORKFLOW+"@"+HEAD,
+                   ISSUE_SUBMISSIONS="true", GITHUB_EVENT_PATH=str(event), TEST_ID="", DISCOVERY_WRITE="false")
+        self.enterContext(patch.dict(os.environ, env))
+        self.policy = load()
+        self.policy["submission"].update(dry_run=False, test_ids=[])
+        self.policy["classification"]["mode"] = "active"
+        self.policy["quality"]["mode"] = "report"
+        for module in ("issue_submission", "submit"):
+            self.enterContext(patch(module+".load", return_value=self.policy))
+        self.enterContext(patch("discover.WORK", self.work))
+        self.enterContext(patch("issue_submission.WORK", self.work))
+        self.enterContext(patch("submit.WORK", self.work))
+        self.enterContext(patch("submit.TICKET", self.tmp/"ticket"))
+        for prefix in ("discover", "submit", "issue_submission"):
+            self.enterContext(patch(prefix+".git", return_value=BASE))
+        self.enterContext(patch("discover.remote", return_value=BASE))
+        self.live = self.enterContext(patch("issue_submission.Budget.api", return_value=ISSUE))
+        self.enterContext(patch("issue_submission.acquire", return_value="tool"))
+        self.enterContext(patch("issue_submission.snapshot", return_value=("commit", None,
+                          dict(catalog_id="test", packages=[], categories=[]))))
+        self.enterContext(patch("issue_submission.restore", return_value=dict(cooldown=0)))
+        self.enterContext(patch("issue_submission.known", return_value=set()))
+        self.history = dict(complete=True, known=[], records={})
+        self.enterContext(patch("issue_submission.ledger", return_value=self.history))
+        self.candidate = plan()
+        self.candidate["sample"].update(repository=dict(id=RID, owner="test", name="tool"),
+                                        topics=["terminal-emulator"], description="Terminal")
+        self.inspect = self.enterContext(patch("issue_submission.cli", return_value=dict(self.candidate, status="manual")))
+        self.propose = self.enterContext(patch("issue_submission.proposal", return_value=self.candidate))
+
+    def test_form(self):
+        self.assertEqual(form.repository(BODY), "test/tool")
+        self.assertEqual(form.repository(form.FIELD+"\n\n"+URL+"/"), "test/tool")
+        for value in ("http://github.com/test/tool", "https://github.com.evil/test/tool",
+                      URL+"?x=y", URL+"/issues", URL+"\nother", URL+"\n"+form.FIELD,
+                      "https://github.com/test/..", URL+";echo", URL+"/../repo", ""):
+            self.assertIsNone(form.repository(form.FIELD+"\n\n"+value))
+        self.assertIsNone(form.repository("### wrong\n"+URL))
+
+    def test_setup_matches_issue_trigger_and_cli(self):
+        workflow = Path(ISSUE_WORKFLOW).read_text(encoding="utf-8")
+        self.assertIn("  issues:\n    types: [opened, reopened]", workflow)
+        for path in ("automation/README.md", "automation/discovery.md"):
+            guide = Path(path).read_text(encoding="utf-8")
+            self.assertTrue(any("Policies" in line and "`issues`" in line for line in guide.splitlines()), path)
+        guide = Path("README.md").read_text(encoding="utf-8")
+        self.assertIn("registry add --help\nregistry validate .\nregistry add ", guide)
+        self.assertIn("`icon_url`", guide)
+        self.assertNotIn("registry discover .", guide)
+        self.assertNotIn("旧版按", guide)
+
+    def test_submission_queues_preserve_pending_jobs(self):
+        workflows = Path(ISSUE_WORKFLOW).parent
+        for name in ("issue-submission", "discover", "test-submission", "repair"):
+            source = (workflows/(name+".yml")).read_text(encoding="utf-8")
+            groups = re.findall(r"(?m)^([ ]*)group: (.*registry-(?:discovery|submissions).*)$", source)
+            self.assertEqual(len(groups), 1 if name == "repair" else 2, name)
+            for indent, group in groups:
+                block = source.split(indent+"group: "+group+"\n", 1)[1].splitlines()[:2]
+                self.assertCountEqual(block, [indent+"queue: max", indent+"cancel-in-progress: false"], name)
+        for name in ("discover", "test-submission", "issue-submission"):
+            source = Path(".github/workflows", name+".yml").read_text(encoding="utf-8")
+            sections = source.split("name: discovery-cooldown")
+            self.assertEqual(len(sections), 3 if name == "issue-submission" else 2)
+            for before, after in zip(sections, sections[1:]):
+                self.assertIn("if: always() && !cancelled()", before.rsplit("- uses:", 1)[1])
+                self.assertIn("/discovery/"+COOLDOWN, after.splitlines()[1])
+            self.assertIn("submit.py submit", sections[-2])
+
+    def test_cooldown_precedes_collection_and_survives_deferral(self):
+        until = int(time.time())+900
+        with patch("issue_submission.restore", return_value=dict(cooldown=until)):
+            self.assertEqual(form.review(self.tmp), "cooldown")
+        self.inspect.assert_not_called()
+        self.assertFalse((self.work/COOLDOWN).exists())  # Do not republish inherited limits.
+
+        def limited(tool, request, budget):
+            budget.cooldown = until+1
+            return dict(status="deferred")
+        self.inspect.side_effect = limited
+        self.assertEqual(form.review(self.tmp), "cooldown")
+        state = parse((self.work/COOLDOWN).read_bytes())
+        self.assertEqual(state["cooldown"], until+1)
+        self.assertIn("timestamp", state)
+        self.assertNotIn("history", state)
+        self.assertFalse((self.work/REPORT).exists())
+
+        def interrupted(tool, request, budget):
+            budget.cooldown = until+2
+            raise TimeoutError
+        self.inspect.side_effect = interrupted
+        with self.assertRaises(TimeoutError):
+            form.review(self.tmp)
+        self.assertEqual(parse((self.work/COOLDOWN).read_bytes())["cooldown"], until+2)
+
+    def test_open_pr_precedes_closed_history_in_either_order(self):
+        waiting = dict(ids=[RID], open=True)
+        closed = dict(ids=[RID], open=False, merged=False, rejected=False, closed=int(time.time()))
+        for past in (closed, dict(closed, rejected=True), dict(closed, merged=True)):
+            for first, second in ((past, waiting), (waiting, past)):
+                self.history["records"] = {"11": first, "12": second}
+                self.assertEqual(form.review(self.tmp), "open")
+        self.propose.assert_not_called()
+
+    def test_open_pr_precedes_eligibility_feedback(self):
+        self.history["records"]["1"] = dict(ids=[RID], open=True)
+        for change in (dict(package=None), dict(status="deferred"),
+                       dict(sample=dict(self.candidate["sample"], license="NOASSERTION")),
+                       dict(sample=dict(self.candidate["sample"], topics=[], description=""))):
+            self.inspect.return_value = dict(self.candidate, status="manual") | change
+            self.assertEqual(form.review(self.tmp), "open")
+        self.propose.assert_not_called()
+
+    @patch("submit.subprocess.run")
+    def test_write_rate_limit(self, run):
+        budget = submit.Budget()
+        run.return_value = subprocess.CompletedProcess([], 1, b"HTTP/2.0 429\r\nRetry-After: 900\r\n\r\n{}")
+        with patch("time.time", return_value=NOW), self.assertRaises(ValueError):
+            with discover.record_limit(self.work, dict(run=1), budget):
+                submit.request("git/trees", {}, "fake", budget)
+        self.assertIn("-i", run.call_args.args[0])
+        self.assertEqual(parse((self.work/COOLDOWN).read_bytes())["cooldown"], NOW+900)
+
+    @patch("submit.remote", return_value=BASE)
+    @patch("submit.find_branch", return_value=None)
+    @patch("submit.request")
+    def test_withdrawal_before_branch(self, request, branch, remote):
+        self.candidate["issue"] = ISSUE["number"]
+        budget = Mock()
+        for early in (True, False):
+            request.reset_mock()
+            request.return_value = dict(sha=BASE)
+            reads = [dict(ISSUE, state="closed")] if early else [ISSUE, dict(ISSUE, body="edited")]
+            budget.api.side_effect = lambda path: reads.pop(0) if path.startswith("issues/") else dict(tree=dict(sha=BASE))
+            with self.assertRaisesRegex(ValueError, "issue closed or changed"):
+                submit.send(self.candidate, BASE, BASE, budget, self.history, "fake")
+            self.assertEqual([call.args[0] for call in request.call_args_list],
+                             [] if early else ["git/trees", "git/commits"])
+
+    def test_scope_and_evidence(self):
+        discover.guard()
+        submit.scope(self.policy, RID)
+        for change in (dict(dry_run=True), dict(test_ids=[RID])):
+            restricted = dict(self.policy, submission=dict(self.policy["submission"], **change))
+            with patch("issue_submission.load", return_value=restricted), self.assertRaisesRegex(ValueError, "disabled"):
+                form.review(self.tmp)
+        self.inspect.assert_not_called()
+        for bad in (dict(ISSUE_SUBMISSIONS="false"), dict(BOT_ID=""), dict(GITHUB_WORKFLOW_REF="other")):
+            with patch.dict(os.environ, bad), self.assertRaises(ValueError):
+                submit.scope(self.policy, RID)
+        for bad in (dict(GITHUB_SHA="wrong"), dict(GITHUB_WORKFLOW_REF="wrong"),
+                    dict(GITHUB_RUN_ATTEMPT="2"), dict(GITHUB_REF="refs/heads/other")):
+            with patch.dict(os.environ, bad), self.assertRaises(ValueError):
+                discover.guard()
+        self.candidate["issue"] = 47
+        evidence = parse(submit.stamp(self.candidate)[len(submit.STAMP):])
+        self.assertEqual(evidence["issue"], 47)
+        run = dict(execution(123), event="issues", path=ISSUE_WORKFLOW)
+        with patch("submit.time.time", return_value=NOW):
+            submit.trusted_run(lambda _: run, evidence, BASE)
+            for bad in (dict(path="other"), dict(event="schedule")):
+                with self.assertRaises(ValueError):
+                    submit.trusted_run(lambda _: dict(run, **bad), evidence, BASE)
+            with self.assertRaises(ValueError):
+                submit.trusted_run(lambda _: run, dict(run=123), BASE)
+
+    def test_active_quality_requires_trial_build(self):
+        from test_quality import fixture
+        self.policy["quality"]["mode"] = "active"
+        plan = fixture()
+        expected = plan.pop("aggregate")
+        sample = plan["sample"]
+        sample.update(topics=["terminal-emulator"], description="Terminal")
+        releases = [dict(release_id=r["release_id"], assets=[dict(asset_id=a["asset_id"], download_count=5000)
+                    for a in r["assets"]]) for r in sample["releases"]]
+        plan.update(name="test/tool", observation=dict(repository_id=plan["id"], observed_at=sample["observed_at"],
+                    created_at="2024-01-01T00:00:00Z", releases=releases))
+        self.inspect.return_value = self.propose.return_value = plan
+        previous = self.tmp/"previous.json"
+        with (patch("issue_submission.snapshot", return_value=("commit", previous, dict(catalog_id="test", packages=[], categories=[]))),
+              patch("issue_submission.recheck", return_value=expected) as trial,
+              patch("time.time", return_value=epoch(sample["observed_at"]))):
+            self.assertEqual(form.review(self.tmp), "ready")
+        self.assertEqual(trial.call_args.args[2], previous)
+        recorded = parse((self.work/REPORT).read_bytes())["plans"][0]
+        self.assertEqual(recorded["aggregate"], expected)
+        self.assertEqual(recorded["quality"]["grade"], "priority")
+
+    def test_prepare_budget_and_limit(self):
+        self.assertEqual(form.review(self.tmp), "ready")
+        report = parse((self.work/REPORT).read_bytes())
+        until = int(time.time()) + 900
+        def limited(tool, plan, previous, budget):
+            budget.cooldown = until
+            raise ValueError("rate limited")
+        with (patch("submit.snapshot", return_value=("commit", None, dict(catalog_id="test"))),
+              patch("submit.acquire"), patch("submit.known"), patch("submit.ledger", return_value=self.history),
+              patch("submit.remote", side_effect=lambda ref: BASE if ref == HEAD else "commit"),
+              patch("submit.find_branch", return_value=None), patch("submit.recheck") as trial):
+            for left in (15, 16):
+                (self.work/REPORT).write_text(json.dumps(dict(report, remaining=left)))
+                with self.assertRaisesRegex(ValueError, "insufficient submission budget"):
+                    submit.prepare(self.tmp)
+                self.assertFalse(submit.TICKET.exists())
+            (self.work/REPORT).write_text(json.dumps(dict(report, remaining=17)))
+            trial.side_effect = limited
+            with self.assertRaisesRegex(ValueError, "rate limited"):
+                submit.prepare(self.tmp)
+            self.assertEqual(parse((self.work/COOLDOWN).read_bytes())["cooldown"], until)
+            self.assertFalse(submit.TICKET.exists())
+            trial.side_effect = None
+            submit.prepare(self.tmp)
+            ticket = parse(submit.TICKET.read_bytes())
+            self.assertEqual(ticket["remaining"], 17)
+            with patch("submit.binding", return_value=report["identity"]), patch("submit.send") as send:
+                for left in (15, 16):
+                    submit.TICKET.write_text(json.dumps(dict(ticket, remaining=left)))
+                    with self.assertRaisesRegex(ValueError, "insufficient submission budget"):
+                        submit.submit()
+                def busy(api, known, history, bot, now):
+                    api.__self__.charge(3)
+                    return self.history
+                submit.TICKET.write_text(json.dumps(ticket))
+                with patch("submit.Budget.api", new=lambda self, path: ISSUE), patch("submit.ledger", side_effect=busy):
+                    with self.assertRaisesRegex(ValueError, "insufficient submission budget"):
+                        submit.submit()
+                send.assert_not_called()
+
+    def test_review_and_prepare(self):
+        self.assertEqual(form.review(self.tmp), "ready")
+        self.assertEqual(self.inspect.call_args.args[1]["repositories"], ["test/tool"])
+        report = parse((self.work/REPORT).read_bytes())
+        self.assertNotIn("$(ignored)", str(report))
+        self.assertIn("#47", submit.body(report["plans"][0]))
+        (self.tmp/"previous.json").write_text('{"catalog_id":"test"}')
+        with (patch("submit.snapshot", return_value=("commit", self.tmp/"previous.json", dict(catalog_id="test"))),
+              patch("submit.acquire", return_value="tool"), patch("submit.known", return_value=set()),
+              patch("submit.remote", side_effect=[BASE, "commit"]), patch("submit.ledger", return_value=self.history),
+              patch("submit.find_branch", return_value=None), patch("submit.recheck") as checked):
+            submit.prepare(self.tmp)
+            checked.assert_called_once()
+        output = self.tmp/"output"
+        with (patch("submit.send", return_value=52) as send, patch("submit.ledger", return_value=self.history),
+              patch("submit.binding", return_value=report["identity"]),
+              patch.dict(os.environ, APP_TOKEN="fake", GITHUB_OUTPUT=str(output), GITHUB_STEP_SUMMARY=str(self.tmp/"summary"))):
+            self.live.return_value = dict(ISSUE, state="closed")
+            with self.assertRaises(ValueError):
+                submit.submit()
+            send.assert_not_called()
+            self.live.return_value = ISSUE
+            submit.submit()
+            send.assert_called_once()
+            self.assertEqual(output.read_text().strip(), "pr=52")
+
+    def test_invalidated_request(self):
+        self.candidate["issue"] = 47
+        budget = Mock()
+        for bad in (dict(body="changed"), dict(state="closed"), dict(user=dict(id=3)), dict(pull_request={})):
+            budget.api.return_value = dict(ISSUE, **bad)
+            with self.assertRaises(ValueError):
+                form.verify_issue([self.candidate], budget)
+        budget.api.return_value = ISSUE
+        for bad in ([], [self.candidate]*2, [dict(self.candidate, issue=48)], [dict(self.candidate, name="other/tool")]):
+            with self.assertRaises(ValueError):
+                form.verify_issue(bad, budget)
+
+    def test_review_stops(self):
+        for status, expected in (("existing", "existing"), ("deferred", "failed"), ("invalid", "failed")):
+            self.inspect.return_value = dict(status=status)
+            self.assertEqual(form.review(self.tmp), expected)
+        for update, expected in ((dict(license="NOASSERTION"), "license"), (dict(fork=True), "license"),
+                                 (dict(description="", topics=[]), "category")):
+            self.inspect.return_value = dict(self.candidate, status="manual", sample=dict(self.candidate["sample"], **update))
+            self.assertEqual(form.review(self.tmp), expected)
+        self.inspect.return_value = dict(self.candidate, status="manual")
+        self.history["records"]["1"] = dict(ids=[RID], open=True)
+        self.assertEqual(form.review(self.tmp), "open")
+        self.history["records"].clear()
+        with patch("issue_submission.remaining", return_value=0):
+            self.assertEqual(form.review(self.tmp), "quota")
+        self.propose.assert_not_called()
+        self.assertFalse(self.work.exists())
+
+    @patch("submit.request")
+    def test_response_is_fixed(self, request):
+        for result, pr, expected in (("ready", "52", "#52"), ("ready", "bad", form.REPLIES["failed"]),
+                                     ("existing", "", form.REPLIES["existing"]), ("@untrusted", "", form.REPLIES["failed"])):
+            with patch.dict(os.environ, GH_TOKEN="fake", RESULT=result, PR_NUMBER=pr):
+                form.respond()
+                self.assertEqual(request.call_args.args[0], "issues/47/comments")
+                self.assertIn(expected, request.call_args.args[1]["body"])

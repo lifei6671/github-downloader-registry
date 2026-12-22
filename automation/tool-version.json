@@ -1,23 +1,23 @@
 {
   "repository": "lifei6671/github-downloader",
   "source": "release",
-  "version": "0.4.7",
-  "tag": "v0.4.7",
-  "commit": "fb2e752d4d58e696c24ebcfb96c3c07c5b83262bb4f32b8dfdb125d110be3005",
+  "version": "0.4.8",
+  "tag": "v0.4.8",
+  "commit": "7fadf0f8d0c8a28460f2c4226c7fcc252b04144f46f90673197373b39cfdf91d",
   "schema_version": 1,
   "match_version": 1,
   "artifacts": {
     "windows-amd64": {
-      "name": "github-downloader-registry-0.4.7-windows-amd64.exe",
-      "sha256": "94540d166d096818f0481f703fc485342790efaa5f4bed58f21b9fcb3859abee"
+      "name": "github-downloader-registry-0.4.8-windows-amd64.exe",
+      "sha256": "9836fd4dbb1b11c097556d6f724312e767f514ccebcb98d3aecde50baa95f3d1"
     },
     "darwin-universal": {
-      "name": "github-downloader-registry-0.4.7-darwin-universal",
-      "sha256": "76ad35044f58f564ebdc843d7f7ed963e49c378b9cda9081ad890a1500c11f66"
+      "name": "github-downloader-registry-0.4.8-darwin-universal",
+      "sha256": "47ada05334727ab5c17d7427b8a4568ce9240710ed69bc59f86d59973c384d02"
     },
     "linux-amd64": {
-      "name": "github-downloader-registry-0.4.7-linux-amd64",
-      "sha256": "ae0c1e87dcb69766eab6cb4e0e439a798c87cc13132a3b96b810dfe731e68d00"
+      "name": "github-downloader-registry-0.4.8-linux-amd64",
+      "sha256": "20d4bc0370b2f18f24245df7f89d8b0affb5e03a1902bed17038a1cd3a3363e8"
     }
   }
 }
