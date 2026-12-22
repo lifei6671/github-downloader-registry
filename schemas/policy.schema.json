@@ -100,6 +100,7 @@
       "required": [
         "dry_run",
         "max_new_prs_per_utc_day",
+        "max_issue_prs_per_utc_day",
         "max_open_bot_prs",
         "retry_after_days",
         "test_ids"
@@ -112,6 +113,11 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 3
+        },
+        "max_issue_prs_per_utc_day": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
         },
         "max_open_bot_prs": {
           "type": "integer",

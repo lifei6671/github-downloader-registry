@@ -1,4 +1,5 @@
 """Turn a single public repository request into a reviewed discovery plan."""
+import hashlib
 import os
 from pathlib import Path
 import re
@@ -7,15 +8,19 @@ import sys
 import tempfile
 import time
 
-from candidates import eligible, remaining
+from candidates import day, eligible, remaining
 from classification import decide
-from discover import (WORK, binding, cli, guard, known, proposal, recheck, record_limit, save, save_report, snapshot)
-from discovery_state import Budget, STATE, ledger, restore
+from discover import (WORK, binding, cli, guard, issue_run, known, proposal, recheck, record_limit, save, save_report, snapshot)
+from discovery_state import Budget, PAGE_SIZE, STATE, epoch, ledger, restore
+from model import encode
 from policy import ROOT, check, load, parse
 from quality import select
 from registry import LOCK, SOURCE, STATE_LIMIT, acquire, git
 
 MIN_ISSUE_STARS = 500
+ACTIONS_BOT_ID = 41898282
+LEGACY_QUOTA = "自动投稿名额已用完，请等待维护者处理。"
+QUEUE_MARKER = "<!-- registry-quota:"
 TITLE = "[收录]"
 FIELD = "### GitHub 仓库地址"
 CATEGORY_FIELD = "建议分类"
@@ -26,7 +31,7 @@ REPLIES = {
     "existing": "该仓库已收录，无需重复申请。",
     "open": "已有该仓库的收录 PR，等待维护者审核。",
     "blocked": "该仓库曾被拒绝、撤下或仍处于冷却期，请等待维护者复核。",
-    "quota": "自动投稿名额已用完，请等待维护者处理。",
+    "quota": "用户推荐的每日名额或待审 PR 名额已满。申请已排队，北京时间次日 8 点后自动重试，无需重新提交。",
     "cooldown": "GitHub 请求正在冷却，本轮已暂停。请稍后重新打开申请。",
     "license": "仓库状态或许可未满足自动投稿条件，需要人工核对。",
     "category": "未能自动判断分类，请在「建议分类」中填写已有分类的名称或 ID，再重新打开申请。",
@@ -35,12 +40,57 @@ REPLIES = {
 }
 
 
-def event_issue():
+def issue_key(issue):
+    fields = [issue["number"], issue["user"]["id"], issue["title"], issue["body"]]
+    return str(issue["number"]) + ":" + hashlib.sha256(encode(fields).encode()).hexdigest()
+
+
+def queued(issue, api, now):
+    # Only our latest Actions reply can enqueue this Issue. A later result
+    # (including manual review) supersedes the old quota message.
+    pages = (issue["comments"] + PAGE_SIZE - 1) // PAGE_SIZE
+    for page in range(pages, 0, -1):
+        comments = api(f"issues/{issue['number']}/comments?per_page={PAGE_SIZE}&page={page}")
+        for comment in reversed(comments):
+            if comment["user"]["id"] != ACTIONS_BOT_ID or comment["user"]["type"] != "Bot":
+                continue
+            body = comment["body"]
+            pending = body == LEGACY_QUOTA or body.endswith(QUEUE_MARKER + issue_key(issue) + " -->")
+            return pending and day(epoch(comment["created_at"])) < day(now)
+    return False
+
+
+def next_retry(api, now):
+    for page in range(1, 31):
+        items = api(f"issues?state=open&sort=created&direction=asc&per_page={PAGE_SIZE}&page={page}")
+        for issue in items:
+            if ("pull_request" in issue or issue["state"] != "open" or issue["user"]["type"] != "User"
+                    or not issue["title"].startswith(TITLE) or not issue["comments"]
+                    or issue.get("locked") or any(label["name"] == "rejected" for label in issue["labels"])):
+                continue
+            if queued(issue, api, now):
+                return issue_key(issue)
+        if len(items) < PAGE_SIZE:
+            return ""
+    raise ValueError("incomplete Issue queue")
+
+
+def event_issue(budget):
+    if os.environ["GITHUB_EVENT_NAME"] == "schedule":
+        key = os.environ["RETRY_ISSUE"]
+        check(issue_run() and re.fullmatch(r"[1-9][0-9]*:[a-f0-9]{64}", key), "invalid Issue retry")
+        issue = budget.api("issues/" + key.split(":")[0])
+        check(issue["state"] == "open" and "pull_request" not in issue and not issue.get("locked")
+              and not any(label["name"] == "rejected" for label in issue.get("labels", []))
+              and issue["user"]["type"] == "User" and issue["title"].startswith(TITLE)
+              and issue_key(issue) == key, "issue closed or changed")
+        return issue
     event = parse(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
     issue = event["issue"]
     check(event["action"] in ("opened", "reopened") and event["repository"]["id"] == int(SOURCE)
           and type(issue["number"]) is int and issue["number"] > 0 and "pull_request" not in issue
           and issue["title"].startswith(TITLE) and issue["user"]["type"] == "User")
+    current(issue, budget)
     return issue
 
 
@@ -75,11 +125,10 @@ def current(issue, budget):
 
 
 def verify_issue(plans, budget):
-    issue = event_issue()
+    issue = event_issue(budget)
     name = repository(issue["body"])
     check(len(plans) == 1 and plans[0]["issue"] == issue["number"]
           and name and name.lower() == plans[0]["name"].lower(), "wrong issue candidate")
-    current(issue, budget)
     if "issue_category" in plans[0]:
         check(plans[0]["issue_category"] == suggested_category(issue["body"]), "issue category changed")
     return name
@@ -101,11 +150,11 @@ def review(tmp):
     guard()
     policy = load()
     scope(policy, None)
-    issue = event_issue()
+    budget = Budget()
+    issue = event_issue(budget)
     name = repository(issue["body"])
     if not name:
         return "invalid"
-    budget = Budget()
     sha, previous_catalog, old = snapshot(tmp, for_submission=True)
     identity = binding(git("rev-parse", "HEAD"), old)
     now = int(time.time())
@@ -114,7 +163,6 @@ def review(tmp):
         previous = restore(budget.api, identity, now, sys.maxsize)
         if max(budget.cooldown, previous["cooldown"]) > time.time():
             return "cooldown"
-        current(issue, budget)
         tool = acquire(tmp, parse(LOCK.read_bytes()))
         ranking = policy["quality"]["mode"] == "active"
         result = cli(tool, dict(version=1, mode="inspect", repositories=[name], quality=ranking), budget)
@@ -142,7 +190,7 @@ def review(tmp):
         decision, proof = decide(policy, sample, suggested_category(issue["body"]))
         if not decision["category"]:
             return "category"
-        slots = remaining(policy["submission"], history, now)
+        slots = remaining(policy["submission"], history, now, issue=True)
         if not slots:
             return "quota"
         row = dict(id=rid, sample=sample, category=decision["category"], class_proof=proof, conflict=False)
@@ -173,20 +221,29 @@ def review(tmp):
 
 def respond():
     from submit import request
-    issue = event_issue()
     status = os.environ.get("RESULT")
+    if os.environ["GITHUB_EVENT_NAME"] == "schedule" and status in ("quota", "cooldown", ""):
+        return
+    budget = Budget()
+    issue = event_issue(budget)
     pr = os.environ.get("PR_NUMBER", "")
     if status == "ready" and re.fullmatch("[1-9][0-9]*", pr):
         message = "已创建收录 PR #"+pr+"，请等待维护者审核。"
     else:
         message = REPLIES.get(status, REPLIES["failed"])
-    budget = Budget()
-    current(issue, budget)
+    if status == "quota":
+        message += "\n\n" + QUEUE_MARKER + issue_key(issue) + " -->"
     request(f"issues/{issue['number']}/comments", dict(body=message), os.environ["GH_TOKEN"], budget)
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "review":
+    if sys.argv[1] == "queue":
+        guard()
+        check(issue_run() and os.environ["GITHUB_EVENT_NAME"] == "schedule")
+        key = next_retry(Budget().api, int(time.time()))
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
+            print("retry="+key, file=output)
+    elif sys.argv[1] == "review":
         with tempfile.TemporaryDirectory() as folder:
             result = review(Path(folder))
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:

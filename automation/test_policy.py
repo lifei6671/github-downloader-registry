@@ -36,11 +36,13 @@ class PolicyTest(unittest.TestCase):
     def test_policy(self):
         policy = load()["submission"]
         self.assertLessEqual(policy["max_new_prs_per_utc_day"], 3)
+        self.assertEqual(policy["max_issue_prs_per_utc_day"], 20)
         self.assertLessEqual(policy["max_open_bot_prs"], 10)
         with self.assertRaises(ValueError):
             parse('{"dry_run":true,"dry_run":false}')
         for group, key, bad in [
             ("submission", "dry_run", 0), ("submission", "max_open_bot_prs", 11),
+            ("submission", "max_issue_prs_per_utc_day", 21),
             ("ai", "enabled", True), ("ai", "url", "http://example.org"),
             ("discovery", "excluded", ["1", "1"]), ("discovery", "categories", {"a": "fake"}),
             ("discovery", "max_search_pages_per_run", -1)]:

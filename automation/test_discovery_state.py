@@ -67,7 +67,7 @@ class Checkpoints(unittest.TestCase):
                 self.assertIn("name=discovery-cooldown", path)
                 return dict(artifacts=[dict(id=n, name="discovery-cooldown", expired=False, size_in_bytes=100,
                                             workflow_run=dict(id=n, head_branch="master", head_repository_id=int(SOURCE)))
-                                       for n in (24, 25)])
+                                       for n in (24, 25, 26)])
             if "workflows/" in path:
                 # The most recent full page contains no state. Do not use it to find limits.
                 if "issue-submission" in path:
@@ -76,15 +76,16 @@ class Checkpoints(unittest.TestCase):
                 return dict(workflow_runs=[execution(5)])
             n = int(path.split("/")[2])
             if path == f"actions/runs/{n}":
-                return dict(execution(n, "failure"), path=ISSUE_WORKFLOW, event="issues" if n == 24 else "schedule")
-            self.assertIn(n, (24, 5))
+                event = {24: "issues", 25: "schedule", 26: "workflow_dispatch"}[n]
+                return dict(execution(n, "failure"), path=ISSUE_WORKFLOW, event=event)
+            self.assertIn(n, (24, 25, 5))
             if raw:
                 return state_zip(dict(IDENTITY, run=n, timestamp=NOW, cooldown=NOW+n, cursor=n,
-                                      history=dict(sync=n), queue=[n]), COOLDOWN if n == 24 else STATE)
+                                      history=dict(sync=n), queue=[n]), COOLDOWN if n in (24, 25) else STATE)
             return dict(artifacts=[dict(id=n, name="discovery-state", expired=False,
                                         size_in_bytes=100, workflow_run=dict(id=n))])
         result = restore(api, IDENTITY, NOW, 6)
-        self.assertEqual(result["cooldown"], NOW+24)
+        self.assertEqual(result["cooldown"], NOW+25)
         self.assertEqual((result["cursor"], result["history"], result["queue"]), (5, dict(sync=5), [5]))
 
     def test_restore(self):
@@ -206,18 +207,34 @@ class History(unittest.TestCase):
         self.pr = proposal()
         self.data = json.dumps({"repository": {"id": RID, "name": "renamed"}}).encode()
         self.actor = OWNER
+        self.proof = dict(id=RID)
 
     def api(self, path):
         if path.startswith("pulls?"):
             return [self.pr]
         if path == "pulls/1":
             return self.pr
+        if path == "commits/"+HEAD:
+            return dict(sha=HEAD, author=dict(id=BOT),
+                        commit=dict(message="title\n\nDiscovery-v1 "+json.dumps(self.proof)))
         if "/files?" in path:
             return [dict(filename="packages/user/renamed.json", status="added", sha=HEAD)]
         if path.startswith("issues/"):
             return [dict(event="labeled", label={"name": "rejected"}, actor={"id": self.actor})]
         self.assertEqual(path, "git/blobs/"+HEAD)
         return dict(encoding="base64", sha=HEAD, size=len(self.data), content=base64.b64encode(self.data))
+
+    def test_closed_issue_pr_keeps_its_origin(self):
+        self.pr.update(state="closed", closed_at=WHEN, merged_at=WHEN, body="edited")
+        self.proof["issue"] = 58
+        cfg = dict(load()["submission"], max_issue_prs_per_utc_day=1)
+        history = ledger(self.api, [], {}, BOT, NOW)
+        self.assertEqual(remaining(cfg, history, NOW, issue=True), 0)
+        self.assertEqual(remaining(cfg, history, NOW), 3)
+        ledger(lambda p: [self.pr] if p.startswith("pulls?") else self.fail(p), [], history, BOT, NOW)
+        for bad in (dict(issue=True), dict(issue=0), dict(id="999")):
+            with patch.dict(self.proof, bad), self.assertRaises(ValueError):
+                ledger(self.api, [], {}, BOT, NOW)
 
     def test_rebuild(self):
         history = ledger(self.api, [], {}, BOT, NOW)

@@ -6,12 +6,16 @@
 
 [表单](../.github/ISSUE_TEMPLATE/submit-app.yml)只要求提供一个公开仓库地址。[工作流](../.github/workflows/issue-submission.yml)在主仓库收到以 `[收录]` 开头的 Issue 时处理首次打开和重新打开事件。脚本使用第一栏的 HTTPS 仓库根地址采集，简介和图标只供人工复核。
 
+用户推荐每个 UTC 日最多创建 20 条 PR，自动发现和修复另计 3 条。两类合计最多同时打开 10 条机器人 PR。按 PR 创建时间和机器人提交末行的申请编号区分来源，关闭或合并不返还当日名额。
+
+用户推荐名额或待审名额已满时，工作流在 Issue 留下排队回复。每小时第 11、41 分钟检查一次，从下一个 UTC 日开始（北京时间 8 点重置），每次按创建时间选最早的一条重试。仍无名额时保持排队，不重复评论。实际运行时间取决于 GitHub Actions 调度。只处理仍开放、未锁定、无 `rejected` 标签且机器人最后一次回复为额度提示的申请，兼容旧版额度提示。新版回复绑定申请人、编号、标题和正文，修改申请后须关闭再重新打开。重试沿用首次申请的检查和审批流程。
+
 先按上游资料自动分类。若没有确定的分类，才使用「建议分类」中唯一匹配[现有分类](../catalog.source.json)的名称或 ID。未填、重复或无法识别时仍需人工复核。采用建议时，PR 标明来源，不从建议生成标签。写入前核对申请原文和分类 ID，校验 PR 时通过审核报告和上游资料复验。定时发现不使用表单建议。
 
 1. 先将工具锁更新到支持 `add` 和 `icon_url` 的正式 CLI。核验附件后在源仓根目录执行 `registry add --help` 和 `registry validate .`，均通过后再启用。执行 `python3 -m unittest discover -s automation` 和 `actionlint .github/workflows/issue-submission.yml`。
-2. 在源仓开启 Issues。在 Settings → Actions → Policies 的事件白名单中允许 `issues`，并确认触发者范围覆盖普通申请人。参见[审核和权限](README.md#审核和权限)。沿用下文的 `discovery-submission` 受保护环境、`DISCOVERY_APP_ID`、`DISCOVERY_PRIVATE_KEY` 和 `DISCOVERY_BOT_ID`，环境只接受 master。配置仓库变量 `ISSUE_SUBMISSIONS=true` 启用，删除或设为 false 停止处理新申请。该开关独立于定时发现和定时写入，无需启用定时投稿。策略的 dry_run 或非空 test_ids 会阻止写入。
+2. 在源仓开启 Issues。在 Settings → Actions → Policies 的事件白名单中允许 `issues` 和 `schedule`，并确认触发者范围覆盖普通申请人。参见[审核和权限](README.md#审核和权限)。沿用下文的 `discovery-submission` 受保护环境、`DISCOVERY_APP_ID`、`DISCOVERY_PRIVATE_KEY` 和 `DISCOVERY_BOT_ID`，环境只接受 master。配置仓库变量 `ISSUE_SUBMISSIONS=true` 启用，删除或设为 false 停止处理新申请和排队重试。该开关独立于定时发现和定时写入，无需启用定时投稿。策略的 dry_run 或非空 test_ids 会阻止写入。
 3. 只读任务按官方仓库 ID 检查源文件、已发布目录、待审和历史 PR，复用许可、分类、四版附件验证、拒绝和冷却规则以及每日和在审配额。签发 App 令牌前重新校验申请、基线、候选及聚合结果。写入任务只允许创建一个 `bot/discover/<数字 ID>` 分支和单包待审 PR，仍由独立的 `registry/validated` 复核。评论任务只使用工作流自身的 Issues 写权限。
-4. 写入任务在创建分支和发起 PR 前分别复核申请。申请内容变化、关闭、上游数据变化或基线移动会阻止继续提交。编辑不会自动重跑。修正问题后先查找同一仓库的 PR 和残留分支，确认无重复后关闭并重新打开申请。内容不确定、额度用完或作业失败时由维护者处理，禁止通过强推覆盖分支。
+4. 写入任务在创建分支和发起 PR 前分别复核申请。申请内容变化、关闭、上游数据变化或基线移动会阻止继续提交。编辑不会自动重跑。修正问题后先查找同一仓库的 PR 和残留分支，确认无重复后关闭并重新打开申请。内容不确定或作业失败时由维护者处理，禁止通过强推覆盖分支。
 5. 收录 PR 的正文保留来源说明，并单独写入 `Closes #申请编号`。PR 合并到默认分支 `master` 时，GitHub 自动关闭对应的申请。只关闭 PR 而不合并会保留申请。定时发现生成的 PR 不包含关闭指令。
 
 目录发布、收录申请、定时发现和测试投稿共用 `registry-discovery` 队列。发布期间提交的申请排队等待。初审先比较 master 与已发布目录的定义，忽略单独发布的 `icon_url`。若发布失败或申请先于发布进入队列，定义不一致时立即停止，避免占用队列等待发布。确认 Publish catalog 成功后再重新打开申请。试建仍只允许候选包一项变更，不得删除任何包。许可按 [策略](policy.json) 中的 SPDX 标识精确匹配，包括 `LGPL-3.0` 和 `LGPL-2.1`。
@@ -44,7 +48,7 @@
 ## 投稿开关
 
 - 使用仅安装在本仓的私有 GitHub App，Contents 和 Pull requests 读写，其他写权限关闭。维护者核验安装范围、分支规则、CODEOWNERS 和专用环境只允许 master 后，在 discovery-submission 配置变量 DISCOVERY_APP_ID、密钥 DISCOVERY_PRIVATE_KEY，仓库变量 DISCOVERY_BOT_ID 取 App 机器人账户数字 ID。App 不得加入绕过名单。Contents 权限本身不能限定文件路径。
-- 日常策略为 `dry_run=false`、`test_ids=[]`。只在每日正常时段且 `DISCOVERY_ACTIVE=true` 和 `DISCOVERY_WRITE=true` 时提交待审 PR。手动 Discover packages 永不写入。与修复共享每个 UTC 日最多 3 条、同时打开最多 10 条机器人 PR 的额度，收录仍需人工审核合并。
+- 日常策略为 `dry_run=false`、`test_ids=[]`。只在每日正常时段且 `DISCOVERY_ACTIVE=true` 和 `DISCOVERY_WRITE=true` 时提交待审 PR。手动 Discover packages 永不写入。自动发现和修复每个 UTC 日合计最多 3 条，所有来源同时打开最多 10 条机器人 PR，收录仍需人工审核合并。
 - 开启投稿前先完成只读对账、审查并单独授权。受限测试前关闭日常调度，通过维护 PR 设定 `test_ids` 和 `dry_run=false`，选择其中一个 DISCOVERY_TEST_ID，开启 DISCOVERY_WRITE，由维护者在 master 单独触发 Test reviewed submission。测试结束立即关写入，清除测试 ID。恢复长期投稿需另行确认并清空测试名单。
 - 准备步骤先重新验锁、复查官方样本、模拟聚合并检查实际 PR 和目标分支。只有最后一个步骤使用短期安装令牌。Issue 申请和定时发现通过投稿前检查后直接创建待审 PR，不自动批准或合并。受限的手动测试投稿仍创建草稿 PR。提交尾部带有生成运行和定义、样本摘要。必需检查从可信基线独立复核，不执行投稿代码。过期或基线前移时用新运行重新采样，由维护者核清旧 PR 和分支再审核。禁止自动清理分支或修改他人投稿。
 
