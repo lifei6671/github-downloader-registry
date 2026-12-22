@@ -192,7 +192,7 @@ def metadata(sample):
                 description=sample.get("description", ""), topics=sorted(set(sample.get("topics", []))))
 
 
-def decide(policy, sample):
+def decide(policy, sample, issue_category=None):
     """All trusted entry points use this decision, including after re-fetching metadata."""
     from candidates import category
     cfg = policy["classification"]
@@ -202,12 +202,14 @@ def decide(policy, sample):
     else:
         legacy = category(policy["discovery"], inputs["topics"])
         decision = dict(category=legacy, rule="topic", tags=[])
+    if not decision["category"] and issue_category:
+        decision = dict(decision, category=issue_category, rule="issue", tags=[])
     encoded = json.dumps([inputs, decision], sort_keys=True, separators=(",", ":")).encode()
     return decision, hashlib.sha256(encoded).hexdigest()
 
 
-def verify_decision(policy, sample, package, proof):
-    decision, expected = decide(policy, sample)
+def verify_decision(policy, sample, package, proof, issue_category=None):
+    decision, expected = decide(policy, sample, issue_category)
     check(decision["category"] and decision["category"] == package["category_id"]
           and decision["tags"] == package.get("tags", [])
           and sample.get("description", "") == package.get("description", "")

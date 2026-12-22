@@ -69,6 +69,58 @@ class SubmissionForm(unittest.TestCase):
             self.assertIsNone(form.repository(form.FIELD+"\n\n"+value))
         self.assertIsNone(form.repository("### wrong\n"+URL))
 
+    def test_category_must_match_a_single_catalog_entry(self):
+        def field(value):
+            return BODY + "\r\n\r\n### 建议分类\r\n\r\n" + value + "\r\n\r\n### GitHub 图标地址\r\n"
+        for value in ("系统工具", "system", " SYSTEM "):
+            self.assertEqual(form.suggested_category(field(value)), "system")
+        for value in ("", "_No response_", "unknown", "系统工具\n其他", "[system](https://example.org)",
+                      "系统工具\n### 建议分类\n系统工具"):
+            self.assertIsNone(form.suggested_category(field(value)))
+
+    def test_issue_category_fallback_and_attestation(self):
+        issue = dict(ISSUE, body=BODY+"\n### 建议分类\n\n系统工具")
+        self.live.return_value = issue
+        sample = self.candidate["sample"]
+        sample.update(topics=["system-monitor", "driver-updater"], description="Live hardware stats")
+        self.assertIsNone(discover.decide(self.policy, sample)[0]["category"])
+        package = dict(parse(self.candidate["package"]), category_id="system", description=sample["description"])
+        self.propose.side_effect = discover.proposal
+        with (patch("issue_submission.event_issue", return_value=issue),
+              patch("discover.cli", return_value=dict(self.candidate, status="ready",
+                    package=json.dumps(package))) as replay):
+            self.assertEqual(form.review(self.tmp), "ready")
+            request = replay.call_args.args[1]
+            self.assertEqual(request["category_id"], "system")
+            self.assertNotIn("tags", request)
+            recorded = parse((self.work/REPORT).read_bytes())["plans"][0]
+            self.assertEqual(recorded["category_source"], "issue")
+            self.assertIn("申请人建议", submit.body(recorded))
+            proof = submit.attestation(recorded)
+            self.assertEqual(proof["issue_category"], "system")
+            discover.verify_decision(self.policy, sample, package, proof["class_proof"], proof["issue_category"])
+            for changed in (None, "cli"):
+                with self.assertRaises(ValueError):
+                    discover.verify_decision(self.policy, sample, package, proof["class_proof"], changed)
+            with self.assertRaisesRegex(ValueError, "issue category changed"):
+                form.verify_issue([dict(recorded, issue_category="cli")], submit.Budget())
+            with self.assertRaises(ValueError):
+                discover.verify_decision(self.policy, dict(sample, topics=["terminal-emulator"]),
+                                         package, proof["class_proof"], "system")
+
+    def test_automatic_category_wins_and_missing_category_stays_manual(self):
+        issue = dict(ISSUE, body=BODY+"\n### 建议分类\n系统工具")
+        self.live.return_value = issue
+        with patch("issue_submission.event_issue", return_value=issue):
+            self.assertEqual(form.review(self.tmp), "ready")
+        row = self.propose.call_args.args[1]
+        self.assertEqual(row["category"], "cli")
+        self.assertNotIn("issue_category", row)
+        self.candidate["sample"].update(topics=[], description="")
+        self.live.return_value = dict(issue, body=BODY+"\n### 建议分类\nunknown")
+        with patch("issue_submission.event_issue", return_value=self.live.return_value):
+            self.assertEqual(form.review(self.tmp), "category")
+
     def test_setup_matches_issue_trigger_and_cli(self):
         workflow = Path(ISSUE_WORKFLOW).read_text(encoding="utf-8")
         self.assertIn("  issues:\n    types: [opened, reopened]", workflow)

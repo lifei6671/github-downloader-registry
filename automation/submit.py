@@ -74,7 +74,7 @@ def validate_bot(pr, package, base, head, tree, tool, bot_id):
           and result["definition"] == evidence["definition"], "official evidence changed")
     cfg = policy["discovery"]
     sample = result["sample"]
-    verify_decision(policy, sample, proposal, evidence["class_proof"])
+    verify_decision(policy, sample, proposal, evidence["class_proof"], evidence.get("issue_category"))
     check(rid not in cfg["excluded"] and sample["license"] in cfg["licenses"], "policy changed")
 
 
@@ -99,6 +99,8 @@ def prepare(tmp):
         ledger_cost = max(1, before - budget.left)
         if os.environ["GITHUB_EVENT_NAME"] == "issues":
             verify_issue(report["plans"], budget)
+        else:
+            check(all("issue" not in p and "issue_category" not in p for p in report["plans"]))
         if policy["quality"]["mode"] == "active":
             from quality import select
             pool = sorted(report["plans"] + report["pool"], key=lambda p: p["original_rank"])
@@ -151,6 +153,8 @@ def body(plan):
               "样本摘要 " + plan["evidence"]]
     if "issue" in plan:
         lines.insert(0, "来自收录申请 #"+str(int(plan["issue"])))
+        if "issue_category" in plan:
+            lines.insert(1, "自动分类未能确定类别，已采用申请人建议的分类，请复核。")
     text = "\n".join(lines)
     check(len(text) <= 60000)
     return text
@@ -160,6 +164,8 @@ def attestation(plan):
     proof = {k: plan[k] for k in ("id", "definition", "evidence", "origin", "class_proof")}
     if "issue" in plan:
         proof["issue"] = plan["issue"]
+        if "issue_category" in plan:
+            proof["issue_category"] = plan["issue_category"]
     return proof
 
 
@@ -173,6 +179,7 @@ def trusted_run(read, evidence, base):
           and run["head_sha"] == base and run["run_attempt"] == 1
           and (run["event"] != "workflow_dispatch" or run["actor"]["id"] == OWNER)
           and (run["event"] == "issues") == ("issue" in evidence)
+          and ("issue_category" not in evidence or "issue" in evidence)
           and (run["path"], run["event"]) in (
               (ISSUE_WORKFLOW, "issues"),
               (".github/workflows/discover.yml", "schedule"),

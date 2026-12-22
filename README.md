@@ -4,7 +4,7 @@
 
 想收录一款应用？[填写收录申请](https://github.com/lifei6671/github-downloader-registry/issues/new?template=submit-app.yml)即可，无需编写 JSON 或 Fork 仓库。
 
-保留标题开头的 `[收录]`，填写应用名和公开 GitHub 仓库地址，例如 `https://github.com/iina/iina`。分类、简介和 GitHub 图标地址可选，供维护者参考。提交前请先查找[已收录应用](packages)和[待审 PR](https://github.com/lifei6671/github-downloader-registry/pulls)。
+保留标题开头的 `[收录]`，填写应用名和公开 GitHub 仓库地址，例如 `https://github.com/iina/iina`。自动分类无法确定时，机器人会使用你填写的[已有分类](catalog.source.json)名称或 ID。简介和 GitHub 图标地址供维护者参考。提交前请先查找[已收录应用](packages)和[待审 PR](https://github.com/lifei6671/github-downloader-registry/pulls)。
 
 启用自动投稿后，机器人会在 Issue 中反馈结果。通过检查的申请会生成草稿 PR，等待维护者审核。需要自行调整版本和平台规则时，可以用 AI 或 CLI 生成单包投稿。
 
