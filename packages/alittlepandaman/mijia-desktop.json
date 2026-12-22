@@ -1,0 +1,49 @@
+{
+  "id": "github:1450328168",
+  "repository": {
+    "id": "1450328168",
+    "owner": "ALittlePandaMan",
+    "name": "mijia-desktop"
+  },
+  "name": "米家桌面版",
+  "description": "在 Windows 上控制米家设备、添加桌面小组件并查看多路摄像头。",
+  "category_id": "remote",
+  "tags": [
+    "device-control"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/ALittlePandaMan/mijia-desktop/6afeb5758f61e5aaf6c5937d38feb8b1ac6e4372/src-tauri/icons/64x64.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "mijia-desktop-windows-x64-portable-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "mijia-desktop-{version}-windows-x64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mijia-desktop-windows-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "mijia-desktop-{version}-windows-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

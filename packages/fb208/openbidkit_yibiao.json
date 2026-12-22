@@ -1,0 +1,116 @@
+{
+  "id": "github:1031589336",
+  "repository": {
+    "id": "1031589336",
+    "owner": "FB208",
+    "name": "OpenBidKit_Yibiao"
+  },
+  "name": "易标投标工具箱",
+  "description": "AI 辅助标书编写工具，支持知识库、标书查重和废标项检查。",
+  "category_id": "documents",
+  "icon_url": "https://raw.githubusercontent.com/FB208/OpenBidKit_Yibiao/ea7e3bb50977d163746562541249a7362a4ff2cc/client/assets/icon_48.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "yibiao-mac-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yibiao-{version}-mac-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yibiao-mac-arm64-zip",
+      "name": "macOS ARM64 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yibiao-{version}-mac-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yibiao-mac-x64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yibiao-{version}-mac-x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yibiao-mac-x64-zip",
+      "name": "macOS x64 ZIP",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yibiao-{version}-mac-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yibiao-win-x64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yibiao-{version}-win-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yibiao-win-x64-msi",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yibiao-{version}-win-x64.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yibiao-win-x64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "yibiao-{version}-win-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

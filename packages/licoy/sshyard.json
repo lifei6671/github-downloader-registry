@@ -1,0 +1,161 @@
+{
+  "id": "github:1434024132",
+  "repository": {
+    "id": "1434024132",
+    "owner": "Licoy",
+    "name": "sshyard"
+  },
+  "name": "SSHYard",
+  "description": "跨平台 SSH 和 SFTP 客户端，集成终端、远程文件管理和 AI 辅助功能。",
+  "category_id": "remote",
+  "tags": [
+    "file-transfer"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Licoy/sshyard/c2ffd7688f39f68cce3bc20f52b6009e92b74f39/icon/tray-color.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "sshyard-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sshyard-{version}-amd64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sshyard-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sshyard-{version}-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sshyard-linux-amd64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sshyard-{version}-linux-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sshyard-linux-arm64-tar-gz",
+      "name": "Linux ARM64 tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sshyard-{version}-linux-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sshyard-windows-amd64-portable-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sshyard-{version}-windows-amd64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sshyard-windows-arm64-portable-zip",
+      "name": "Windows ARM64 便携版",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sshyard-{version}-windows-arm64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sshyard-setup-amd64-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sshyard-setup-{version}-amd64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sshyard-setup-arm64-exe",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sshyard-setup-{version}-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sshyard-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sshyard_{version}_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sshyard-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sshyard_{version}_arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

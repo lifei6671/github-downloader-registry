@@ -1,0 +1,77 @@
+{
+  "id": "github:1484941633",
+  "repository": {
+    "id": "1484941633",
+    "owner": "XingLingQAQ",
+    "name": "Velt"
+  },
+  "name": "Velt",
+  "description": "Windows 任务管理器，支持内存清理、文件占用排查和历史回溯。",
+  "category_id": "system",
+  "tags": [
+    "system-utilities"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/XingLingQAQ/Velt/86a47acaf586df550df55fb575800b4eca831730/assets/velt-icon.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "velt-arm64-setup-exe",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "velt-{version}-arm64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "velt-arm64-exe",
+      "name": "Windows ARM64 便携版",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "velt-{version}-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "velt-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "velt-{version}-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "velt-x64-exe",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "velt-{version}-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

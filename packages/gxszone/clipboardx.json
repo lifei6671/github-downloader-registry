@@ -1,0 +1,133 @@
+{
+  "id": "github:1240693829",
+  "repository": {
+    "id": "1240693829",
+    "owner": "GXSZone",
+    "name": "ClipboardX"
+  },
+  "name": "ClipboardX",
+  "description": "离线剪贴板管理器，支持加密保存剪贴板历史和账号信息。",
+  "category_id": "productivity",
+  "tags": [
+    "clipboard-manager"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/GXSZone/ClipboardX/ede967ae496a885e50a8a0f4a4e0d9e5bd7c30e8/assets/brand/app_icon.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "clipboardx-linux-x86-64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "clipboardx-linux-x86_64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clipboardx-linux-x86-64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "clipboardx-linux-x86_64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clipboardx-macos-aarch64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "clipboardx-macos-aarch64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clipboardx-macos-aarch64-zip",
+      "name": "macOS ARM64 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "clipboardx-macos-aarch64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clipboardx-macos-x86-64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "clipboardx-macos-x86_64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clipboardx-macos-x86-64-zip",
+      "name": "macOS x64 ZIP",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "clipboardx-macos-x86_64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clipboardx-windows-x86-64-portable-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "clipboardx-windows-x86_64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clipboardx-windows-x86-64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "clipboardx-windows-x86_64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "id": "github:1322755694",
+  "repository": {
+    "id": "1322755694",
+    "owner": "zn0wii",
+    "name": "satelite-proxy"
+  },
+  "name": "Satelite",
+  "description": "支持 sing-box、Xray 和 mihomo 的代理客户端，提供订阅导入和规则分流。",
+  "category_id": "network",
+  "icon_url": "https://raw.githubusercontent.com/zn0wii/satelite-proxy/5d0ddd05ecea5b08de335434c497c250a1b36d86/src-tauri/icons/Square44x44Logo.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "satelite-aarch64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "satelite_{version}_aarch64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "satelite-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "satelite_{version}_amd64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "satelite-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "satelite_{version}_x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "satelite-x64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "satelite_{version}_x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "satelite-x64-portable-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "satelite_{version}_x64_portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

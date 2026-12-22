@@ -1,0 +1,77 @@
+{
+  "id": "github:1450525814",
+  "repository": {
+    "id": "1450525814",
+    "owner": "Koimsurai",
+    "name": "Arke"
+  },
+  "name": "Arke",
+  "description": "面向 Windows 的原生文件管理器，用于快速浏览和整理文件。",
+  "category_id": "files",
+  "tags": [
+    "file-manager"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Koimsurai/Arke/a272bf9becaae11a505f73b8811899d1f848b0ef/crates/app/assets/brand/arke-96.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "arke-arm64-setup-exe",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "arke-{version}-arm64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "arke-arm64-exe",
+      "name": "Windows ARM64 便携版",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "arke-{version}-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "arke-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "arke-{version}-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "arke-exe",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "arke-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

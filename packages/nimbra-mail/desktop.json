@@ -1,0 +1,214 @@
+{
+  "id": "github:1465885819",
+  "repository": {
+    "id": "1465885819",
+    "owner": "nimbra-mail",
+    "name": "desktop"
+  },
+  "name": "Nimbra",
+  "description": "轻量级原生邮件客户端，用于阅读、撰写和管理邮件。",
+  "category_id": "productivity",
+  "icon_url": "https://raw.githubusercontent.com/nimbra-mail/desktop/00dce14d2015f4ed04ec5bef1f4a18c34452ffe9/assets/app-icon-36.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "nimbra-1-aarch64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-{version}-1.aarch64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-1-x86-64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-{version}-1.x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-linux-aarch64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-{version}-linux-aarch64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-linux-aarch64-tar-gz",
+      "name": "Linux ARM64 tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-{version}-linux-aarch64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-linux-x86-64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-{version}-linux-x86_64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-linux-x86-64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-{version}-linux-x86_64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-bin-1-aarch64-pkg-tar-zst",
+      "name": "Linux ARM64 Arch Linux",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-bin-{version}-1-aarch64.pkg.tar.zst",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-bin-1-x86-64-pkg-tar-zst",
+      "name": "Linux x64 Arch Linux",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-bin-{version}-1-x86_64.pkg.tar.zst",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-intel-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-intel-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-portable-zip",
+      "name": "Windows 便携版",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-portable-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-setup-exe",
+      "name": "Windows 安装包",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra-setup-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra_{version}_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nimbra-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nimbra_{version}_arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "id": "github:1383809012",
+  "repository": {
+    "id": "1383809012",
+    "owner": "yetone",
+    "name": "magpie"
+  },
+  "name": "magpie",
+  "description": "集中管理多个 AI 服务订阅，供 Claude Code、Codex 等工具使用。",
+  "category_id": "ai",
+  "icon_url": "https://raw.githubusercontent.com/yetone/magpie/208a9dca0e869241001eb200e7ae450d3dc93384/build/windows/icon-128.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "magpie-cli-android-arm64",
+      "name": "Android ARM64 CLI 可执行文件",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "magpie-cli-android-arm64",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "magpie-darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "magpie-darwin-amd64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "magpie-darwin-amd64-zip",
+      "name": "macOS x64 ZIP",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "magpie-darwin-amd64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "magpie-darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "magpie-darwin-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "magpie-darwin-arm64-zip",
+      "name": "macOS ARM64 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "magpie-darwin-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "magpie-linux-amd64",
+      "name": "Linux x64 可执行文件",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "magpie-linux-amd64",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "magpie-linux-arm64",
+      "name": "Linux ARM64 可执行文件",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "magpie-linux-arm64",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "magpie-windows-amd64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "magpie-windows-amd64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "magpie-windows-arm64-exe",
+      "name": "Windows ARM64 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "magpie-windows-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

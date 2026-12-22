@@ -1,0 +1,186 @@
+{
+  "id": "github:1449596949",
+  "repository": {
+    "id": "1449596949",
+    "owner": "21stware",
+    "name": "bowel"
+  },
+  "name": "Bowel",
+  "description": "基于 mihomo 的代理客户端，支持规则分流、TUN 和网关模式。",
+  "category_id": "network",
+  "icon_url": "https://raw.githubusercontent.com/21stware/bowel/07688545ef46bbfc0aca3cc2b0d8d401d7a8d136/site/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "bowel-1-aarch64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel-{version}-1.aarch64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bowel-1-x86-64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel-{version}-1.x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bowel-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel-{version}-amd64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bowel-android-arm64-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel-{version}-android-arm64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bowel-android-armv7-apk",
+      "name": "Android ARMv7 APK",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel-{version}-android-armv7.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bowel-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel-{version}-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bowel-linux-amd64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel-{version}-linux-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bowel-linux-arm64-tar-gz",
+      "name": "Linux ARM64 tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel-{version}-linux-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bowel-setup-amd64-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel-setup-{version}-amd64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bowel-setup-arm64-exe",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel-setup-{version}-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bowel-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel_{version}_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bowel-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bowel_{version}_arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

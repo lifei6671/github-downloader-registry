@@ -1,0 +1,77 @@
+{
+  "id": "github:1415551131",
+  "repository": {
+    "id": "1415551131",
+    "owner": "Ray-lea",
+    "name": "Argus"
+  },
+  "name": "Argus",
+  "description": "Windows 任务管理器，用于查看进程和追踪系统资源使用情况。",
+  "category_id": "system",
+  "tags": [
+    "system-utilities"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Ray-lea/Argus/2eb16c73b31b26226ff003939a502355c1d247c9/resources/logo.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "argus-arm64-setup-exe",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "argus_{version}_arm64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "argus-arm64-exe",
+      "name": "Windows ARM64 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "argus_{version}_arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "argus-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "argus_{version}_x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "argus-x64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "argus_{version}_x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

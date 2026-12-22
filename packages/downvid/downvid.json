@@ -1,0 +1,105 @@
+{
+  "id": "github:1343176628",
+  "repository": {
+    "id": "1343176628",
+    "owner": "Downvid",
+    "name": "downvid"
+  },
+  "name": "DownVid",
+  "description": "从多个视频平台解析链接并下载视频。",
+  "category_id": "downloads",
+  "tags": [
+    "video-downloader"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Downvid/downvid/318503dcc8b71f06b16b256ec30a7e0713e05aee/crates/downvid-shell/icons/32x32.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "downvid-wails-linux-x64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "downvid-wails-linux-x64-{version}.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "downvid-wails-linux-x64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "downvid-wails-linux-x64-{version}.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "downvid-wails-mac-universal-dmg",
+      "name": "macOS 通用 DMG",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "downvid-wails-mac-universal-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "downvid-wails-mac-universal-zip",
+      "name": "macOS 通用 ZIP",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "downvid-wails-mac-universal-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "downvid-wails-windows-x64-installer-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "downvid-wails-windows-x64-{version}-installer.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "downvid-wails-windows-x64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "downvid-wails-windows-x64-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

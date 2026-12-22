@@ -1,0 +1,102 @@
+{
+  "id": "github:1163979872",
+  "repository": {
+    "id": "1163979872",
+    "owner": "qingchencloud",
+    "name": "cftunnel"
+  },
+  "name": "cftunnel",
+  "description": "命令行内网穿透工具，支持 HTTP、WebSocket 和自建 TCP、UDP 中继。",
+  "category_id": "network",
+  "icon_url": "https://raw.githubusercontent.com/qingchencloud/cftunnel/9654f3c0820aef04bd07a9deb9592d9567bfd5c2/docs/favicon.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "cftunnel-darwin-amd64-tar-gz",
+      "name": "macOS x64 tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cftunnel_darwin_amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cftunnel-darwin-arm64-tar-gz",
+      "name": "macOS ARM64 tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cftunnel_darwin_arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cftunnel-linux-amd64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cftunnel_linux_amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cftunnel-linux-arm64-tar-gz",
+      "name": "Linux ARM64 tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cftunnel_linux_arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cftunnel-windows-amd64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cftunnel_windows_amd64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cftunnel-windows-arm64-zip",
+      "name": "Windows ARM64 ZIP",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cftunnel_windows_arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

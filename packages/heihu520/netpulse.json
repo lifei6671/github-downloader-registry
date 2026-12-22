@@ -1,0 +1,49 @@
+{
+  "id": "github:1486548414",
+  "repository": {
+    "id": "1486548414",
+    "owner": "heihu520",
+    "name": "NetPulse"
+  },
+  "name": "NetPulse",
+  "description": "在 Windows 任务栏实时显示系统资源占用和网络速率。",
+  "category_id": "system",
+  "tags": [
+    "network-monitor"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/heihu520/NetPulse/aecc576a643b71995fc77ec9ec4cbd4c92f98cee/resources/logo.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "netpulse-portable-x64-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "netpulse-portable-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "netpulse-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "netpulse.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

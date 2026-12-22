@@ -1,0 +1,35 @@
+{
+  "id": "github:1440750339",
+  "repository": {
+    "id": "1440750339",
+    "owner": "wynter-yaxley",
+    "name": "atrium-desktop"
+  },
+  "name": "Atrium",
+  "description": "为 Windows 11 提供悬浮任务栏和玻璃效果桌面小组件。",
+  "category_id": "system",
+  "tags": [
+    "desktop-utilities"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/wynter-yaxley/atrium-desktop/453e7e365645d5352d22140c34a20cf0e0743ce0/assets/atrium.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "atrium-win-x64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "atrium-{version}-win-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "id": "github:1485667635",
+  "repository": {
+    "id": "1485667635",
+    "owner": "helloxz",
+    "name": "zfm"
+  },
+  "name": "ZFM",
+  "description": "原生桌面文件管理器，内置图片查看和文本编辑功能。",
+  "category_id": "files",
+  "tags": [
+    "file-manager"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/helloxz/zfm/8c00d5a7d3e97abd3e9904b2f09dbf606e9f47eb/website/public/favicon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "zfm-1-x86-64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zfm-{version}-1.x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zfm-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zfm-{version}-amd64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zfm-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zfm-{version}-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zfm-linux-amd64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zfm-{version}-linux-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zfm-windows-amd64-portable-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zfm-{version}-windows-amd64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zfm-setup-amd64-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zfm-setup-{version}-amd64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zfm-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zfm_{version}_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

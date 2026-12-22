@@ -1,0 +1,49 @@
+{
+  "id": "github:1368167244",
+  "repository": {
+    "id": "1368167244",
+    "owner": "DayuanJiang",
+    "name": "PecoFence"
+  },
+  "name": "PecoFence",
+  "description": "把 Windows 桌面图标分区整理，支持实时文件夹和标签页。",
+  "category_id": "system",
+  "tags": [
+    "desktop-utilities"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/DayuanJiang/PecoFence/0f8f73ee54eeeb8d323729e627d461e1d4c7e0ad/site/assets/mark.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "pecofence-x64-portable-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "pecofence-{version}-x64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pecofence-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "pecofence-{version}-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

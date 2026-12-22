@@ -1,0 +1,49 @@
+{
+  "id": "github:1170538215",
+  "repository": {
+    "id": "1170538215",
+    "owner": "Homebrew",
+    "name": "BrewUI"
+  },
+  "name": "BrewUI",
+  "description": "Homebrew 官方 macOS 图形界面，用于管理软件包。",
+  "category_id": "system",
+  "tags": [
+    "system-utilities"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Homebrew/brew.sh/4e81f7d2cbd78e3ebdbea690a7b31bab9f24786e/assets/img/apple-touch-icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "homebrew-pkg",
+      "name": "macOS PKG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "homebrew-{version}.pkg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "homebrew-zip",
+      "name": "macOS ZIP",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "homebrew-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

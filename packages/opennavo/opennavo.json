@@ -1,0 +1,35 @@
+{
+  "id": "github:1411310500",
+  "repository": {
+    "id": "1411310500",
+    "owner": "opennavo",
+    "name": "OpenNavo"
+  },
+  "name": "OpenNavo",
+  "description": "通过图形界面在 Mac 上安装和更新 Homebrew 应用。",
+  "category_id": "system",
+  "tags": [
+    "system-utilities"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/opennavo/OpenNavo/a73b5f20550d7a81712f3f08469d5c3c37318f9f/apps/web/public/favicon.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "opennavo-universal-dmg",
+      "name": "macOS 通用 DMG",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "opennavo_{version}_universal.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

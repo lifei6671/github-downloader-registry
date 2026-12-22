@@ -1,0 +1,50 @@
+{
+  "id": "github:1409660690",
+  "repository": {
+    "id": "1409660690",
+    "owner": "LingCore",
+    "name": "WinShun"
+  },
+  "name": "Win顺",
+  "description": "Windows 快速启动器，支持拼音搜索、文档全文检索和剪贴板历史。",
+  "category_id": "productivity",
+  "tags": [
+    "app-launcher",
+    "clipboard-manager"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/LingCore/WinShun/5c79ae0fc19e60e5fa6ee9fe66a07f9b3c5bf590/docs/images/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "winshun-x64-portable-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winshun-{version}-x64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winshun-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winshun-{version}-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

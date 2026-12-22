@@ -1,0 +1,161 @@
+{
+  "id": "github:1155712273",
+  "repository": {
+    "id": "1155712273",
+    "owner": "borgbase",
+    "name": "vykar"
+  },
+  "name": "Vykar",
+  "description": "加密备份工具，提供桌面端、命令行和定时备份功能。",
+  "category_id": "transfer",
+  "tags": [
+    "file-sync"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/borgbase/vykar/631201888e2cfacc597447b3a99b3a33ca70df28/docs/public/favicon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "vykar-gui-x86-64-unknown-linux-gnu-tar-gz",
+      "name": "Linux x64 GNU tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vykar-gui-{version}-x86_64-unknown-linux-gnu.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vykar-linux-x86-64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vykar-linux-x86_64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vykar-macos-arm64-zip",
+      "name": "macOS ARM64 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vykar-macos-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vykar-aarch64-apple-darwin-tar-gz",
+      "name": "macOS ARM64 CLI tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vykar-{version}-aarch64-apple-darwin.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vykar-aarch64-unknown-linux-gnu-tar-gz",
+      "name": "Linux ARM64 CLI GNU tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vykar-{version}-aarch64-unknown-linux-gnu.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vykar-aarch64-unknown-linux-musl-tar-gz",
+      "name": "Linux ARM64 CLI musl tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vykar-{version}-aarch64-unknown-linux-musl.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vykar-x86-64-pc-windows-msvc-zip",
+      "name": "Windows x64 CLI ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vykar-{version}-x86_64-pc-windows-msvc.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vykar-x86-64-unknown-linux-gnu-tar-gz",
+      "name": "Linux x64 CLI GNU tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vykar-{version}-x86_64-unknown-linux-gnu.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vykar-x86-64-unknown-linux-musl-tar-gz",
+      "name": "Linux x64 CLI musl tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vykar-{version}-x86_64-unknown-linux-musl.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vykar-windows-x64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vykar-windows-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

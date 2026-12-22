@@ -1,0 +1,77 @@
+{
+  "id": "github:1481761575",
+  "repository": {
+    "id": "1481761575",
+    "owner": "kbykb",
+    "name": "CupO-X"
+  },
+  "name": "CupO-X",
+  "description": "跨平台影院客户端，可在电脑、手机和电视上浏览和播放影视内容。",
+  "category_id": "video",
+  "tags": [
+    "video-player"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/kbykb/CupO-X/317a8412e237354506b3c63522cdeb10346a477a/docs/assets/logo.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "cupo-x-android-arm64-v8a-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cupo-x-{version}-android-arm64_v8a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cupo-x-android-armeabi-v7a-apk",
+      "name": "Android ARMv7 APK",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cupo-x-{version}-android-armeabi_v7a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cupo-x-macos-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cupo-x-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cupo-x-windows-x64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cupo-x-{version}-windows-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

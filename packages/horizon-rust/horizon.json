@@ -1,0 +1,74 @@
+{
+  "id": "github:1403446451",
+  "repository": {
+    "id": "1403446451",
+    "owner": "horizon-rust",
+    "name": "horizon"
+  },
+  "name": "Horizon",
+  "description": "用 Rust 实现的方块沙盒游戏，提供桌面客户端和服务端。",
+  "category_id": "games",
+  "icon_url": "https://raw.githubusercontent.com/horizon-rust/horizon/54b46420a12d4ba6088d353cb0bac0623f423b3a/docs/media/brand/icon.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "horizon-linux-x86-64-tar-gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "horizon-linux-x86_64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "horizon-macos-arm64-zip",
+      "name": "macOS ARM64 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "horizon-macos-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "horizon-server-linux-x86-64-tar-gz",
+      "name": "Linux x64 服务端 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "horizon-server-linux-x86_64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "horizon-windows-x64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "horizon-windows-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

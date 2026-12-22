@@ -1,0 +1,242 @@
+{
+  "id": "github:509091576",
+  "repository": {
+    "id": "509091576",
+    "owner": "SagerNet",
+    "name": "sing-box"
+  },
+  "name": "sing-box",
+  "description": "跨平台代理平台，提供图形客户端和命令行核心。",
+  "category_id": "network",
+  "icon_url": "https://raw.githubusercontent.com/SagerNet/sing-box-for-android/251f41fa0310ea5a89e253f14dc71d24646dac40/app/src/main/res/mipmap-hdpi/ic_launcher.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "sfa-universal-apk",
+      "name": "Android 通用 APK",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sfa-{version}-universal.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sfl-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sfl-{version}-amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sfl-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sfl-{version}-arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sfm-universal-pkg",
+      "name": "macOS 通用 PKG",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sfm-{version}-universal.pkg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sfw-arm64-exe",
+      "name": "Windows ARM64 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sfw-{version}-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sfw-x64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sfw-{version}-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sing-box-darwin-amd64-tar-gz",
+      "name": "macOS x64 CLI tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sing-box-{version}-darwin-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sing-box-darwin-arm64-tar-gz",
+      "name": "macOS ARM64 CLI tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sing-box-{version}-darwin-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sing-box-linux-386-tar-gz",
+      "name": "Linux x86 CLI tar.gz",
+      "os": "linux",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sing-box-{version}-linux-386.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sing-box-linux-amd64-tar-gz",
+      "name": "Linux x64 CLI tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sing-box-{version}-linux-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sing-box-linux-arm64-tar-gz",
+      "name": "Linux ARM64 CLI tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sing-box-{version}-linux-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sing-box-linux-armv7-tar-gz",
+      "name": "Linux ARMv7 CLI tar.gz",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sing-box-{version}-linux-armv7.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sing-box-linux-riscv64-tar-gz",
+      "name": "Linux RISC-V 64 CLI tar.gz",
+      "os": "linux",
+      "arch": "riscv64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sing-box-{version}-linux-riscv64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sing-box-windows-386-zip",
+      "name": "Windows x86 CLI ZIP",
+      "os": "windows",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sing-box-{version}-windows-386.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sing-box-windows-amd64-zip",
+      "name": "Windows x64 CLI ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sing-box-{version}-windows-amd64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sing-box-windows-arm64-zip",
+      "name": "Windows ARM64 CLI ZIP",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sing-box-{version}-windows-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "id": "github:1355349898",
+  "repository": {
+    "id": "1355349898",
+    "owner": "flectar",
+    "name": "mail"
+  },
+  "name": "Flectar Mail",
+  "description": "跨平台原生邮件客户端，用于收发邮件和管理收件箱。",
+  "category_id": "productivity",
+  "icon_url": "https://raw.githubusercontent.com/flectar/mail/cd3b965d31deeeabc1c45a66e6cd5fae8ef1c1f9/fastlane/metadata/android/en-US/images/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "flectar-mail-android-arm64-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-android-arm64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-ios-arm64-ipa",
+      "name": "iOS ARM64 未签名 IPA",
+      "os": "ios",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-ios-arm64.ipa",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-linux-arm64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-linux-arm64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-linux-arm64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-linux-x64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-linux-x64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-linux-x64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-linux-x64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-macos-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-macos-arm64-zip",
+      "name": "macOS ARM64 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-macos-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-macos-x64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-macos-x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-macos-x64-zip",
+      "name": "macOS x64 ZIP",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-macos-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-windows-arm64-setup-exe",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-windows-arm64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-windows-arm64-zip",
+      "name": "Windows ARM64 ZIP",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-windows-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-windows-x64-setup-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-windows-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flectar-mail-windows-x64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "flectar-mail-{version}-windows-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
