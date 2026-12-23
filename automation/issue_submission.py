@@ -2,22 +2,33 @@
 import os
 from pathlib import Path
 import re
+import subprocess
 import sys
 import tempfile
 import time
+import unicodedata
 
 from candidates import eligible, remaining
 from classification import decide
 from discover import (WORK, binding, cli, guard, known, proposal, recheck, record_limit, save, save_report, snapshot)
 from discovery_state import Budget, STATE, ledger, restore
-from policy import check, load, parse
+from policy import ROOT, check, load, parse
 from quality import select
 from registry import LOCK, SOURCE, STATE_LIMIT, acquire, git
 
 TITLE = "[收录]"
+MIN_ISSUE_STARS = 500
 FIELD = "### GitHub 仓库地址"
-# Only this single field is machine input. Other fields are reviewer notes.
-URL = re.compile(r"https://github\.com/([A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100})/?")
+FIELDS = {"建议分类": "category", "应用简介": "description", "GitHub 图标地址": "icon"}
+RAW = "https://raw.githubusercontent.com/"
+# Match the desktop prefill rules. The Issue remains independently editable.
+DESCRIPTION_MARKUP = re.compile(
+    r"(?i)[@<>$\x60\[\]]|://|www\.|^#{1,6} |^([-+*]|[0-9]+[.)]) |"
+    r"^~~~|^((- *){3,}|(_ *){3,}|(\* *){3,})$|"
+    r"\*[^*]+\*|~[^~]+~|__.+__|(^|[^a-z0-9])_[^_]+_($|[^a-z0-9])")
+DESCRIPTION_HOST = re.compile(r"(?i)\b([a-z0-9-]+\.)+[a-z]{2,63}\b[/:?#]?", re.ASCII)
+FRAMEWORK_NAMES = {"node.js", "asp.net"}
+URL = re.compile(r"(?ai:https://github\.com/)([A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_.-]{1,100})/?")
 REPLIES = {
     "invalid": "请在表单第一栏填写一个公开 GitHub 仓库的完整地址，例如 `https://github.com/owner/repo`。",
     "existing": "该仓库已收录，无需重复申请。",
@@ -26,6 +37,7 @@ REPLIES = {
     "quota": "自动投稿名额已用完，请等待维护者处理。",
     "cooldown": "GitHub 请求正在冷却，本轮已暂停。请稍后重新打开申请。",
     "license": "仓库状态或许可未满足自动投稿条件，需要人工核对。",
+    "stars": f"未能确认该仓库达到 {MIN_ISSUE_STARS} Star，已保留申请，等待维护者人工审核。不会自动创建 PR。",
     "category": "暂时无法可靠判断分类，请维护者参考申请中的建议进行复核。",
     "manual": "暂时无法验证稳定版附件或下载规则，请维护者人工复核。",
     "failed": "本轮自动处理未完成，请维护者检查工作流记录和现有 PR。",
@@ -52,6 +64,60 @@ def repository(body):
     return match[1]
 
 
+def icon_url(name, value):
+    # Never dereference form input. Only the publisher may fetch these files.
+    if len(value) > 1024:
+        return None
+    if value.startswith(RAW):
+        parts = value[len(RAW):].split("/")
+    elif value.startswith("https://github.com/"):
+        parts = value[len("https://github.com/"):].split("/")
+        if len(parts) < 5 or parts.pop(2) not in ("blob", "raw"):
+            return None
+    else:
+        return None
+    if (len(parts) < 4 or "/".join(parts[:2]).lower() != name.lower()
+            or any(p in (".", "..") or not re.fullmatch(r"[A-Za-z0-9_.-]+", p) for p in parts)
+            or not parts[-1].lower().endswith((".png", ".jpg", ".jpeg", ".svg", ".ico"))):
+        return None
+    address = RAW + "/".join(parts)
+    return address if len(address) <= 1024 else None
+
+
+def suggestions(body, name):
+    """Missing fields are absent, supplied but rejected fields are null."""
+    hints = {}
+    seen = set()
+    for section in body.replace("\r\n", "\n").split("\n### ")[1:]:
+        heading, _, value = section.partition("\n")
+        key = FIELDS.get(heading.strip())
+        if not key:
+            continue
+        value = value.strip()
+        if key in seen:
+            hints[key] = None
+            continue
+        seen.add(key)
+        if not value or value == "_No response_":
+            continue
+        hints[key] = None
+        if any(unicodedata.category(c) in ("Cc", "Cf", "Cs", "Zl", "Zp") for c in value):
+            continue
+        if key == "category":
+            categories = parse((ROOT/"catalog.source.json").read_bytes())["categories"]
+            matches = {c["id"] for c in categories if value.casefold() in (c["id"].casefold(), c["name"].casefold())}
+            if len(matches) == 1:
+                hints[key] = matches.pop()
+        elif key == "description":
+            text = " ".join(value.split())
+            if (len(text) <= 120 and not DESCRIPTION_MARKUP.search(text)
+                    and all(m[0].lower() in FRAMEWORK_NAMES for m in DESCRIPTION_HOST.finditer(text))):
+                hints[key] = text
+        else:
+            hints[key] = icon_url(name, value)
+    return hints
+
+
 def current(issue, budget):
     live = budget.api("issues/"+str(issue["number"]))
     check(live["state"] == "open" and "pull_request" not in live
@@ -65,6 +131,19 @@ def verify_issue(plans, budget):
     check(len(plans) == 1 and plans[0]["issue"] == issue["number"]
           and name and name.lower() == plans[0]["name"].lower(), "wrong issue candidate")
     current(issue, budget)
+    check(plans[0].get("suggestions", {}) == suggestions(issue["body"], name), "changed issue suggestions")
+    return name
+
+
+def confirmed_stars(budget, name, rid):
+    """Use the live repository behind the validated Issue URL, never applicant or report data."""
+    try:
+        repo = budget.get("repos/" + name)
+    except (ValueError, subprocess.TimeoutExpired):
+        return False
+    return (isinstance(repo, dict) and type(repo.get("id")) is int and str(repo["id"]) == rid
+            and isinstance(repo.get("full_name"), str) and repo["full_name"].lower() == name.lower()
+            and type(repo.get("stargazers_count")) is int and repo["stargazers_count"] >= MIN_ISSUE_STARS)
 
 
 def review(tmp):
@@ -104,11 +183,16 @@ def review(tmp):
             return {"already registered": "existing", "open": "open"}.get(reason, "blocked")
         if result["status"] in ("invalid", "deferred"):
             return "failed"
+        if not confirmed_stars(budget, name, rid):
+            return "stars"
+        if budget.cooldown > time.time():
+            return "cooldown"
         if sample.get("license") not in policy["discovery"]["licenses"] or sample.get("archived") or sample.get("fork"):
             return "license"
         if not result.get("package") or ranking and "observation" not in result:
             return "manual"
-        decision, proof = decide(policy, sample)
+        hints = suggestions(issue["body"], name)
+        decision, proof = decide(policy, sample, hints)
         if not decision["category"]:
             return "category"
         slots = remaining(policy["submission"], history, now)
@@ -117,14 +201,14 @@ def review(tmp):
         row = dict(id=rid, sample=sample, category=decision["category"], class_proof=proof, conflict=False)
         if ranking:
             row.update(observation=result["observation"], candidate={})
-        plan = proposal(tool, row, None, old["categories"], policy, budget)
+        plan = proposal(tool, row, None, old["categories"], policy, budget, hints=hints)
         if not plan:
             return "manual"
+        plan.update(issue=issue["number"], suggestions=hints)
         if ranking:
             plan["aggregate"] = recheck(tool, plan, previous_catalog, budget)
             if not select([plan], policy, history, now, old, slots):
                 return "manual"
-        plan["issue"] = issue["number"]
         verify_issue([plan], budget)
         if budget.cooldown > time.time():
             return "cooldown"

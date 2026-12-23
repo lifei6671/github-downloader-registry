@@ -12,7 +12,7 @@ import time
 from candidates import enforce_active, remaining
 from discover import WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT, POLICY
 from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW
-from issue_submission import verify_issue
+from issue_submission import confirmed_stars, verify_issue
 from model import encode
 from policy import check, load, parse
 from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, git, remote, digest
@@ -20,7 +20,8 @@ from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, git, 
 TICKET = TEMP / "proposal.json"
 # Two ledger scans, four live issue checks, parent/tree/commit/ref, five
 # branch checks, duplicate query and PR creation. Each ledger costs at least one.
-ISSUE_REQUESTS = 17
+# Issue submissions also check upstream stars before writing and before opening the PR.
+ISSUE_REQUESTS = 19
 PLAN_REQUESTS = 15
 STAMP = "Discovery-v1 "
 BOT = re.compile(r"bot/discover/([1-9][0-9]{0,18})")
@@ -48,33 +49,25 @@ def scope(policy, rid):
 
 
 def validate_bot(pr, package, base, head, tree, tool, bot_id):
-    from classification import verify_decision
-    from discover import cli
+    from discover import verify_candidate
     check(bot_id and pr["user"]["type"] == "Bot" and pr["user"]["id"] == bot_id
           and pr["head"]["repo"]["id"] == int(SOURCE) and pr["head"]["ref"] == PREFIX+package.removeprefix("github:")
           and git("show", "-s", "--format=%P", head) == base, "untrusted bot submission")
     msg = git("show", "-s", "--format=%B", head).splitlines()[-1]
     check(msg.startswith(STAMP), "missing review evidence")
     evidence = parse(msg[len(STAMP):])
-    verify_report(Budget().api, evidence, base)
+    plan = verify_report(Budget().api, evidence, base)
     path = git("diff", "--name-only", base, head)
     check(re.fullmatch(PACKAGE, path))
     proposal = parse((tree/path).read_bytes())
     rid = proposal["repository"]["id"]
     check(not Path(path).exists() and evidence["id"] == rid and
-          digest(tree/path) == evidence["definition"] and evidence["origin"] == "upstream",
+          digest(tree/path) == evidence["definition"] and plan["path"] == path,
           "bot may only add a new definition")
-    request = dict(version=1, mode="verify", repositories=[path[len("packages/"):-len(".json")]],
-                   candidate=proposal, category_id=proposal["category_id"])
     policy = load()
-    if proposal.get("tags"):
-        request["tags"] = proposal["tags"]
-    result = cli(tool, request, Budget())
-    check(result["status"] == "ready" and result["evidence"] == evidence["evidence"]
-          and result["definition"] == evidence["definition"], "official evidence changed")
+    result = verify_candidate(tool, plan, proposal, path[len("packages/"):-len(".json")], Budget(), policy)
     cfg = policy["discovery"]
     sample = result["sample"]
-    verify_decision(policy, sample, proposal, evidence["class_proof"])
     check(rid not in cfg["excluded"] and sample["license"] in cfg["licenses"], "policy changed")
 
 
@@ -99,6 +92,8 @@ def prepare(tmp):
         ledger_cost = max(1, before - budget.left)
         if os.environ["GITHUB_EVENT_NAME"] == "issues":
             verify_issue(report["plans"], budget)
+        else:
+            check(all("issue" not in p and "suggestions" not in p for p in report["plans"]))
         if policy["quality"]["mode"] == "active":
             from quality import select
             pool = sorted(report["plans"] + report["pool"], key=lambda p: p["original_rank"])
@@ -131,13 +126,38 @@ def clean(value):
     return re.sub(r"([\\*#`\[\]()!_|~])", r"\\\1", text.replace("://", "：//"))
 
 
+def review_notes(plan, package):
+    hints = plan.get("suggestions", {})
+    lines = []
+    if "category" in hints:
+        if not hints["category"]:
+            lines.append("建议分类无效，保留自动分类")
+        elif plan["category_source"] == "issue":
+            lines.append("自动分类依据不足，建议分类已写入草稿，请复核")
+        elif hints["category"] == package["category_id"]:
+            lines.append("建议分类与自动分类一致")
+        else:
+            lines.append("建议分类 " + clean(hints["category"]) + " 与自动分类不同，保留自动分类")
+    if plan["origin"] == "issue":
+        lines.append("采用申请简介 " + clean(package["description"]))
+    elif "description" in hints and not hints["description"]:
+        lines.append("建议简介无效，保留上游简介")
+    else:
+        lines.append("保留上游简介")
+    if hints.get("icon"):
+        lines.append("采用项目图标 " + clean(hints["icon"]) + "，发布时校验图片")
+    elif "icon" in hints:
+        lines.append("图标地址无效，发布时自动采集")
+    return lines
+
+
 def body(plan):
     s, p = plan["sample"], parse(plan["package"])
     lines = [f"[{clean(plan['name'])}](https://github.com/{plan['name']})",
              f"仓库 ID {plan['id']}，许可 {clean(s['license'])}",
              "原简介 " + clean(s.get("description", "")),
              "分类 " + clean(p["category_id"]) + " / " + plan["category_source"],
-             "保留上游简介",
+             *review_notes(plan, p),
              "## 附件验证", "模板 | 组 | 版本 | 目标 | 实际命中 | 漏选 | 多选", "---|---|---|---|---|---|---"]
     if "quality" in plan:
         quality = plan["quality"]
@@ -190,11 +210,13 @@ def verify_report(read, evidence, base):
           item["workflow_run"]["id"] == rid and item["size_in_bytes"] <= MAX_REPORT+65536)
     report = unpack(read(f"actions/artifacts/{item['id']}/zip", raw=True), REPORT, MAX_REPORT)
     identity = report["identity"]
+    plans = [p for p in report["plans"] if p["id"] == evidence["id"]]
     check(identity["repo"] == SOURCE and identity["run"] == rid and identity["attempt"] == 1
           and identity["base"] == base and identity["policy"] == digest(POLICY)
           and identity["tool"] == digest(LOCK) and not report["counts"].get("incomplete")
-          and [attestation(p) for p in report["plans"] if p["id"] == evidence["id"]] == [attestation(evidence)],
+          and [attestation(p) for p in plans] == [attestation(evidence)],
           "missing attested candidate")
+    return plans[0]
 
 
 def request(path, data, token, budget):
@@ -242,7 +264,9 @@ def send(plan, base, catalog_sha, budget, history, token):
               "old submission branch retained")
     else:
         if "issue" in plan:
-            verify_issue([plan], budget)
+            name = verify_issue([plan], budget)
+            if not confirmed_stars(budget, name, rid):
+                return None
         parent = api("git/commits/"+base)["tree"]["sha"]
         tree = request("git/trees", dict(base_tree=parent, tree=[dict(path=plan["path"],
                        mode="100644", type="blob", content=plan["package"])]), token, budget)
@@ -259,7 +283,9 @@ def send(plan, base, catalog_sha, budget, history, token):
     check(find_branch(api, base, branch, plan) == existing, "head changed")
     check(not api(f"pulls?state=open&base=master&head=lifei6671:{branch}"), "PR already exists")
     if "issue" in plan:
-        verify_issue([plan], budget)
+        name = verify_issue([plan], budget)
+        if not confirmed_stars(budget, name, rid):
+            return None
     check(remote(HEAD) == base and remote(CAT) == catalog_sha)
     created = request("pulls", dict(base="master", head=branch, title=title, body=content, draft=True), token, budget)
     check(created["user"]["id"] == int(os.environ["BOT_ID"]) and created["head"]["sha"] == existing)
@@ -291,10 +317,13 @@ def submit():
                 check(budget.left >= ISSUE_REQUESTS - 2 + max(0, before - budget.left - 1),
                       "insufficient submission budget")
             number = send(plan, base, ticket["catalog_sha"], budget, history, os.environ["APP_TOKEN"])
-            submitted.append(dict(id=plan["id"], number=number))
             if "issue" in plan:
                 with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
+                    if number is None:
+                        print("result=stars", file=output)
+                        return
                     print("pr="+str(int(number)), file=output)
+            submitted.append(dict(id=plan["id"], number=number))
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
                 print("Submitted", len(submitted), "repository", plan["id"], "PR", number, file=summary)
 

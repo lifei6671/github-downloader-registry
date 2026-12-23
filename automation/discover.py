@@ -2,6 +2,7 @@
 from collections import Counter
 from contextlib import contextmanager
 import hashlib
+import json
 import subprocess
 import os
 from pathlib import Path
@@ -309,28 +310,68 @@ def scan(tmp, policy):
     print("scan", dict(counts), "selected", len(rows), "remaining", budget.left)
 
 
-def proposal(tool, row, suggestion, categories, policy, budget):
+def apply_icon(result, hints):
+    # The locked discover CLI has no icon input. Rebuild this one
+    # publisher-only field identically after replay and fresh verification.
+    if hints and hints.get("icon"):
+        package = parse(result["package"])
+        check("icon_url" not in package)
+        package["icon_url"] = hints["icon"]
+        data = json.dumps(package, ensure_ascii=False, indent=2) + "\n"
+        result.update(package=data, definition=hashlib.sha256(data.encode()).hexdigest())
+
+
+def proposal(tool, row, suggestion, categories, policy, budget, *, hints=None):
     rid = row["id"]
     category_id = row["category"]
     req = dict(mode="replay", version=1, samples=[row["sample"]])
     # Model output cannot supply a description or authorize a category.
     if not category_id or row["conflict"] or suggestion and suggestion.get("category_id") not in (category_id, None):
         return None
-    choice, proof = decide(policy, row["sample"])
+    choice, proof = decide(policy, row["sample"], hints)
     check(choice["category"] == category_id and row["class_proof"] == proof)
     if choice["tags"]:
         req["tags"] = choice["tags"]
     req["category_id"] = category_id
+    if hints and hints.get("description"):
+        req["description"] = hints["description"]
     result = cli(tool, req, budget)
     if result["status"] != "ready" or result["id"] != rid:
         return None
-    verify_decision(policy, row["sample"], parse(result["package"]), proof)
+    apply_icon(result, hints)
+    verify_decision(policy, row["sample"], parse(result["package"]), proof, hints)
     result["class_proof"] = proof
-    result["origin"] = "upstream"
+    result["origin"] = description_origin(row["sample"], hints)
     result["category_source"] = choice["rule"]
     result["media"] = row.get("media", [])
     if "observation" in row:
         result.update(observation=row["observation"], stars=row["candidate"].get("stars"))
+    return result
+
+
+def description_origin(sample, hints):
+    if hints and hints.get("description") and hints["description"] != sample.get("description"):
+        return "issue"
+    return "upstream"
+
+
+def verify_candidate(tool, plan, p, name, budget, policy):
+    hints = plan.get("suggestions", {})
+    check(not hints or "issue" in plan, "unexpected issue suggestions")
+    candidate = p.copy()
+    check(candidate.pop("icon_url", None) == hints.get("icon"), "unapproved icon")
+    request = dict(version=1, mode="verify", repositories=[name], candidate=candidate, category_id=p["category_id"])
+    if p.get("tags"):
+        request["tags"] = p["tags"]
+    if hints.get("description"):
+        request["description"] = hints["description"]
+    result = cli(tool, request, budget)
+    check(result["status"] == "ready" and result["evidence"] == plan["evidence"], "official evidence changed")
+    apply_icon(result, hints)
+    check(result["definition"] == plan["definition"] and result["package"] == plan["package"],
+          "official evidence changed")
+    verify_decision(policy, result["sample"], p, plan["class_proof"], hints)
+    check(plan["origin"] == description_origin(result["sample"], hints), "description origin changed")
     return result
 
 
@@ -343,18 +384,11 @@ def recheck(tool, plan, old_file, budget):
     check(re.fullmatch(PACKAGE, rel) and rel == plan["path"] and not Path(rel).exists()
           and len(data) <= 256*1024 and hashlib.sha256(data).hexdigest() == plan["definition"]
           and repo["id"] == plan["id"] and plan["name"] == name)
-    request = dict(version=1, mode="verify", repositories=[name], candidate=p, category_id=p["category_id"])
     policy = load()
     cfg = policy["discovery"]
-    check(plan["origin"] == "upstream")
-    if p.get("tags"):
-        request["tags"] = p["tags"]
-    result = cli(tool, request, budget)
-    check(result["status"] == "ready" and result["evidence"] == plan["evidence"]
-          and result["definition"] == plan["definition"], "official evidence changed")
-    verify_decision(policy, result["sample"], p, plan["class_proof"])
+    result = verify_candidate(tool, plan, p, name, budget, policy)
     check(result["sample"]["license"] in cfg["licenses"] and plan["id"] not in cfg["excluded"]
-          and result["reviews"] == plan["reviews"] and result["package"] == plan["package"], "unapproved suggestion")
+          and result["reviews"] == plan["reviews"], "unapproved suggestion")
     # Keep the inspection timestamp paired with its counters. Definition and
     # four-release evidence were independently rechecked above.
     if "observation" not in plan:

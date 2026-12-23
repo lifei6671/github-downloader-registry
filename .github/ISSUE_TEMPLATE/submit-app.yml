@@ -6,7 +6,7 @@ body:
     attributes:
       value: |
         标题中请保留「[收录]」并填入应用名。先查看 [已有应用](https://github.com/lifei6671/github-downloader-registry/tree/master/packages) 和 [待审 PR](https://github.com/lifei6671/github-downloader-registry/pulls)。
-        只需要填写仓库地址。下方选填项供维护者复核，不会直接写入软件源。
+        只需填写仓库地址。低于 500 Star 或无法确认 Star 数时转人工审核。达到门槛并通过其他检查后，机器人创建草稿 PR 供维护者审核。
   - type: input
     id: repository
     attributes:
@@ -18,14 +18,16 @@ body:
     id: category
     attributes:
       label: 建议分类
+      description: 填写商城已有分类的名称或 ID。自动分类依据不足时使用。
       placeholder: 例如视频与直播
   - type: input
     id: description
     attributes:
       label: 应用简介
+      description: 最多 120 个字，使用单行纯文本，不含链接或用户提及。
       placeholder: 用一句话介绍应用的主要功能
   - type: input
     id: icon
     attributes:
       label: GitHub 图标地址
-      description: 仅填写 GitHub 仓库中的图片地址。留空则自动采集。
+      description: 请用本项目 GitHub 仓库的图片文件链接或 raw 地址。留空则自动采集。

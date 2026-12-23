@@ -1,3 +1,4 @@
+import hashlib
 import json
 import os
 import re
@@ -14,12 +15,18 @@ import submit
 from discovery_state import COOLDOWN, ISSUE_WORKFLOW, REPORT, STATE, epoch
 from policy import load, parse
 from registry import HEAD, REPO, SOURCE
-from test_discovery_state import BASE, BOT, NOW, RID, execution
+from test_discovery_state import BASE, BOT, NOW, RID, execution, proposal as bot_pr
+from test_registry import state_zip
 from test_submit import plan, simulated_env
 
 URL = "https://github.com/test/tool"
 BODY = form.FIELD + "\r\n\r\n" + URL + "\r\n\r\n### 应用简介\r\n\r\n@other $(ignored)"
 ISSUE = dict(number=47, title="[收录] Test", state="open", body=BODY, user=dict(type="User", id=2))
+ICON = "https://raw.githubusercontent.com/test/tool/main/art/icon.svg"
+SUGGESTED = dict(category="development", description="本地编辑器 & 文件工具", icon=ICON)
+FULL = (form.FIELD + "\r\n\r\n" + URL + "\r\n\r\n### 建议分类\r\n\r\n开发工具\r\n\r\n"
+        "### 应用简介\r\n\r\n本地编辑器   & 文件工具\r\n\r\n### GitHub 图标地址\r\n\r\n"
+        + URL + "/blob/main/art/icon.svg")
 
 
 class SubmissionForm(unittest.TestCase):
@@ -47,6 +54,8 @@ class SubmissionForm(unittest.TestCase):
             self.enterContext(patch(prefix+".git", return_value=BASE))
         self.enterContext(patch("discover.remote", return_value=BASE))
         self.live = self.enterContext(patch("issue_submission.Budget.api", return_value=ISSUE))
+        self.upstream = self.enterContext(patch("issue_submission.Budget.get", return_value=dict(
+            id=int(RID), full_name="Test/Tool", stargazers_count=500)))
         self.enterContext(patch("issue_submission.acquire", return_value="tool"))
         self.enterContext(patch("issue_submission.snapshot", return_value=("commit", None,
                           dict(catalog_id="test", packages=[], categories=[]))))
@@ -60,14 +69,205 @@ class SubmissionForm(unittest.TestCase):
         self.inspect = self.enterContext(patch("issue_submission.cli", return_value=dict(self.candidate, status="manual")))
         self.propose = self.enterContext(patch("issue_submission.proposal", return_value=self.candidate))
 
+    def test_issue_stars_require_live_confirmation(self):
+        self.inspect.return_value["stars"] = 9000
+        for change in (dict(stargazers_count=499), dict(stargazers_count=None), dict(stargazers_count="500"),
+                       dict(id=456), dict(full_name="other/tool")):
+            with self.subTest(change=change):
+                self.upstream.return_value = dict(id=int(RID), full_name="test/tool", stargazers_count=500) | change
+                self.assertEqual(form.review(self.tmp), "stars")
+        self.upstream.side_effect = ValueError("incomplete GitHub response")
+        self.assertEqual(form.review(self.tmp), "stars")
+        self.assertEqual(self.upstream.call_args.args, ("repos/test/tool",))
+        self.propose.assert_not_called()
+        self.assertFalse((self.work/REPORT).exists())
+
     def test_form(self):
         self.assertEqual(form.repository(BODY), "test/tool")
         self.assertEqual(form.repository(form.FIELD+"\n\n"+URL+"/"), "test/tool")
+        self.assertEqual(form.repository(form.FIELD+"\n\nHTTPS://GitHub.com/Test/Tool/"), "Test/Tool")
         for value in ("http://github.com/test/tool", "https://github.com.evil/test/tool",
+                      "HTTPS://GitHub.com.evil/Test/Tool/", "HTTPS://GitHub.com@evil.example/Test/Tool/",
                       URL+"?x=y", URL+"/issues", URL+"\nother", URL+"\n"+form.FIELD,
                       "https://github.com/test/..", URL+";echo", URL+"/../repo", ""):
             self.assertIsNone(form.repository(form.FIELD+"\n\n"+value))
         self.assertIsNone(form.repository("### wrong\n"+URL))
+
+    def test_suggestion_fields(self):
+        self.assertEqual(form.suggestions(FULL, "test/tool"), SUGGESTED)
+        self.assertEqual(form.suggestions(FULL.replace("开发工具", "DEVELOPMENT"), "test/tool"), SUGGESTED)
+        self.assertEqual(form.suggestions(BODY, "test/tool"), dict(description=None))
+        self.assertEqual(form.suggestions("repo\n### 建议分类\n_No response_\n### 应用简介\n \n### GitHub 图标地址\n", "test/tool"), {})
+        duplicate = FULL + "\n### 应用简介\nanother\n### 建议分类\ncli\n### GitHub 图标地址\n" + ICON
+        self.assertEqual(form.suggestions(duplicate, "test/tool"), dict(category=None, description=None, icon=None))
+        for text in ("x\ny", "a"*121, "<img src=x>", "![x](https://other)", "@admin", "a\u202eb"):
+            hints = form.suggestions("repo\n### 建议分类\nunknown\n### 应用简介\n"+text, "test/tool")
+            self.assertEqual(hints, dict(category=None, description=None))
+        for text in ("图"*120, "C++ & Go", "支持 Node.js 和 my_file_name",
+                     "基于 ASP.NET Core 的工具", "适用于 1~3 个项目"):
+            self.assertEqual(form.suggestions("repo\n### 应用简介\n"+text, "test/tool"), dict(description=text))
+        self.assertEqual(form.icon_url("test/tool", URL+"/raw/main/art/icon.svg"), ICON)
+        self.assertEqual(form.icon_url("test/tool", ICON), ICON)
+        for address in ("https://third.party/logo.png", URL+"/main/icon.png", URL+"/blob/../logo.png",
+                        ICON.replace("test/tool", "test/other"), ICON.replace("https:", "http:"),
+                        ICON.replace("/art/", "/%2e%2e/"), ICON.replace("/art/", "//"),
+                        ICON.replace(".com/", ".com.evil/"), ICON.replace(".com/", ".com@evil/"),
+                        ICON+"?token=private", ICON+"#x", ICON+".html", ICON+"x"*1024+".png"):
+            self.assertIsNone(form.icon_url("test/tool", address), address)
+
+    def test_issue_suggestions_generate_and_revalidate(self):
+        issue = dict(ISSUE, body=FULL)
+        self.live.return_value = issue
+        sample = self.candidate["sample"]
+        sample.update(description="Small utility", topics=[])
+        rid = sample["repository"]["id"]
+        package = dict(id="github:"+rid, repository=sample["repository"], category_id="development",
+                       description=SUGGESTED["description"])
+        raw = json.dumps(package)
+        def replay(tool, req, budget):
+            self.assertEqual(req["category_id"], "development")
+            self.assertEqual(req["description"], SUGGESTED["description"])
+            if req["mode"] == "verify":
+                if req["candidate"] != package:
+                    return dict(status="rejected")
+            else:
+                self.assertEqual(req["mode"], "replay")
+                self.assertEqual(req["samples"], [sample])
+            return dict(self.candidate, package=raw, status="ready", definition=hashlib.sha256(raw.encode()).hexdigest())
+        with (patch("issue_submission.event_issue", return_value=issue),
+              patch("issue_submission.proposal", discover.proposal), patch("discover.cli", side_effect=replay)):
+            self.assertEqual(form.review(self.tmp), "ready")
+            p = parse((self.work/REPORT).read_bytes())["plans"][0]
+            actual = parse(p["package"])
+            self.assertEqual(p["suggestions"], SUGGESTED)
+            self.assertEqual(p["category_source"], "issue")
+            self.assertEqual(p["origin"], "issue")
+            self.assertEqual(actual, dict(package, icon_url=ICON))
+            self.assertEqual(p["definition"], hashlib.sha256(p["package"].encode()).hexdigest())
+            self.assertNotIn(SUGGESTED["description"], submit.stamp(p))
+            self.assertNotIn(ICON, submit.stamp(p))
+            for text in ("建议分类已写入草稿", "采用申请简介", "采用项目图标", "Small utility"):
+                self.assertIn(text, submit.body(p))
+            def verify(candidate, data):
+                discover.verify_candidate("tool", candidate, data, p["name"], discover.Budget(), self.policy)
+            verify(p, actual)
+            self.check_bot_validation(p)
+            with self.assertRaisesRegex(ValueError, "changed issue suggestions"):
+                form.verify_issue([dict(p, suggestions={})], discover.Budget())
+            with self.assertRaisesRegex(ValueError, "unexpected issue"):
+                verify({k: v for k, v in p.items() if k != "issue"}, actual)
+            with self.assertRaisesRegex(ValueError, "unapproved icon"):
+                verify(p, dict(actual, icon_url=ICON+".png"))
+            with self.assertRaisesRegex(ValueError, "official evidence"):
+                verify(dict(p, definition="forged"), actual)
+            with self.assertRaisesRegex(ValueError, "classification"):
+                verify(dict(p, class_proof="forged"), actual)
+            with self.assertRaisesRegex(ValueError, "classification"):
+                verify(dict(p, suggestions=dict(SUGGESTED, category="cli")), actual)
+            with self.assertRaisesRegex(ValueError, "official evidence"):
+                verify(p, dict(actual, description="edited"))
+            sample["topics"] = ["terminal-emulator"]
+            with self.assertRaisesRegex(ValueError, "classification"):
+                verify(p, actual)
+
+    def check_bot_validation(self, p):
+        report = parse((self.work/REPORT).read_bytes())
+        run_id = report["identity"]["run"]
+        def read(path, raw=False):
+            if raw:
+                return state_zip(report, REPORT)
+            if "artifacts?" in path:
+                return dict(artifacts=[dict(name="discovery-report", expired=False, id=1,
+                                            workflow_run={"id": run_id}, size_in_bytes=4096)])
+            return dict(execution(run_id), event="issues", path=ISSUE_WORKFLOW)
+        def git(operation, *args):
+            if operation == "diff":
+                return p["path"]
+            return BASE if "--format=%P" in args else submit.stamp(p)
+        target = self.tmp/p["path"]
+        target.parent.mkdir(parents=True)
+        target.write_bytes(p["package"].encode())
+        pr = bot_pr()
+        def validate():
+            submit.validate_bot(pr, "github:"+RID, BASE, pr["head"]["sha"], self.tmp, "tool", BOT)
+        with (patch("submit.time.time", return_value=NOW), patch("submit.git", side_effect=git),
+              patch("submit.Budget.api", side_effect=read)):
+            validate()
+            target.write_bytes(p["package"].replace(ICON, ICON+".png").encode())
+            with self.assertRaisesRegex(ValueError, "new definition"):
+                validate()
+            target.write_bytes(p["package"].encode())
+            report["plans"][0]["suggestions"]["icon"] = ICON+".png"
+            with self.assertRaisesRegex(ValueError, "unapproved icon"):
+                validate()
+
+    def test_invalid_fields_do_not_displace_upstream_or_automatic_icon(self):
+        hints = form.suggestions(BODY+"\n### GitHub 图标地址\nhttps://outside.example/x.svg", "test/tool")
+        sample = self.candidate["sample"]
+        choice, proof = discover.decide(self.policy, sample, hints)
+        row = dict(id=RID, sample=sample, category=choice["category"], conflict=False, class_proof=proof)
+        package = dict(category_id=choice["category"], tags=choice["tags"], description=sample["description"])
+        result = dict(self.candidate, package=json.dumps(package), status="ready")
+        with patch("discover.cli", return_value=result) as cli:
+            p = discover.proposal("tool", row, None, [], self.policy, None, hints=hints)
+        self.assertNotIn("description", cli.call_args.args[1])
+        self.assertEqual(parse(p["package"]), package)
+        self.assertEqual(p["origin"], "upstream")
+        text = submit.body(dict(p, suggestions=hints, issue=47))
+        self.assertIn("保留上游简介", text)
+        self.assertIn("自动采集", text)
+        self.assertNotIn("outside.example", text)
+        self.assertNotIn("$(ignored)", text)
+
+    def test_plain_text_rejects_links_and_markup_before_replay(self):
+        sample = self.candidate["sample"]
+        for text in ("www.example.com/landing", "见 WWW.example.com", "example.com/docs", "参考 example.org", "**批量下载**",
+                     "官网 example.ai", "详情见 docs.example.co.uk", "请访问 example.xyz?ref=tool",
+                     "example.cloud:8080", "Node.js/docs", "~~~go", "~旧版~", "---", "***", "___", "- - -",
+                     "~~已停用~~", "*强调*", "_强调_", "__强调__", "图"*121, "### GitHub 仓库地址"):
+            with self.subTest(text=text):
+                hints = form.suggestions("repo\n### 应用简介\n"+text, "test/tool")
+                self.assertIsNone(hints.get("description"))
+                choice, proof = discover.decide(self.policy, sample, hints)
+                row = dict(id=RID, sample=sample, category=choice["category"], conflict=False, class_proof=proof)
+                package = dict(category_id=choice["category"], tags=choice["tags"], description=sample["description"])
+                with patch("discover.cli", return_value=dict(self.candidate, package=json.dumps(package), status="ready")) as cli:
+                    p = discover.proposal("tool", row, None, [], self.policy, None, hints=hints)
+                self.assertNotIn("description", cli.call_args.args[1])
+                self.assertEqual(parse(p["package"])["description"], sample["description"])
+                self.assertEqual(p["origin"], "upstream")
+
+    def test_issue_does_not_resolve_competing_purposes(self):
+        for name, text in (("video-player-video-downloader", "video player video downloader"),
+                           ("video-player", "video downloader"), ("code-editor", "terminal emulator")):
+            with self.subTest(name=name):
+                sample = dict(repository=dict(name=name), description=text, topics=[])
+                auto, _ = discover.decide(self.policy, sample)
+                self.assertIsNone(auto["category"])
+                self.assertEqual(auto["margin"], 0)
+                for category in ("games", auto["first"]):
+                    choice, proof = discover.decide(self.policy, sample, dict(category=category))
+                    self.assertIsNone(choice["category"])
+                    self.assertEqual(choice["reason"], "conflict")
+                    with self.assertRaises(ValueError):
+                        discover.verify_decision(self.policy, sample, dict(category_id=category, description=text),
+                                                 proof, dict(category=category))
+
+    def test_suggestions_do_not_reclassify_upstream_or_override_conflicts(self):
+        sample = self.candidate["sample"]
+        decision, _ = discover.decide(self.policy, sample, SUGGESTED)
+        self.assertEqual(decision["category"], "cli")
+        self.assertNotEqual(decision["rule"], "issue")
+        p = dict(self.candidate, suggestions=SUGGESTED, category_source=decision["rule"])
+        self.assertIn("与自动分类不同", submit.body(p))
+        self.assertIn("建议分类与自动分类一致", submit.body(dict(p, suggestions=dict(category="cli"))))
+        sample.update(topics=["terminal-emulator", "code-editor"])
+        decision, _ = discover.decide(self.policy, sample, SUGGESTED)
+        self.assertEqual(decision["reason"], "conflict")
+        self.assertIsNone(decision["category"])
+        sample.update(topics=[], description="")
+        self.assertIsNone(discover.decide(self.policy, sample)[0]["category"])
+        self.assertIsNone(discover.decide(self.policy, sample, dict(description="terminal emulator"))[0]["category"])
 
     def test_setup_matches_issue_trigger_and_cli(self):
         workflow = Path(ISSUE_WORKFLOW).read_text(encoding="utf-8")
@@ -158,7 +358,9 @@ class SubmissionForm(unittest.TestCase):
     @patch("submit.request")
     def test_withdrawal_before_branch(self, request, branch, remote):
         self.candidate["issue"] = ISSUE["number"]
+        self.candidate["suggestions"] = dict(description=None)
         budget = Mock()
+        budget.get.return_value = self.upstream.return_value
         for early in (True, False):
             request.reset_mock()
             request.return_value = dict(sha=BASE)
@@ -200,6 +402,7 @@ class SubmissionForm(unittest.TestCase):
         from test_quality import fixture
         self.policy["quality"]["mode"] = "active"
         plan = fixture()
+        self.upstream.return_value["id"] = int(plan["id"])
         expected = plan.pop("aggregate")
         sample = plan["sample"]
         sample.update(topics=["terminal-emulator"], description="Terminal")
@@ -229,12 +432,12 @@ class SubmissionForm(unittest.TestCase):
               patch("submit.acquire"), patch("submit.known"), patch("submit.ledger", return_value=self.history),
               patch("submit.remote", side_effect=lambda ref: BASE if ref == HEAD else "commit"),
               patch("submit.find_branch", return_value=None), patch("submit.recheck") as trial):
-            for left in (15, 16):
+            for left in (15, 16, 17, 18):
                 (self.work/REPORT).write_text(json.dumps(dict(report, remaining=left)))
                 with self.assertRaisesRegex(ValueError, "insufficient submission budget"):
                     submit.prepare(self.tmp)
                 self.assertFalse(submit.TICKET.exists())
-            (self.work/REPORT).write_text(json.dumps(dict(report, remaining=17)))
+            (self.work/REPORT).write_text(json.dumps(dict(report, remaining=19)))
             trial.side_effect = limited
             with self.assertRaisesRegex(ValueError, "rate limited"):
                 submit.prepare(self.tmp)
@@ -243,9 +446,9 @@ class SubmissionForm(unittest.TestCase):
             trial.side_effect = None
             submit.prepare(self.tmp)
             ticket = parse(submit.TICKET.read_bytes())
-            self.assertEqual(ticket["remaining"], 17)
+            self.assertEqual(ticket["remaining"], 19)
             with patch("submit.binding", return_value=report["identity"]), patch("submit.send") as send:
-                for left in (15, 16):
+                for left in (15, 16, 17, 18):
                     submit.TICKET.write_text(json.dumps(dict(ticket, remaining=left)))
                     with self.assertRaisesRegex(ValueError, "insufficient submission budget"):
                         submit.submit()
@@ -280,9 +483,36 @@ class SubmissionForm(unittest.TestCase):
                 submit.submit()
             send.assert_not_called()
             self.live.return_value = ISSUE
+            send.return_value = None
+            submit.submit()
+            self.assertEqual(output.read_text().strip(), "result=stars")
+            output.write_text("")
+            send.reset_mock()
+            send.return_value = 52
             submit.submit()
             send.assert_called_once()
             self.assertEqual(output.read_text().strip(), "pr=52")
+
+    @patch("submit.remote", return_value=BASE)
+    @patch("submit.ledger")
+    @patch("submit.find_branch")
+    @patch("submit.request")
+    def test_star_drop_prevents_branch_or_pr(self, request, branch, ledger, remote):
+        self.candidate.update(issue=ISSUE["number"], suggestions=dict(description=None))
+        request.return_value = dict(sha=BASE)
+        ledger.return_value = self.history
+        budget = Mock()
+        budget.api.side_effect = lambda path: ISSUE if path.startswith("issues/") else (
+            [] if path.startswith("pulls?") else dict(tree=dict(sha=BASE)))
+        for existing, counts in ((None, [499]), (None, [500, 499]), (BASE, [499])):
+            with self.subTest(existing=existing, counts=counts):
+                request.reset_mock()
+                branch.side_effect = [existing, BASE]
+                budget.get.side_effect = [dict(id=int(RID), full_name="test/tool", stargazers_count=n) for n in counts]
+                self.assertIsNone(submit.send(self.candidate, BASE, BASE, budget, self.history, "fake"))
+                writes = [c.args[0] for c in request.call_args_list]
+                self.assertNotIn("pulls", writes)
+                self.assertEqual("git/refs" in writes, len(counts) > 1)
 
     def test_invalidated_request(self):
         self.candidate["issue"] = 47
@@ -316,7 +546,8 @@ class SubmissionForm(unittest.TestCase):
     @patch("submit.request")
     def test_response_is_fixed(self, request):
         for result, pr, expected in (("ready", "52", "#52"), ("ready", "bad", form.REPLIES["failed"]),
-                                     ("existing", "", form.REPLIES["existing"]), ("@untrusted", "", form.REPLIES["failed"])):
+                                     ("stars", "", form.REPLIES["stars"]), ("existing", "", form.REPLIES["existing"]),
+                                     ("@untrusted", "", form.REPLIES["failed"])):
             with patch.dict(os.environ, GH_TOKEN="fake", RESULT=result, PR_NUMBER=pr):
                 form.respond()
                 self.assertEqual(request.call_args.args[0], "issues/47/comments")
