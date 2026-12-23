@@ -1,0 +1,46 @@
+{
+  "id": "github:1165277268",
+  "repository": {
+    "id": "1165277268",
+    "owner": "Panniantong",
+    "name": "Agent-Reach"
+  },
+  "name": "Agent-Reach",
+  "description": "为 AI 智能体提供网页搜索与多平台内容读取能力的命令行工具，需要 Python 3.10 或更高版本。",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "python-zip",
+      "name": "Python 安装包 ZIP",
+      "os": "any",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "package",
+          "pattern": "agent-reach.zip",
+          "enabled": true,
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "python-wheel",
+      "name": "Python 3 Wheel",
+      "os": "any",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "package",
+          "pattern": "agent_reach-{version}-py3-none-any.whl",
+          "enabled": true,
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Panniantong/Agent-Reach/aa2aaa64a20200087d14527c0c9c08c230847227/docs/assets/logo-1.svg"
+}
