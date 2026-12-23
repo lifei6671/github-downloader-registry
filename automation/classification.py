@@ -192,7 +192,7 @@ def metadata(sample):
                 description=sample.get("description", ""), topics=sorted(set(sample.get("topics", []))))
 
 
-def decide(policy, sample, issue_category=None):
+def decide(policy, sample, hints=None):
     """All trusted entry points use this decision, including after re-fetching metadata."""
     from candidates import category
     cfg = policy["classification"]
@@ -202,15 +202,28 @@ def decide(policy, sample, issue_category=None):
     else:
         legacy = category(policy["discovery"], inputs["topics"])
         decision = dict(category=legacy, rule="topic", tags=[])
-    if not decision["category"] and issue_category:
-        decision = dict(decision, category=issue_category, rule="issue", tags=[])
-    encoded = json.dumps([inputs, decision], sort_keys=True, separators=(",", ":")).encode()
+    # Classify only the upstream text. An Issue can fill an evidence gap,
+    # never resolve conflicting signals or create tags.
+    if hints and hints.get("category") and decision.get("reason") == "insufficient":
+        # With no strong topic, even a tie between two qualified purposes
+        # is reported as insufficient. A submitter cannot break that tie.
+        purposes = {e["category"] for e in decision["evidence"] if e["source"] in ("name", "description")}
+        if len(purposes) > 1 and decision["margin"] < cfg["margin"]:
+            decision = dict(decision, reason="conflict")
+        else:
+            decision = dict(decision, category=hints["category"], rule="issue")
+    evidence = [inputs, decision]
+    if hints:
+        evidence.append(hints)
+    encoded = json.dumps(evidence, sort_keys=True, separators=(",", ":")).encode()
     return decision, hashlib.sha256(encoded).hexdigest()
 
 
-def verify_decision(policy, sample, package, proof, issue_category=None):
-    decision, expected = decide(policy, sample, issue_category)
+def verify_decision(policy, sample, package, proof, hints=None):
+    decision, expected = decide(policy, sample, hints)
+    hints = hints or {}
     check(decision["category"] and decision["category"] == package["category_id"]
           and decision["tags"] == package.get("tags", [])
-          and sample.get("description", "") == package.get("description", "")
+          and (hints.get("description") or sample.get("description", "")) == package.get("description", "")
+          and hints.get("icon") == package.get("icon_url")
           and proof == expected, "classification or upstream text changed")

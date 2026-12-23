@@ -2,9 +2,13 @@
 
 ## Issue 自动投稿
 
-[表单](../.github/ISSUE_TEMPLATE/submit-app.yml)只要求提供一个公开仓库地址。[工作流](../.github/workflows/issue-submission.yml)在主仓库收到以 `[收录]` 开头的 Issue 时处理首次打开和重新打开事件。脚本使用第一栏的 HTTPS 仓库根地址采集，简介和图标只供人工复核。
+[表单](../.github/ISSUE_TEMPLATE/submit-app.yml)只要求提供一个公开仓库地址。[工作流](../.github/workflows/issue-submission.yml)在主仓库收到以 `[收录]` 开头的 Issue 时处理首次打开和重新打开事件。只有第一栏的 HTTPS 仓库根地址决定采集对象。协议和 `github.com` 域名不区分大小写，保留仓库所有者和仓库名的原始拼写。选填项独立校验，空值忽略，重复、多行或无效的字段不采用。
 
-先按上游资料自动分类。若没有确定的分类，才使用「建议分类」中唯一匹配[现有分类](../catalog.source.json)的名称或 ID。未填、重复或无法识别时仍需人工复核。采用建议时，PR 标明来源，不从建议生成标签。写入前核对申请原文和分类 ID，校验 PR 时通过审核报告和上游资料复验。定时发现不使用表单建议。
+- 仅对 Issue 自动投稿设置 500 Star 门槛。初审、首次写入前和创建 PR 前通过 GitHub API 核对仓库 ID、完整名称和实时 Star 数。低于门槛或无法确认时保留 Issue，回复申请人并交维护者审核，不自动创建 PR。复用已有分支时仍在创建 PR 前核对。定时发现的 `star_reference` 只影响排序。Star 数不能证明软件安全，维护者仍需核实上游身份、发布流程和附件来源。
+- 建议分类匹配源仓库现有分类名称或 ID。保留确定的自动分类和标签，仅在启用分类器且证据不足时用建议补齐主分类。如果名称和简介提供了多个用途类别且分差未达门槛，即使没有强关联 Topic，也按冲突交人工处理。上下文异常同样交人工处理。
+- 应用简介可填写最多 120 个字符的单行纯文本，不含链接、用户提及或 Markdown 标记。裸域名、代码围栏、删除线和分隔线也会被过滤。可直接写 Node.js 和 ASP.NET 等技术名称。有效建议用于待审 PR，原文保留在审核说明里。分类器始终使用上游元数据。
+- 图标只接受申请项目自身的 GitHub 文件页或原图链接，转换成 `raw.githubusercontent.com` 地址。投稿阶段不请求图片。发布时按[图标规则](../icons/README.md)采集、验证和回退。外站素材由维护者核实后收录到源仓库。
+- 申请与实时 Issue 对照，规范化后的建议纳入审核证据。复核时使用同一组建议重新生成定义，检查完整内容和摘要。定时发现和模型流程不接受表单建议。
 
 1. 先将工具锁更新到支持 `add` 和 `icon_url` 的正式 CLI。核验附件后在源仓根目录执行 `registry add --help` 和 `registry validate .`，均通过后再启用。执行 `python3 -m unittest discover -s automation` 和 `actionlint .github/workflows/issue-submission.yml`。
 2. 在源仓开启 Issues。在 Settings → Actions → Policies 的事件白名单中允许 `issues`，并确认触发者范围覆盖普通申请人。参见[审核和权限](README.md#审核和权限)。沿用下文的 `discovery-submission` 受保护环境、`DISCOVERY_APP_ID`、`DISCOVERY_PRIVATE_KEY` 和 `DISCOVERY_BOT_ID`，环境只接受 master。配置仓库变量 `ISSUE_SUBMISSIONS=true` 启用，删除或设为 false 停止处理新申请。该开关独立于定时发现和定时写入，无需启用定时投稿。策略的 dry_run 或非空 test_ids 会阻止写入。
@@ -37,7 +41,7 @@
 2. 选择 master 的 Discover packages 手动运行。无参数，始终只读。日常调度需显式设 `DISCOVERY_ACTIVE=true`，每日 UTC 00:17，可能延迟。漏跑后按真实时间恢复，不补发过去的名额。整个发现阶段串行，投稿共用 `registry-submissions`。不要重跑旧尝试，发起新运行。 单次只读验收见[定时检查排查](health.md#schedule)。
 3. 空 `test_ids` 使用轮转搜索。受限验收期间只检查明确列出的数字 ID，`DISCOVERY_TEST_ID` 可将范围缩到一个。检查 discovery-report 中的逐项原因、四版样本、定义和聚合，核对剩余名额、预算及游标。单轮上限 500 次、15 分钟，编排预留 30 次，冷却期间停查。历史无法读取、审核状态有歧义或额度不足时禁止写入。
 4. 状态保留 14 天。只接受本仓 master 可信工作流的已完成运行。过期、损坏、取消或跨策略状态不会推进游标，失败时仍尊重冷却。无状态时从真实 PR 逐页对账。超过 5 MiB 优先舍弃可重建的历史，报告超过 1 MiB 中止。查看有效 PR、当日机器人投稿和维护者标签。不得直接修改检查点来重置限制。
-5. 自动投稿保留上游 description 的语言和内容，仅整理空白。未提供简介时保持空白。模型保持关闭，模型建议不能决定类别或覆盖简介。维护者可在人工收录时填写中文。
+5. 定时发现保留上游 description 的语言和内容，仅整理空白。未提供简介时保持空白。模型保持关闭，模型建议不能决定类别或覆盖简介。Issue 投稿按上方表单规则处理。
 
 ## 投稿开关
 
