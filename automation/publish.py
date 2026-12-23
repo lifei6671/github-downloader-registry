@@ -1,4 +1,5 @@
 """Generate without write access. Publish only the checked bytes from this run."""
+import base64
 import datetime
 import hashlib
 import io
@@ -20,7 +21,11 @@ WORKFLOW = ".github/workflows/publish.yml"
 NAME = "rotation"
 FILE = "catalog.json"
 ICONS = "icons.json"
-ICONS_LIMIT = 1 << 20
+ICON_INDEX = "icons-index.json"
+ICON_VERSION = 1
+PART_BYTES = 1 << 20
+MAX_PARTS = 64
+ICONS_LIMIT = MAX_PARTS * PART_BYTES
 STATE = "state.json"
 MAX_AGE = 14 * 86400
 RUN_WINDOW = 12  # Include the seven extra schedule slots on small sources.
@@ -106,10 +111,80 @@ def rotation_due(schedule, count, state, now):
     return any(item["next_due_at"] <= now for item in entries)
 
 
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def compact(data):
+    return json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode()
+
+
+def legacy_icons(pack):
+    # Old readers reject unknown fields. Keep this view independent from the
+    # lossless snapshot used by the next publication and shard-aware readers.
+    view = dict(catalog_id=pack["catalog_id"], snapshot_hash=pack["snapshot_hash"], icons=[], apps=[])
+    left = PART_BYTES - len(compact(view))
+    retained = []
+    for app in pack.get("apps", []):
+        summary = {k: v for k, v in app.items() if k != "assets"}
+        cost = len(compact(summary)) + 1
+        if cost <= left:
+            view["apps"].append(summary)
+            retained.append(app)
+            left -= cost
+    for icon in pack["icons"]:
+        cost = len(compact(icon)) + 1
+        if cost <= left:
+            view["icons"].append(icon)
+            left -= cost
+    for original, summary in zip(retained, view["apps"]):
+        if original.get("assets"):
+            cost = len(compact(original)) - len(compact(summary))
+            if cost <= left:
+                summary["assets"] = original["assets"]
+                left -= cost
+    return compact(view)
+
+
+def icon_files(data):
+    require(len(data) <= ICONS_LIMIT, "icon bundle exceeds publication budget")
+    if len(data) <= PART_BYTES:
+        return {ICONS: data}
+    pack = json.loads(data)
+    files = {ICONS: legacy_icons(pack)}
+    parts = []
+    for pos in range(0, len(data), PART_BYTES):
+        part = data[pos:pos+PART_BYTES]
+        files[f"icons-{len(parts)}.part"] = part
+        parts.append(sha(part))
+    files[ICON_INDEX] = compact(dict(version=ICON_VERSION, catalog_id=pack["catalog_id"],
+                                    snapshot_hash=pack["snapshot_hash"], size=len(data),
+                                    sha256=sha(data), parts=parts))
+    return files
+
+
 def previous_icons(prior):
     names = git("ls-tree", "--name-only", prior).splitlines()
-    require(names in ([FILE], [FILE, ICONS]), "invalid publication tree")
-    return blob(prior, ICONS, ICONS_LIMIT) if ICONS in names else None
+    if ICON_INDEX not in names:
+        require(names in ([FILE], [FILE, ICONS]), "invalid publication tree")
+        return blob(prior, ICONS, PART_BYTES) if ICONS in names else None
+    index = json.loads(blob(prior, ICON_INDEX, PART_BYTES))
+    size = index["size"]
+    require(index["version"] == ICON_VERSION and type(size) is int and PART_BYTES < size <= ICONS_LIMIT
+            and isinstance(index["parts"], list) and len(index["parts"]) == (size-1)//PART_BYTES + 1,
+            "invalid icon index")
+    paths = [f"icons-{n}.part" for n in range(len(index["parts"]))]
+    require(names == sorted([FILE, ICONS, ICON_INDEX, *paths]), "invalid publication tree")
+    data = bytearray()
+    for path, expected in zip(paths, index["parts"]):
+        part = blob(prior, path, PART_BYTES)
+        require(len(part) == min(PART_BYTES, size-len(data)) and sha(part) == expected, "invalid icon part")
+        data.extend(part)
+    require(sha(data) == index["sha256"], "invalid icon bundle")
+    pack = json.loads(data)
+    require(pack["catalog_id"] == index["catalog_id"] and pack["snapshot_hash"] == index["snapshot_hash"],
+            "wrong icon index binding")
+    return bytes(data)
 
 
 def backfill_missing_apps(state, artwork, now):
@@ -251,7 +326,7 @@ def check_manifest():
         require(os.environ.get("INIT_COMMIT") == source, "initialization not authorized")
     require(c["revision"] == m["revision"] == revision + int(not prior or m["changed"]),
             "unexpected revision")
-    return m, {FILE: data, ICONS: icons}, parent
+    return m, {FILE: data, **icon_files(icons)}, parent
 
 
 def create(endpoint, **body):
@@ -264,8 +339,16 @@ def stage():
     if result is None:
         return
     m, files, parents = result
-    tree = create("trees", tree=[dict(path=name, mode="100644", type="blob", content=data.decode())
-                                 for name, data in files.items()])
+    entries = []
+    for name, data in files.items():
+        entry = dict(path=name, mode="100644", type="blob")
+        if name.endswith(".part"):
+            # A byte boundary can split a UTF-8 character.
+            entry["sha"] = create("blobs", content=base64.b64encode(data).decode("ascii"), encoding="base64")
+        else:
+            entry["content"] = data.decode()
+        entries.append(entry)
+    tree = create("trees", tree=entries)
     commit = create("commits", tree=tree, parents=parents,
                     message=f"chore: publish revision {m['revision']} from {m['source']}")
     details = api(f"git/commits/{commit}")
