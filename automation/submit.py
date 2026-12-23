@@ -9,9 +9,9 @@ import sys
 import tempfile
 import time
 
-from candidates import enforce_active, remaining
+from candidates import QuotaFull, enforce_active, remaining
 from discover import (WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT,
-                      POLICY, warn_deferred, verify_candidate)
+                      POLICY, issue_run, warn_deferred, verify_candidate)
 from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW
 from issue_submission import confirmed_stars, verify_issue
 from model import encode
@@ -31,7 +31,7 @@ BOT = re.compile(r"bot/discover/([1-9][0-9]{0,18})")
 def scope(policy, rid):
     cfg = policy["submission"]
     event = os.environ.get("GITHUB_EVENT_NAME")
-    if event == "issues":
+    if event == "issues" or issue_run():
         check(os.environ.get("GITHUB_WORKFLOW_REF") == REPO+"/"+ISSUE_WORKFLOW+"@"+HEAD
               and os.environ.get("ISSUE_SUBMISSIONS") == "true" and not cfg["dry_run"]
               and not cfg["test_ids"] and int(os.environ.get("BOT_ID") or 0) > 0,
@@ -78,7 +78,8 @@ def prepare(tmp):
     sha, previous, old = snapshot(tmp)
     identity = binding(git("rev-parse", "HEAD"), old)
     check(report["identity"] == identity and report["catalog_sha"] == sha, "review baseline changed")
-    check(0 < len(report["plans"]) <= policy["submission"]["max_new_prs_per_utc_day"])
+    by_issue = issue_run()
+    check(0 < len(report["plans"]) <= (1 if by_issue else policy["submission"]["max_new_prs_per_utc_day"]))
     tool = acquire(tmp, parse(LOCK.read_bytes()))
     state = parse((WORK/STATE).read_bytes())
     check(all(state.get(k) == v for k, v in identity.items()) and state["catalog_sha"] == sha
@@ -90,7 +91,7 @@ def prepare(tmp):
         before = budget.left
         history = ledger(budget.api, known(old), state["history"], int(os.environ["BOT_ID"]), now)
         ledger_cost = max(1, before - budget.left)
-        if os.environ["GITHUB_EVENT_NAME"] == "issues":
+        if by_issue:
             verify_issue(report["plans"], budget)
         else:
             check(all("issue" not in p and "issue_category" not in p and "suggestions" not in p for p in report["plans"]))
@@ -100,7 +101,8 @@ def prepare(tmp):
             selected = [p["id"] for p in report["plans"]]
             verified = select(pool, policy, history, report["observed"], old, report["slots"])
             check(selected == [p["id"] for p in verified], "selection changed")
-            check(len(selected) <= remaining(policy["submission"], history, now), "quota reduced")
+            if len(selected) > remaining(policy["submission"], history, now):
+                raise QuotaFull("quota reduced")
         approved = []
         for plan in report["plans"]:
             rid = plan["id"]
@@ -109,7 +111,7 @@ def prepare(tmp):
             try:
                 recheck(tool, plan, previous, budget)
             except CandidateDeferred as exc:
-                if os.environ["GITHUB_EVENT_NAME"] != "schedule":
+                if by_issue or os.environ["GITHUB_EVENT_NAME"] != "schedule":
                     raise
                 warn_deferred(plan, exc)
                 budget.charge(0)
@@ -124,7 +126,7 @@ def prepare(tmp):
         report["plans"] = approved
         check(remote(HEAD) == identity["base"] and remote(CAT) == sha, "submission baseline changed")
         reserve = PLAN_REQUESTS * len(report["plans"])
-        if os.environ["GITHUB_EVENT_NAME"] == "issues":
+        if by_issue:
             reserve = ISSUE_REQUESTS + 2 * (ledger_cost - 1)
         check(budget.left >= reserve and budget.cooldown <= time.time() < budget.deadline,
               "insufficient submission budget")
@@ -208,10 +210,11 @@ def trusted_run(read, evidence, base):
     check(run["head_repository"]["id"] == int(SOURCE) and run["head_branch"] == "master"
           and run["head_sha"] == base and run["run_attempt"] == 1
           and (run["event"] != "workflow_dispatch" or run["actor"]["id"] == OWNER)
-          and (run["event"] == "issues") == ("issue" in evidence)
+          and (run["path"] == ISSUE_WORKFLOW) == ("issue" in evidence)
           and ("issue_category" not in evidence or "issue" in evidence)
           and (run["path"], run["event"]) in (
               (ISSUE_WORKFLOW, "issues"),
+              (ISSUE_WORKFLOW, "schedule"),
               (".github/workflows/discover.yml", "schedule"),
               (".github/workflows/test-submission.yml", "workflow_dispatch"))
           and 0 <= time.time()-epoch(run["created_at"]) <= MAX_AGE, "expired or unrelated evidence")
@@ -320,9 +323,11 @@ def submit():
     check(ticket["identity"] == binding(base, parse(Path("catalog.source.json").read_bytes())))
     budget = Budget(ticket["remaining"], ticket["deadline"])
     with record_limit(WORK, ticket["identity"], budget):
-        if os.environ["GITHUB_EVENT_NAME"] == "issues":
+        if issue_run():
             check(budget.left >= ISSUE_REQUESTS, "insufficient submission budget")
             verify_issue(ticket["plans"], budget)
+        else:
+            check(all("issue" not in p for p in ticket["plans"]))
         submitted = []
         for plan in ticket["plans"]:
             scope(policy, plan["id"])
@@ -348,8 +353,14 @@ def submit():
 
 
 if __name__ == "__main__":
-    if sys.argv[1] == "prepare":
-        with tempfile.TemporaryDirectory() as root:
-            prepare(Path(root))
-    elif sys.argv[1] == "submit":
-        submit()
+    try:
+        if sys.argv[1] == "prepare":
+            with tempfile.TemporaryDirectory() as root:
+                prepare(Path(root))
+        elif sys.argv[1] == "submit":
+            submit()
+    except QuotaFull:
+        if not issue_run():
+            raise
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
+            print("result=quota", file=output)

@@ -67,7 +67,7 @@ class Checkpoints(unittest.TestCase):
                 self.assertIn("name=discovery-cooldown", path)
                 return dict(artifacts=[dict(id=n, name="discovery-cooldown", expired=False, size_in_bytes=100,
                                             workflow_run=dict(id=n, head_branch="master", head_repository_id=int(SOURCE)))
-                                       for n in (24, 25)])
+                                       for n in (24, 25, 26)])
             if "workflows/" in path:
                 # The most recent full page contains no state. Do not use it to find limits.
                 if "issue-submission" in path:
@@ -76,15 +76,15 @@ class Checkpoints(unittest.TestCase):
                 return dict(workflow_runs=[execution(5)])
             n = int(path.split("/")[2])
             if path == f"actions/runs/{n}":
-                return dict(execution(n, "failure"), path=ISSUE_WORKFLOW, event="issues" if n == 24 else "schedule")
-            self.assertIn(n, (24, 5))
+                return dict(execution(n, "failure"), path=ISSUE_WORKFLOW, event={24: "issues", 25: "schedule", 26: "workflow_dispatch"}[n])
+            self.assertIn(n, (24, 25, 5))
             if raw:
                 return state_zip(dict(IDENTITY, run=n, timestamp=NOW, cooldown=NOW+n, cursor=n,
-                                      history=dict(sync=n), queue=[n]), COOLDOWN if n == 24 else STATE)
+                                      history=dict(sync=n), queue=[n]), COOLDOWN if n in (24, 25) else STATE)
             return dict(artifacts=[dict(id=n, name="discovery-state", expired=False,
                                         size_in_bytes=100, workflow_run=dict(id=n))])
         result = restore(api, IDENTITY, NOW, 6)
-        self.assertEqual(result["cooldown"], NOW+24)
+        self.assertEqual(result["cooldown"], NOW+25)
         self.assertEqual((result["cursor"], result["history"], result["queue"]), (5, dict(sync=5), [5]))
 
     def test_restore(self):

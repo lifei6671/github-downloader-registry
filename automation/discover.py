@@ -73,10 +73,17 @@ def binding(base, catalog):
                 run=int(os.environ["GITHUB_RUN_ID"]), attempt=int(os.environ["GITHUB_RUN_ATTEMPT"]))
 
 
+def issue_run():
+    return (os.environ.get("GITHUB_EVENT_NAME") in ("issues", "schedule")
+            and os.environ.get("GITHUB_WORKFLOW_REF") == REPO+"/"+ISSUE_WORKFLOW+"@"+HEAD)
+
+
 def guard():
     allowed = [REPO+"/"+WORKFLOW+"@"+HEAD]
     if os.environ["GITHUB_EVENT_NAME"] == "issues":
         allowed = [REPO+"/"+ISSUE_WORKFLOW+"@"+HEAD]
+    if os.environ["GITHUB_EVENT_NAME"] == "schedule":
+        allowed.append(REPO+"/"+ISSUE_WORKFLOW+"@"+HEAD)
     if os.environ["GITHUB_EVENT_NAME"] == "workflow_dispatch":
         allowed.append(REPO+"/"+TEST_WORKFLOW+"@"+HEAD)
     check(os.environ["GITHUB_WORKFLOW_REF"] in allowed and os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REPOSITORY_ID"] == SOURCE

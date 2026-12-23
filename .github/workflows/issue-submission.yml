@@ -2,9 +2,11 @@ name: Review application request
 on:
   issues:
     types: [opened, reopened]
+  schedule:
+    - cron: '11,41 * * * *'
 permissions: {}
 concurrency:
-  group: ${{ startsWith(github.event.issue.title, '[收录]') && vars.ISSUE_SUBMISSIONS == 'true' && 'registry-discovery' || github.run_id }}
+  group: ${{ (github.event_name == 'schedule' || startsWith(github.event.issue.title, '[收录]')) && vars.ISSUE_SUBMISSIONS == 'true' && 'registry-discovery' || github.run_id }}
   queue: max
   cancel-in-progress: false
 env:
@@ -15,8 +17,9 @@ jobs:
     if: >-
       github.repository == 'lifei6671/github-downloader-registry' &&
       github.ref == 'refs/heads/master' && github.run_attempt == 1 &&
-      vars.ISSUE_SUBMISSIONS == 'true' && github.event.issue.user.type == 'User' &&
-      startsWith(github.event.issue.title, '[收录]')
+      vars.ISSUE_SUBMISSIONS == 'true' &&
+      (github.event_name == 'schedule' ||
+       (github.event.issue.user.type == 'User' && startsWith(github.event.issue.title, '[收录]')))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -26,12 +29,20 @@ jobs:
       issues: read
     outputs:
       result: ${{ steps.review.outputs.result }}
+      retry: ${{ steps.queue.outputs.retry }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           persist-credentials: false
-      - id: review
+      - id: queue
+        if: github.event_name == 'schedule'
         env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 automation/issue_submission.py queue
+      - id: review
+        if: github.event_name == 'issues' || steps.queue.outputs.retry != ''
+        env:
+          RETRY_ISSUE: ${{ steps.queue.outputs.retry }}
           GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 automation/issue_submission.py review
@@ -64,6 +75,8 @@ jobs:
       queue: max
       cancel-in-progress: false
     environment: discovery-submission
+    env:
+      RETRY_ISSUE: ${{ needs.review.outputs.retry }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -73,7 +86,7 @@ jobs:
       issues: read
     outputs:
       pr: ${{ steps.send.outputs.pr }}
-      result: ${{ steps.send.outputs.result }}
+      result: ${{ steps.send.outputs.result || steps.prepare.outputs.result }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -87,12 +100,14 @@ jobs:
           name: discovery-state
           path: ${{ runner.temp }}/discovery
       - name: Verify live issue, upstream releases and single-file change
+        id: prepare
         env:
           GH_TOKEN: ${{ github.token }}
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 automation/submit.py prepare
       - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
         id: app
+        if: steps.prepare.outputs.result != 'quota'
         with:
           app-id: ${{ vars.DISCOVERY_APP_ID }}
           private-key: ${{ secrets.DISCOVERY_PRIVATE_KEY }}
@@ -101,6 +116,7 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
       - id: send
+        if: steps.prepare.outputs.result != 'quota'
         env:
           GH_TOKEN: ${{ github.token }}
           APP_TOKEN: ${{ steps.app.outputs.token }}
@@ -114,7 +130,9 @@ jobs:
           if-no-files-found: ignore
   reply:
     needs: [review, submit]
-    if: always() && !cancelled() && needs.review.result != 'skipped'
+    if: >-
+      always() && !cancelled() && needs.review.result != 'skipped' &&
+      (github.event_name == 'issues' || needs.review.outputs.retry != '')
     runs-on: ubuntu-latest
     timeout-minutes: 3
     permissions:
@@ -127,5 +145,6 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
           RESULT: ${{ needs.submit.outputs.result || needs.review.outputs.result }}
+          RETRY_ISSUE: ${{ needs.review.outputs.retry }}
           PR_NUMBER: ${{ needs.submit.outputs.pr }}
         run: python3 automation/issue_submission.py respond

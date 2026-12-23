@@ -142,7 +142,12 @@ def remaining(cfg, history, now):
     return max(0, min(cfg["max_open_bot_prs"] - opened, cfg["max_new_prs_per_utc_day"] - created))
 
 
+class QuotaFull(ValueError):
+    """An eligible request must wait for an available PR slot."""
+
+
 def enforce_active(policy, rid, history, now):
     check(history["complete"] and eligible(policy, rid, now, history) == "eligible",
           "candidate no longer eligible")
-    check(remaining(policy["submission"], history, now) > 0, "no submission slots")
+    if not remaining(policy["submission"], history, now):
+        raise QuotaFull("no submission slots")
