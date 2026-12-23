@@ -105,7 +105,7 @@ def cooldown_artifacts(api):
 def submission_cooldown(api, identity, now):
     # A failed restore can record a shorter limit before it sees a prior one.
     until = 0
-    allowed = {(ISSUE_WORKFLOW, "issues"), (WORKFLOW, "schedule"), (TEST_WORKFLOW, "workflow_dispatch")}
+    allowed = {(ISSUE_WORKFLOW, "issues"), (ISSUE_WORKFLOW, "schedule"), (WORKFLOW, "schedule"), (TEST_WORKFLOW, "workflow_dispatch")}
     for item in cooldown_artifacts(api):
         ref = item.get("workflow_run") or {}
         if (item["expired"] or item["name"] != "discovery-cooldown"

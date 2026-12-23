@@ -342,6 +342,61 @@ class SubmissionForm(unittest.TestCase):
         self.assertIsNone(discover.decide(self.policy, sample)[0]["category"])
         self.assertIsNone(discover.decide(self.policy, sample, dict(description="terminal emulator"))[0]["category"])
 
+    @patch("submit.request")
+    def test_queue_rollover_and_result(self, request):
+        issue = dict(ISSUE, comments=1, labels=[])
+        bot = dict(id=form.ACTIONS_BOT_ID, type="Bot")
+        with patch.dict(os.environ, RESULT="quota", GH_TOKEN="fake"):
+            form.respond()
+        message = request.call_args.args[1]["body"]
+        self.assertIn(form.REPLIES["quota"], message)
+        reply = dict(body=message, user=bot, created_at="2026-12-22T23:59:59Z")
+        midnight = epoch("2026-12-23T00:00:00Z")
+        comments = [reply]
+        issues = [issue]
+        def api(path):
+            return issues if path.startswith("issues?") else comments
+        self.assertFalse(form.next_retry(api, midnight-1))
+        self.assertEqual(form.next_retry(api, midnight), form.issue_key(issue))
+        with patch.dict(issue, body="edited"):
+            self.assertFalse(form.next_retry(api, midnight))
+        comments[:] = [dict(reply, user=ISSUE["user"])]
+        self.assertFalse(form.next_retry(api, midnight))
+        comments[:] = [dict(reply, body=form.LEGACY_QUOTA)]
+        issues[:] = [dict(issue, **change) for change in (
+            dict(locked=True), dict(labels=[dict(name="rejected")]), dict(state="closed"),
+            dict(pull_request={}), dict(title="question"))]
+        self.assertFalse(form.next_retry(api, midnight))
+        issues.extend([dict(issue, number=58), dict(issue, number=59)])
+        self.assertEqual(form.next_retry(api, midnight), form.issue_key(issues[-2]))
+        comments.append(dict(reply, body=form.REPLIES["open"]))
+        self.assertFalse(form.next_retry(api, midnight))
+
+    @patch("submit.request")
+    def test_retry_checks_live_issue_and_avoids_repeat_comments(self, request):
+        with patch("issue_submission.queued", return_value=True), patch.dict(
+                os.environ, GITHUB_EVENT_NAME="schedule", RETRY_ISSUE=form.issue_key(ISSUE)):
+            for change in (dict(state="closed"), dict(locked=True), dict(labels=[dict(name="rejected")]),
+                           dict(title="[收录] changed"), dict(body="edited")):
+                self.live.return_value = dict(ISSUE, **change)
+                with self.assertRaisesRegex(ValueError, "issue closed or changed"):
+                    form.review(self.tmp)
+            self.live.return_value = ISSUE
+            self.upstream.return_value["stargazers_count"] = 499
+            self.assertEqual(form.review(self.tmp), "stars")
+            self.upstream.return_value["stargazers_count"] = 500
+            self.history["records"] = {i: dict(ids=[], bot=True, open=False, created=int(time.time()), issue=i+1)
+                                       for i in range(self.policy["submission"]["max_new_prs_per_utc_day"])}
+            self.assertEqual(form.review(self.tmp), "quota")
+            for status in ("quota", "cooldown"):
+                with patch.dict(os.environ, RESULT=status):
+                    form.respond()
+            request.assert_not_called()
+            self.history["records"][0].update(ids=[RID], open=True)
+            self.history["records"][0]["bot"] = False
+            self.assertEqual(form.review(self.tmp), "open")
+            self.propose.assert_not_called()
+
     def test_setup_matches_issue_trigger_and_cli(self):
         workflow = Path(ISSUE_WORKFLOW).read_text(encoding="utf-8")
         self.assertIn("  issues:\n    types: [opened, reopened]", workflow)
@@ -488,7 +543,12 @@ class SubmissionForm(unittest.TestCase):
         run = dict(execution(123), event="issues", path=ISSUE_WORKFLOW)
         with patch("submit.time.time", return_value=NOW):
             submit.trusted_run(lambda _: run, evidence, BASE)
-            for bad in (dict(path="other"), dict(event="schedule")):
+            scheduled = dict(run, event="schedule")
+            submit.trusted_run(lambda _: scheduled, evidence, BASE)
+            with self.assertRaises(ValueError):
+                submit.trusted_run(lambda _: scheduled, dict(run=123), BASE)
+            for bad in (dict(path="other"), dict(event="schedule", path=discover.WORKFLOW),
+                        dict(event="workflow_dispatch", actor=dict(id=submit.OWNER))):
                 with self.assertRaises(ValueError):
                     submit.trusted_run(lambda _: dict(run, **bad), evidence, BASE)
             with self.assertRaises(ValueError):
@@ -561,7 +621,44 @@ class SubmissionForm(unittest.TestCase):
                         submit.submit()
                 send.assert_not_called()
 
+    def test_retry_without_capacity_never_inspects_or_replies(self):
+        count = self.policy["submission"]["max_new_prs_per_utc_day"]
+        self.history["records"] = {i: dict(ids=[], bot=True, created=int(time.time()), open=False)
+                                   for i in range(count)}
+        with patch("issue_submission.queued", return_value=True), patch.dict(
+                os.environ, GITHUB_EVENT_NAME="schedule", RETRY_ISSUE=form.issue_key(ISSUE)):
+            self.assertEqual(form.review(self.tmp), "quota")
+            self.inspect.assert_not_called()
+            self.history["records"].clear()
+            with patch("issue_submission.queued", return_value=False):
+                self.assertEqual(form.review(self.tmp), "")
+                self.inspect.assert_not_called()
+
+    def test_quota_exhausted_after_review(self):
+        self.assertEqual(form.review(self.tmp), "ready")
+        count = self.policy["submission"]["max_new_prs_per_utc_day"]
+        self.history["records"] = {i: dict(ids=[], bot=True, created=int(time.time()), open=False)
+                                   for i in range(count)}
+        with (patch("submit.snapshot", return_value=("commit", self.tmp/"previous.json", dict(catalog_id="test"))),
+              patch("submit.acquire", return_value="tool"), patch("submit.known", return_value=set()),
+              patch("submit.ledger", return_value=self.history), patch("submit.recheck") as checked,
+              self.assertRaises(submit.QuotaFull)):
+            submit.prepare(self.tmp)
+        checked.assert_not_called()
+        self.assertFalse(submit.TICKET.exists())
+        with patch.dict(os.environ, RESULT="quota", GH_TOKEN="fake"), patch("submit.request") as request:
+            form.respond()
+            self.assertEqual(request.call_args.args[1], dict(body=form.quota_message(ISSUE)))
+
+    def test_queued_review_and_prepare(self):
+        with patch("issue_submission.queued", return_value=True), patch.dict(
+                os.environ, GITHUB_EVENT_NAME="schedule", RETRY_ISSUE=form.issue_key(ISSUE)):
+            self.review_and_prepare()
+
     def test_review_and_prepare(self):
+        self.review_and_prepare()
+
+    def review_and_prepare(self):
         self.assertEqual(form.review(self.tmp), "ready")
         self.assertEqual(self.inspect.call_args.args[1]["repositories"], ["test/tool"])
         report = parse((self.work/REPORT).read_bytes())
