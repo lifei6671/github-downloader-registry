@@ -108,7 +108,7 @@ def rotation_due(schedule, count, state, now):
     if state is None:
         return False
     entries = json.loads(state.read_bytes())["entries"]
-    return any(item["next_due_at"] <= now for item in entries)
+    return any(item["next_due_at"] <= now or "staged" in item for item in entries)
 
 
 def sha(data):
@@ -196,7 +196,7 @@ def backfill_missing_apps(state, artwork, now):
     progress = json.loads(state.read_bytes())
     missing = []
     for entry in progress["entries"]:
-        if (entry["package_id"] not in known and not entry["failures"]
+        if ("staged" not in entry and entry["package_id"] not in known and not entry["failures"]
                 and entry.get("poll_at", 0) <= now < entry["next_due_at"]):
             entry["next_due_at"] = now
             missing.append(entry["package_id"])
@@ -242,6 +242,16 @@ def generate(tmp):
     OUT.mkdir()
     try:
         report, delta = run_cli(tool, ".", previous, tmp, source, False, state)
+        if report.get("pending"):
+            # Persist progress only. Without a manifest the write jobs stay skipped.
+            checkpoint = (tmp / STATE).read_bytes()
+            progress = json.loads(checkpoint)
+            require(progress["source_commit"] == source and progress["pending"] == report["pending"]
+                    and progress["snapshot_hash"] == sha(old.rstrip(b"\n")) and len(checkpoint) <= STATE_LIMIT,
+                    "inconsistent partial rotation")
+            (OUT / STATE).write_bytes(checkpoint)
+            print("Deferred catalog publication, remaining packages:", report["pending"])
+            return
         env = os.environ.copy()
         for key in ("GITHUB_TOKEN", "GH_TOKEN"):
             env.pop(key, None)
