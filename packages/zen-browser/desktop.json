@@ -163,5 +163,6 @@
       ]
     }
   ],
-  "description": "支持侧栏和分屏的浏览器"
+  "description": "支持侧栏和分屏的浏览器",
+  "icon_url": "https://raw.githubusercontent.com/zen-browser/desktop/dev/configs/branding/twilight/logo.png"
 }

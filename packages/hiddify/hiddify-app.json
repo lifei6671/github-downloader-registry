@@ -210,5 +210,6 @@
       ]
     }
   ],
-  "description": "连接和管理代理订阅"
+  "description": "连接和管理代理订阅",
+  "icon_url": "https://raw.githubusercontent.com/hiddify/hiddify-app/main/assets/images/logo.svg"
 }

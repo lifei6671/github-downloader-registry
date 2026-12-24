@@ -271,5 +271,6 @@
       ]
     }
   ],
-  "description": "切换本机 Hosts 配置"
+  "description": "切换本机 Hosts 配置",
+  "icon_url": "https://raw.githubusercontent.com/oldj/SwitchHosts/master/assets/icon.png"
 }

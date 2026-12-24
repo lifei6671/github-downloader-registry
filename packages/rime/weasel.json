@@ -35,5 +35,6 @@
       ]
     }
   ],
-  "description": "适用于 Windows 的 Rime 输入法"
+  "description": "适用于 Windows 的 Rime 输入法",
+  "icon_url": "https://raw.githubusercontent.com/rime/weasel/master/resource/weasel.ico"
 }

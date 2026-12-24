@@ -221,5 +221,6 @@
       ]
     }
   ],
-  "description": "英雄无敌 3 的开源引擎，需原版资源"
+  "description": "英雄无敌 3 的开源引擎，需原版资源",
+  "icon_url": "https://raw.githubusercontent.com/vcmi/vcmi/develop/clientapp/icons/vcmiclient.1024x1024.png"
 }

@@ -53,5 +53,6 @@
       ]
     }
   ],
-  "description": "从同一 USB 设备启动多个系统镜像"
+  "description": "从同一 USB 设备启动多个系统镜像",
+  "icon_url": "https://raw.githubusercontent.com/ventoy/Ventoy/master/ICON/logo_512.png"
 }

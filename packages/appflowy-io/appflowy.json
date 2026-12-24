@@ -264,5 +264,6 @@
       ]
     }
   ],
-  "description": "协作管理文档和项目"
+  "description": "协作管理文档和项目",
+  "icon_url": "https://raw.githubusercontent.com/AppFlowy-IO/AppFlowy/main/frontend/appflowy_flutter/linux/packaging/assets/logo.png"
 }

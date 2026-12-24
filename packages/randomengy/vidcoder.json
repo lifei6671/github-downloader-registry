@@ -58,5 +58,6 @@
       ]
     }
   ],
-  "description": "视频转码与压缩"
+  "description": "视频转码与压缩",
+  "icon_url": "https://raw.githubusercontent.com/RandomEngy/VidCoder/beta/VidCoder/Icons/VidCoder.png"
 }

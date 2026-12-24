@@ -330,5 +330,6 @@
       ]
     }
   ],
-  "description": "统计应用使用时间"
+  "description": "统计应用使用时间",
+  "icon_url": "https://raw.githubusercontent.com/ActivityWatch/media/master/logo/logo.png"
 }

@@ -256,5 +256,6 @@
   "description": "洛雪音乐桌面客户端",
   "tags": [
     "music-player"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/lyswhut/lx-music-desktop/master/resources/icons/icon.png"
 }

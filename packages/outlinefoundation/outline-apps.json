@@ -34,5 +34,6 @@
       ]
     }
   ],
-  "description": "连接 Outline 服务器"
+  "description": "连接 Outline 服务器",
+  "icon_url": "https://raw.githubusercontent.com/OutlineFoundation/outline-apps/master/client/resources/icons/osx/icon-1024.png"
 }

@@ -34,5 +34,6 @@
       ]
     }
   ],
-  "description": "管理编程智能体运行环境"
+  "description": "管理编程智能体运行环境",
+  "icon_url": "https://raw.githubusercontent.com/herdrdev/herdr/master/assets/logo.png"
 }

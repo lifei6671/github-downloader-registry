@@ -83,5 +83,6 @@
       ]
     }
   ],
-  "description": "批量压缩图片"
+  "description": "批量压缩图片",
+  "icon_url": "https://raw.githubusercontent.com/Lymphatus/caesium-image-compressor/main/resources/icons/logo.png"
 }

@@ -33,5 +33,6 @@
       ]
     }
   ],
-  "description": "支持图形显示的终端"
+  "description": "支持图形显示的终端",
+  "icon_url": "https://raw.githubusercontent.com/kovidgoyal/kitty/master/logo/kitty.png"
 }

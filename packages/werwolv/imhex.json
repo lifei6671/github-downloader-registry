@@ -210,5 +210,6 @@
       ]
     }
   ],
-  "description": "查看和编辑二进制文件"
+  "description": "查看和编辑二进制文件",
+  "icon_url": "https://raw.githubusercontent.com/WerWolv/ImHex/master/resources/icon.svg"
 }

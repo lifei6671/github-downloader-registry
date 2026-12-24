@@ -57,5 +57,6 @@
       ]
     }
   ],
-  "description": "将系统镜像写入存储设备"
+  "description": "将系统镜像写入存储设备",
+  "icon_url": "https://raw.githubusercontent.com/balena-io/etcher/master/assets/icon.png"
 }

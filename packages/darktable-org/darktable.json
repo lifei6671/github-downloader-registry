@@ -118,5 +118,6 @@
       ]
     }
   ],
-  "description": "处理 RAW 照片与管理图库"
+  "description": "处理 RAW 照片与管理图库",
+  "icon_url": "https://raw.githubusercontent.com/darktable-org/darktable/master/data/pixmaps/256x256/darktable.png"
 }

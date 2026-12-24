@@ -136,5 +136,6 @@
       ]
     }
   ],
-  "description": "编辑 PSD 文件及图层"
+  "description": "编辑 PSD 文件及图层",
+  "icon_url": "https://raw.githubusercontent.com/SethRobinson/Patchy/main/packaging/web/icons/apple-touch-icon.png"
 }

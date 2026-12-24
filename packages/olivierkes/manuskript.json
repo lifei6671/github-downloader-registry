@@ -74,5 +74,6 @@
       ]
     }
   ],
-  "description": "规划小说情节和章节"
+  "description": "规划小说情节和章节",
+  "icon_url": "https://raw.githubusercontent.com/olivierkes/manuskript/develop/icons/Manuskript/icon-512px.png"
 }

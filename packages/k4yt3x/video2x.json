@@ -83,5 +83,6 @@
       ]
     }
   ],
-  "description": "放大视频分辨率与补帧"
+  "description": "放大视频分辨率与补帧",
+  "icon_url": "https://raw.githubusercontent.com/k4yt3x/video2x/master/packaging/appimage/video2x.png"
 }

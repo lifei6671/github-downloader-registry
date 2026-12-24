@@ -77,5 +77,6 @@
       ]
     }
   ],
-  "description": "组织小说章节和人物资料"
+  "description": "组织小说章节和人物资料",
+  "icon_url": "https://raw.githubusercontent.com/saga-soft/novelWriter/main/setup/data/hicolor/512x512/apps/novelwriter.png"
 }

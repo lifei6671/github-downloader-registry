@@ -183,5 +183,6 @@
       ]
     }
   ],
-  "description": "编辑字幕并校准时间轴"
+  "description": "编辑字幕并校准时间轴",
+  "icon_url": "https://raw.githubusercontent.com/SubtitleEdit/subtitleedit/main/src/libse/Icon.png"
 }

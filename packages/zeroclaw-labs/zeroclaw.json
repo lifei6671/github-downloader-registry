@@ -342,5 +342,6 @@
       ]
     }
   ],
-  "description": "部署和运行个人智能助手"
+  "description": "部署和运行个人智能助手",
+  "icon_url": "https://raw.githubusercontent.com/zeroclaw-labs/zeroclaw/master/apps/tauri/icons/icon.png"
 }

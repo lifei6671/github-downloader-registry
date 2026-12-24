@@ -34,5 +34,6 @@
       ]
     }
   ],
-  "description": "图形化管理 Git 提交"
+  "description": "图形化管理 Git 提交",
+  "icon_url": "https://raw.githubusercontent.com/git-cola/git-cola/main/cola/icons/dark/git-cola.ico"
 }

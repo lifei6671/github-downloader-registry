@@ -196,5 +196,6 @@
       ]
     }
   ],
-  "description": "收发 Telegram 消息和文件"
+  "description": "收发 Telegram 消息和文件",
+  "icon_url": "https://raw.githubusercontent.com/telegramdesktop/tdesktop/dev/Telegram/Resources/art/icon512.png"
 }

@@ -97,5 +97,6 @@
       ]
     }
   ],
-  "description": "浏览和安装独立游戏"
+  "description": "浏览和安装独立游戏",
+  "icon_url": "https://raw.githubusercontent.com/itchio/itch/master/src/static/images/window/kitch/icon.png"
 }

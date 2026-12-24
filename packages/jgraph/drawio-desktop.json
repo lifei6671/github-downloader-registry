@@ -324,5 +324,6 @@
       ]
     }
   ],
-  "description": "绘制流程图与架构图"
+  "description": "绘制流程图与架构图",
+  "icon_url": "https://raw.githubusercontent.com/jgraph/drawio-desktop/dev/build/icon.png"
 }

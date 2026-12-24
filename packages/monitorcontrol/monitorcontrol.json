@@ -33,5 +33,6 @@
       ]
     }
   ],
-  "description": "调节外接显示器亮度和音量"
+  "description": "调节外接显示器亮度和音量",
+  "icon_url": "https://raw.githubusercontent.com/MonitorControl/MonitorControl/main/MonitorControl/Assets.xcassets/AppIcon.appiconset/Icon-1024.png"
 }

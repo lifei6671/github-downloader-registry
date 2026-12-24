@@ -165,5 +165,6 @@
   "description": "绘制像素画和编辑图像",
   "tags": [
     "vector-graphics"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/PixiEditor/PixiEditor/master/assets/flatpak/icon-512.png"
 }

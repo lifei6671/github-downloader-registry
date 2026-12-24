@@ -74,5 +74,6 @@
       ]
     }
   ],
-  "description": "检查 Web 应用安全性"
+  "description": "检查 Web 应用安全性",
+  "icon_url": "https://raw.githubusercontent.com/zaproxy/zaproxy/main/snap/snap/gui/icon.png"
 }

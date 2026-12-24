@@ -101,5 +101,6 @@
   "description": "管理多连接下载任务",
   "tags": [
     "download-manager"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/persepolisdm/persepolis/master/resources/Papirus/stop_all.svg"
 }

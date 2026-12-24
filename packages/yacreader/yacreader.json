@@ -59,5 +59,6 @@
       ]
     }
   ],
-  "description": "阅读漫画与管理收藏"
+  "description": "阅读漫画与管理收藏",
+  "icon_url": "https://raw.githubusercontent.com/YACReader/yacreader/develop/images/icon.png"
 }

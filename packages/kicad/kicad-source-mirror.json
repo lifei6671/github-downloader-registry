@@ -77,5 +77,6 @@
       ]
     }
   ],
-  "description": "绘制电路原理图和设计印刷电路板"
+  "description": "绘制电路原理图和设计印刷电路板",
+  "icon_url": "https://raw.githubusercontent.com/KiCad/kicad-source-mirror/master/resources/bitmaps_png/png/icon_kicad_256.png"
 }

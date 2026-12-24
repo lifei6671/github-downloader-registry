@@ -152,5 +152,6 @@
       ]
     }
   ],
-  "description": "DeepSeek Harness 终端界面"
+  "description": "DeepSeek Harness 终端界面",
+  "icon_url": "https://raw.githubusercontent.com/ccch1mneyyy/dsh-TUI/main/assets/plugin-icon.svg"
 }

@@ -41,5 +41,6 @@
   "description": "轻量代码编辑与构建环境",
   "tags": [
     "text-editor"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/geany/geany/master/icons/48x48/geany.png"
 }

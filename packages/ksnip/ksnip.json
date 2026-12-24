@@ -137,5 +137,6 @@
   "description": "截图、标注与分享",
   "tags": [
     "screenshot-tool"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/ksnip/ksnip/master/desktop/ksnip.svg"
 }

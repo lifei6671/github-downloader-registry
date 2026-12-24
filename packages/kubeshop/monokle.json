@@ -202,5 +202,6 @@
       ]
     }
   ],
-  "description": "编辑和检查 Kubernetes 配置"
+  "description": "编辑和检查 Kubernetes 配置",
+  "icon_url": "https://raw.githubusercontent.com/kubeshop/monokle/main/public/icon.png"
 }

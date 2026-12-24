@@ -304,5 +304,6 @@
       ]
     }
   ],
-  "description": "管理与阅读多格式电子书"
+  "description": "管理与阅读多格式电子书",
+  "icon_url": "https://raw.githubusercontent.com/koodo-reader/koodo-reader/dev/public/assets/icon.png"
 }

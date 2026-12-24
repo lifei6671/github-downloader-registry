@@ -181,5 +181,6 @@
       ]
     }
   ],
-  "description": "绘制像素画和逐帧动画"
+  "description": "绘制像素画和逐帧动画",
+  "icon_url": "https://raw.githubusercontent.com/Orama-Interactive/Pixelorama/master/assets/graphics/icons/icon.png"
 }

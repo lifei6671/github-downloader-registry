@@ -34,5 +34,6 @@
       ]
     }
   ],
-  "description": "管理游戏模组与加载顺序"
+  "description": "管理游戏模组与加载顺序",
+  "icon_url": "https://raw.githubusercontent.com/ModOrganizer2/modorganizer/master/src/mo_icon.ico"
 }

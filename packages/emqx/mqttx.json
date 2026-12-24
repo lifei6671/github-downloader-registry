@@ -351,5 +351,6 @@
       ]
     }
   ],
-  "description": "测试 MQTT 消息收发"
+  "description": "测试 MQTT 消息收发",
+  "icon_url": "https://raw.githubusercontent.com/emqx/MQTTX/main/public/icons/app.ico"
 }

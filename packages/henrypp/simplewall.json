@@ -35,5 +35,6 @@
       ]
     }
   ],
-  "description": "管理 Windows 应用联网规则"
+  "description": "管理 Windows 应用联网规则",
+  "icon_url": "https://raw.githubusercontent.com/henrypp/simplewall/master/src/res/100.ico"
 }

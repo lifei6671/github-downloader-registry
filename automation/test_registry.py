@@ -239,13 +239,14 @@ class WorkflowTest(unittest.TestCase):
             lock = tmp / "lock"
             lock.write_bytes(registry.LOCK.read_bytes())
             app = dict(package_id="missing", stars=42, language="Rust")
+            checkpoint = dict(source_commit="main", snapshot_hash=sha, entries=entries)
 
             def cli(tool, operation, *args, env, **kwargs):
                 if operation == "resolve":
                     prior = json.loads(Path(env["REGISTRY_STATE"]).read_bytes())
                     self.assertEqual([e["next_due_at"] for e in prior["entries"]], [200, 100, 200, 200, 50])
                     Path(env["REGISTRY_MARKET_DATA"]).write_text(json.dumps({"missing": app}))
-                    Path(env["REGISTRY_NEXT_STATE"]).write_text("{}")
+                    Path(env["REGISTRY_NEXT_STATE"]).write_text(json.dumps(checkpoint))
                     return b'{"source_commit":"main"}'
                 if operation == "build":
                     args[-1].write_bytes(old)
@@ -254,6 +255,9 @@ class WorkflowTest(unittest.TestCase):
                     return b'{"changed":false}'
                 if operation == "icons":
                     self.assertTrue({"GH_TOKEN", "GITHUB_TOKEN"}.isdisjoint(env))
+                    self.assertEqual(json.loads(Path(env["REGISTRY_STATE"]).read_bytes()), checkpoint)
+                    entries[1]["icon"] = dict(checked=100)
+                    Path(env["REGISTRY_NEXT_STATE"]).write_text(json.dumps(checkpoint))
                     saved = json.loads(args[1].read_bytes())
                     saved["apps"].extend(json.loads(Path(env["REGISTRY_MARKET_DATA"]).read_bytes()).values())
                     args[2].write_text(json.dumps(saved))
@@ -269,6 +273,7 @@ class WorkflowTest(unittest.TestCase):
                         GITHUB_EVENT_NAME="push", GITHUB_RUN_ATTEMPT="1", INITIALIZE="false",
                         GH_TOKEN="fake", GITHUB_TOKEN="fake"):
                 publish.generate(tmp)
+            self.assertEqual(json.loads((out / publish.STATE).read_bytes()), checkpoint)
             self.assertEqual((out / publish.FILE).read_bytes(), old)
             self.assertEqual(json.loads((out / publish.ICONS).read_bytes())["apps"], pack["apps"] + [app])
             self.assertFalse(json.loads((out / "manifest.json").read_bytes())["changed"])

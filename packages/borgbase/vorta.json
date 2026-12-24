@@ -55,5 +55,6 @@
       ]
     }
   ],
-  "description": "管理 Borg 加密备份"
+  "description": "管理 Borg 加密备份",
+  "icon_url": "https://raw.githubusercontent.com/borgbase/vorta/master/src/vorta/assets/icons/icon.svg"
 }

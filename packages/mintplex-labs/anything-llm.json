@@ -139,5 +139,6 @@
       ]
     }
   ],
-  "description": "用本地文档构建问答知识库"
+  "description": "用本地文档构建问答知识库",
+  "icon_url": "https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/master/frontend/src/media/logo/anything-llm-icon.png"
 }

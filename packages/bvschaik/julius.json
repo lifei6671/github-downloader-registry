@@ -114,5 +114,6 @@
       ]
     }
   ],
-  "description": "凯撒大帝 3 的开源重实现，需原版资源"
+  "description": "凯撒大帝 3 的开源重实现，需原版资源",
+  "icon_url": "https://raw.githubusercontent.com/bvschaik/julius/master/res/android/mipmap-xxxhdpi/julius.png"
 }

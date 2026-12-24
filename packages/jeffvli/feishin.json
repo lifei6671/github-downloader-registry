@@ -330,5 +330,6 @@
   "description": "连接自建音乐服务器播放音乐",
   "tags": [
     "music-player"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/jeffvli/feishin/development/assets/icons/icon.png"
 }

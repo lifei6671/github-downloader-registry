@@ -77,5 +77,6 @@
       ]
     }
   ],
-  "description": "多标签文本与代码编辑器"
+  "description": "多标签文本与代码编辑器",
+  "icon_url": "https://raw.githubusercontent.com/dail8859/NotepadNext/master/src/icons/NotepadNext.png"
 }

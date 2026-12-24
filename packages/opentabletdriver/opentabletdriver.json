@@ -76,5 +76,6 @@
       ]
     }
   ],
-  "description": "配置数位板和笔输入"
+  "description": "配置数位板和笔输入",
+  "icon_url": "https://raw.githubusercontent.com/OpenTabletDriver/OpenTabletDriver/0.6.x/OpenTabletDriver.UX/Assets/otd.png"
 }

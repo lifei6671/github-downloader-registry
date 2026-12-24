@@ -181,5 +181,6 @@
       ]
     }
   ],
-  "description": "在命令行运行提示词模板"
+  "description": "在命令行运行提示词模板",
+  "icon_url": "https://raw.githubusercontent.com/danielmiessler/Fabric/main/web/static/fabric-logo.png"
 }

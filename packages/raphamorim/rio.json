@@ -304,5 +304,6 @@
   "description": "跨平台终端模拟器",
   "tags": [
     "terminal-emulator"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/raphamorim/rio/main/frontends/rioterm/src/router/resources/images/rio-logo.ico"
 }

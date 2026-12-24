@@ -365,5 +365,6 @@
       ]
     }
   ],
-  "description": "番茄工作计时器"
+  "description": "番茄工作计时器",
+  "icon_url": "https://raw.githubusercontent.com/zidoro/pomatez/master/app/tauri/icons/icon.png"
 }

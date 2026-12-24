@@ -215,5 +215,6 @@
       ]
     }
   ],
-  "description": "为三维打印模型切片"
+  "description": "为三维打印模型切片",
+  "icon_url": "https://raw.githubusercontent.com/OrcaSlicer/OrcaSlicer/main/resources/web/image/logo.png"
 }

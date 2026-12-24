@@ -57,5 +57,6 @@
       ]
     }
   ],
-  "description": "重排、合并和裁剪 PDF 页面"
+  "description": "重排、合并和裁剪 PDF 页面",
+  "icon_url": "https://raw.githubusercontent.com/pdfarranger/pdfarranger/main/data/icons/hicolor/256x256/apps/com.github.jeromerobert.pdfarranger.png"
 }

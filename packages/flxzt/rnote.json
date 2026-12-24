@@ -36,5 +36,6 @@
       ]
     }
   ],
-  "description": "手写笔记与 PDF 批注"
+  "description": "手写笔记与 PDF 批注",
+  "icon_url": "https://raw.githubusercontent.com/flxzt/rnote/main/crates/rnote-ui/data/icons/scalable/apps/rnote.svg"
 }

@@ -96,5 +96,6 @@
       ]
     }
   ],
-  "description": "即时战略游戏"
+  "description": "即时战略游戏",
+  "icon_url": "https://raw.githubusercontent.com/OpenHV/OpenHV/main/packaging/artwork/icon_512x512.png"
 }

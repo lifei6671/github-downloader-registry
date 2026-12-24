@@ -78,5 +78,6 @@
       ]
     }
   ],
-  "description": "管理系统隐私设置"
+  "description": "管理系统隐私设置",
+  "icon_url": "https://raw.githubusercontent.com/undergroundwires/privacy.sexy/master/src/presentation/electron/build/icon.png"
 }

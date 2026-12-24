@@ -294,5 +294,6 @@
       ]
     }
   ],
-  "description": "管理编程助手会话"
+  "description": "管理编程助手会话",
+  "icon_url": "https://raw.githubusercontent.com/pingdotgg/t3code/refs/heads/main/assets/prod/logo.svg"
 }

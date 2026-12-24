@@ -223,5 +223,6 @@
       ]
     }
   ],
-  "description": "管理个人预算与收支"
+  "description": "管理个人预算与收支",
+  "icon_url": "https://raw.githubusercontent.com/actualbudget/actual/master/packages/desktop-electron/icons/icon.png"
 }

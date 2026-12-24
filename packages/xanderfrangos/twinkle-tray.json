@@ -34,5 +34,6 @@
       ]
     }
   ],
-  "description": "调节外接显示器亮度"
+  "description": "调节外接显示器亮度",
+  "icon_url": "https://raw.githubusercontent.com/xanderfrangos/twinkle-tray/master/src/assets/logo.png"
 }

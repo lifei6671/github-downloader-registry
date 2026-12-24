@@ -304,5 +304,6 @@
       ]
     }
   ],
-  "description": "手写笔记和标注文档"
+  "description": "手写笔记和标注文档",
+  "icon_url": "https://raw.githubusercontent.com/xournalpp/xournalpp/master/mac-setup/icon/Icon1024.png"
 }

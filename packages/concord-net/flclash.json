@@ -279,5 +279,6 @@
       ]
     }
   ],
-  "description": "管理多平台代理配置"
+  "description": "管理多平台代理配置",
+  "icon_url": "https://raw.githubusercontent.com/chen08209/FlClash/main/assets/images/icon.png"
 }

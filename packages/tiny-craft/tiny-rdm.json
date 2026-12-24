@@ -217,5 +217,6 @@
       ]
     }
   ],
-  "description": "浏览和编辑 Redis 数据"
+  "description": "浏览和编辑 Redis 数据",
+  "icon_url": "https://raw.githubusercontent.com/tiny-craft/tiny-rdm/main/frontend/src/assets/images/icon.png"
 }

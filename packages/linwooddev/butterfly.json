@@ -282,5 +282,6 @@
       ]
     }
   ],
-  "description": "手写和绘制笔记"
+  "description": "手写和绘制笔记",
+  "icon_url": "https://raw.githubusercontent.com/LinwoodDev/Butterfly/develop/app/images/logo.png"
 }

@@ -34,5 +34,6 @@
       ]
     }
   ],
-  "description": "阅读和批注电子书"
+  "description": "阅读和批注电子书",
+  "icon_url": "https://raw.githubusercontent.com/johnfactotum/foliate/gtk4/src/icons/hicolor/scalable/actions/speedometer-symbolic.svg"
 }

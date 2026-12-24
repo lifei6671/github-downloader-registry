@@ -135,5 +135,6 @@
       ]
     }
   ],
-  "description": "线上桌游地图和角色管理"
+  "description": "线上桌游地图和角色管理",
+  "icon_url": "https://raw.githubusercontent.com/RPTools/maptool/develop/src/main/resources/net/rptools/maptool/client/maptool.png"
 }

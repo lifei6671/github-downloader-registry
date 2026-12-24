@@ -77,5 +77,6 @@
       ]
     }
   ],
-  "description": "平铺管理 Windows 窗口"
+  "description": "平铺管理 Windows 窗口",
+  "icon_url": "https://raw.githubusercontent.com/glzr-io/glazewm/main/resources/assets/icon.png"
 }
