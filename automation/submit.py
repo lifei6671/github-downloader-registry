@@ -12,7 +12,7 @@ import time
 from candidates import QuotaFull, enforce_active, remaining
 from discover import (WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT,
                       POLICY, issue_run, warn_deferred, verify_candidate)
-from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW
+from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW, STAMP
 from issue_submission import confirmed_stars, verify_issue
 from model import encode
 from policy import check, load, parse
@@ -24,7 +24,6 @@ TICKET = TEMP / "proposal.json"
 # Issue submissions also check upstream stars before writing and before opening the PR.
 ISSUE_REQUESTS = 19
 PLAN_REQUESTS = 15
-STAMP = "Discovery-v1 "
 BOT = re.compile(r"bot/discover/([1-9][0-9]{0,18})")
 
 
@@ -101,13 +100,13 @@ def prepare(tmp):
             selected = [p["id"] for p in report["plans"]]
             verified = select(pool, policy, history, report["observed"], old, report["slots"])
             check(selected == [p["id"] for p in verified], "selection changed")
-            if len(selected) > remaining(policy["submission"], history, now):
+            if len(selected) > remaining(policy["submission"], history, now, issue=by_issue):
                 raise QuotaFull("quota reduced")
         approved = []
         for plan in report["plans"]:
             rid = plan["id"]
             scope(policy, rid)
-            enforce_active(policy, rid, history, now)
+            enforce_active(policy, rid, history, now, issue=by_issue)
             try:
                 recheck(tool, plan, previous, budget)
             except CandidateDeferred as exc:
@@ -299,7 +298,7 @@ def send(plan, base, catalog_sha, budget, history, token):
         existing = commit["sha"]
     now = int(time.time())
     current = ledger(api, history["known"], history, int(os.environ["BOT_ID"]), now)
-    enforce_active(load(), rid, current, now)
+    enforce_active(load(), rid, current, now, issue="issue" in plan)
     check(find_branch(api, base, branch, plan) == existing, "head changed")
     check(not api(f"pulls?state=open&base=master&head=lifei6671:{branch}"), "PR already exists")
     if "issue" in plan:
@@ -335,7 +334,7 @@ def submit():
             before = budget.left
             history = ledger(budget.api, ticket["history"]["known"], ticket["history"],
                              int(os.environ["BOT_ID"]), now)
-            enforce_active(policy, plan["id"], history, now)
+            enforce_active(policy, plan["id"], history, now, issue="issue" in plan)
             if "issue" in plan:
                 # Re-estimate the second scan if PR activity changed after prepare.
                 check(budget.left >= ISSUE_REQUESTS - 2 + max(0, before - budget.left - 1),

@@ -133,21 +133,23 @@ def eligible(policy, rid, now, history):
     return "eligible"
 
 
-def remaining(cfg, history, now):
+def remaining(cfg, history, now, *, issue=False):
     if not history.get("complete"):
         return 0
     bot = [p for p in history["records"].values() if p["bot"]]
     opened = sum(p["open"] for p in bot)
-    created = sum(day(p["created"]) == day(now) for p in bot)
-    return max(0, min(cfg["max_open_bot_prs"] - opened, cfg["max_new_prs_per_utc_day"] - created))
+    today = day(now)
+    created = sum(day(p["created"]) == today and bool(p.get("issue")) == issue for p in bot)
+    daily = cfg["max_issue_prs_per_utc_day" if issue else "max_new_prs_per_utc_day"]
+    return max(0, min(cfg["max_open_bot_prs"] - opened, daily - created))
 
 
 class QuotaFull(ValueError):
     """An eligible request must wait for an available PR slot."""
 
 
-def enforce_active(policy, rid, history, now):
+def enforce_active(policy, rid, history, now, *, issue=False):
     check(history["complete"] and eligible(policy, rid, now, history) == "eligible",
           "candidate no longer eligible")
-    if not remaining(policy["submission"], history, now):
+    if not remaining(policy["submission"], history, now, issue=issue):
         raise QuotaFull("no submission slots")
