@@ -33,6 +33,8 @@
 | GitHub CLI | [212613049.png](212613049.png) | [GitHub CLI 组织头像](https://avatars.githubusercontent.com/cli?s=128) |
 | Glow | [219616873.png](219616873.png) | [Charm 组织头像](https://avatars.githubusercontent.com/charmbracelet?s=128) |
 | eza | [671832156.png](671832156.png) | [eza 社区头像](https://avatars.githubusercontent.com/eza-community?s=128) |
+| Sentient OS | [1265617033.png](1265617033.png) | [Sentient OS Labs 的 macOS 应用图标](https://raw.githubusercontent.com/Sentient-OS-Labs/sentient-os/8d1dfb6b664eac9c4db064b65b48344569a86e01/Sentient%20OS%20macOS/Assets.xcassets/AppIcon.appiconset/icon_128.png)，原图未修改，[AGPL-3.0](licenses/1265617033.txt) |
+| Buzz | [1174789082.png](1174789082.png) | [Block 的 Buzz 应用图标](https://raw.githubusercontent.com/block/buzz/091d026fea013d7d579da064528bde2e29afaa00/web/src/assets/app-icon@3x.png)，原图未修改，[Apache-2.0](licenses/1174789082.txt) |
 | CodeNomad | [定义](../packages/neuralnomadsai/codenomad.json) | [项目图标](https://github.com/NeuralNomadsAI/CodeNomad/blob/9856da8913b07638a601a17711ad81eefc1f3f21/images/CodeNomad-Icon.png) |
 | Linux | [定义](../packages/torvalds/linux.json) | [Dashboard Icons 收录的 Tux](https://github.com/homarr-labs/dashboard-icons/blob/a3b1928ca23eb004d33577c7473474aeb0d58bef/png/tux.png)，Tux 原作者 Larry Ewing |
 
