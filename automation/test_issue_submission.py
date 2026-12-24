@@ -342,6 +342,51 @@ class SubmissionForm(unittest.TestCase):
         self.assertIsNone(discover.decide(self.policy, sample)[0]["category"])
         self.assertIsNone(discover.decide(self.policy, sample, dict(description="terminal emulator"))[0]["category"])
 
+    def test_only_a_changed_remote_can_queue_a_trusted_checkout(self):
+        with patch("discover.remote", return_value="new-master"):
+            for operation in (lambda: form.review(self.tmp), lambda: submit.prepare(self.tmp), submit.submit):
+                with self.assertRaises(discover.BaselineChanged):
+                    operation()
+            with patch.dict(os.environ, GITHUB_RUN_ATTEMPT="2"), self.assertRaisesRegex(
+                    ValueError, "not current trusted master"):
+                discover.guard()
+        with patch("discover.remote", return_value=""), self.assertRaisesRegex(ValueError, "missing baseline"):
+            discover.guard()
+        self.inspect.assert_not_called()
+        self.assertFalse(submit.TICKET.exists())
+
+    @patch("submit.request")
+    def test_baseline_retry_same_day_until_limit(self, request):
+        issue = dict(ISSUE, comments=0, labels=[])
+        comments = []
+        def api(path):
+            if path.startswith("issues?"):
+                return [issue]
+            return comments if "/comments?" in path else issue
+        self.live.side_effect = api
+        with patch.dict(os.environ, RESULT="baseline", GH_TOKEN="fake"):
+            for attempt in range(1, form.MAX_BASELINE_RETRIES + 2):
+                form.respond()
+                self.assertEqual(request.call_count, attempt)
+                body = request.call_args.args[1]["body"]
+                comments.append(dict(body=body, user=dict(id=form.ACTIONS_BOT_ID, type="Bot")))
+                issue["comments"] += 1
+                if attempt <= form.MAX_BASELINE_RETRIES:
+                    self.assertEqual(form.next_retry(api, int(time.time())), form.issue_key(issue))
+                    with patch.dict(issue, body="modified"):
+                        self.assertFalse(form.next_retry(api, int(time.time())))
+                    os.environ.update(GITHUB_EVENT_NAME="schedule", RETRY_ISSUE=form.issue_key(issue))
+                else:
+                    self.assertFalse(form.next_retry(api, int(time.time())))
+
+    @patch("submit.request")
+    def test_baseline_retry_can_return_to_quota_queue(self, request):
+        with patch.dict(os.environ, RESULT="quota", GH_TOKEN="fake", GITHUB_EVENT_NAME="schedule",
+                        RETRY_ISSUE=form.issue_key(ISSUE)), patch(
+                "issue_submission.latest_reply", return_value=dict(body=form.baseline_message(ISSUE, 1))):
+            form.respond()
+            self.assertEqual(request.call_args.args[1]["body"], form.quota_message(ISSUE))
+
     @patch("submit.request")
     def test_queue_rollover_and_result(self, request):
         issue = dict(ISSUE, comments=1, labels=[])
@@ -389,7 +434,8 @@ class SubmissionForm(unittest.TestCase):
                                        for i in range(self.policy["submission"]["max_issue_prs_per_utc_day"])}
             self.assertEqual(form.review(self.tmp), "quota")
             for status in ("quota", "cooldown"):
-                with patch.dict(os.environ, RESULT=status):
+                with patch.dict(os.environ, RESULT=status), patch(
+                        "issue_submission.latest_reply", return_value=dict(body=form.quota_message(ISSUE))):
                     form.respond()
             request.assert_not_called()
             self.history["records"][0].update(ids=[RID], open=True)

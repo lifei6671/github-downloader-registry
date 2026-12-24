@@ -11,7 +11,7 @@ import unicodedata
 
 from candidates import day, eligible, remaining
 from classification import decide
-from discover import (WORK, binding, cli, guard, issue_run, known, proposal, recheck, record_limit, save, save_report, snapshot)
+from discover import (BaselineChanged, WORK, binding, cli, guard, issue_run, known, proposal, recheck, record_limit, save, save_report, snapshot)
 from discovery_state import Budget, PAGE_SIZE, STATE, epoch, ledger, restore
 from model import encode
 from policy import ROOT, check, load, parse
@@ -20,6 +20,7 @@ from registry import LOCK, SOURCE, STATE_LIMIT, acquire, git
 
 ACTIONS_BOT_ID = 41898282
 LEGACY_QUOTA = "自动投稿名额已用完，请等待维护者处理。"
+MAX_BASELINE_RETRIES = 3
 QUEUE_MARKER = "<!-- registry-quota:"
 TITLE = "[收录]"
 MIN_ISSUE_STARS = 500
@@ -58,7 +59,12 @@ def quota_message(issue):
     return REPLIES["quota"] + "\n\n" + QUEUE_MARKER + issue_key(issue) + " -->"
 
 
-def queued(issue, api, now):
+def baseline_message(issue, attempt):
+    return (f"审核期间源仓库或发布目录发生变化，将在下次定时检查时重新审核（第 {attempt}/{MAX_BASELINE_RETRIES} 次重试）。"
+            f"\n\n<!-- registry-baseline:{issue_key(issue)}:{attempt} -->")
+
+
+def latest_reply(issue, api):
     # Only our latest Actions reply can enqueue this Issue. A later result
     # (including manual review) supersedes the old quota message.
     pages = (issue["comments"] + PAGE_SIZE - 1) // PAGE_SIZE
@@ -67,10 +73,25 @@ def queued(issue, api, now):
         for comment in reversed(comments):
             if comment["user"]["id"] != ACTIONS_BOT_ID or comment["user"]["type"] != "Bot":
                 continue
-            body = comment["body"]
-            pending = body == LEGACY_QUOTA or body.replace("\r\n", "\n") == quota_message(issue)
-            return pending and day(epoch(comment["created_at"])) < day(now)
-    return False
+            return comment
+
+
+def baseline_attempt(issue, body):
+    for attempt in range(1, MAX_BASELINE_RETRIES + 1):
+        if body == baseline_message(issue, attempt):
+            return attempt
+    return 0
+
+
+def queued(issue, api, now):
+    reply = latest_reply(issue, api)
+    if not reply:
+        return False
+    body = reply["body"].replace("\r\n", "\n")
+    if baseline_attempt(issue, body):
+        return True
+    return (body in (LEGACY_QUOTA, quota_message(issue))
+            and day(epoch(reply["created_at"])) < day(now))
 
 
 def next_retry(api, now):
@@ -290,7 +311,8 @@ def review(tmp):
 def respond():
     from submit import request
     status = os.environ.get("RESULT")
-    if os.environ["GITHUB_EVENT_NAME"] == "schedule" and status in ("quota", "cooldown", "", None):
+    scheduled = os.environ["GITHUB_EVENT_NAME"] == "schedule"
+    if scheduled and status in ("cooldown", "", None):
         return
     budget = Budget()
     issue = event_issue(budget)
@@ -299,8 +321,22 @@ def respond():
         message = "已创建收录 PR #"+pr+"，请等待维护者审核。"
     else:
         message = REPLIES.get(status, REPLIES["failed"])
-    if status == "quota":
-        message = quota_message(issue)
+    if status in ("quota", "baseline"):
+        attempt = 0
+        if scheduled:
+            reply = latest_reply(issue, budget.api)
+            if not reply:
+                return
+            body = reply["body"].replace("\r\n", "\n")
+            attempt = baseline_attempt(issue, body)
+            if not attempt and (status == "quota" or body not in (LEGACY_QUOTA, quota_message(issue))):
+                return
+        if status == "quota":
+            message = quota_message(issue)
+        elif attempt < MAX_BASELINE_RETRIES:
+            message = baseline_message(issue, attempt + 1)
+        else:
+            message = "多次审核期间源仓库或发布目录仍在变化，已停止自动重试，请维护者检查发布状态。"
     request(f"issues/{issue['number']}/comments", dict(body=message), os.environ["GH_TOKEN"], budget)
 
 
@@ -313,7 +349,10 @@ if __name__ == "__main__":
             print("retry="+key, file=output)
     elif sys.argv[1] == "review":
         with tempfile.TemporaryDirectory() as folder:
-            result = review(Path(folder))
+            try:
+                result = review(Path(folder))
+            except BaselineChanged:
+                result = "baseline"
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
             print("result="+result, file=output)
     elif sys.argv[1] == "respond":
