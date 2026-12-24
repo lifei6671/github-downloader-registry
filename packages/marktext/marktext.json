@@ -285,5 +285,6 @@
       ]
     }
   ],
-  "description": "编辑并实时预览 Markdown"
+  "description": "编辑并实时预览 Markdown",
+  "icon_url": "https://raw.githubusercontent.com/marktext/marktext/develop/packages/desktop/build/icons/512x512/marktext.png"
 }

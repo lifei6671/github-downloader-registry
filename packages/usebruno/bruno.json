@@ -349,5 +349,6 @@
       ]
     }
   ],
-  "description": "本地管理和测试 API 请求"
+  "description": "本地管理和测试 API 请求",
+  "icon_url": "https://raw.githubusercontent.com/usebruno/bruno/main/assets/images/logo.png"
 }

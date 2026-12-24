@@ -181,5 +181,6 @@
       ]
     }
   ],
-  "description": "调试 GraphQL 查询"
+  "description": "调试 GraphQL 查询",
+  "icon_url": "https://raw.githubusercontent.com/altair-graphql/altair/master/packages/altair-tauri/src-tauri/icons/icon.png"
 }

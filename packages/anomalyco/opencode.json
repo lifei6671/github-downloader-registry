@@ -278,5 +278,6 @@
       ]
     }
   ],
-  "description": "在终端和桌面使用编程助手"
+  "description": "在终端和桌面使用编程助手",
+  "icon_url": "https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/desktop/apps/desktop/assets/icon-prod/icon.png"
 }

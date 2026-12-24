@@ -251,5 +251,6 @@
       ]
     }
   ],
-  "description": "利用显存、内存和磁盘运行本地模型"
+  "description": "利用显存、内存和磁盘运行本地模型",
+  "icon_url": "https://raw.githubusercontent.com/magnitudedev/magnitude/main/assets/brand/application-icon.png"
 }

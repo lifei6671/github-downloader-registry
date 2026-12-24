@@ -197,5 +197,6 @@
       ]
     }
   ],
-  "description": "订阅和阅读 RSS 资讯"
+  "description": "订阅和阅读 RSS 资讯",
+  "icon_url": "https://raw.githubusercontent.com/martinrotter/rssguard/master/resources/graphics/rssguard.png"
 }

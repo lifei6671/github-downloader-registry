@@ -131,5 +131,6 @@
       ]
     }
   ],
-  "description": "支持插件的桌面音乐播放器"
+  "description": "支持插件的桌面音乐播放器",
+  "icon_url": "https://raw.githubusercontent.com/maotoumao/MusicFreeDesktop/master/res/logo.png"
 }

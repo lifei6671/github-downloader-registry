@@ -185,5 +185,6 @@
       ]
     }
   ],
-  "description": "阅读电子书并整理批注"
+  "description": "阅读电子书并整理批注",
+  "icon_url": "https://raw.githubusercontent.com/Anxcye/anx-reader/develop/web/icons/Icon-512.png"
 }

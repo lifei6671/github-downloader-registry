@@ -277,5 +277,6 @@
       ]
     }
   ],
-  "description": "连接数据库并执行 SQL"
+  "description": "连接数据库并执行 SQL",
+  "icon_url": "https://raw.githubusercontent.com/dbeaver/dbeaver/devel/product/community/icons/dbeaver.png"
 }

@@ -251,5 +251,6 @@
   "description": "管理与播放本地音乐",
   "tags": [
     "music-player"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/martpie/museeks/master/src-tauri/icons/app-icon.png"
 }

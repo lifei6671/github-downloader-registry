@@ -124,5 +124,6 @@
       ]
     }
   ],
-  "description": "在终端使用个人智能助手"
+  "description": "在终端使用个人智能助手",
+  "icon_url": "https://raw.githubusercontent.com/HKUDS/nanobot/main/webui/public/brand/nanobot_icon_512.png"
 }

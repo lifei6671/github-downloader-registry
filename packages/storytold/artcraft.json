@@ -80,5 +80,6 @@
       ]
     }
   ],
-  "description": "辅助图像和视频创作"
+  "description": "辅助图像和视频创作",
+  "icon_url": "https://raw.githubusercontent.com/storytold/artcraft/main/crates/desktop/artcraft/icons/icon.png"
 }

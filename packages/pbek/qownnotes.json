@@ -118,5 +118,6 @@
       ]
     }
   ],
-  "description": "管理本地 Markdown 笔记"
+  "description": "管理本地 Markdown 笔记",
+  "icon_url": "https://raw.githubusercontent.com/pbek/QOwnNotes/main/src/images/icons/512x512/apps/QOwnNotes.png"
 }

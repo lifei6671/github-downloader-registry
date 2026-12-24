@@ -177,5 +177,6 @@
       ]
     }
   ],
-  "description": "管理代理节点与规则"
+  "description": "管理代理节点与规则",
+  "icon_url": "https://raw.githubusercontent.com/libnyanpasu/clash-nyanpasu/main/backend/tauri/icons/icon.png"
 }

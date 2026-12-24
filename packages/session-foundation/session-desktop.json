@@ -189,5 +189,6 @@
       ]
     }
   ],
-  "description": "加密即时通信"
+  "description": "加密即时通信",
+  "icon_url": "https://raw.githubusercontent.com/session-foundation/session-desktop/dev/build/icons/1024x1024.png"
 }

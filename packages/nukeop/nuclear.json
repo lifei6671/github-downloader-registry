@@ -209,5 +209,6 @@
   "description": "搜索并播放在线音乐",
   "tags": [
     "music-player"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/nukeop/nuclear/master/packages/player/src-tauri/icons/icon.png"
 }

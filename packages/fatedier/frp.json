@@ -308,5 +308,6 @@
       ]
     }
   ],
-  "description": "将本地服务映射到远端"
+  "description": "将本地服务映射到远端",
+  "icon_url": "https://raw.githubusercontent.com/fatedier/frp/dev/web/frpc/src/assets/icons/logo.svg"
 }

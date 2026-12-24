@@ -125,5 +125,6 @@
       ]
     }
   ],
-  "description": "整理 Markdown 笔记"
+  "description": "整理 Markdown 笔记",
+  "icon_url": "https://raw.githubusercontent.com/vnotex/vnote/master/src/data/core/logo/vnote.png"
 }

@@ -227,5 +227,6 @@
       ]
     }
   ],
-  "description": "任天堂 3DS 模拟器"
+  "description": "任天堂 3DS 模拟器",
+  "icon_url": "https://raw.githubusercontent.com/azahar-emu/azahar/master/dist/azahar.png"
 }

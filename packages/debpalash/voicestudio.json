@@ -201,5 +201,6 @@
       ]
     }
   ],
-  "description": "在本地合成语音"
+  "description": "在本地合成语音",
+  "icon_url": "https://raw.githubusercontent.com/debpalash/voicestudio/main/electron/build/icons/icon.png"
 }

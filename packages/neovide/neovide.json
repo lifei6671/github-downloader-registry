@@ -137,5 +137,6 @@
       ]
     }
   ],
-  "description": "Neovim 图形客户端"
+  "description": "Neovim 图形客户端",
+  "icon_url": "https://raw.githubusercontent.com/neovide/neovide/main/assets/neovide.svg"
 }

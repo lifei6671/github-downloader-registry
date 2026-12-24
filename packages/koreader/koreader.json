@@ -97,5 +97,6 @@
       ]
     }
   ],
-  "description": "阅读电子书和 PDF 文档"
+  "description": "阅读电子书和 PDF 文档",
+  "icon_url": "https://raw.githubusercontent.com/koreader/koreader/master/metadata/en-US/images/icon.png"
 }

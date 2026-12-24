@@ -351,5 +351,6 @@
       ]
     }
   ],
-  "description": "管理 Minecraft 实例与模组"
+  "description": "管理 Minecraft 实例与模组",
+  "icon_url": "https://raw.githubusercontent.com/PrismLauncher/PrismLauncher/develop/launcher/resources/multimc/scalable/instances/prismlauncher.svg"
 }

@@ -327,5 +327,6 @@
       ]
     }
   ],
-  "description": "用标签整理本地文件"
+  "description": "用标签整理本地文件",
+  "icon_url": "https://raw.githubusercontent.com/tagspaces/tagspaces/develop/assets/icon.png"
 }

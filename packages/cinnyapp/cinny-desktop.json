@@ -104,5 +104,6 @@
       ]
     }
   ],
-  "description": "访问 Matrix 聊天室"
+  "description": "访问 Matrix 聊天室",
+  "icon_url": "https://raw.githubusercontent.com/cinnyapp/cinny-desktop/main/src-tauri/icons/icon.png"
 }

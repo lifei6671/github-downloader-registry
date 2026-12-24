@@ -342,5 +342,6 @@
       ]
     }
   ],
-  "description": "组建跨设备虚拟网络"
+  "description": "组建跨设备虚拟网络",
+  "icon_url": "https://raw.githubusercontent.com/EasyTier/EasyTier/main/easytier-gui/src-tauri/icons/icon.png"
 }

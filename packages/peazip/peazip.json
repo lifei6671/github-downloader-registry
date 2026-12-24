@@ -330,5 +330,6 @@
       ]
     }
   ],
-  "description": "压缩、解压和浏览归档文件"
+  "description": "压缩、解压和浏览归档文件",
+  "icon_url": "https://raw.githubusercontent.com/peazip/PeaZip/sources/peazip-sources/res/share/icons/peazip.png"
 }

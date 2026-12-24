@@ -55,5 +55,6 @@
       ]
     }
   ],
-  "description": "辅助审查代码变更"
+  "description": "辅助审查代码变更",
+  "icon_url": "https://raw.githubusercontent.com/alibaba/open-code-review/main/internal/viewer/static/icons/logo.svg"
 }

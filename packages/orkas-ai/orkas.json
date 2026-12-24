@@ -76,5 +76,6 @@
       ]
     }
   ],
-  "description": "在桌面协调多个智能体协作"
+  "description": "在桌面协调多个智能体协作",
+  "icon_url": "https://raw.githubusercontent.com/Orkas-AI/Orkas/c63cee2780026d5d4e65095e54c0c3dd67eab773/src/resources/icons/logo.png"
 }

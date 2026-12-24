@@ -144,5 +144,6 @@
       ]
     }
   ],
-  "description": "连接个人音乐服务器播放歌曲"
+  "description": "连接个人音乐服务器播放歌曲",
+  "icon_url": "https://raw.githubusercontent.com/supersonic-app/supersonic/main/res/appicon-512.png"
 }

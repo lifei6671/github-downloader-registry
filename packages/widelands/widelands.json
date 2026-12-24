@@ -121,5 +121,6 @@
       ]
     }
   ],
-  "description": "建设聚落与发展经济的策略游戏"
+  "description": "建设聚落与发展经济的策略游戏",
+  "icon_url": "https://raw.githubusercontent.com/widelands/widelands/master/data/images/logos/wl-ico-128.png"
 }

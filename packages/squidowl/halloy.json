@@ -76,5 +76,6 @@
       ]
     }
   ],
-  "description": "连接 IRC 网络并参与频道聊天"
+  "description": "连接 IRC 网络并参与频道聊天",
+  "icon_url": "https://raw.githubusercontent.com/squidowl/halloy/main/assets/logo.png"
 }

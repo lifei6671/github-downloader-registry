@@ -321,5 +321,6 @@
       ]
     }
   ],
-  "description": "调试和管理 API 请求"
+  "description": "调试和管理 API 请求",
+  "icon_url": "https://raw.githubusercontent.com/mountain-loop/yaak/main/crates-tauri/yaak-app-client/icons/icon.png"
 }

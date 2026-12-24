@@ -53,5 +53,6 @@
       ]
     }
   ],
-  "description": "管理和启动 Minecraft 实例"
+  "description": "管理和启动 Minecraft 实例",
+  "icon_url": "https://raw.githubusercontent.com/HMCL-dev/HMCL/main/HMCL/src/main/resources/assets/img/icon.png"
 }

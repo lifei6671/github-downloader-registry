@@ -305,5 +305,6 @@
   "tags": [
     "code-editor",
     "text-editor"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/lapce/lapce/master/extra/images/logo.png"
 }

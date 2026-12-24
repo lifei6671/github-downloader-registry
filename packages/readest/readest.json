@@ -252,5 +252,6 @@
       ]
     }
   ],
-  "description": "阅读电子书并管理批注"
+  "description": "阅读电子书并管理批注",
+  "icon_url": "https://raw.githubusercontent.com/readest/readest/main/apps/readest-app/src-tauri/icons/icon.png"
 }

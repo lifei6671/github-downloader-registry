@@ -104,5 +104,6 @@
       ]
     }
   ],
-  "description": "使用 Agent Canvas 管理开发任务"
+  "description": "使用 Agent Canvas 管理开发任务",
+  "icon_url": "https://raw.githubusercontent.com/OpenHands/OpenHands/main/electron/build-resources/icon.png"
 }

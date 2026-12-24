@@ -231,5 +231,6 @@
       ]
     }
   ],
-  "description": "管理个人 VPN 连接"
+  "description": "管理个人 VPN 连接",
+  "icon_url": "https://raw.githubusercontent.com/amnezia-vpn/amnezia-client/dev/metadata/en-US/images/icon.png"
 }
