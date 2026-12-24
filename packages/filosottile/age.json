@@ -1,0 +1,143 @@
+{
+  "id": "github:187403699",
+  "repository": {
+    "id": "187403699",
+    "owner": "FiloSottile",
+    "name": "age"
+  },
+  "name": "age",
+  "category_id": "security",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "age-darwin-amd64-tar.gz",
+      "name": "age-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "age",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "age-{version}-darwin-amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "age"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "age-darwin-arm64-tar.gz",
+      "name": "age-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "age",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "age-{version}-darwin-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "age"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "age-linux-amd64-tar.gz",
+      "name": "age-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "age",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "age-{version}-linux-amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "age"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "age-linux-arm-tar.gz",
+      "name": "age-linux-arm-tar.gz",
+      "os": "linux",
+      "arch": "arm",
+      "product": "age",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm",
+          "pattern": "age-{version}-linux-arm.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "age"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "age-linux-arm64-tar.gz",
+      "name": "age-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "age",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "age-{version}-linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "age"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "age-windows-amd64-zip",
+      "name": "age-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "age",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "age-{version}-windows-amd64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "age"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "在命令行加密和解密文件"
+}

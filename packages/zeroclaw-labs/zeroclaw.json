@@ -1,0 +1,346 @@
+{
+  "id": "github:1156956890",
+  "repository": {
+    "id": "1156956890",
+    "owner": "zeroclaw-labs",
+    "name": "zeroclaw"
+  },
+  "name": "ZeroClaw",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "zeroclaw-darwin--dmg",
+      "name": "zeroclaw-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "zeroclaw",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "zeroclaw.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-darwin-amd64-tar.gz",
+      "name": "zeroclaw-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "zeroclaw",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "zeroclaw-x86_64-apple-darwin.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-darwin-arm64-tar.gz",
+      "name": "zeroclaw-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "zeroclaw",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "zeroclaw-aarch64-apple-darwin.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-gnueabihf-linux-arm-tar.gz",
+      "name": "zeroclaw-gnueabihf-linux-arm-tar.gz",
+      "os": "linux",
+      "arch": "arm",
+      "product": "zeroclaw-gnueabihf",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm",
+          "pattern": "zeroclaw-arm-unknown-linux-gnueabihf.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "zeroclaw",
+            "gnueabihf"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-gnueabihf-linux-armv7-tar.gz",
+      "name": "zeroclaw-gnueabihf-linux-armv7-tar.gz",
+      "os": "linux",
+      "arch": "other",
+      "product": "zeroclaw-gnueabihf",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "armv7",
+          "pattern": "zeroclaw-armv7-unknown-linux-gnueabihf.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "zeroclaw",
+            "gnueabihf"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-linux-amd64-appimage",
+      "name": "zeroclaw-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zeroclaw",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "zeroclaw-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-linux-amd64-deb",
+      "name": "zeroclaw-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zeroclaw",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "zeroclaw-linux-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-linux-amd64-tar.gz-gnu",
+      "name": "zeroclaw-linux-amd64-tar.gz-gnu",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zeroclaw",
+      "build": "gnu",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "build": "gnu",
+          "pattern": "zeroclaw-x86_64-unknown-linux-gnu.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-linux-amd64-tar.gz-musl",
+      "name": "zeroclaw-linux-amd64-tar.gz-musl",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zeroclaw",
+      "build": "musl",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "build": "musl",
+          "pattern": "zeroclaw-x86_64-unknown-linux-musl.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-linux-android-arm64-tar.gz",
+      "name": "zeroclaw-linux-android-arm64-tar.gz",
+      "os": "android",
+      "arch": "arm64",
+      "product": "zeroclaw-linux",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "zeroclaw-aarch64-linux-android.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "zeroclaw",
+            "linux"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-linux-arm64-tar.gz-gnu",
+      "name": "zeroclaw-linux-arm64-tar.gz-gnu",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "zeroclaw",
+      "build": "gnu",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "build": "gnu",
+          "pattern": "zeroclaw-aarch64-unknown-linux-gnu.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-linux-arm64-tar.gz-musl",
+      "name": "zeroclaw-linux-arm64-tar.gz-musl",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "zeroclaw",
+      "build": "musl",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "build": "musl",
+          "pattern": "zeroclaw-aarch64-unknown-linux-musl.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-windows-amd64-exe-installer",
+      "name": "zeroclaw-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "zeroclaw",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "zeroclaw-windows-x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-windows-amd64-msi",
+      "name": "zeroclaw-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "zeroclaw",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "zeroclaw-windows-x64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zeroclaw-windows-amd64-zip-msvc",
+      "name": "zeroclaw-windows-amd64-zip-msvc",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "zeroclaw",
+      "build": "msvc",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "msvc",
+          "pattern": "zeroclaw-x86_64-pc-windows-msvc.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "zeroclaw"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "部署和运行个人智能助手"
+}

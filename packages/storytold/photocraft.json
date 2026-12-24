@@ -1,0 +1,315 @@
+{
+  "id": "github:1398080271",
+  "repository": {
+    "id": "1398080271",
+    "owner": "storytold",
+    "name": "photocraft"
+  },
+  "name": "PhotoCraft",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "photocraft-cli-darwin-universal-zip",
+      "name": "photocraft-cli-darwin-universal-zip",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "photocraft-cli",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "photocraft-cli-{version}-macos-universal.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "photocraft",
+            "cli"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-darwin-universal-dmg",
+      "name": "photocraft-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "photocraft-{version}-macos-universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-amd64-appimage",
+      "name": "photocraft-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "photocraft-{version}-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-amd64-deb",
+      "name": "photocraft-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "photocraft-{version}-linux-x86_64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-amd64-flatpak",
+      "name": "photocraft-linux-amd64-flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "photocraft-{version}-linux-x86_64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-amd64-rpm",
+      "name": "photocraft-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "photocraft-{version}-linux-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-amd64-tar.gz",
+      "name": "photocraft-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "photocraft-{version}-linux-x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-arm64-appimage",
+      "name": "photocraft-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "photocraft-{version}-linux-aarch64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-arm64-deb",
+      "name": "photocraft-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "photocraft-{version}-linux-aarch64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-arm64-flatpak",
+      "name": "photocraft-linux-arm64-flatpak",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "photocraft-{version}-linux-aarch64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-arm64-rpm",
+      "name": "photocraft-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "photocraft-{version}-linux-aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-arm64-tar.gz",
+      "name": "photocraft-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "photocraft-{version}-linux-aarch64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-riscv64-deb",
+      "name": "photocraft-linux-riscv64-deb",
+      "os": "linux",
+      "arch": "riscv64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "riscv64",
+          "pattern": "photocraft-{version}-linux-riscv64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "photocraft-linux-riscv64-rpm",
+      "name": "photocraft-linux-riscv64-rpm",
+      "os": "linux",
+      "arch": "riscv64",
+      "product": "photocraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "riscv64",
+          "pattern": "photocraft-{version}-linux-riscv64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "photocraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "编辑和处理照片",
+  "tags": [
+    "image-editor"
+  ]
+}

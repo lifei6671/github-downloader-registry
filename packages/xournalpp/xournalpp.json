@@ -1,0 +1,308 @@
+{
+  "id": "github:11986447",
+  "repository": {
+    "id": "11986447",
+    "owner": "xournalpp",
+    "name": "xournalpp"
+  },
+  "name": "Xournal++",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "xournalpp-darwin-amd64-dmg",
+      "name": "xournalpp-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "xournalpp",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "xournalpp-{version}-macos-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "xournalpp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-darwin-arm64-dmg",
+      "name": "xournalpp-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "xournalpp",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "xournalpp-{version}-macos-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "xournalpp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-debian-trixie-linux-amd64-deb",
+      "name": "xournalpp-debian-trixie-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "xournalpp-debian-trixie",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "xournalpp-{version}-debian-trixie-x86_64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "xournalpp",
+            "debian",
+            "trixie"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-linux-amd64-appimage",
+      "name": "xournalpp-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "xournalpp",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "xournalpp-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "xournalpp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-linux-arm64-appimage",
+      "name": "xournalpp-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "xournalpp",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "xournalpp-{version}-aarch64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "xournalpp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-ubuntu-jammy-linux-amd64-deb",
+      "name": "xournalpp-ubuntu-jammy-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "xournalpp-ubuntu-jammy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "xournalpp-{version}-ubuntu-jammy-x86_64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "xournalpp",
+            "ubuntu",
+            "jammy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-ubuntu-jammy-linux-arm64-deb",
+      "name": "xournalpp-ubuntu-jammy-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "xournalpp-ubuntu-jammy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "xournalpp-{version}-ubuntu-jammy-aarch64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "xournalpp",
+            "ubuntu",
+            "jammy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-ubuntu-noble-linux-amd64-deb",
+      "name": "xournalpp-ubuntu-noble-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "xournalpp-ubuntu-noble",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "xournalpp-{version}-ubuntu-noble-x86_64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "xournalpp",
+            "ubuntu",
+            "noble"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-ubuntu-noble-linux-arm64-deb",
+      "name": "xournalpp-ubuntu-noble-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "xournalpp-ubuntu-noble",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "xournalpp-{version}-ubuntu-noble-aarch64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "xournalpp",
+            "ubuntu",
+            "noble"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-windows-amd64-exe-installer",
+      "name": "xournalpp-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "xournalpp",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "xournalpp-{version}-windows-setup-amd64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "xournalpp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-windows-amd64-zip-portable",
+      "name": "xournalpp-windows-amd64-zip-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "xournalpp",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "xournalpp-{version}-windows-portable-amd64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "xournalpp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-windows-arm64-exe-installer",
+      "name": "xournalpp-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "xournalpp",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "xournalpp-{version}-windows-setup-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "xournalpp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "xournalpp-windows-arm64-zip-portable",
+      "name": "xournalpp-windows-arm64-zip-portable",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "xournalpp",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "portable",
+          "pattern": "xournalpp-{version}-windows-portable-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "xournalpp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "手写笔记和标注文档"
+}

@@ -1,0 +1,125 @@
+{
+  "id": "github:207238889",
+  "repository": {
+    "id": "207238889",
+    "owner": "widelands",
+    "name": "widelands"
+  },
+  "name": "Widelands",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "widelands-linux-amd64-appimage",
+      "name": "widelands-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "widelands",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "widelands-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "widelands"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "widelands-macos12-darwin-386-dmg",
+      "name": "widelands-macos12-darwin-386-dmg",
+      "os": "darwin",
+      "arch": "386",
+      "product": "widelands-macos12",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "386",
+          "pattern": "widelands-{version}-macos12_x86.dmg",
+          "rule_id": "target",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "widelands",
+            "macos12"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "previous",
+          "selector": {
+            "max_exclusive": "1.3.0"
+          },
+          "rules": [
+            {
+              "os": "darwin",
+              "arch": "386",
+              "pattern": "widelands-{version}-macos12-x86.dmg",
+              "rule_id": "target",
+              "enabled": true,
+              "extension": "dmg",
+              "include_keywords": [
+                "widelands",
+                "macos12"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "widelands-windows-386-exe",
+      "name": "widelands-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "widelands",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "widelands-{version}-x86.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "widelands"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "widelands-windows-amd64-exe",
+      "name": "widelands-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "widelands",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "widelands-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "widelands"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "建设聚落与发展经济的策略游戏"
+}

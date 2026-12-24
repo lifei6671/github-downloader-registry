@@ -1,0 +1,80 @@
+{
+  "id": "github:21244505",
+  "repository": {
+    "id": "21244505",
+    "owner": "qutebrowser",
+    "name": "qutebrowser"
+  },
+  "name": "qutebrowser",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "qutebrowser-darwin-arm64-dmg",
+      "name": "qutebrowser-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "qutebrowser",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "qutebrowser-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "qutebrowser"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qutebrowser-standalone-windows--zip",
+      "name": "qutebrowser-standalone-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "qutebrowser-standalone",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "qutebrowser-{version}-windows-standalone.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "qutebrowser",
+            "standalone"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qutebrowser-windows-amd64-exe",
+      "name": "qutebrowser-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "qutebrowser",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "qutebrowser-{version}-amd64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "qutebrowser"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "支持键盘操作的浏览器"
+}

@@ -1,0 +1,308 @@
+{
+  "id": "github:182502850",
+  "repository": {
+    "id": "182502850",
+    "owner": "GopeedLab",
+    "name": "gopeed"
+  },
+  "name": "Gopeed",
+  "category_id": "downloads",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "gopeed-android--apk",
+      "name": "gopeed-android--apk",
+      "os": "android",
+      "arch": "any",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "android",
+          "pattern": "gopeed-{version}-android.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-android-amd64-apk",
+      "name": "gopeed-android-amd64-apk",
+      "os": "android",
+      "arch": "amd64",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "amd64",
+          "pattern": "gopeed-{version}-android-x86_64.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-android-arm64-apk",
+      "name": "gopeed-android-arm64-apk",
+      "os": "android",
+      "arch": "arm64",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "gopeed-{version}-android-arm64-v8a.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-android-armv7-apk",
+      "name": "gopeed-android-armv7-apk",
+      "os": "android",
+      "arch": "other",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "armv7",
+          "pattern": "gopeed-{version}-android-armeabi-v7a.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-darwin--dmg",
+      "name": "gopeed-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "gopeed-{version}-macos.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-darwin-amd64-dmg",
+      "name": "gopeed-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "gopeed-{version}-macos-amd64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-darwin-arm64-dmg",
+      "name": "gopeed-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "gopeed-{version}-macos-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-ios--ipa",
+      "name": "gopeed-ios--ipa",
+      "os": "ios",
+      "arch": "any",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "ios",
+          "pattern": "gopeed-{version}-ios.ipa",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "ipa",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-linux-amd64-appimage",
+      "name": "gopeed-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "gopeed-{version}-linux-amd64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-linux-amd64-deb",
+      "name": "gopeed-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "gopeed-{version}-linux-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-linux-amd64-rpm",
+      "name": "gopeed-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "gopeed-{version}-linux-amd64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-linux-arm64-appimage",
+      "name": "gopeed-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "gopeed-{version}-linux-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-linux-arm64-deb",
+      "name": "gopeed-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "gopeed-{version}-linux-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gopeed-linux-arm64-rpm",
+      "name": "gopeed-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "gopeed",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "gopeed-{version}-linux-arm64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "gopeed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理多协议下载任务"
+}

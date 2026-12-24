@@ -1,0 +1,221 @@
+{
+  "id": "github:659115218",
+  "repository": {
+    "id": "659115218",
+    "owner": "tiny-craft",
+    "name": "tiny-rdm"
+  },
+  "name": "Tiny RDM",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "tiny-rdm-linux-amd64-appimage",
+      "name": "tiny-rdm-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "tiny-rdm",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "tiny-rdm_{version}_linux_amd64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "tiny",
+            "rdm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "tiny-rdm-linux-amd64-deb",
+      "name": "tiny-rdm-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "tiny-rdm",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "tiny-rdm_{version}_linux_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "tiny",
+            "rdm"
+          ],
+          "exclude_keywords": [
+            "webkit2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "tiny-rdm-webkit2-linux-amd64-deb",
+      "name": "tiny-rdm-webkit2-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "tiny-rdm-webkit2",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "tiny-rdm_{version}_linux_amd64_webkit2_41.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "tiny",
+            "rdm",
+            "webkit2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "tinyrdm-darwin-arm64-dmg",
+      "name": "tinyrdm-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "tinyrdm",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "tinyrdm_{version}_mac_arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "tinyrdm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "tinyrdm-intel-darwin--dmg",
+      "name": "tinyrdm-intel-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "tinyrdm-intel",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "tinyrdm_{version}_mac_intel.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "tinyrdm",
+            "intel"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "tinyrdm-windows-amd64-exe-installer",
+      "name": "tinyrdm-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "tinyrdm",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "tinyrdm_setup_{version}_windows_x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "tinyrdm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "tinyrdm-windows-amd64-zip-portable",
+      "name": "tinyrdm-windows-amd64-zip-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "tinyrdm",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "tinyrdm_portable_{version}_windows_x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "tinyrdm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "tinyrdm-windows-arm64-exe-installer",
+      "name": "tinyrdm-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "tinyrdm",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "tinyrdm_setup_{version}_windows_arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "tinyrdm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "tinyrdm-windows-arm64-zip-portable",
+      "name": "tinyrdm-windows-arm64-zip-portable",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "tinyrdm",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "portable",
+          "pattern": "tinyrdm_portable_{version}_windows_arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "tinyrdm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "浏览和编辑 Redis 数据"
+}

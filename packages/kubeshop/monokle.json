@@ -1,0 +1,206 @@
+{
+  "id": "github:373775141",
+  "repository": {
+    "id": "373775141",
+    "owner": "kubeshop",
+    "name": "monokle"
+  },
+  "name": "Monokle",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "monokle-darwin-universal-dmg",
+      "name": "monokle-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "monokle",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "monokle-mac-{version}-universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "monokle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "monokle-darwin-universal-zip",
+      "name": "monokle-darwin-universal-zip",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "monokle",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "monokle-mac-{version}-universal.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "monokle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "monokle-linux-amd64-appimage",
+      "name": "monokle-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "monokle",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "monokle-linux-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "monokle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "monokle-linux-amd64-deb",
+      "name": "monokle-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "monokle",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "monokle-linux-{version}-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "monokle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "monokle-linux-amd64-rpm",
+      "name": "monokle-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "monokle",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "monokle-linux-{version}-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "monokle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "monokle-linux-arm64-appimage",
+      "name": "monokle-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "monokle",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "monokle-linux-{version}-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "monokle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "monokle-linux-arm64-deb",
+      "name": "monokle-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "monokle",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "monokle-linux-{version}-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "monokle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "monokle-linux-arm64-rpm",
+      "name": "monokle-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "monokle",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "monokle-linux-{version}-aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "monokle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "monokle-windows-amd64-exe",
+      "name": "monokle-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "monokle",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "monokle-win-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "monokle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "编辑和检查 Kubernetes 配置"
+}

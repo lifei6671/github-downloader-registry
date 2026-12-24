@@ -1,0 +1,59 @@
+{
+  "id": "github:85566485",
+  "repository": {
+    "id": "85566485",
+    "owner": "edrlab",
+    "name": "thorium-reader"
+  },
+  "name": "Thorium Reader",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "thorium-darwin-arm64-dmg",
+      "name": "thorium-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "thorium",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "thorium-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "thorium"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "thorium-linux-arm64-appimage",
+      "name": "thorium-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "thorium",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "thorium-{version}-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "thorium"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "阅读 EPUB 电子书与有声书"
+}

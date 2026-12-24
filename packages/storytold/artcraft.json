@@ -1,0 +1,84 @@
+{
+  "id": "github:476507964",
+  "repository": {
+    "id": "476507964",
+    "owner": "storytold",
+    "name": "artcraft"
+  },
+  "name": "artcraft",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "artcraft-darwin-universal-dmg",
+      "name": "artcraft-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "artcraft",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "artcraft_{version}_universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "artcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "artcraft-en-us-windows-amd64-msi",
+      "name": "artcraft-en-us-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "artcraft-en-us",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "artcraft_{version}_x64_en-us.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "artcraft",
+            "en",
+            "us"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "artcraft-windows-amd64-exe-installer",
+      "name": "artcraft-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "artcraft",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "artcraft_{version}_x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "artcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "辅助图像和视频创作"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "github:44120512",
+  "repository": {
+    "id": "44120512",
+    "owner": "OpenBoard-org",
+    "name": "OpenBoard"
+  },
+  "name": "OpenBoard",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "openboard-darwin--dmg",
+      "name": "openboard-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "openboard",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "openboard-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "openboard"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openboard-debian-linux-amd64-deb",
+      "name": "openboard-debian-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openboard-debian",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openboard_debian_12_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "openboard",
+            "debian"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openboard-windows--exe-installer",
+      "name": "openboard-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "openboard",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "openboard_installer_{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "openboard"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "交互式教学白板"
+}

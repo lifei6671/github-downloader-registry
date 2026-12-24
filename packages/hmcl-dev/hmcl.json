@@ -1,0 +1,57 @@
+{
+  "id": "github:37844001",
+  "repository": {
+    "id": "37844001",
+    "owner": "HMCL-dev",
+    "name": "HMCL"
+  },
+  "name": "HMCL",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "hmcl-linux--deb",
+      "name": "hmcl-linux--deb",
+      "os": "linux",
+      "arch": "any",
+      "product": "hmcl",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "hmcl-{version}.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "hmcl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "hmcl-windows--exe",
+      "name": "hmcl-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "hmcl",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "hmcl-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "hmcl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理和启动 Minecraft 实例"
+}

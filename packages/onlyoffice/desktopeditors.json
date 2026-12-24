@@ -1,0 +1,304 @@
+{
+  "id": "github:69867298",
+  "repository": {
+    "id": "69867298",
+    "owner": "ONLYOFFICE",
+    "name": "DesktopEditors"
+  },
+  "name": "ONLYOFFICE",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "desktopeditors-linux-amd64-appimage",
+      "name": "desktopeditors-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "desktopeditors",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "desktopeditors-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "desktopeditors"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "desktopeditors-linux-arm64-appimage",
+      "name": "desktopeditors-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "desktopeditors",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "desktopeditors-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "desktopeditors"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "desktopeditors-windows-386-exe",
+      "name": "desktopeditors-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "desktopeditors",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "desktopeditors_x86.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "desktopeditors"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "desktopeditors-windows-amd64-exe",
+      "name": "desktopeditors-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "desktopeditors",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "desktopeditors_x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "desktopeditors"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "desktopeditors-windows-arm64-exe",
+      "name": "desktopeditors-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "desktopeditors",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "desktopeditors_arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "desktopeditors"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "onlyoffice-darwin-amd64-dmg",
+      "name": "onlyoffice-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "onlyoffice",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "onlyoffice-x86_64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "onlyoffice"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "onlyoffice-darwin-arm-dmg",
+      "name": "onlyoffice-darwin-arm-dmg",
+      "os": "darwin",
+      "arch": "arm",
+      "product": "onlyoffice",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm",
+          "pattern": "onlyoffice-arm.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "onlyoffice"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "onlyoffice-desktopeditors-linux-amd64-deb",
+      "name": "onlyoffice-desktopeditors-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "onlyoffice-desktopeditors",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "onlyoffice-desktopeditors_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "onlyoffice",
+            "desktopeditors"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "onlyoffice-desktopeditors-linux-amd64-rpm",
+      "name": "onlyoffice-desktopeditors-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "onlyoffice-desktopeditors",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "onlyoffice-desktopeditors.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "onlyoffice",
+            "desktopeditors"
+          ],
+          "exclude_keywords": [
+            "suse12"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "onlyoffice-desktopeditors-linux-arm64-deb",
+      "name": "onlyoffice-desktopeditors-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "onlyoffice-desktopeditors",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "onlyoffice-desktopeditors_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "onlyoffice",
+            "desktopeditors"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "onlyoffice-desktopeditors-linux-arm64-rpm",
+      "name": "onlyoffice-desktopeditors-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "onlyoffice-desktopeditors",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "onlyoffice-desktopeditors.aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "onlyoffice",
+            "desktopeditors"
+          ],
+          "exclude_keywords": [
+            "suse12"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "onlyoffice-desktopeditors-suse12-linux-amd64-rpm",
+      "name": "onlyoffice-desktopeditors-suse12-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "onlyoffice-desktopeditors-suse12",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "onlyoffice-desktopeditors.suse12.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "onlyoffice",
+            "desktopeditors",
+            "suse12"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "onlyoffice-desktopeditors-suse12-linux-arm64-rpm",
+      "name": "onlyoffice-desktopeditors-suse12-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "onlyoffice-desktopeditors-suse12",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "onlyoffice-desktopeditors.suse12.aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "onlyoffice",
+            "desktopeditors",
+            "suse12"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "编辑文档、表格和演示文稿"
+}

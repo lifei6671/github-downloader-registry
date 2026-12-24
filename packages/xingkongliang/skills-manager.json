@@ -1,0 +1,268 @@
+{
+  "id": "github:1170291083",
+  "repository": {
+    "id": "1170291083",
+    "owner": "xingkongliang",
+    "name": "skills-manager"
+  },
+  "name": "Skills Manager",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "skills-manager-cli-windows-amd64-exe",
+      "name": "skills-manager-cli-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "skills-manager-cli",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "skills-manager-cli-windows-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "skills",
+            "manager",
+            "cli"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "skills-manager-darwin-amd64-dmg",
+      "name": "skills-manager-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "skills-manager",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "skills-manager_{version}_x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "skills",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "skills-manager-darwin-arm64-dmg",
+      "name": "skills-manager-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "skills-manager",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "skills-manager_{version}_aarch64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "skills",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "skills-manager-en-us-windows-amd64-msi",
+      "name": "skills-manager-en-us-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "skills-manager-en-us",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "skills-manager_{version}_x64_en-us.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "skills",
+            "manager",
+            "en",
+            "us"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "skills-manager-linux-amd64-appimage",
+      "name": "skills-manager-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "skills-manager",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "skills-manager_{version}_amd64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "skills",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "skills-manager-linux-amd64-deb",
+      "name": "skills-manager-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "skills-manager",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "skills-manager_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "skills",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "skills-manager-linux-amd64-rpm",
+      "name": "skills-manager-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "skills-manager",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "skills-manager-{version}-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "skills",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "skills-manager-linux-arm64-appimage",
+      "name": "skills-manager-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "skills-manager",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "skills-manager_{version}_aarch64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "skills",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "skills-manager-linux-arm64-deb",
+      "name": "skills-manager-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "skills-manager",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "skills-manager_{version}_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "skills",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "skills-manager-linux-arm64-rpm",
+      "name": "skills-manager-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "skills-manager",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "skills-manager-{version}-1.aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "skills",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "skills-manager-windows-amd64-exe-installer",
+      "name": "skills-manager-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "skills-manager",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "skills-manager_{version}_x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "skills",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理和同步智能体技能",
+  "tags": [
+    "ai-coding",
+    "cli"
+  ]
+}

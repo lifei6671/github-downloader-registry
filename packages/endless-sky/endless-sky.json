@@ -1,0 +1,104 @@
+{
+  "id": "github:32231207",
+  "repository": {
+    "id": "32231207",
+    "owner": "endless-sky",
+    "name": "endless-sky"
+  },
+  "name": "Endless Sky",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "endless-sky-darwin--dmg",
+      "name": "endless-sky-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "endless-sky",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "endless-sky-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "endless",
+            "sky"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "endless-sky-linux-amd64-appimage",
+      "name": "endless-sky-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "endless-sky",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "endless_sky-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "endless",
+            "sky"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "endlesssky-windows-amd64-exe-installer",
+      "name": "endlesssky-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "endlesssky",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "endlesssky-{version}-win64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "endlesssky"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "endlesssky-windows-amd64-zip",
+      "name": "endlesssky-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "endlesssky",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "endlesssky-win64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "endlesssky"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "太空探索与贸易游戏"
+}

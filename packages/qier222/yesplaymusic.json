@@ -1,0 +1,124 @@
+{
+  "id": "github:302603001",
+  "repository": {
+    "id": "302603001",
+    "owner": "qier222",
+    "name": "YesPlayMusic"
+  },
+  "name": "YesPlayMusic",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "yesplaymusic-darwin--dmg",
+      "name": "yesplaymusic-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "yesplaymusic",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "yesplaymusic-{version}-macos.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "yesplaymusic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yesplaymusic-darwin--zip",
+      "name": "yesplaymusic-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "yesplaymusic",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "yesplaymusic-{version}-macos.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "yesplaymusic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yesplaymusic-linux-amd64-tar.gz",
+      "name": "yesplaymusic-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "yesplaymusic",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "yesplaymusic-{version}-linux-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "yesplaymusic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yesplaymusic-windows-amd64-exe-installer",
+      "name": "yesplaymusic-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "yesplaymusic",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "yesplaymusic-{version}-windows-x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "yesplaymusic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yesplaymusic-windows-amd64-zip-portable",
+      "name": "yesplaymusic-windows-amd64-zip-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "yesplaymusic",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "yesplaymusic-{version}-windows-x64-portable.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "yesplaymusic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "网易云音乐第三方客户端"
+}

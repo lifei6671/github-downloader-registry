@@ -1,0 +1,185 @@
+{
+  "id": "github:202983854",
+  "repository": {
+    "id": "202983854",
+    "owner": "Orama-Interactive",
+    "name": "Pixelorama"
+  },
+  "name": "Pixelorama",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "pixelorama-arm32-linux--tar.gz",
+      "name": "pixelorama-arm32-linux--tar.gz",
+      "os": "linux",
+      "arch": "any",
+      "product": "pixelorama-arm32",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "pixelorama-linux-arm32.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pixelorama",
+            "arm32"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixelorama-darwin--dmg",
+      "name": "pixelorama-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "pixelorama",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "pixelorama-mac.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "pixelorama"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixelorama-linux-386-tar.gz",
+      "name": "pixelorama-linux-386-tar.gz",
+      "os": "linux",
+      "arch": "386",
+      "product": "pixelorama",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "pixelorama-linux-32bit.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pixelorama"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixelorama-linux-amd64-tar.gz",
+      "name": "pixelorama-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pixelorama",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pixelorama-linux-64bit.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pixelorama"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixelorama-linux-arm64-tar.gz",
+      "name": "pixelorama-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "pixelorama",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "pixelorama-linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pixelorama"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixelorama-windows--exe-installer",
+      "name": "pixelorama-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "pixelorama",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "pixelorama_{version}_setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "pixelorama"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixelorama-windows-386-zip",
+      "name": "pixelorama-windows-386-zip",
+      "os": "windows",
+      "arch": "386",
+      "product": "pixelorama",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "pixelorama-windows-32bit.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pixelorama"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixelorama-windows-amd64-zip",
+      "name": "pixelorama-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "pixelorama",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "pixelorama-windows-64bit.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pixelorama"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "绘制像素画和逐帧动画"
+}

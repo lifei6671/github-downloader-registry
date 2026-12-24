@@ -1,0 +1,143 @@
+{
+  "id": "github:1035029907",
+  "repository": {
+    "id": "1035029907",
+    "owner": "earendil-works",
+    "name": "pi"
+  },
+  "name": "pi",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "pi-darwin-amd64-tar.gz",
+      "name": "pi-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "pi",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "pi-darwin-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pi"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pi-darwin-arm64-tar.gz",
+      "name": "pi-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "pi",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "pi-darwin-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pi"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pi-linux-amd64-tar.gz",
+      "name": "pi-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pi",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pi-linux-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pi"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pi-linux-arm64-tar.gz",
+      "name": "pi-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "pi",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "pi-linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pi"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pi-windows-amd64-zip",
+      "name": "pi-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "pi",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "pi-windows-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pi"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pi-windows-arm64-zip",
+      "name": "pi-windows-arm64-zip",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "pi",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "pi-windows-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pi"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "在终端使用编程智能体"
+}

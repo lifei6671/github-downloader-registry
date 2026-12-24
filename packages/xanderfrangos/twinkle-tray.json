@@ -1,0 +1,38 @@
+{
+  "id": "github:202409202",
+  "repository": {
+    "id": "202409202",
+    "owner": "xanderfrangos",
+    "name": "twinkle-tray"
+  },
+  "name": "Twinkle Tray",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "twinkle-tray-windows--exe",
+      "name": "twinkle-tray-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "twinkle-tray",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "twinkle.tray.{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "twinkle",
+            "tray"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "调节外接显示器亮度"
+}

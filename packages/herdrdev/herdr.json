@@ -1,0 +1,38 @@
+{
+  "id": "github:1193909050",
+  "repository": {
+    "id": "1193909050",
+    "owner": "herdrdev",
+    "name": "herdr"
+  },
+  "name": "herdr",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "herdr-windows-amd64-zip",
+      "name": "herdr-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "herdr",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "herdr-windows-x86_64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "herdr"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理编程智能体运行环境"
+}

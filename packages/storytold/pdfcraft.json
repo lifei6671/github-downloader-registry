@@ -1,0 +1,314 @@
+{
+  "id": "github:1398086162",
+  "repository": {
+    "id": "1398086162",
+    "owner": "storytold",
+    "name": "pdfcraft"
+  },
+  "name": "PdfCraft",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "pdfcraft-cli-darwin-universal-zip",
+      "name": "pdfcraft-cli-darwin-universal-zip",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "pdfcraft-cli",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "pdfcraft-cli-{version}-macos-universal.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pdfcraft",
+            "cli"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-cli-linux-amd64-tar.gz",
+      "name": "pdfcraft-cli-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pdfcraft-cli",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pdfcraft-cli-{version}-linux-x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pdfcraft",
+            "cli"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-cli-linux-arm64-tar.gz",
+      "name": "pdfcraft-cli-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "pdfcraft-cli",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "pdfcraft-cli-{version}-linux-aarch64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pdfcraft",
+            "cli"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-darwin-universal-dmg",
+      "name": "pdfcraft-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "pdfcraft",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "pdfcraft-{version}-macos-universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "pdfcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-linux-amd64-appimage",
+      "name": "pdfcraft-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pdfcraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pdfcraft-{version}-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "pdfcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-linux-amd64-deb",
+      "name": "pdfcraft-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pdfcraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pdfcraft-{version}-linux-x86_64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "pdfcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-linux-amd64-flatpak",
+      "name": "pdfcraft-linux-amd64-flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pdfcraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pdfcraft-{version}-linux-x86_64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "pdfcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-linux-amd64-rpm",
+      "name": "pdfcraft-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pdfcraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pdfcraft-{version}-linux-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "pdfcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-linux-amd64-tar.gz",
+      "name": "pdfcraft-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pdfcraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pdfcraft-{version}-linux-x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pdfcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-linux-arm64-appimage",
+      "name": "pdfcraft-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "pdfcraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "pdfcraft-{version}-linux-aarch64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "pdfcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-linux-arm64-deb",
+      "name": "pdfcraft-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "pdfcraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "pdfcraft-{version}-linux-aarch64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "pdfcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-linux-arm64-flatpak",
+      "name": "pdfcraft-linux-arm64-flatpak",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "pdfcraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "pdfcraft-{version}-linux-aarch64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "pdfcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-linux-arm64-rpm",
+      "name": "pdfcraft-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "pdfcraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "pdfcraft-{version}-linux-aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "pdfcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfcraft-linux-arm64-tar.gz",
+      "name": "pdfcraft-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "pdfcraft",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "pdfcraft-{version}-linux-aarch64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pdfcraft"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "在本地处理 PDF 文件"
+}

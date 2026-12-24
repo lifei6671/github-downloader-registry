@@ -1,0 +1,328 @@
+{
+  "id": "github:92443980",
+  "repository": {
+    "id": "92443980",
+    "owner": "jgraph",
+    "name": "drawio-desktop"
+  },
+  "name": "draw.io",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "draw-io-arm64-no-windows-arm64-exe-installer",
+      "name": "draw-io-arm64-no-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "draw-io-arm64-no",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "draw.io-arm64-{version}-windows-arm64-no-installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "draw",
+            "io",
+            "arm64",
+            "no"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "draw-io-arm64-windows-arm64-exe-installer",
+      "name": "draw-io-arm64-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "draw-io-arm64",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "draw.io-arm64-{version}-windows-arm64-installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "draw",
+            "io",
+            "arm64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "draw-io-darwin-amd64-dmg",
+      "name": "draw-io-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "draw-io",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "draw.io-x64-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "draw",
+            "io"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "draw-io-darwin-arm64-dmg",
+      "name": "draw-io-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "draw-io",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "draw.io-arm64-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "draw",
+            "io"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "draw-io-darwin-universal-dmg",
+      "name": "draw-io-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "draw-io",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "draw.io-universal-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "draw",
+            "io"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "draw-io-windows--exe-installer",
+      "name": "draw-io-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "draw-io",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "draw.io-{version}-windows-installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "draw",
+            "io"
+          ],
+          "exclude_keywords": [
+            "arm64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "draw-io-windows--msi",
+      "name": "draw-io-windows--msi",
+      "os": "windows",
+      "arch": "any",
+      "product": "draw-io",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "draw.io-{version}.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "draw",
+            "io"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "draw-io-windows--zip",
+      "name": "draw-io-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "draw-io",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "draw.io-{version}-windows.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "draw",
+            "io"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "drawio-linux-amd64-appimage",
+      "name": "drawio-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "drawio",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "drawio-x86_64-{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "drawio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "drawio-linux-amd64-deb",
+      "name": "drawio-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "drawio",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "drawio-amd64-{version}.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "drawio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "drawio-linux-amd64-rpm",
+      "name": "drawio-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "drawio",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "drawio-x86_64-{version}.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "drawio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "drawio-linux-arm64-appimage",
+      "name": "drawio-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "drawio",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "drawio-arm64-{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "drawio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "drawio-linux-arm64-deb",
+      "name": "drawio-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "drawio",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "drawio-arm64-{version}.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "drawio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "drawio-linux-arm64-rpm",
+      "name": "drawio-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "drawio",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "drawio-aarch64-{version}.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "drawio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "绘制流程图与架构图"
+}

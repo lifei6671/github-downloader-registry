@@ -1,0 +1,185 @@
+{
+  "id": "github:164574693",
+  "repository": {
+    "id": "164574693",
+    "owner": "qishibo",
+    "name": "AnotherRedisDesktopManager"
+  },
+  "name": "Another Redis Desktop Manager",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "another-redis-desktop-manager-darwin-amd64-dmg",
+      "name": "another-redis-desktop-manager-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "another-redis-desktop-manager",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "another-redis-desktop-manager-mac-{version}-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "another",
+            "redis",
+            "desktop",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "another-redis-desktop-manager-darwin-arm64-dmg",
+      "name": "another-redis-desktop-manager-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "another-redis-desktop-manager",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "another-redis-desktop-manager-mac-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "another",
+            "redis",
+            "desktop",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "another-redis-desktop-manager-linux-amd64-appimage",
+      "name": "another-redis-desktop-manager-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "another-redis-desktop-manager",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "another-redis-desktop-manager-linux-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "another",
+            "redis",
+            "desktop",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "another-redis-desktop-manager-linux-arm64-appimage",
+      "name": "another-redis-desktop-manager-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "another-redis-desktop-manager",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "another-redis-desktop-manager-linux-{version}-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "another",
+            "redis",
+            "desktop",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "another-redis-desktop-manager-windows-amd64-exe",
+      "name": "another-redis-desktop-manager-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "another-redis-desktop-manager",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "another-redis-desktop-manager-win-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "another",
+            "redis",
+            "desktop",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "another-redis-desktop-manager-windows-amd64-zip",
+      "name": "another-redis-desktop-manager-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "another-redis-desktop-manager",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "another-redis-desktop-manager-win-{version}-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "another",
+            "redis",
+            "desktop",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "another-redis-desktop-manager-windows-arm64-exe",
+      "name": "another-redis-desktop-manager-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "another-redis-desktop-manager",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "another-redis-desktop-manager-win-{version}-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "another",
+            "redis",
+            "desktop",
+            "manager"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理 Redis 数据"
+}

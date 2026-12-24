@@ -1,0 +1,334 @@
+{
+  "id": "github:1076980",
+  "repository": {
+    "id": "1076980",
+    "owner": "peazip",
+    "name": "PeaZip"
+  },
+  "name": "PeaZip",
+  "category_id": "files",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "peazip-darwin-amd64-dmg",
+      "name": "peazip-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "peazip",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "peazip-{version}.darwin.x86_64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "peazip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-darwin-amd64-zip",
+      "name": "peazip-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "peazip",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "peazip-{version}.darwin.x86_64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "peazip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-darwin-arm64-dmg",
+      "name": "peazip-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "peazip",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "peazip-{version}.darwin.aarch64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "peazip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-gtk2-linux-amd64-deb",
+      "name": "peazip-gtk2-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "peazip-gtk2",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "peazip_{version}.linux.gtk2-1_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "peazip",
+            "gtk2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-gtk2-linux-amd64-rpm",
+      "name": "peazip-gtk2-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "peazip-gtk2",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "peazip-{version}.linux.gtk2-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "peazip",
+            "gtk2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-gtk2-linux-amd64-tar.gz-portable",
+      "name": "peazip-gtk2-linux-amd64-tar.gz-portable",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "peazip-gtk2",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "peazip_portable-{version}.linux.gtk2.x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "peazip",
+            "gtk2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-gtk2-linux-arm64-tar.gz-portable",
+      "name": "peazip-gtk2-linux-arm64-tar.gz-portable",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "peazip-gtk2",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "build": "portable",
+          "pattern": "peazip_portable-{version}.linux.gtk2.aarch64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "peazip",
+            "gtk2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-qt6-linux-amd64-deb",
+      "name": "peazip-qt6-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "peazip-qt6",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "peazip_{version}.linux.qt6-1_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "peazip",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-qt6-linux-amd64-rpm",
+      "name": "peazip-qt6-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "peazip-qt6",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "peazip-{version}.linux.qt6-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "peazip",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-qt6-linux-amd64-tar.gz-portable",
+      "name": "peazip-qt6-linux-amd64-tar.gz-portable",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "peazip-qt6",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "peazip_portable-{version}.linux.qt6.x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "peazip",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-windows--exe",
+      "name": "peazip-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "peazip",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "peazip-{version}.windows.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "peazip"
+          ],
+          "exclude_keywords": [
+            "debug",
+            "symbols"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-windows--zip-portable",
+      "name": "peazip-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "peazip",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "peazip_portable-{version}.windows.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "peazip"
+          ],
+          "exclude_keywords": [
+            "debug",
+            "symbols"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-windows-amd64-exe",
+      "name": "peazip-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "peazip",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "peazip-{version}.win64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "peazip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "peazip-windows-amd64-zip-portable",
+      "name": "peazip-windows-amd64-zip-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "peazip",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "peazip_portable-{version}.win64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "peazip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "压缩、解压和浏览归档文件"
+}

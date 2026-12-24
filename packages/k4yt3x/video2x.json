@@ -1,0 +1,87 @@
+{
+  "id": "github:122758193",
+  "repository": {
+    "id": "122758193",
+    "owner": "k4yt3x",
+    "name": "video2x"
+  },
+  "name": "Video2X",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "video2x-qt6-windows-amd64-exe-installer",
+      "name": "video2x-qt6-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "video2x-qt6",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "video2x-qt6-windows-amd64-installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "video2x",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "video2x-qt6-windows-amd64-zip",
+      "name": "video2x-qt6-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "video2x-qt6",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "video2x-qt6-windows-amd64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "video2x",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "video2x-windows-amd64-zip",
+      "name": "video2x-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "video2x",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "video2x-windows-amd64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "video2x"
+          ],
+          "exclude_keywords": [
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "放大视频分辨率与补帧"
+}

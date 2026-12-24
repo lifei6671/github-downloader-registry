@@ -1,0 +1,146 @@
+{
+  "id": "github:17634071",
+  "repository": {
+    "id": "17634071",
+    "owner": "JabRef",
+    "name": "jabref"
+  },
+  "name": "JabRef",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "jabref-linux--tar.gz-portable",
+      "name": "jabref-linux--tar.gz-portable",
+      "os": "linux",
+      "arch": "any",
+      "product": "jabref",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "linux",
+          "build": "portable",
+          "pattern": "jabref-portable_linux.tar.gz",
+          "rule_id": "target",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "jabref"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "previous",
+          "selector": {
+            "max_exclusive": "6.0.0"
+          },
+          "rules": [
+            {
+              "os": "linux",
+              "build": "portable",
+              "pattern": "jabref-{version}-portable_linux.tar.gz",
+              "rule_id": "target",
+              "enabled": true,
+              "extension": "tar.gz",
+              "include_keywords": [
+                "jabref"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jabref-linux-amd64-rpm",
+      "name": "jabref-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "jabref",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "jabref-{version}-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "jabref"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "jabref-windows--msi",
+      "name": "jabref-windows--msi",
+      "os": "windows",
+      "arch": "any",
+      "product": "jabref",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "jabref-{version}.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "jabref"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "jabref-windows--zip-portable",
+      "name": "jabref-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "jabref",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "jabref-portable_windows.zip",
+          "rule_id": "target",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "jabref"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "previous",
+          "selector": {
+            "max_exclusive": "6.0.0"
+          },
+          "rules": [
+            {
+              "os": "windows",
+              "build": "portable",
+              "pattern": "jabref-{version}-portable_windows.zip",
+              "rule_id": "target",
+              "enabled": true,
+              "extension": "zip",
+              "include_keywords": [
+                "jabref"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "description": "管理参考文献和引用"
+}

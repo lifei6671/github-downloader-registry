@@ -1,0 +1,39 @@
+{
+  "id": "github:3777237",
+  "repository": {
+    "id": "3777237",
+    "owner": "rime",
+    "name": "weasel"
+  },
+  "name": "Weasel",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "weasel-windows--exe-installer",
+      "name": "weasel-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "weasel",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "weasel-{version}.0-installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "weasel"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "适用于 Windows 的 Rime 输入法"
+}

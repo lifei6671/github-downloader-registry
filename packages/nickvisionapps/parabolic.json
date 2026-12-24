@@ -1,0 +1,152 @@
+{
+  "id": "github:439665747",
+  "repository": {
+    "id": "439665747",
+    "owner": "NickvisionApps",
+    "name": "Parabolic"
+  },
+  "name": "Parabolic",
+  "category_id": "downloads",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "nickvisionparabolicsetup-windows--exe",
+      "name": "nickvisionparabolicsetup-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "nickvisionparabolicsetup",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "nickvisionparabolicsetup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "nickvisionparabolicsetup"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nickvisionparabolicsetup-windows-arm64-exe",
+      "name": "nickvisionparabolicsetup-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "nickvisionparabolicsetup",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "nickvisionparabolicsetup-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "nickvisionparabolicsetup"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "org-nickvision-tubeconverter-linux-amd64-flatpak",
+      "name": "org-nickvision-tubeconverter-linux-amd64-flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "org-nickvision-tubeconverter",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "org.nickvision.tubeconverter.x64.flatpak",
+          "rule_id": "target",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "org",
+            "nickvision",
+            "tubeconverter"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "previous",
+          "selector": {
+            "max_exclusive": "2026.4.0"
+          },
+          "rules": [
+            {
+              "os": "linux",
+              "arch": "amd64",
+              "pattern": "org.nickvision.tubeconverter-x64.flatpak",
+              "rule_id": "target",
+              "enabled": true,
+              "extension": "flatpak",
+              "include_keywords": [
+                "org",
+                "nickvision",
+                "tubeconverter"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "org-nickvision-tubeconverter-linux-arm64-flatpak",
+      "name": "org-nickvision-tubeconverter-linux-arm64-flatpak",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "org-nickvision-tubeconverter",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "org.nickvision.tubeconverter.aarch64.flatpak",
+          "rule_id": "target",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "org",
+            "nickvision",
+            "tubeconverter"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "previous",
+          "selector": {
+            "max_exclusive": "2026.4.0"
+          },
+          "rules": [
+            {
+              "os": "linux",
+              "arch": "arm64",
+              "pattern": "org.nickvision.tubeconverter-aarch64.flatpak",
+              "rule_id": "target",
+              "enabled": true,
+              "extension": "flatpak",
+              "include_keywords": [
+                "org",
+                "nickvision",
+                "tubeconverter"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "description": "下载在线视频与音频"
+}

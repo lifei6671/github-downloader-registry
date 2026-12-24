@@ -1,0 +1,80 @@
+{
+  "id": "github:109230350",
+  "repository": {
+    "id": "109230350",
+    "owner": "HeidiSQL",
+    "name": "HeidiSQL"
+  },
+  "name": "HeidiSQL",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "heidisql-app-darwin--zip",
+      "name": "heidisql-app-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "heidisql-app",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "heidisql_{version}_macos_app.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "heidisql",
+            "app"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heidisql-linux-amd64-deb",
+      "name": "heidisql-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "heidisql",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "heidisql_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "heidisql"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heidisql-linux-amd64-rpm",
+      "name": "heidisql-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "heidisql",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "heidisql-{version}-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "heidisql"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "浏览数据库并编辑数据"
+}

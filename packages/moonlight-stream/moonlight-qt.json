@@ -1,0 +1,78 @@
+{
+  "id": "github:131449222",
+  "repository": {
+    "id": "131449222",
+    "owner": "moonlight-stream",
+    "name": "moonlight-qt"
+  },
+  "name": "Moonlight",
+  "category_id": "remote",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "moonlight-darwin--dmg",
+      "name": "moonlight-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "moonlight",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "moonlight-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "moonlight"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "moonlight-linux-amd64-appimage",
+      "name": "moonlight-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "moonlight",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "moonlight-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "moonlight"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "moonlightsetup-windows--exe",
+      "name": "moonlightsetup-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "moonlightsetup",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "moonlightsetup-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "moonlightsetup"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "接收远程桌面与游戏串流"
+}

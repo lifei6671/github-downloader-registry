@@ -1,0 +1,83 @@
+{
+  "id": "github:268237230",
+  "repository": {
+    "id": "268237230",
+    "owner": "yang991178",
+    "name": "fluent-reader"
+  },
+  "name": "Fluent Reader",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "fluent-reader-darwin--dmg",
+      "name": "fluent-reader-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "fluent-reader",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "fluent.reader.{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "fluent",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fluent-reader-linux--appimage",
+      "name": "fluent-reader-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "fluent-reader",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "fluent.reader.{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "fluent",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fluent-reader-windows-amd64-exe-installer",
+      "name": "fluent-reader-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "fluent-reader",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "fluent.reader.setup.{version}.x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "fluent",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "聚合阅读 RSS 订阅"
+}

@@ -1,0 +1,193 @@
+{
+  "id": "github:13062062",
+  "repository": {
+    "id": "13062062",
+    "owner": "torakiki",
+    "name": "pdfsam"
+  },
+  "name": "PDFsam Basic",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "pdfsam-basic-darwin-amd64-dmg",
+      "name": "pdfsam-basic-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "pdfsam-basic",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "pdfsam-basic-{version}-macos-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "pdfsam",
+            "basic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfsam-basic-darwin-amd64-zip",
+      "name": "pdfsam-basic-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "pdfsam-basic",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "pdfsam-basic-{version}-macos-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pdfsam",
+            "basic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfsam-basic-darwin-arm64-dmg",
+      "name": "pdfsam-basic-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "pdfsam-basic",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "pdfsam-basic-{version}-macos-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "pdfsam",
+            "basic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfsam-basic-darwin-arm64-zip",
+      "name": "pdfsam-basic-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "pdfsam-basic",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "pdfsam-basic-{version}-macos-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pdfsam",
+            "basic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfsam-basic-linux-amd64-deb",
+      "name": "pdfsam-basic-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pdfsam-basic",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pdfsam-basic_{version}-1_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "pdfsam",
+            "basic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfsam-basic-linux-amd64-tar.gz",
+      "name": "pdfsam-basic-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pdfsam-basic",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pdfsam-basic-{version}-linux-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pdfsam",
+            "basic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfsam-basic-windows-amd64-msi",
+      "name": "pdfsam-basic-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "pdfsam-basic",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "pdfsam-basic-{version}-windows-x64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "pdfsam",
+            "basic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfsam-basic-windows-amd64-zip",
+      "name": "pdfsam-basic-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "pdfsam-basic",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "pdfsam-basic-{version}-windows-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pdfsam",
+            "basic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "拆分、旋转与合并 PDF"
+}

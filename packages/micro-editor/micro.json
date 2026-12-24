@@ -1,0 +1,210 @@
+{
+  "id": "github:53632140",
+  "repository": {
+    "id": "53632140",
+    "owner": "micro-editor",
+    "name": "micro"
+  },
+  "name": "micro",
+  "category_id": "editors",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "micro-darwin--tar.gz",
+      "name": "micro-darwin--tar.gz",
+      "os": "darwin",
+      "arch": "any",
+      "product": "micro",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "micro-{version}-osx.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "micro"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "micro-darwin-arm64-tar.gz",
+      "name": "micro-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "micro",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "micro-{version}-macos-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "micro"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "micro-linux-386-tar.gz",
+      "name": "micro-linux-386-tar.gz",
+      "os": "linux",
+      "arch": "386",
+      "product": "micro",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "micro-{version}-linux32.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "micro"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "micro-linux-amd64-tar.gz",
+      "name": "micro-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "micro",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "micro-{version}-linux64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "micro"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "micro-linux-amd64-tar.gz-static",
+      "name": "micro-linux-amd64-tar.gz-static",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "micro",
+      "build": "static",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "build": "static",
+          "pattern": "micro-{version}-linux64-static.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "micro"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "micro-linux-arm-tar.gz",
+      "name": "micro-linux-arm-tar.gz",
+      "os": "linux",
+      "arch": "arm",
+      "product": "micro",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm",
+          "pattern": "micro-{version}-linux-arm.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "micro"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "micro-linux-arm64-tar.gz",
+      "name": "micro-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "micro",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "micro-{version}-linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "micro"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "micro-windows-386-zip",
+      "name": "micro-windows-386-zip",
+      "os": "windows",
+      "arch": "386",
+      "product": "micro",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "micro-{version}-win32.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "micro"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "micro-windows-amd64-zip",
+      "name": "micro-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "micro",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "micro-{version}-win64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "micro"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "终端文本编辑器",
+  "tags": [
+    "text-editor"
+  ]
+}

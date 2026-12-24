@@ -1,0 +1,40 @@
+{
+  "id": "github:40604558",
+  "repository": {
+    "id": "40604558",
+    "owner": "Belphemur",
+    "name": "SoundSwitch"
+  },
+  "name": "SoundSwitch",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "soundswitch-installer-windows--exe-release",
+      "name": "soundswitch-installer-windows--exe-release",
+      "os": "windows",
+      "arch": "any",
+      "product": "soundswitch-installer",
+      "build": "release",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "release",
+          "pattern": "soundswitch_{version}.0_release_installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "soundswitch",
+            "installer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "快速切换音频输入输出设备"
+}

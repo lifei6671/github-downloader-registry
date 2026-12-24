@@ -1,0 +1,312 @@
+{
+  "id": "github:48378947",
+  "repository": {
+    "id": "48378947",
+    "owner": "fatedier",
+    "name": "frp"
+  },
+  "name": "frp",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "frp-android-arm64-tar.gz",
+      "name": "frp-android-arm64-tar.gz",
+      "os": "android",
+      "arch": "arm64",
+      "product": "frp",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "frp_{version}_android_arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-darwin-amd64-tar.gz",
+      "name": "frp-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "frp",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "frp_{version}_darwin_amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-darwin-arm64-tar.gz",
+      "name": "frp-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "frp",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "frp_{version}_darwin_arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-hf-linux-arm-tar.gz",
+      "name": "frp-hf-linux-arm-tar.gz",
+      "os": "linux",
+      "arch": "arm",
+      "product": "frp-hf",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm",
+          "pattern": "frp_{version}_linux_arm_hf.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp",
+            "hf"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-linux-amd64-tar.gz",
+      "name": "frp-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "frp",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "frp_{version}_linux_amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-linux-arm-tar.gz",
+      "name": "frp-linux-arm-tar.gz",
+      "os": "linux",
+      "arch": "arm",
+      "product": "frp",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm",
+          "pattern": "frp_{version}_linux_arm.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-linux-arm64-tar.gz",
+      "name": "frp-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "frp",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "frp_{version}_linux_arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-linux-riscv64-tar.gz",
+      "name": "frp-linux-riscv64-tar.gz",
+      "os": "linux",
+      "arch": "riscv64",
+      "product": "frp",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "riscv64",
+          "pattern": "frp_{version}_linux_riscv64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-loong64-linux--tar.gz",
+      "name": "frp-loong64-linux--tar.gz",
+      "os": "linux",
+      "arch": "any",
+      "product": "frp-loong64",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "frp_{version}_linux_loong64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp",
+            "loong64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-mips-linux--tar.gz",
+      "name": "frp-mips-linux--tar.gz",
+      "os": "linux",
+      "arch": "any",
+      "product": "frp-mips",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "frp_{version}_linux_mips.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp",
+            "mips"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-mips64-linux--tar.gz",
+      "name": "frp-mips64-linux--tar.gz",
+      "os": "linux",
+      "arch": "any",
+      "product": "frp-mips64",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "frp_{version}_linux_mips64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp",
+            "mips64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-mips64le-linux--tar.gz",
+      "name": "frp-mips64le-linux--tar.gz",
+      "os": "linux",
+      "arch": "any",
+      "product": "frp-mips64le",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "frp_{version}_linux_mips64le.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp",
+            "mips64le"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-mipsle-linux--tar.gz",
+      "name": "frp-mipsle-linux--tar.gz",
+      "os": "linux",
+      "arch": "any",
+      "product": "frp-mipsle",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "frp_{version}_linux_mipsle.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "frp",
+            "mipsle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "frp-windows-amd64-zip",
+      "name": "frp-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "frp",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "frp_{version}_windows_amd64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "frp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "将本地服务映射到远端"
+}

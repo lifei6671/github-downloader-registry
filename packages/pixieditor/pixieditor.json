@@ -1,0 +1,169 @@
+{
+  "id": "github:152307081",
+  "repository": {
+    "id": "152307081",
+    "owner": "PixiEditor",
+    "name": "PixiEditor"
+  },
+  "name": "PixiEditor",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "pixieditor-darwin-universal-dmg",
+      "name": "pixieditor-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "pixieditor",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "pixieditor-{version}-universal-macos.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "pixieditor"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixieditor-darwin-universal-zip",
+      "name": "pixieditor-darwin-universal-zip",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "pixieditor",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "pixieditor-{version}-universal-macos.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pixieditor"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixieditor-linux-amd64-deb",
+      "name": "pixieditor-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pixieditor",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pixieditor-{version}-amd64-linux.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "pixieditor"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixieditor-linux-amd64-tar.gz",
+      "name": "pixieditor-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pixieditor",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pixieditor-{version}-amd64-linux.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "pixieditor"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixieditor-setup64-windows--zip",
+      "name": "pixieditor-setup64-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "pixieditor-setup64",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "pixieditor-{version}-setup64-win.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pixieditor",
+            "setup64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixieditor-windows-amd64-exe-installer",
+      "name": "pixieditor-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "pixieditor",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "pixieditor-{version}-setup-x64-win.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "pixieditor"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pixieditor-windows-amd64-zip",
+      "name": "pixieditor-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "pixieditor",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "pixieditor.{version}.x64-win.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pixieditor"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "绘制像素画和编辑图像",
+  "tags": [
+    "vector-graphics"
+  ]
+}

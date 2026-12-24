@@ -1,0 +1,85 @@
+{
+  "id": "github:27788471",
+  "repository": {
+    "id": "27788471",
+    "owner": "mgba-emu",
+    "name": "mgba"
+  },
+  "name": "mGBA",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "mgba-appimage-linux-amd64-appimage",
+      "name": "mgba-appimage-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "mgba-appimage",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "mgba-{version}-appimage-x64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "mgba",
+            "appimage"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mgba-windows-386-exe-installer",
+      "name": "mgba-windows-386-exe-installer",
+      "os": "windows",
+      "arch": "386",
+      "product": "mgba",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "build": "installer",
+          "pattern": "mgba-{version}-win32-installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "mgba"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mgba-windows-amd64-exe-installer",
+      "name": "mgba-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "mgba",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "mgba-{version}-win64-installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "mgba"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "Game Boy Advance 模拟器"
+}

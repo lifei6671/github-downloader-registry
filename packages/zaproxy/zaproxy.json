@@ -1,0 +1,78 @@
+{
+  "id": "github:36817565",
+  "repository": {
+    "id": "36817565",
+    "owner": "zaproxy",
+    "name": "zaproxy"
+  },
+  "name": "OWASP ZAP",
+  "category_id": "security",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "zap-darwin--dmg",
+      "name": "zap-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "zap",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "zap_{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "zap"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zap-darwin-arm64-dmg",
+      "name": "zap-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "zap",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "zap_{version}_aarch64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "zap"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zap-linux--tar.gz",
+      "name": "zap-linux--tar.gz",
+      "os": "linux",
+      "arch": "any",
+      "product": "zap",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "zap_{version}_linux.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "zap"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "检查 Web 应用安全性"
+}

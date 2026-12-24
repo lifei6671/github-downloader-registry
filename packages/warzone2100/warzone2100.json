@@ -1,0 +1,255 @@
+{
+  "id": "github:1084181",
+  "repository": {
+    "id": "1084181",
+    "owner": "Warzone2100",
+    "name": "warzone2100"
+  },
+  "name": "Warzone 2100",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "warzone2100-archive-windows-386-zip",
+      "name": "warzone2100-archive-windows-386-zip",
+      "os": "windows",
+      "arch": "386",
+      "product": "warzone2100-archive",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "warzone2100_win_x86_archive.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "warzone2100",
+            "archive"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "warzone2100-archive-windows-amd64-zip",
+      "name": "warzone2100-archive-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "warzone2100-archive",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "warzone2100_win_x64_archive.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "warzone2100",
+            "archive"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "warzone2100-archive-windows-arm64-zip",
+      "name": "warzone2100-archive-windows-arm64-zip",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "warzone2100-archive",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "warzone2100_win_arm64_archive.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "warzone2100",
+            "archive"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "warzone2100-darwin-universal-zip",
+      "name": "warzone2100-darwin-universal-zip",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "warzone2100",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "warzone2100_macos_universal.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "warzone2100"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "warzone2100-linux-amd64-flatpak",
+      "name": "warzone2100-linux-amd64-flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "warzone2100",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "warzone2100_linux_x86_64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "warzone2100"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "warzone2100-linux-amd64-snap",
+      "name": "warzone2100-linux-amd64-snap",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "warzone2100",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "warzone2100_linux_amd64.snap",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "snap",
+          "include_keywords": [
+            "warzone2100"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "warzone2100-linux-arm64-flatpak",
+      "name": "warzone2100-linux-arm64-flatpak",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "warzone2100",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "warzone2100_linux_arm64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "warzone2100"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "warzone2100-novideos-darwin-universal-zip",
+      "name": "warzone2100-novideos-darwin-universal-zip",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "warzone2100-novideos",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "warzone2100_macos_universal_novideos.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "warzone2100",
+            "novideos"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "warzone2100-ubuntu22-linux-amd64-deb",
+      "name": "warzone2100-ubuntu22-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "warzone2100-ubuntu22",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "warzone2100_ubuntu22.04_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "warzone2100",
+            "ubuntu22"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "warzone2100-ubuntu24-linux-amd64-deb",
+      "name": "warzone2100-ubuntu24-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "warzone2100-ubuntu24",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "warzone2100_ubuntu24.04_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "warzone2100",
+            "ubuntu24"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "warzone2100-windows--exe-installer",
+      "name": "warzone2100-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "warzone2100",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "warzone2100_win_installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "warzone2100"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "即时战略与基地建设游戏"
+}

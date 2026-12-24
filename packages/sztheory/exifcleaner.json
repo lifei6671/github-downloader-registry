@@ -1,0 +1,164 @@
+{
+  "id": "github:226020742",
+  "repository": {
+    "id": "226020742",
+    "owner": "szTheory",
+    "name": "exifcleaner"
+  },
+  "name": "ExifCleaner",
+  "category_id": "security",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "exifcleaner-darwin--dmg",
+      "name": "exifcleaner-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "exifcleaner",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "exifcleaner-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "exifcleaner"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "exifcleaner-darwin-arm64-dmg",
+      "name": "exifcleaner-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "exifcleaner",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "exifcleaner-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "exifcleaner"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "exifcleaner-linux--appimage",
+      "name": "exifcleaner-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "exifcleaner",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "exifcleaner-{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "exifcleaner"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "exifcleaner-linux-amd64-deb",
+      "name": "exifcleaner-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "exifcleaner",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "exifcleaner_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "exifcleaner"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "exifcleaner-linux-amd64-rpm",
+      "name": "exifcleaner-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "exifcleaner",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "exifcleaner-{version}.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "exifcleaner"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "exifcleaner-windows--exe-installer",
+      "name": "exifcleaner-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "exifcleaner",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "exifcleaner.setup.{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "exifcleaner"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "exifcleaner-windows--exe-portable",
+      "name": "exifcleaner-windows--exe-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "exifcleaner",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "exifcleaner.{version}.portable.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "exifcleaner"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "移除照片和文档中的元数据"
+}

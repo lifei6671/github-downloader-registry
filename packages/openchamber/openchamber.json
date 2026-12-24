@@ -1,0 +1,269 @@
+{
+  "id": "github:1054790989",
+  "repository": {
+    "id": "1054790989",
+    "owner": "openchamber",
+    "name": "openchamber"
+  },
+  "name": "openchamber",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "openchamber-darwin-amd64-dmg",
+      "name": "openchamber-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "openchamber-{version}-mac-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openchamber-darwin-amd64-zip",
+      "name": "openchamber-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "openchamber-{version}-mac-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openchamber-darwin-arm64-dmg",
+      "name": "openchamber-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "openchamber-{version}-mac-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openchamber-darwin-arm64-zip",
+      "name": "openchamber-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "openchamber-{version}-mac-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openchamber-linux-amd64-appimage",
+      "name": "openchamber-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openchamber-{version}-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openchamber-linux-amd64-deb",
+      "name": "openchamber-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openchamber-{version}-linux-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openchamber-linux-amd64-rpm",
+      "name": "openchamber-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openchamber-{version}-linux-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openchamber-linux-arm64-appimage",
+      "name": "openchamber-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "openchamber-{version}-linux-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openchamber-linux-arm64-deb",
+      "name": "openchamber-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "openchamber-{version}-linux-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openchamber-linux-arm64-rpm",
+      "name": "openchamber-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "openchamber-{version}-linux-aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openchamber-windows-amd64-exe",
+      "name": "openchamber-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "openchamber-{version}-win-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openchamber-windows-arm64-exe",
+      "name": "openchamber-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "openchamber",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "openchamber-{version}-win-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "openchamber"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理多个编程助手的工作会话"
+}

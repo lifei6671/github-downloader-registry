@@ -1,0 +1,108 @@
+{
+  "id": "github:771302083",
+  "repository": {
+    "id": "771302083",
+    "owner": "OpenHands",
+    "name": "OpenHands"
+  },
+  "name": "OpenHands",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "agent-canvas-linux-amd64-deb",
+      "name": "agent-canvas-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "agent-canvas",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "agent-canvas_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "agent",
+            "canvas"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openhands-agent-canvas-darwin-universal-dmg",
+      "name": "openhands-agent-canvas-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "openhands-agent-canvas",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "openhands-agent-canvas-{version}-universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "openhands",
+            "agent",
+            "canvas"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openhands-agent-canvas-linux--appimage",
+      "name": "openhands-agent-canvas-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "openhands-agent-canvas",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "openhands.agent.canvas-{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "openhands",
+            "agent",
+            "canvas"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openhands-agent-canvas-windows--exe-installer",
+      "name": "openhands-agent-canvas-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "openhands-agent-canvas",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "openhands-agent-canvas-setup-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "openhands",
+            "agent",
+            "canvas"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "使用 Agent Canvas 管理开发任务"
+}

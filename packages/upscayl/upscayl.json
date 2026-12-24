@@ -1,0 +1,177 @@
+{
+  "id": "github:519577891",
+  "repository": {
+    "id": "519577891",
+    "owner": "upscayl",
+    "name": "upscayl"
+  },
+  "name": "Upscayl",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "upscayl-darwin--dmg",
+      "name": "upscayl-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "upscayl",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "upscayl-{version}-mac.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "upscayl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "upscayl-darwin--zip",
+      "name": "upscayl-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "upscayl",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "upscayl-{version}-mac.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "upscayl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "upscayl-linux--appimage",
+      "name": "upscayl-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "upscayl",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "upscayl-{version}-linux.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "upscayl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "upscayl-linux--deb",
+      "name": "upscayl-linux--deb",
+      "os": "linux",
+      "arch": "any",
+      "product": "upscayl",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "upscayl-{version}-linux.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "upscayl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "upscayl-linux--rpm",
+      "name": "upscayl-linux--rpm",
+      "os": "linux",
+      "arch": "any",
+      "product": "upscayl",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "upscayl-{version}-linux.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "upscayl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "upscayl-linux--zip",
+      "name": "upscayl-linux--zip",
+      "os": "linux",
+      "arch": "any",
+      "product": "upscayl",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "upscayl-{version}-linux.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "upscayl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "upscayl-windows--exe",
+      "name": "upscayl-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "upscayl",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "upscayl-{version}-win.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "upscayl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "upscayl-windows--zip",
+      "name": "upscayl-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "upscayl",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "upscayl-{version}-win.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "upscayl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "放大图片分辨率"
+}

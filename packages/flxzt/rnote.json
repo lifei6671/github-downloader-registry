@@ -1,0 +1,40 @@
+{
+  "id": "github:393045142",
+  "repository": {
+    "id": "393045142",
+    "owner": "flxzt",
+    "name": "rnote"
+  },
+  "name": "Rnote",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "rnote-windows-amd64-exe-installer",
+      "name": "rnote-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "rnote",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "rnote-win-installer-{version}-x86_64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rnote"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "手写笔记与 PDF 批注"
+}

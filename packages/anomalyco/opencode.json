@@ -1,0 +1,282 @@
+{
+  "id": "github:975734319",
+  "repository": {
+    "id": "975734319",
+    "owner": "anomalyco",
+    "name": "opencode"
+  },
+  "name": "opencode",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "opencode-darwin-amd64-zip",
+      "name": "opencode-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "opencode",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "opencode-darwin-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "opencode"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencode-darwin-arm64-zip",
+      "name": "opencode-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "opencode",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "opencode-darwin-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "opencode"
+          ],
+          "exclude_keywords": [
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencode-desktop-darwin-amd64-dmg",
+      "name": "opencode-desktop-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "opencode-desktop",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "opencode-desktop-mac-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "opencode",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencode-desktop-darwin-amd64-zip",
+      "name": "opencode-desktop-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "opencode-desktop",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "opencode-desktop-mac-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "opencode",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencode-desktop-darwin-arm64-dmg",
+      "name": "opencode-desktop-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "opencode-desktop",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "opencode-desktop-mac-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "opencode",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencode-desktop-darwin-arm64-zip",
+      "name": "opencode-desktop-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "opencode-desktop",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "opencode-desktop-mac-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "opencode",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencode-desktop-linux-amd64-appimage",
+      "name": "opencode-desktop-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "opencode-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "opencode-desktop-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "opencode",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencode-desktop-linux-amd64-deb",
+      "name": "opencode-desktop-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "opencode-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "opencode-desktop-linux-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "opencode",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencode-desktop-linux-amd64-rpm",
+      "name": "opencode-desktop-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "opencode-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "opencode-desktop-linux-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "opencode",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencode-desktop-linux-arm64-appimage",
+      "name": "opencode-desktop-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "opencode-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "opencode-desktop-linux-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "opencode",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencode-desktop-linux-arm64-deb",
+      "name": "opencode-desktop-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "opencode-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "opencode-desktop-linux-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "opencode",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencode-desktop-linux-arm64-rpm",
+      "name": "opencode-desktop-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "opencode-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "opencode-desktop-linux-aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "opencode",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "在终端和桌面使用编程助手"
+}

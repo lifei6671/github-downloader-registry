@@ -1,0 +1,38 @@
+{
+  "id": "github:23916",
+  "repository": {
+    "id": "23916",
+    "owner": "git-cola",
+    "name": "git-cola"
+  },
+  "name": "Git Cola",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "git-cola-windows--zip",
+      "name": "git-cola-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "git-cola",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "git-cola-{version}.windows.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "git",
+            "cola"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "图形化管理 Git 提交"
+}

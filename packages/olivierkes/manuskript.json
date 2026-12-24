@@ -1,0 +1,78 @@
+{
+  "id": "github:37879342",
+  "repository": {
+    "id": "37879342",
+    "owner": "olivierkes",
+    "name": "manuskript"
+  },
+  "name": "Manuskript",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "manuskript-linux--deb",
+      "name": "manuskript-linux--deb",
+      "os": "linux",
+      "arch": "any",
+      "product": "manuskript",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "manuskript-{version}-1.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "manuskript"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "manuskript-noarch-linux--rpm",
+      "name": "manuskript-noarch-linux--rpm",
+      "os": "linux",
+      "arch": "any",
+      "product": "manuskript-noarch",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "manuskript-{version}-1.noarch.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "manuskript",
+            "noarch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "manuskript-windows--zip",
+      "name": "manuskript-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "manuskript",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "manuskript-{version}-windows.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "manuskript"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "规划小说情节和章节"
+}

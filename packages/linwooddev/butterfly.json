@@ -1,0 +1,286 @@
+{
+  "id": "github:323279421",
+  "repository": {
+    "id": "323279421",
+    "owner": "LinwoodDev",
+    "name": "Butterfly"
+  },
+  "name": "Butterfly",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "linwood-butterfly-android--apk",
+      "name": "linwood-butterfly-android--apk",
+      "os": "android",
+      "arch": "any",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "android",
+          "pattern": "linwood-butterfly-android.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linwood-butterfly-android-amd64-apk",
+      "name": "linwood-butterfly-android-amd64-apk",
+      "os": "android",
+      "arch": "amd64",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "amd64",
+          "pattern": "linwood-butterfly-android-x86_64.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "exclude_keywords": [
+            "legacy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linwood-butterfly-android-arm-apk",
+      "name": "linwood-butterfly-android-arm-apk",
+      "os": "android",
+      "arch": "arm",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm",
+          "pattern": "linwood-butterfly-android-arm.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "exclude_keywords": [
+            "legacy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linwood-butterfly-android-arm64-apk",
+      "name": "linwood-butterfly-android-arm64-apk",
+      "os": "android",
+      "arch": "arm64",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "linwood-butterfly-android-arm64.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "exclude_keywords": [
+            "legacy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linwood-butterfly-darwin--dmg",
+      "name": "linwood-butterfly-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "linwood-butterfly-macos.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linwood-butterfly-darwin--zip",
+      "name": "linwood-butterfly-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "linwood-butterfly-macos.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linwood-butterfly-ios--ipa",
+      "name": "linwood-butterfly-ios--ipa",
+      "os": "ios",
+      "arch": "any",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "ios",
+          "pattern": "linwood-butterfly-ios.ipa",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "ipa",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linwood-butterfly-linux-amd64-appimage",
+      "name": "linwood-butterfly-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "linwood-butterfly-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linwood-butterfly-linux-amd64-deb",
+      "name": "linwood-butterfly-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "linwood-butterfly-linux-x86_64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linwood-butterfly-linux-amd64-rpm",
+      "name": "linwood-butterfly-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "linwood-butterfly-linux-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linwood-butterfly-linux-amd64-tar.gz",
+      "name": "linwood-butterfly-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "linwood-butterfly-linux-x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linwood-butterfly-linux-arm64-appimage",
+      "name": "linwood-butterfly-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "linwood-butterfly",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "linwood-butterfly-linux-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "linwood",
+            "butterfly"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "手写和绘制笔记"
+}

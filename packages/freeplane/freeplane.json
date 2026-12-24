@@ -1,0 +1,149 @@
+{
+  "id": "github:5792252",
+  "repository": {
+    "id": "5792252",
+    "owner": "freeplane",
+    "name": "freeplane"
+  },
+  "name": "Freeplane",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "freeplane-darwin--dmg",
+      "name": "freeplane-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "freeplane",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "freeplane-{version}-apple.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "freeplane"
+          ],
+          "exclude_keywords": [
+            "intel"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freeplane-intel-darwin--dmg",
+      "name": "freeplane-intel-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "freeplane-intel",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "freeplane-{version}-intel.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "freeplane",
+            "intel"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freeplane-touchscreen-windows--exe-installer",
+      "name": "freeplane-touchscreen-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "freeplane-touchscreen",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "freeplane-setup-touchscreen-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "freeplane",
+            "touchscreen"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freeplane-upstream-all-linux--deb",
+      "name": "freeplane-upstream-all-linux--deb",
+      "os": "linux",
+      "arch": "any",
+      "product": "freeplane-upstream-all",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "freeplane_{version}.upstream-1_all.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "freeplane",
+            "upstream",
+            "all"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freeplane-windows--exe-installer",
+      "name": "freeplane-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "freeplane",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "freeplane-setup-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "freeplane"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freeplaneportable-paf-windows--exe",
+      "name": "freeplaneportable-paf-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "freeplaneportable-paf",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "freeplaneportable-{version}.paf.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "freeplaneportable",
+            "paf"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "绘制和整理思维导图"
+}

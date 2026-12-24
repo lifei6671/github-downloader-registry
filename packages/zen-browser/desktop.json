@@ -1,0 +1,167 @@
+{
+  "id": "github:778556932",
+  "repository": {
+    "id": "778556932",
+    "owner": "zen-browser",
+    "name": "desktop"
+  },
+  "name": "Zen Browser",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "zen-darwin-universal-dmg",
+      "name": "zen-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "zen",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "zen.macos-universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "zen"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zen-linux-amd64-appimage",
+      "name": "zen-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zen",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "zen-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "zen"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zen-linux-amd64-tar.xz",
+      "name": "zen-linux-amd64-tar.xz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zen",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "zen.linux-x86_64.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "zen"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zen-linux-arm64-appimage",
+      "name": "zen-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "zen",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "zen-aarch64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "zen"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zen-linux-arm64-tar.xz",
+      "name": "zen-linux-arm64-tar.xz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "zen",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "zen.linux-aarch64.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "zen"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zen-windows--exe-installer",
+      "name": "zen-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "zen",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "zen.installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "zen"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zen-windows-arm64-exe-installer",
+      "name": "zen-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "zen",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "zen.installer-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "zen"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "支持侧栏和分屏的浏览器"
+}

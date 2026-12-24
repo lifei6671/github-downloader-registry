@@ -1,0 +1,149 @@
+{
+  "id": "github:306701996",
+  "repository": {
+    "id": "306701996",
+    "owner": "rancher-sandbox",
+    "name": "rancher-desktop"
+  },
+  "name": "Rancher Desktop",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "rancher-desktop-darwin-amd64-dmg",
+      "name": "rancher-desktop-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "rancher-desktop",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "rancher.desktop-{version}.x86_64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "rancher",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rancher-desktop-darwin-amd64-zip",
+      "name": "rancher-desktop-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "rancher-desktop",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "rancher.desktop-{version}-mac.x86_64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "rancher",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rancher-desktop-darwin-arm64-dmg",
+      "name": "rancher-desktop-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "rancher-desktop",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "rancher.desktop-{version}.aarch64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "rancher",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rancher-desktop-darwin-arm64-zip",
+      "name": "rancher-desktop-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "rancher-desktop",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "rancher.desktop-{version}-mac.aarch64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "rancher",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rancher-desktop-linux--zip",
+      "name": "rancher-desktop-linux--zip",
+      "os": "linux",
+      "arch": "any",
+      "product": "rancher-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "rancher-desktop-linux-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "rancher",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rancher-desktop-windows--msi-installer",
+      "name": "rancher-desktop-windows--msi-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "rancher-desktop",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "rancher.desktop.setup.{version}.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "rancher",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "运行本地容器与 Kubernetes"
+}

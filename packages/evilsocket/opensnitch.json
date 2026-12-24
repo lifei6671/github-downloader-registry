@@ -1,0 +1,185 @@
+{
+  "id": "github:88417028",
+  "repository": {
+    "id": "88417028",
+    "owner": "evilsocket",
+    "name": "opensnitch"
+  },
+  "name": "OpenSnitch",
+  "category_id": "security",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "opensnitch-armv7hnl-linux--rpm",
+      "name": "opensnitch-armv7hnl-linux--rpm",
+      "os": "linux",
+      "arch": "any",
+      "product": "opensnitch-armv7hnl",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "opensnitch-{version}-1.armv7hnl.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "opensnitch",
+            "armv7hnl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opensnitch-linux-386-deb",
+      "name": "opensnitch-linux-386-deb",
+      "os": "linux",
+      "arch": "386",
+      "product": "opensnitch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "opensnitch_{version}-1_i386.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "opensnitch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opensnitch-linux-386-rpm",
+      "name": "opensnitch-linux-386-rpm",
+      "os": "linux",
+      "arch": "386",
+      "product": "opensnitch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "opensnitch-{version}-1.i386.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "opensnitch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opensnitch-linux-amd64-deb",
+      "name": "opensnitch-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "opensnitch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "opensnitch_{version}-1_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "opensnitch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opensnitch-linux-amd64-rpm",
+      "name": "opensnitch-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "opensnitch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "opensnitch-{version}-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "opensnitch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opensnitch-linux-arm64-deb",
+      "name": "opensnitch-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "opensnitch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "opensnitch_{version}-1_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "opensnitch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opensnitch-linux-arm64-rpm",
+      "name": "opensnitch-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "opensnitch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "opensnitch-{version}-1.aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "opensnitch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opensnitch-linux-armv7-deb",
+      "name": "opensnitch-linux-armv7-deb",
+      "os": "linux",
+      "arch": "other",
+      "product": "opensnitch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "armv7",
+          "pattern": "opensnitch_{version}-1_armhf.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "opensnitch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "控制 Linux 应用的出站连接"
+}

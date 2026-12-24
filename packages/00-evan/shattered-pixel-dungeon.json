@@ -1,0 +1,57 @@
+{
+  "id": "github:22486533",
+  "repository": {
+    "id": "22486533",
+    "owner": "00-Evan",
+    "name": "shattered-pixel-dungeon"
+  },
+  "name": "Shattered Pixel Dungeon",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "shatteredpd-linux--zip",
+      "name": "shatteredpd-linux--zip",
+      "os": "linux",
+      "arch": "any",
+      "product": "shatteredpd",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "shatteredpd-{version}-linux.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "shatteredpd"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "shatteredpd-windows--zip",
+      "name": "shatteredpd-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "shatteredpd",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "shatteredpd-{version}-windows.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "shatteredpd"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "探索随机地牢的回合制游戏"
+}

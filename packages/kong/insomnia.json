@@ -1,0 +1,168 @@
+{
+  "id": "github:56899284",
+  "repository": {
+    "id": "56899284",
+    "owner": "Kong",
+    "name": "insomnia"
+  },
+  "name": "Insomnia",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "insomnia-core-darwin--dmg",
+      "name": "insomnia-core-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "insomnia-core",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "insomnia.core-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "insomnia",
+            "core"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-core-linux--appimage",
+      "name": "insomnia-core-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "insomnia-core",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "insomnia.core-{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "insomnia",
+            "core"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-core-linux--deb",
+      "name": "insomnia-core-linux--deb",
+      "os": "linux",
+      "arch": "any",
+      "product": "insomnia-core",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "insomnia.core-{version}.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "insomnia",
+            "core"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-core-linux--rpm",
+      "name": "insomnia-core-linux--rpm",
+      "os": "linux",
+      "arch": "any",
+      "product": "insomnia-core",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "insomnia.core-{version}.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "insomnia",
+            "core"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-core-linux--snap",
+      "name": "insomnia-core-linux--snap",
+      "os": "linux",
+      "arch": "any",
+      "product": "insomnia-core",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "insomnia.core-{version}.snap",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "snap",
+          "include_keywords": [
+            "insomnia",
+            "core"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-core-nsis-windows--exe",
+      "name": "insomnia-core-nsis-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "insomnia-core-nsis",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "insomnia.core-nsis-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "insomnia",
+            "core",
+            "nsis"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "insomnia-core-windows--exe",
+      "name": "insomnia-core-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "insomnia-core",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "insomnia.core-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "insomnia",
+            "core"
+          ],
+          "exclude_keywords": [
+            "nsis"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "设计和调试 API"
+}

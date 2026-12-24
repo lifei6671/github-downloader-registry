@@ -1,0 +1,101 @@
+{
+  "id": "github:35249369",
+  "repository": {
+    "id": "35249369",
+    "owner": "itchio",
+    "name": "itch"
+  },
+  "name": "itch",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "itch-darwin-amd64-tar.gz",
+      "name": "itch-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "itch",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "itch-{version}-darwin-amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "itch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "itch-darwin-arm64-tar.gz",
+      "name": "itch-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "itch",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "itch-{version}-darwin-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "itch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "itch-linux-amd64-tar.gz",
+      "name": "itch-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "itch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "itch-{version}-linux-amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "itch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "itch-windows-amd64-tar.gz",
+      "name": "itch-windows-amd64-tar.gz",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "itch",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "itch-{version}-windows-amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "itch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "浏览和安装独立游戏"
+}

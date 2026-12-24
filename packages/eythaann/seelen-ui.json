@@ -1,0 +1,165 @@
+{
+  "id": "github:758623687",
+  "repository": {
+    "id": "758623687",
+    "owner": "eythaann",
+    "name": "Seelen-UI"
+  },
+  "name": "Seelen UI",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "seelen-ui-fixed-windows-amd64-exe-installer",
+      "name": "seelen-ui-fixed-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "seelen-ui-fixed",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "seelen.ui_{version}_x64-setup-fixed.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "seelen",
+            "ui",
+            "fixed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "seelen-ui-fixed-windows-arm64-exe-installer",
+      "name": "seelen-ui-fixed-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "seelen-ui-fixed",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "seelen.ui_{version}_arm64-setup-fixed.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "seelen",
+            "ui",
+            "fixed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "seelen-ui-windows-amd64-exe-installer",
+      "name": "seelen-ui-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "seelen-ui",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "seelen.ui_{version}_x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "seelen",
+            "ui"
+          ],
+          "exclude_keywords": [
+            "fixed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "seelen-ui-windows-amd64-msix",
+      "name": "seelen-ui-windows-amd64-msix",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "seelen-ui",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "seelen.ui_{version}.0_x64.msix",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msix",
+          "include_keywords": [
+            "seelen",
+            "ui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "seelen-ui-windows-arm64-exe-installer",
+      "name": "seelen-ui-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "seelen-ui",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "seelen.ui_{version}_arm64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "seelen",
+            "ui"
+          ],
+          "exclude_keywords": [
+            "fixed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "seelen-ui-windows-arm64-msix",
+      "name": "seelen-ui-windows-arm64-msix",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "seelen-ui",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "seelen.ui_{version}.0_arm64.msix",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msix",
+          "include_keywords": [
+            "seelen",
+            "ui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "自定义 Windows 桌面布局"
+}

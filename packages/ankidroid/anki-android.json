@@ -1,0 +1,38 @@
+{
+  "id": "github:7716883",
+  "repository": {
+    "id": "7716883",
+    "owner": "ankidroid",
+    "name": "Anki-Android"
+  },
+  "name": "AnkiDroid",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "ankidroid-android-arm64-apk",
+      "name": "ankidroid-android-arm64-apk",
+      "os": "android",
+      "arch": "arm64",
+      "product": "ankidroid",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "ankidroid-{version}-arm64-v8a.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "ankidroid"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "使用间隔重复复习记忆卡片"
+}

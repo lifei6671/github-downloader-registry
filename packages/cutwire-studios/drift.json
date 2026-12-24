@@ -1,0 +1,145 @@
+{
+  "id": "github:1292207035",
+  "repository": {
+    "id": "1292207035",
+    "owner": "CutWire-Studios",
+    "name": "Drift"
+  },
+  "name": "Drift",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "drift-android-arm64-apk",
+      "name": "drift-android-arm64-apk",
+      "os": "android",
+      "arch": "arm64",
+      "product": "drift",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "drift-{version}-arm64-v8a.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "drift"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "drift-darwin-arm64-dmg",
+      "name": "drift-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "drift",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "drift-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "drift"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "drift-linux-amd64-appimage",
+      "name": "drift-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "drift",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "drift-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "drift"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "drift-linux-amd64-flatpak",
+      "name": "drift-linux-amd64-flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "drift",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "drift-{version}-x86_64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "drift"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "drift-linux-arm64-flatpak",
+      "name": "drift-linux-arm64-flatpak",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "drift",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "drift-{version}-aarch64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "drift"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "drift-windows-amd64-exe-installer",
+      "name": "drift-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "drift",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "drift-setup-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "drift"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "桌面视频剪辑"
+}

@@ -1,0 +1,227 @@
+{
+  "id": "github:113965016",
+  "repository": {
+    "id": "113965016",
+    "owner": "Molunerfinn",
+    "name": "PicGo"
+  },
+  "name": "PicGo",
+  "category_id": "transfer",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "picgo-darwin-amd64-dmg",
+      "name": "picgo-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "picgo",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "picgo-{version}-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "picgo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "picgo-darwin-arm64-dmg",
+      "name": "picgo-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "picgo",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "picgo-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "picgo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "picgo-linux-amd64-appimage",
+      "name": "picgo-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "picgo",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "picgo-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "picgo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "picgo-linux-amd64-deb",
+      "name": "picgo-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "picgo",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "picgo-{version}-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "picgo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "picgo-linux-amd64-snap",
+      "name": "picgo-linux-amd64-snap",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "picgo",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "picgo-{version}-amd64.snap",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "snap",
+          "include_keywords": [
+            "picgo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "picgo-linux-arm64-appimage",
+      "name": "picgo-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "picgo",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "picgo-{version}-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "picgo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "picgo-linux-arm64-deb",
+      "name": "picgo-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "picgo",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "picgo-{version}-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "picgo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "picgo-windows-386-exe",
+      "name": "picgo-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "picgo",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "picgo-{version}-ia32.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "picgo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "picgo-windows-amd64-exe",
+      "name": "picgo-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "picgo",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "picgo-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "picgo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "picgo-windows-arm64-exe",
+      "name": "picgo-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "picgo",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "picgo-{version}-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "picgo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "上传图片到图床"
+}

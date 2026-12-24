@@ -1,0 +1,334 @@
+{
+  "id": "github:57224308",
+  "repository": {
+    "id": "57224308",
+    "owner": "ActivityWatch",
+    "name": "activitywatch"
+  },
+  "name": "ActivityWatch",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "activitywatch-darwin-amd64-dmg",
+      "name": "activitywatch-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "activitywatch",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "activitywatch-{version}-macos-x86_64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "activitywatch"
+          ],
+          "exclude_keywords": [
+            "tauri"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-darwin-amd64-zip",
+      "name": "activitywatch-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "activitywatch",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "activitywatch-{version}-macos-x86_64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "activitywatch"
+          ],
+          "exclude_keywords": [
+            "tauri"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-darwin-arm64-dmg",
+      "name": "activitywatch-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "activitywatch",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "activitywatch-{version}-macos-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "activitywatch"
+          ],
+          "exclude_keywords": [
+            "tauri"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-darwin-arm64-zip",
+      "name": "activitywatch-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "activitywatch",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "activitywatch-{version}-macos-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "activitywatch"
+          ],
+          "exclude_keywords": [
+            "tauri"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-linux-amd64-appimage",
+      "name": "activitywatch-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "activitywatch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "activitywatch-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "activitywatch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-linux-amd64-deb",
+      "name": "activitywatch-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "activitywatch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "activitywatch-{version}-linux-x86_64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "activitywatch"
+          ],
+          "exclude_keywords": [
+            "tauri"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-linux-amd64-zip",
+      "name": "activitywatch-linux-amd64-zip",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "activitywatch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "activitywatch-{version}-linux-x86_64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "activitywatch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-manylinux-linux-amd64-appimage",
+      "name": "activitywatch-manylinux-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "activitywatch-manylinux",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "activitywatch-linux-x86_64-manylinux_2_28.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "activitywatch",
+            "manylinux"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-manylinux-linux-amd64-zip",
+      "name": "activitywatch-manylinux-linux-amd64-zip",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "activitywatch-manylinux",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "activitywatch-{version}-linux-x86_64-manylinux_2_28.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "activitywatch",
+            "manylinux"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-tauri-darwin-amd64-dmg",
+      "name": "activitywatch-tauri-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "activitywatch-tauri",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "activitywatch-tauri-{version}-macos-x86_64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "activitywatch",
+            "tauri"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-tauri-darwin-amd64-zip",
+      "name": "activitywatch-tauri-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "activitywatch-tauri",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "activitywatch-tauri-{version}-macos-x86_64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "activitywatch",
+            "tauri"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-tauri-darwin-arm64-dmg",
+      "name": "activitywatch-tauri-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "activitywatch-tauri",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "activitywatch-tauri-{version}-macos-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "activitywatch",
+            "tauri"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-tauri-darwin-arm64-zip",
+      "name": "activitywatch-tauri-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "activitywatch-tauri",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "activitywatch-tauri-{version}-macos-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "activitywatch",
+            "tauri"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "activitywatch-tauri-deb-linux-amd64-deb",
+      "name": "activitywatch-tauri-deb-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "activitywatch-tauri-deb",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "activitywatch-tauri-{version}-linux-x86_64-deb.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "activitywatch",
+            "tauri",
+            "deb"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "统计应用使用时间"
+}

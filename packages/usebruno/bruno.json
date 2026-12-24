@@ -1,0 +1,353 @@
+{
+  "id": "github:542284380",
+  "repository": {
+    "id": "542284380",
+    "owner": "usebruno",
+    "name": "bruno"
+  },
+  "name": "Bruno",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "bruno-darwin-amd64-dmg",
+      "name": "bruno-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "bruno_{version}_x64_mac.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-darwin-amd64-pkg",
+      "name": "bruno-darwin-amd64-pkg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "bruno_{version}_x64_mac.pkg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "pkg",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-darwin-amd64-zip",
+      "name": "bruno-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "bruno_{version}_x64_mac.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-darwin-arm64-dmg",
+      "name": "bruno-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "bruno_{version}_arm64_mac.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-darwin-arm64-pkg",
+      "name": "bruno-darwin-arm64-pkg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "bruno_{version}_arm64_mac.pkg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "pkg",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-darwin-arm64-zip",
+      "name": "bruno-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "bruno_{version}_arm64_mac.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-linux-amd64-appimage",
+      "name": "bruno-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "bruno_{version}_x86_64_linux.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-linux-amd64-deb",
+      "name": "bruno-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "bruno_{version}_amd64_linux.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-linux-amd64-rpm",
+      "name": "bruno-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "bruno_{version}_x86_64_linux.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-linux-arm64-appimage",
+      "name": "bruno-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "bruno_{version}_arm64_linux.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-linux-arm64-deb",
+      "name": "bruno-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "bruno_{version}_arm64_linux.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-linux-arm64-rpm",
+      "name": "bruno-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "bruno_{version}_aarch64_linux.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-windows-amd64-exe",
+      "name": "bruno-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "bruno_{version}_x64_win.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-windows-amd64-msi",
+      "name": "bruno-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "bruno_{version}_x64_win.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-windows-amd64-zip",
+      "name": "bruno-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "bruno_{version}_x64_win.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "bruno-windows-arm64-exe",
+      "name": "bruno-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "bruno",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "bruno_{version}_arm64_win.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "bruno"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "本地管理和测试 API 请求"
+}

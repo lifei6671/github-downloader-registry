@@ -1,0 +1,61 @@
+{
+  "id": "github:32232341",
+  "repository": {
+    "id": "32232341",
+    "owner": "quodlibet",
+    "name": "quodlibet"
+  },
+  "name": "Quod Libet",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "quodlibet-windows--exe-installer",
+      "name": "quodlibet-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "quodlibet",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "quodlibet-{version}-installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "quodlibet"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "quodlibet-windows--exe-portable",
+      "name": "quodlibet-windows--exe-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "quodlibet",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "quodlibet-{version}-portable.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "quodlibet"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理音乐库并编辑音频标签"
+}

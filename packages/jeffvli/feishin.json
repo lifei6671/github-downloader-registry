@@ -1,0 +1,334 @@
+{
+  "id": "github:517572452",
+  "repository": {
+    "id": "517572452",
+    "owner": "jeffvli",
+    "name": "feishin"
+  },
+  "name": "Feishin",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "feishin-darwin-amd64-dmg",
+      "name": "feishin-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "feishin-{version}-mac-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-darwin-amd64-zip",
+      "name": "feishin-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "feishin-{version}-mac-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-darwin-arm64-dmg",
+      "name": "feishin-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "feishin-{version}-mac-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-darwin-arm64-zip",
+      "name": "feishin-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "feishin-{version}-mac-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-linux-amd64-appimage",
+      "name": "feishin-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "feishin-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-linux-amd64-deb",
+      "name": "feishin-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "feishin-linux-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-linux-amd64-tar.xz",
+      "name": "feishin-linux-amd64-tar.xz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "feishin-linux-x64.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-linux-arm64-appimage",
+      "name": "feishin-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "feishin-linux-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-linux-arm64-deb",
+      "name": "feishin-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "feishin-linux-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-linux-arm64-tar.xz",
+      "name": "feishin-linux-arm64-tar.xz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "feishin-linux-arm64.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-windows--exe",
+      "name": "feishin-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "feishin-{version}-win.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-windows-amd64-exe",
+      "name": "feishin-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "feishin-{version}-win-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-windows-amd64-zip",
+      "name": "feishin-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "feishin-{version}-win-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-windows-arm64-exe",
+      "name": "feishin-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "feishin-{version}-win-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "feishin-windows-arm64-zip",
+      "name": "feishin-windows-arm64-zip",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "feishin",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "feishin-{version}-win-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "feishin"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "连接自建音乐服务器播放音乐",
+  "tags": [
+    "music-player"
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "id": "github:115446081",
+  "repository": {
+    "id": "115446081",
+    "owner": "Zettlr",
+    "name": "Zettlr"
+  },
+  "name": "Zettlr",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "zettlr-darwin-amd64-dmg",
+      "name": "zettlr-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "zettlr",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "zettlr-{version}-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "zettlr"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zettlr-darwin-arm64-dmg",
+      "name": "zettlr-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "zettlr",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "zettlr-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "zettlr"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zettlr-linux-amd64-appimage",
+      "name": "zettlr-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zettlr",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "zettlr-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "zettlr"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zettlr-linux-amd64-deb",
+      "name": "zettlr-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zettlr",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "zettlr-{version}-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "zettlr"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zettlr-linux-amd64-rpm",
+      "name": "zettlr-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zettlr",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "zettlr-{version}-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "zettlr"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zettlr-linux-arm64-appimage",
+      "name": "zettlr-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "zettlr",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "zettlr-{version}-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "zettlr"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zettlr-linux-arm64-deb",
+      "name": "zettlr-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "zettlr",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "zettlr-{version}-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "zettlr"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zettlr-linux-arm64-rpm",
+      "name": "zettlr-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "zettlr",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "zettlr-{version}-aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "zettlr"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zettlr-windows-amd64-exe",
+      "name": "zettlr-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "zettlr",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "zettlr-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "zettlr"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "撰写 Markdown 学术文稿"
+}

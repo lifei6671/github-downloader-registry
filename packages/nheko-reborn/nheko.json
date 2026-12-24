@@ -1,0 +1,80 @@
+{
+  "id": "github:165144850",
+  "repository": {
+    "id": "165144850",
+    "owner": "Nheko-Reborn",
+    "name": "nheko"
+  },
+  "name": "Nheko",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "nheko-intel-darwin--dmg",
+      "name": "nheko-intel-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "nheko-intel",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "nheko-{version}-intel.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "nheko",
+            "intel"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nheko-linux-amd64-flatpak",
+      "name": "nheko-linux-amd64-flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nheko",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "nheko-{version}-amd64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "nheko"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nheko-silicon-darwin--dmg",
+      "name": "nheko-silicon-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "nheko-silicon",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "nheko-{version}-apple-silicon.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "nheko",
+            "silicon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "支持加密聊天的 Matrix 客户端"
+}

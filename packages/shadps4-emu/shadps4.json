@@ -1,0 +1,38 @@
+{
+  "id": "github:556675672",
+  "repository": {
+    "id": "556675672",
+    "owner": "shadps4-emu",
+    "name": "shadPS4"
+  },
+  "name": "shadPS4",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "shadps4-sdl-linux--zip",
+      "name": "shadps4-sdl-linux--zip",
+      "os": "linux",
+      "arch": "any",
+      "product": "shadps4-sdl",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "shadps4-linux-sdl-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "shadps4",
+            "sdl"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "PlayStation 4 模拟器"
+}

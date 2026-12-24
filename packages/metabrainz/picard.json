@@ -1,0 +1,125 @@
+{
+  "id": "github:2218679",
+  "repository": {
+    "id": "2218679",
+    "owner": "metabrainz",
+    "name": "picard"
+  },
+  "name": "MusicBrainz Picard",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "musicbrainz-picard-darwin-amd64-dmg",
+      "name": "musicbrainz-picard-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "musicbrainz-picard",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "musicbrainz-picard-{version}-macos-13.0-x86_64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "musicbrainz",
+            "picard"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "musicbrainz-picard-darwin-arm64-dmg",
+      "name": "musicbrainz-picard-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "musicbrainz-picard",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "musicbrainz-picard-{version}-macos-13.0-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "musicbrainz",
+            "picard"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "musicbrainz-picard-windows--exe",
+      "name": "musicbrainz-picard-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "musicbrainz-picard",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "musicbrainz-picard-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "musicbrainz",
+            "picard"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "musicbrainz-picard-windows--msix",
+      "name": "musicbrainz-picard-windows--msix",
+      "os": "windows",
+      "arch": "any",
+      "product": "musicbrainz-picard",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "musicbrainz-picard-{version}.msix",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msix",
+          "include_keywords": [
+            "musicbrainz",
+            "picard"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "picard-windows--exe-installer",
+      "name": "picard-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "picard",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "picard-setup-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "picard"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "识别歌曲并整理音频标签"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "github:204268389",
+  "repository": {
+    "id": "204268389",
+    "owner": "Murmele",
+    "name": "Gittyup"
+  },
+  "name": "Gittyup",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "gittyup-linux--flatpak",
+      "name": "gittyup-linux--flatpak",
+      "os": "linux",
+      "arch": "any",
+      "product": "gittyup",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "gittyup.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "gittyup"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "图形化管理 Git 仓库"
+}

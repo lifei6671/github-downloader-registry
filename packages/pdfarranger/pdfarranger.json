@@ -1,0 +1,61 @@
+{
+  "id": "github:44699330",
+  "repository": {
+    "id": "44699330",
+    "owner": "pdfarranger",
+    "name": "pdfarranger"
+  },
+  "name": "PDF Arranger",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "pdfarranger-windows--msi-installer",
+      "name": "pdfarranger-windows--msi-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "pdfarranger",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "pdfarranger-{version}-windows-installer.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "pdfarranger"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pdfarranger-windows--zip-portable",
+      "name": "pdfarranger-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "pdfarranger",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "pdfarranger-{version}-windows-portable.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pdfarranger"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "重排、合并和裁剪 PDF 页面"
+}

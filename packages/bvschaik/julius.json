@@ -1,0 +1,118 @@
+{
+  "id": "github:100820555",
+  "repository": {
+    "id": "100820555",
+    "owner": "bvschaik",
+    "name": "julius"
+  },
+  "name": "Julius",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "julius-android--apk",
+      "name": "julius-android--apk",
+      "os": "android",
+      "arch": "any",
+      "product": "julius",
+      "rules": [
+        {
+          "os": "android",
+          "pattern": "julius-{version}-android.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "julius"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "julius-darwin--dmg",
+      "name": "julius-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "julius",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "julius-{version}-mac.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "julius"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "julius-linux--appimage",
+      "name": "julius-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "julius",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "julius-{version}-linux.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "julius"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "julius-linux-amd64-zip",
+      "name": "julius-linux-amd64-zip",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "julius",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "julius-{version}-linux-x86_64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "julius"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "julius-windows--zip",
+      "name": "julius-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "julius",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "julius-{version}-windows.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "julius"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "凯撒大帝 3 的开源重实现，需原版资源"
+}

@@ -1,0 +1,38 @@
+{
+  "id": "github:73627890",
+  "repository": {
+    "id": "73627890",
+    "owner": "ModOrganizer2",
+    "name": "modorganizer"
+  },
+  "name": "Mod Organizer 2",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "mod-organizer-windows--exe",
+      "name": "mod-organizer-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "mod-organizer",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "mod.organizer-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "mod",
+            "organizer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理游戏模组与加载顺序"
+}

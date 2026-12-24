@@ -1,0 +1,214 @@
+{
+  "id": "github:643504282",
+  "repository": {
+    "id": "643504282",
+    "owner": "hiddify",
+    "name": "hiddify-app"
+  },
+  "name": "Hiddify",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "hiddify-android-amd64-apk",
+      "name": "hiddify-android-amd64-apk",
+      "os": "android",
+      "arch": "amd64",
+      "product": "hiddify",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "amd64",
+          "pattern": "hiddify-android-x86_64.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "hiddify"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "hiddify-android-arm64-apk",
+      "name": "hiddify-android-arm64-apk",
+      "os": "android",
+      "arch": "arm64",
+      "product": "hiddify",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "hiddify-android-arm64.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "hiddify"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "hiddify-android-universal-apk",
+      "name": "hiddify-android-universal-apk",
+      "os": "android",
+      "arch": "universal",
+      "product": "hiddify",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "universal",
+          "pattern": "hiddify-android-universal.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "hiddify"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "hiddify-arm7-android--apk",
+      "name": "hiddify-arm7-android--apk",
+      "os": "android",
+      "arch": "any",
+      "product": "hiddify-arm7",
+      "rules": [
+        {
+          "os": "android",
+          "pattern": "hiddify-android-arm7.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "hiddify",
+            "arm7"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "hiddify-darwin--dmg",
+      "name": "hiddify-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "hiddify",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "hiddify-macos.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "hiddify"
+          ],
+          "exclude_keywords": [
+            "appstore"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "hiddify-darwin--pkg-installer",
+      "name": "hiddify-darwin--pkg-installer",
+      "os": "darwin",
+      "arch": "any",
+      "product": "hiddify",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "darwin",
+          "build": "installer",
+          "pattern": "hiddify-macos-installer.pkg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "pkg",
+          "include_keywords": [
+            "hiddify"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "hiddify-debian-linux-amd64-deb",
+      "name": "hiddify-debian-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "hiddify-debian",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "hiddify-debian-x64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "hiddify",
+            "debian"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "hiddify-windows-amd64-exe-installer",
+      "name": "hiddify-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "hiddify",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "hiddify-windows-setup-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "hiddify"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "hiddify-windows-amd64-zip-portable",
+      "name": "hiddify-windows-amd64-zip-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "hiddify",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "hiddify-windows-portable-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "hiddify"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "连接和管理代理订阅"
+}

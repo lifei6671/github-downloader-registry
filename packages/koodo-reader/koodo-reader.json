@@ -1,0 +1,308 @@
+{
+  "id": "github:245049028",
+  "repository": {
+    "id": "245049028",
+    "owner": "koodo-reader",
+    "name": "koodo-reader"
+  },
+  "name": "Koodo Reader",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "koodo-reader-darwin-amd64-dmg",
+      "name": "koodo-reader-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "koodo-reader-{version}-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-darwin-arm64-dmg",
+      "name": "koodo-reader-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "koodo-reader-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-linux-amd64-appimage",
+      "name": "koodo-reader-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "koodo-reader-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-linux-amd64-deb",
+      "name": "koodo-reader-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "koodo-reader-{version}-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-linux-amd64-rpm",
+      "name": "koodo-reader-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "koodo-reader-{version}-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-linux-amd64-snap",
+      "name": "koodo-reader-linux-amd64-snap",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "koodo-reader-{version}-amd64.snap",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "snap",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-linux-arm64-appimage",
+      "name": "koodo-reader-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "koodo-reader-{version}-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-linux-arm64-deb",
+      "name": "koodo-reader-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "koodo-reader-{version}-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-windows-386-exe",
+      "name": "koodo-reader-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "koodo-reader-{version}-ia32.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-windows-amd64-exe",
+      "name": "koodo-reader-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "koodo-reader-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "exclude_keywords": [
+            "portable"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-windows-amd64-exe-portable",
+      "name": "koodo-reader-windows-amd64-exe-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "koodo-reader",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "koodo-reader-{version}-x64-portable.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-windows-amd64-zip",
+      "name": "koodo-reader-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "koodo-reader-{version}-x64-win.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-windows-arm64-exe",
+      "name": "koodo-reader-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "koodo-reader-{version}-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "koodo",
+            "reader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理与阅读多格式电子书"
+}

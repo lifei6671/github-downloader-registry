@@ -1,0 +1,147 @@
+{
+  "id": "github:959908",
+  "repository": {
+    "id": "959908",
+    "owner": "OpenRA",
+    "name": "OpenRA"
+  },
+  "name": "OpenRA",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "openra-darwin--dmg",
+      "name": "openra-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "openra",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "openra-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "openra"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openra-dune-linux-amd64-appimage",
+      "name": "openra-dune-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openra-dune",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openra-dune-2000-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "openra",
+            "dune"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openra-red-alert-linux-amd64-appimage",
+      "name": "openra-red-alert-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openra-red-alert",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openra-red-alert-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "openra",
+            "red",
+            "alert"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openra-tiberian-dawn-linux-amd64-appimage",
+      "name": "openra-tiberian-dawn-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openra-tiberian-dawn",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openra-tiberian-dawn-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "openra",
+            "tiberian",
+            "dawn"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openra-windows-386-exe",
+      "name": "openra-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "openra",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "openra-{version}-x86.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "openra"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openra-windows-amd64-exe",
+      "name": "openra-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "openra",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "openra-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "openra"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "经典即时战略游戏的开源重实现"
+}

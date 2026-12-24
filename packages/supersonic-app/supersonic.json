@@ -1,0 +1,148 @@
+{
+  "id": "github:579522475",
+  "repository": {
+    "id": "579522475",
+    "owner": "supersonic-app",
+    "name": "supersonic"
+  },
+  "name": "Supersonic",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "supersonic-darwin-amd64-zip",
+      "name": "supersonic-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "supersonic",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "supersonic-{version}-mac-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "supersonic"
+          ],
+          "exclude_keywords": [
+            "legacy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "supersonic-darwin-arm64-zip",
+      "name": "supersonic-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "supersonic",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "supersonic-{version}-mac-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "supersonic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "supersonic-libmpv1-linux-amd64-tar.xz",
+      "name": "supersonic-libmpv1-linux-amd64-tar.xz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "supersonic-libmpv1",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "supersonic-{version}-linux-x64-libmpv1.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "supersonic",
+            "libmpv1"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "supersonic-libmpv2-linux-amd64-tar.xz",
+      "name": "supersonic-libmpv2-linux-amd64-tar.xz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "supersonic-libmpv2",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "supersonic-{version}-linux-x64-libmpv2.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "supersonic",
+            "libmpv2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "supersonic-linux-amd64-appimage",
+      "name": "supersonic-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "supersonic",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "supersonic-{version}-linux-x64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "supersonic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "supersonic-windows-amd64-zip",
+      "name": "supersonic-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "supersonic",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "supersonic-{version}-windows-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "supersonic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "连接个人音乐服务器播放歌曲"
+}

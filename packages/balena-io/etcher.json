@@ -1,0 +1,61 @@
+{
+  "id": "github:45055693",
+  "repository": {
+    "id": "45055693",
+    "owner": "balena-io",
+    "name": "etcher"
+  },
+  "name": "balenaEtcher",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "balena-etcher-linux-amd64-deb",
+      "name": "balena-etcher-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "balena-etcher",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "balena-etcher_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "balena",
+            "etcher"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "balena-etcher-linux-amd64-rpm",
+      "name": "balena-etcher-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "balena-etcher",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "balena-etcher-{version}-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "balena",
+            "etcher"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "将系统镜像写入存储设备"
+}

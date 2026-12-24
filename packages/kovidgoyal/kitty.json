@@ -1,0 +1,37 @@
+{
+  "id": "github:71056775",
+  "repository": {
+    "id": "71056775",
+    "owner": "kovidgoyal",
+    "name": "kitty"
+  },
+  "name": "kitty",
+  "category_id": "cli",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "kitty-darwin--dmg",
+      "name": "kitty-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "kitty",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "kitty-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "kitty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "支持图形显示的终端"
+}

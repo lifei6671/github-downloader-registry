@@ -1,0 +1,213 @@
+{
+  "id": "github:68968979",
+  "repository": {
+    "id": "68968979",
+    "owner": "nukeop",
+    "name": "nuclear"
+  },
+  "name": "Nuclear",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "nuclear-darwin-amd64-dmg",
+      "name": "nuclear-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "nuclear",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "nuclear_{version}_x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "nuclear"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-darwin-arm64-dmg",
+      "name": "nuclear-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "nuclear",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "nuclear_{version}_aarch64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "nuclear"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-en-us-windows-amd64-msi",
+      "name": "nuclear-en-us-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "nuclear-en-us",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "nuclear_{version}_x64_en-us.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "nuclear",
+            "en",
+            "us"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-linux-amd64-appimage",
+      "name": "nuclear-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nuclear",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "nuclear_{version}_amd64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "nuclear"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-linux-amd64-deb",
+      "name": "nuclear-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nuclear",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "nuclear_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "nuclear"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-linux-amd64-flatpak",
+      "name": "nuclear-linux-amd64-flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nuclear",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "nuclear_{version}_x86_64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "nuclear"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-linux-amd64-rpm",
+      "name": "nuclear-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nuclear",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "nuclear-{version}-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "nuclear"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-linux-amd64-snap",
+      "name": "nuclear-linux-amd64-snap",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nuclear",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "nuclear_{version}_amd64.snap",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "snap",
+          "include_keywords": [
+            "nuclear"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-windows-amd64-exe-installer",
+      "name": "nuclear-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "nuclear",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "nuclear_{version}_x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "nuclear"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "搜索并播放在线音乐",
+  "tags": [
+    "music-player"
+  ]
+}

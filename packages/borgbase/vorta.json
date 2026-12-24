@@ -1,0 +1,59 @@
+{
+  "id": "github:154956532",
+  "repository": {
+    "id": "154956532",
+    "owner": "borgbase",
+    "name": "vorta"
+  },
+  "name": "Vorta",
+  "category_id": "security",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "vorta-darwin-arm-dmg",
+      "name": "vorta-darwin-arm-dmg",
+      "os": "darwin",
+      "arch": "arm",
+      "product": "vorta",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm",
+          "pattern": "vorta-{version}-arm.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "vorta"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vorta-intel-darwin--dmg",
+      "name": "vorta-intel-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "vorta-intel",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "vorta-{version}-intel.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "vorta",
+            "intel"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理 Borg 加密备份"
+}

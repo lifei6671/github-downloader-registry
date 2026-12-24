@@ -1,0 +1,83 @@
+{
+  "id": "github:410749029",
+  "repository": {
+    "id": "410749029",
+    "owner": "spacedriveapp",
+    "name": "spacedrive"
+  },
+  "name": "Spacedrive",
+  "category_id": "files",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "spacedrive-darwin-amd64-dmg",
+      "name": "spacedrive-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "spacedrive",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "spacedrive-darwin-x86_64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "spacedrive"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "spacedrive-darwin-arm64-dmg",
+      "name": "spacedrive-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "spacedrive",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "spacedrive-darwin-aarch64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "spacedrive"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "spacedrive-windows-amd64-msi",
+      "name": "spacedrive-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "spacedrive",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "spacedrive-windows-x86_64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "spacedrive"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "跨设备整理文件",
+  "tags": [
+    "file-manager"
+  ]
+}

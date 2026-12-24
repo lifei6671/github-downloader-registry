@@ -1,0 +1,256 @@
+{
+  "id": "github:871781831",
+  "repository": {
+    "id": "871781831",
+    "owner": "readest",
+    "name": "readest"
+  },
+  "name": "Readest",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "readest-darwin-universal-dmg",
+      "name": "readest-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "readest",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "readest_{version}_universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "readest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "readest-linux-amd64-appimage",
+      "name": "readest-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "readest",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "readest_{version}_amd64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "readest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "readest-linux-amd64-deb",
+      "name": "readest-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "readest",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "readest_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "readest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "readest-linux-amd64-rpm",
+      "name": "readest-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "readest",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "readest-{version}-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "readest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "readest-linux-arm64-appimage",
+      "name": "readest-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "readest",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "readest_{version}_aarch64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "readest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "readest-linux-arm64-deb",
+      "name": "readest-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "readest",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "readest_{version}_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "readest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "readest-linux-arm64-rpm",
+      "name": "readest-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "readest",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "readest-{version}-1.aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "readest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "readest-windows-amd64-exe-installer",
+      "name": "readest-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "readest",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "readest_{version}_x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "readest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "readest-windows-amd64-exe-portable",
+      "name": "readest-windows-amd64-exe-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "readest",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "readest_{version}_x64-portable.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "readest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "readest-windows-arm64-exe-installer",
+      "name": "readest-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "readest",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "readest_{version}_arm64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "readest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "readest-windows-arm64-exe-portable",
+      "name": "readest-windows-arm64-exe-portable",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "readest",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "portable",
+          "pattern": "readest_{version}_arm64-portable.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "readest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "阅读电子书并管理批注"
+}

@@ -1,0 +1,101 @@
+{
+  "id": "github:4118776",
+  "repository": {
+    "id": "4118776",
+    "owner": "mltframework",
+    "name": "shotcut"
+  },
+  "name": "Shotcut",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "shotcut-windows-amd64-exe",
+      "name": "shotcut-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "shotcut",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "shotcut-win64-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "shotcut"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "shotcut-windows-amd64-zip",
+      "name": "shotcut-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "shotcut",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "shotcut-win64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "shotcut"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "shotcut-windows-arm-exe",
+      "name": "shotcut-windows-arm-exe",
+      "os": "windows",
+      "arch": "arm",
+      "product": "shotcut",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm",
+          "pattern": "shotcut-win_arm-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "shotcut"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "shotcut-windows-arm-zip",
+      "name": "shotcut-windows-arm-zip",
+      "os": "windows",
+      "arch": "arm",
+      "product": "shotcut",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm",
+          "pattern": "shotcut-win_arm-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "shotcut"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "多轨视频剪辑"
+}

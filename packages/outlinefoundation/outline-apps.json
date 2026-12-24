@@ -1,0 +1,38 @@
+{
+  "id": "github:125118418",
+  "repository": {
+    "id": "125118418",
+    "owner": "OutlineFoundation",
+    "name": "outline-apps"
+  },
+  "name": "Outline Client",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "outline-client-windows--exe",
+      "name": "outline-client-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "outline-client",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "outline-client.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "outline",
+            "client"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "连接 Outline 服务器"
+}

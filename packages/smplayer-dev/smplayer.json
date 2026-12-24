@@ -1,0 +1,172 @@
+{
+  "id": "github:347905832",
+  "repository": {
+    "id": "347905832",
+    "owner": "smplayer-dev",
+    "name": "smplayer"
+  },
+  "name": "SMPlayer",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "smplayer-debian-bullseye-linux-amd64-deb",
+      "name": "smplayer-debian-bullseye-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "smplayer-debian-bullseye",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "smplayer_{version}-1.debian-bullseye_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "smplayer",
+            "debian",
+            "bullseye"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "smplayer-debian-buster-linux-amd64-deb",
+      "name": "smplayer-debian-buster-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "smplayer-debian-buster",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "smplayer_{version}-1.debian-buster_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "smplayer",
+            "debian",
+            "buster"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "smplayer-fc34-linux-amd64-rpm",
+      "name": "smplayer-fc34-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "smplayer-fc34",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "smplayer-{version}-1.fc34.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "smplayer",
+            "fc34"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "smplayer-linux-amd64-appimage",
+      "name": "smplayer-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "smplayer",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "smplayer-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "smplayer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "smplayer-linux-amd64-snap",
+      "name": "smplayer-linux-amd64-snap",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "smplayer",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "smplayer_{version}_amd64.snap",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "snap",
+          "include_keywords": [
+            "smplayer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "smplayer-opensuse-linux-amd64-rpm",
+      "name": "smplayer-opensuse-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "smplayer-opensuse",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "smplayer-{version}-1.opensuse.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "smplayer",
+            "opensuse"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "smplayer-ubuntu-jammy-linux-amd64-deb",
+      "name": "smplayer-ubuntu-jammy-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "smplayer-ubuntu-jammy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "smplayer_{version}-1.ubuntu-jammy_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "smplayer",
+            "ubuntu",
+            "jammy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "播放本地音视频文件"
+}

@@ -1,0 +1,104 @@
+{
+  "id": "github:12585625",
+  "repository": {
+    "id": "12585625",
+    "owner": "nomacs",
+    "name": "nomacs"
+  },
+  "name": "nomacs",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "nomacs-darwin-arm64-dmg",
+      "name": "nomacs-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "nomacs",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "nomacs-macos-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "nomacs"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nomacs-linux-amd64-appimage",
+      "name": "nomacs-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nomacs",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "nomacs-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "nomacs"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nomacs-windows--zip-portable",
+      "name": "nomacs-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "nomacs",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "nomacs-portable-win.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "nomacs"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "nomacs-windows-amd64-msi-installer",
+      "name": "nomacs-windows-amd64-msi-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "nomacs",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "nomacs-setup-x64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "nomacs"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "浏览图片并查看元数据"
+}

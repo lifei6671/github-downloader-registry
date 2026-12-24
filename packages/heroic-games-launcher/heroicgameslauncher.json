@@ -1,0 +1,277 @@
+{
+  "id": "github:325550081",
+  "repository": {
+    "id": "325550081",
+    "owner": "Heroic-Games-Launcher",
+    "name": "HeroicGamesLauncher"
+  },
+  "name": "Heroic Games Launcher",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "heroic-darwin-amd64-dmg",
+      "name": "heroic-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "heroic",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "heroic-{version}-macos-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heroic-darwin-amd64-zip",
+      "name": "heroic-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "heroic",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "heroic-{version}-macos-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heroic-darwin-arm64-dmg",
+      "name": "heroic-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "heroic",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "heroic-{version}-macos-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heroic-darwin-arm64-zip",
+      "name": "heroic-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "heroic",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "heroic-{version}-macos-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heroic-linux-amd64-appimage",
+      "name": "heroic-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "heroic",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "heroic-{version}-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heroic-linux-amd64-deb",
+      "name": "heroic-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "heroic",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "heroic-{version}-linux-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heroic-linux-amd64-rpm",
+      "name": "heroic-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "heroic",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "heroic-{version}-linux-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heroic-linux-amd64-tar.xz",
+      "name": "heroic-linux-amd64-tar.xz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "heroic",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "heroic-{version}-linux-x64.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heroic-windows-amd64-exe-installer",
+      "name": "heroic-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "heroic",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "heroic-{version}-setup-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heroic-windows-amd64-exe-portable",
+      "name": "heroic-windows-amd64-exe-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "heroic",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "heroic-{version}-portable-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heroic-windows-arm64-exe-installer",
+      "name": "heroic-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "heroic",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "heroic-{version}-setup-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "heroic-windows-arm64-exe-portable",
+      "name": "heroic-windows-arm64-exe-portable",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "heroic",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "portable",
+          "pattern": "heroic-{version}-portable-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "heroic"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理多个商店的游戏"
+}

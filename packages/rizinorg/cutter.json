@@ -1,0 +1,104 @@
+{
+  "id": "github:104732438",
+  "repository": {
+    "id": "104732438",
+    "owner": "rizinorg",
+    "name": "cutter"
+  },
+  "name": "Cutter",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "cutter-darwin-amd64-dmg",
+      "name": "cutter-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "cutter",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "cutter-{version}-macos-x86_64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "cutter"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cutter-darwin-arm64-dmg",
+      "name": "cutter-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "cutter",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "cutter-{version}-macos-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "cutter"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cutter-linux-amd64-appimage",
+      "name": "cutter-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "cutter",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "cutter-{version}-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "cutter"
+          ],
+          "exclude_keywords": [
+            "qt5"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cutter-windows-amd64-zip",
+      "name": "cutter-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "cutter",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "cutter-{version}-windows-x86_64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "cutter"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "分析二进制程序"
+}

@@ -1,0 +1,241 @@
+{
+  "id": "github:1333321333",
+  "repository": {
+    "id": "1333321333",
+    "owner": "anywhere-labs",
+    "name": "dsh-desktop"
+  },
+  "name": "DSH Desktop",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "dsh-next-darwin-amd64-dmg",
+      "name": "dsh-next-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "dsh-next",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "dsh-next-{version}-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "dsh",
+            "next"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-next-darwin-arm64-dmg",
+      "name": "dsh-next-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "dsh-next",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "dsh-next-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "dsh",
+            "next"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-next-linux-amd64-appimage",
+      "name": "dsh-next-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "dsh-next",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "dsh-next-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "dsh",
+            "next"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-next-linux-amd64-deb",
+      "name": "dsh-next-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "dsh-next",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "dsh-next-{version}-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "dsh",
+            "next"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-next-linux-amd64-tar.gz",
+      "name": "dsh-next-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "dsh-next",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "dsh-next-{version}-linux-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "dsh",
+            "next"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-next-linux-arm64-appimage",
+      "name": "dsh-next-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "dsh-next",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "dsh-next-{version}-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "dsh",
+            "next"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-next-linux-arm64-deb",
+      "name": "dsh-next-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "dsh-next",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "dsh-next-{version}-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "dsh",
+            "next"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-next-linux-arm64-tar.gz",
+      "name": "dsh-next-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "dsh-next",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "dsh-next-{version}-linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "dsh",
+            "next"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-next-windows-amd64-exe-installer",
+      "name": "dsh-next-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "dsh-next",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "dsh-next-{version}-x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "dsh",
+            "next"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-next-windows-arm64-exe-installer",
+      "name": "dsh-next-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "dsh-next",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "dsh-next-{version}-arm64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "dsh",
+            "next"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "DeepSeek Harness 桌面客户端"
+}

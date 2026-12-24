@@ -1,0 +1,139 @@
+{
+  "id": "github:25520885",
+  "repository": {
+    "id": "25520885",
+    "owner": "RPTools",
+    "name": "maptool"
+  },
+  "name": "MapTool",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "maptool-linux--zip",
+      "name": "maptool-linux--zip",
+      "os": "linux",
+      "arch": "any",
+      "product": "maptool",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "maptool-{version}-linux.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "maptool"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "maptool-linux-amd64-deb",
+      "name": "maptool-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "maptool",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "maptool_{version}-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "maptool"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "maptool-linux-amd64-rpm",
+      "name": "maptool-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "maptool",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "maptool-{version}-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "maptool"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "maptool-windows--exe",
+      "name": "maptool-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "maptool",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "maptool-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "maptool"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "maptool-windows--msi",
+      "name": "maptool-windows--msi",
+      "os": "windows",
+      "arch": "any",
+      "product": "maptool",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "maptool-{version}.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "maptool"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "maptool-windows--zip",
+      "name": "maptool-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "maptool",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "maptool-{version}-win.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "maptool"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "线上桌游地图和角色管理"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "github:275561012",
+  "repository": {
+    "id": "275561012",
+    "owner": "glzr-io",
+    "name": "glazewm"
+  },
+  "name": "GlazeWM",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "glazewm-windows--exe",
+      "name": "glazewm-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "glazewm",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "glazewm-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "glazewm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "standalone-glazewm-windows-amd64-msi",
+      "name": "standalone-glazewm-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "standalone-glazewm",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "standalone-glazewm-{version}-x64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "standalone",
+            "glazewm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "standalone-glazewm-windows-arm64-msi",
+      "name": "standalone-glazewm-windows-arm64-msi",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "standalone-glazewm",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "standalone-glazewm-{version}-arm64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "standalone",
+            "glazewm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "平铺管理 Windows 窗口"
+}

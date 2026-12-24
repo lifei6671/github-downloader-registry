@@ -1,0 +1,166 @@
+{
+  "id": "github:475337801",
+  "repository": {
+    "id": "475337801",
+    "owner": "massCodeIO",
+    "name": "massCode"
+  },
+  "name": "massCode",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "masscode-darwin--dmg",
+      "name": "masscode-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "masscode",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "masscode-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "masscode"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "masscode-darwin--zip",
+      "name": "masscode-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "masscode",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "masscode-{version}-mac.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "masscode"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "masscode-darwin-arm64-dmg",
+      "name": "masscode-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "masscode",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "masscode-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "masscode"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "masscode-darwin-arm64-zip",
+      "name": "masscode-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "masscode",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "masscode-{version}-arm64-mac.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "masscode"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "masscode-linux--appimage",
+      "name": "masscode-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "masscode",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "masscode-{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "masscode"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "masscode-windows-amd64-exe",
+      "name": "masscode-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "masscode",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "masscode-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "masscode"
+          ],
+          "exclude_keywords": [
+            "portable"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "masscode-windows-amd64-exe-portable",
+      "name": "masscode-windows-amd64-exe-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "masscode",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "masscode-{version}-x64-portable.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "masscode"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "分类保存和检索代码片段"
+}

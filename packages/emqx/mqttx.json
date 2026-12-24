@@ -1,0 +1,355 @@
+{
+  "id": "github:188391577",
+  "repository": {
+    "id": "188391577",
+    "owner": "emqx",
+    "name": "MQTTX"
+  },
+  "name": "MQTTX",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "mqttx-cli-darwin-amd64-tar.gz",
+      "name": "mqttx-cli-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "mqttx-cli",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "mqttx-cli-macos-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "mqttx",
+            "cli"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-cli-darwin-arm64-tar.gz",
+      "name": "mqttx-cli-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "mqttx-cli",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "mqttx-cli-macos-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "mqttx",
+            "cli"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-cli-windows-amd64-exe",
+      "name": "mqttx-cli-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "mqttx-cli",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "mqttx-cli-win-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "mqttx",
+            "cli"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-cli-windows-arm64-exe",
+      "name": "mqttx-cli-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "mqttx-cli",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "mqttx-cli-win-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "mqttx",
+            "cli"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-darwin--dmg",
+      "name": "mqttx-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "mqttx",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "mqttx-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-darwin--zip",
+      "name": "mqttx-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "mqttx",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "mqttx-{version}-mac.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-darwin-arm64-dmg",
+      "name": "mqttx-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "mqttx",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "mqttx-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-darwin-arm64-zip",
+      "name": "mqttx-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "mqttx",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "mqttx-{version}-arm64-mac.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-linux--appimage",
+      "name": "mqttx-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "mqttx",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "mqttx-{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-linux-amd64-deb",
+      "name": "mqttx-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "mqttx",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "mqttx_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-linux-amd64-rpm",
+      "name": "mqttx-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "mqttx",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "mqttx-{version}.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-linux-amd64-snap",
+      "name": "mqttx-linux-amd64-snap",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "mqttx",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "mqttx_{version}_amd64.snap",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "snap",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-linux-arm64-appimage",
+      "name": "mqttx-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "mqttx",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "mqttx-{version}-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-linux-arm64-deb",
+      "name": "mqttx-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "mqttx",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "mqttx_{version}_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-linux-arm64-rpm",
+      "name": "mqttx-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "mqttx",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "mqttx-{version}.aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mqttx-windows--exe-installer",
+      "name": "mqttx-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "mqttx",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "mqttx-setup-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "mqttx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "测试 MQTT 消息收发"
+}

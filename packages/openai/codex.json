@@ -1,0 +1,151 @@
+{
+  "id": "github:965415649",
+  "repository": {
+    "id": "965415649",
+    "owner": "openai",
+    "name": "codex"
+  },
+  "name": "Codex",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "codex-darwin-amd64-dmg",
+      "name": "codex-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "codex",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "codex-x86_64-apple-darwin.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "codex"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codex-darwin-arm64-dmg",
+      "name": "codex-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "codex",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "codex-aarch64-apple-darwin.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "codex"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codex-linux-amd64-tar.gz-musl",
+      "name": "codex-linux-amd64-tar.gz-musl",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "codex",
+      "build": "musl",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "build": "musl",
+          "pattern": "codex-x86_64-unknown-linux-musl.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "codex"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codex-linux-arm64-tar.gz-musl",
+      "name": "codex-linux-arm64-tar.gz-musl",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "codex",
+      "build": "musl",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "build": "musl",
+          "pattern": "codex-aarch64-unknown-linux-musl.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "codex"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codex-windows-amd64-exe-msvc",
+      "name": "codex-windows-amd64-exe-msvc",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "codex",
+      "build": "msvc",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "msvc",
+          "pattern": "codex-x86_64-pc-windows-msvc.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "codex"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "codex-windows-arm64-exe-msvc",
+      "name": "codex-windows-arm64-exe-msvc",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "codex",
+      "build": "msvc",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "msvc",
+          "pattern": "codex-aarch64-pc-windows-msvc.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "codex"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "在终端运行编程助手"
+}

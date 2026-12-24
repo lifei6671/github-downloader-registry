@@ -1,0 +1,37 @@
+{
+  "id": "github:38296714",
+  "repository": {
+    "id": "38296714",
+    "owner": "jendrikseipp",
+    "name": "rednotebook"
+  },
+  "name": "rednotebook",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "rednotebook-windows--exe",
+      "name": "rednotebook-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "rednotebook",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "rednotebook-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rednotebook"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "记录日记和日常笔记"
+}
