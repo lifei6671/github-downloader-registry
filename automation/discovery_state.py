@@ -19,6 +19,7 @@ COOLDOWN = "discovery-cooldown.json"
 COOLDOWN_LIMIT = 4096
 REPORT = "discovery-report.json"
 MAX_AGE = 14 * DAY
+SYNC_DEPTH = 32
 PREFIX = "bot/discover/"
 REPAIR_PREFIX = "bot/repair/"
 REPAIR_STAMP = "Repair-v1 "
@@ -245,10 +246,26 @@ def record(api, pr, bot_id):
 def submission_issue(api, item, bot_id):
     # Discovery and Issue PRs share a branch prefix. Use the bot's immutable
     # commit evidence, not the editable PR body or the current Issue state.
-    commit = api("commits/" + item["head"])
+    sha = item["head"]
+    for _ in range(SYNC_DEPTH):
+        commit = api("commits/" + sha)
+        check(commit["sha"] == sha, "submission commit changed")
+        parents = commit["parents"]
+        if len(parents) == 1:
+            break
+        check(len(parents) == 2, "unexpected submission parents")
+        sha = parents[0]["sha"]
+        check(re.fullmatch(SHA, sha), "invalid submission parent")
+    else:
+        raise ValueError("submission history too deep")
     footer = commit["commit"]["message"].splitlines()[-1]
-    check(commit["sha"] == item["head"] and (commit["author"] or {}).get("id") == bot_id
-          and footer.startswith(STAMP), "unverified submission origin")
+    check((commit["author"] or {}).get("id") == bot_id and footer.startswith(STAMP),
+          "unverified submission origin")
+    if sha != item["head"]:
+        files = commit["files"]
+        check(len(files) == 1 and files[0]["status"] == "added"
+              and [files[0]["filename"]] == item["paths"] and [files[0]["sha"]] == item["blobs"],
+              "submission changed after master update")
     proof = parse(footer[len(STAMP):])
     check(proof["id"] == item["ids"][0], "submission repository changed")
     if "issue" in proof:
