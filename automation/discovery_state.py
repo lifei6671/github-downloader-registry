@@ -22,6 +22,7 @@ MAX_AGE = 14 * DAY
 PREFIX = "bot/discover/"
 REPAIR_PREFIX = "bot/repair/"
 REPAIR_STAMP = "Repair-v1 "
+STAMP = "Discovery-v1 "
 OWNER = 3665700
 PAGE_SIZE = 100
 WINDOW = 12
@@ -241,6 +242,21 @@ def record(api, pr, bot_id):
                 rejected=rejected, updated=pr["updated_at"])
 
 
+def submission_issue(api, item, bot_id):
+    # Discovery and Issue PRs share a branch prefix. Use the bot's immutable
+    # commit evidence, not the editable PR body or the current Issue state.
+    commit = api("commits/" + item["head"])
+    footer = commit["commit"]["message"].splitlines()[-1]
+    check(commit["sha"] == item["head"] and (commit["author"] or {}).get("id") == bot_id
+          and footer.startswith(STAMP), "unverified submission origin")
+    proof = parse(footer[len(STAMP):])
+    check(proof["id"] == item["ids"][0], "submission repository changed")
+    if "issue" in proof:
+        check(type(proof["issue"]) is int and proof["issue"] > 0, "invalid submission issue")
+        return proof["issue"]
+    return None
+
+
 def ledger(api, known, previous, bot_id, now):
     if previous.get("bot_id") != bot_id:
         previous.clear()
@@ -256,7 +272,7 @@ def ledger(api, known, previous, bot_id, now):
             seen.add(key)
             if (key in records and records[key]["updated"] == item["updated_at"] and
                     records[key]["head"] == item["head"]["sha"] and not records[key]["open"] and
-                    epoch(item["created_at"]) < now-now % DAY):
+                    item["state"] == "closed"):
                 continue
             pr = api("pulls/"+key)
             check(pr["updated_at"] == item["updated_at"] and pr["head"]["sha"] == item["head"]["sha"])
@@ -267,6 +283,9 @@ def ledger(api, known, previous, bot_id, now):
         raise ValueError("incomplete review history")
     for key, item in records.items():
         if item["open"] and key not in seen:
-            records[key] = record(api, api("pulls/"+key), bot_id)
+            item = records[key] = record(api, api("pulls/"+key), bot_id)
+        if (item["bot"] and item["branch"].startswith(PREFIX)
+                and item["created"] >= now-now % DAY and "issue" not in item):
+            item["issue"] = submission_issue(api, item, bot_id)
     previous.update(complete=True, sync=now)
     return previous

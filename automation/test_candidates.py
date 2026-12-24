@@ -87,6 +87,25 @@ class Candidates(unittest.TestCase):
                 state["queue"] = [item for item in state["queue"]
                                   if item == retry or item not in batch[:3]]
 
+    def test_separate_daily_limits_and_shared_open_limit(self):
+        cfg = self.policy["submission"]
+        records = {i: dict(bot=True, created=self.now, open=False, issue=i+1) for i in range(19)}
+        history = dict(complete=True, records=records)
+        records["other"] = dict(bot=False, created=self.now, open=True)
+        self.assertEqual(remaining(cfg, history, self.now, issue=True), 1)
+        self.assertEqual(remaining(cfg, history, self.now), 3)
+        for i in range(3):
+            records["auto"+str(i)] = dict(bot=True, created=self.now, open=False)
+        self.assertEqual(remaining(cfg, history, self.now), 0)
+        self.assertEqual(remaining(cfg, history, self.now, issue=True), 1)
+        records[19] = dict(bot=True, created=self.now, open=False, issue=20)
+        self.assertEqual(remaining(cfg, history, self.now, issue=True), 0)
+        self.assertEqual(remaining(cfg, history, self.now+DAY, issue=True), 10)
+        for i in range(10):
+            records[i]["open"] = True
+        for issue in (True, False):
+            self.assertEqual(remaining(cfg, history, self.now+DAY, issue=issue), 0)
+
     def test_limits(self):
         cfg = self.policy["submission"]
         history = dict(complete=False, records={})

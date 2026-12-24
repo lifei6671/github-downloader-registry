@@ -226,7 +226,7 @@ def review(tmp):
                 return ""
             history = ledger(budget.api, known(old), previous.get("history", {}), int(os.environ["BOT_ID"]), now)
             check(history["complete"], "incomplete submission history")
-            if not remaining(policy["submission"], history, now):
+            if not remaining(policy["submission"], history, now, issue=True):
                 return "quota"
             previous["history"] = history
         tool = acquire(tmp, parse(LOCK.read_bytes()))
@@ -260,7 +260,7 @@ def review(tmp):
         decision, proof = decide(policy, sample, hints)
         if not decision["category"]:
             return "category"
-        slots = remaining(policy["submission"], history, now)
+        slots = remaining(policy["submission"], history, now, issue=True)
         if not slots:
             return "quota"
         row = dict(id=rid, sample=sample, category=decision["category"], class_proof=proof, conflict=False)

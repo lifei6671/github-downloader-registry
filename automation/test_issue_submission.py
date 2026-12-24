@@ -386,7 +386,7 @@ class SubmissionForm(unittest.TestCase):
             self.assertEqual(form.review(self.tmp), "stars")
             self.upstream.return_value["stargazers_count"] = 500
             self.history["records"] = {i: dict(ids=[], bot=True, open=False, created=int(time.time()), issue=i+1)
-                                       for i in range(self.policy["submission"]["max_new_prs_per_utc_day"])}
+                                       for i in range(self.policy["submission"]["max_issue_prs_per_utc_day"])}
             self.assertEqual(form.review(self.tmp), "quota")
             for status in ("quota", "cooldown"):
                 with patch.dict(os.environ, RESULT=status):
@@ -622,8 +622,8 @@ class SubmissionForm(unittest.TestCase):
                 send.assert_not_called()
 
     def test_retry_without_capacity_never_inspects_or_replies(self):
-        count = self.policy["submission"]["max_new_prs_per_utc_day"]
-        self.history["records"] = {i: dict(ids=[], bot=True, created=int(time.time()), open=False)
+        count = self.policy["submission"]["max_issue_prs_per_utc_day"]
+        self.history["records"] = {i: dict(ids=[], bot=True, created=int(time.time()), open=False, issue=i+1)
                                    for i in range(count)}
         with patch("issue_submission.queued", return_value=True), patch.dict(
                 os.environ, GITHUB_EVENT_NAME="schedule", RETRY_ISSUE=form.issue_key(ISSUE)):
@@ -636,8 +636,8 @@ class SubmissionForm(unittest.TestCase):
 
     def test_quota_exhausted_after_review(self):
         self.assertEqual(form.review(self.tmp), "ready")
-        count = self.policy["submission"]["max_new_prs_per_utc_day"]
-        self.history["records"] = {i: dict(ids=[], bot=True, created=int(time.time()), open=False)
+        count = self.policy["submission"]["max_issue_prs_per_utc_day"]
+        self.history["records"] = {i: dict(ids=[], bot=True, created=int(time.time()), open=False, issue=i+1)
                                    for i in range(count)}
         with (patch("submit.snapshot", return_value=("commit", self.tmp/"previous.json", dict(catalog_id="test"))),
               patch("submit.acquire", return_value="tool"), patch("submit.known", return_value=set()),
@@ -649,6 +649,12 @@ class SubmissionForm(unittest.TestCase):
         with patch.dict(os.environ, RESULT="quota", GH_TOKEN="fake"), patch("submit.request") as request:
             form.respond()
             self.assertEqual(request.call_args.args[1], dict(body=form.quota_message(ISSUE)))
+
+    def test_issue_submission_when_discovery_quota_is_full(self):
+        count = self.policy["submission"]["max_new_prs_per_utc_day"]
+        self.history["records"] = {i: dict(ids=[], bot=True, created=int(time.time()), open=False)
+                                   for i in range(count)}
+        self.review_and_prepare()
 
     def test_queued_review_and_prepare(self):
         with patch("issue_submission.queued", return_value=True), patch.dict(

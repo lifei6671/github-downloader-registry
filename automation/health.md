@@ -52,7 +52,7 @@ gh run list --workflow health-check.yml --limit 1 --json number --jq '.[0].numbe
 - 手动运行 Review package repairs。普通入口仅出建议。没有最近成功目标、两次独立到期确认、完整三版历史以及必要的分界和例外时，维护者自行调查。首次检查、提前重检及首次遇见的失效规则都不直接修复。健康检查只读，不创建 Issue 或主动变更目录。
 - 检查器只接受可证明的动态目标。限定同一 profile 的 rules 和 release_rules。复核候选、申请令牌前和可信 PR 检查均独立调用锁定工具。模板、定义、修订、master 或上游事实变化时等待新一轮检查。规则修复不依赖模型。
 - 投稿默认关闭。单独审批后才可通过维护 PR 修改 repair-policy.json。受限测试设置 dry_run 为 false，test_ids 最多两个数字字符串。每次只选其中一个 REPAIR_TEST_ID。受保护的 repair-submission 环境仅限 master，配置 REPAIR_APP_ID 与 REPAIR_PRIVATE_KEY。必须与 DISCOVERY_BOT_ID 对应同一被审核 App，只授予本仓内容和 PR 读写，不能改工作流、状态或绕过分支规则。复查保护和凭据后临时开启 REPAIR_WRITE，维护者手动触发。调度复核另由 REPAIR_ACTIVE 开关控制，UTC 09:37。定时写入还要求受审的空测试名单和单独授权。
-- 发现和修复共用 registry-submissions，以及每 UTC 日 3 条、同时 10 条机器人 PR 上限。遇关闭的修复单，按实际作者、单文件路径、提交末行指纹和真实 PR 复原决定。相同故障不再投稿，变更后重评。推送断线先核查远程与 PR，仅可补建完全相同且从未提交过的孤立分支。保留冲突分支，交人工处置。
+- 自动发现和修复每个 UTC 日合计最多 3 条 PR。用户推荐每天另有 20 条。三者共用 registry-submissions，同时最多打开 10 条机器人 PR。遇关闭的修复单，按实际作者、单文件路径、提交末行指纹和真实 PR 复原决定。相同故障不再投稿，变更后重评。推送断线先核查远程与 PR，仅可补建完全相同且从未提交过的孤立分支。保留冲突分支，交人工处置。
 
 ## 停用与恢复
 
