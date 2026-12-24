@@ -257,10 +257,18 @@ def generate(tmp):
             env.pop(key, None)
         env["REGISTRY_MARKET_DATA"] = str(tmp / "market.json")
         env["REGISTRY_ICON_SOURCE"] = str(Path.cwd())
+        env["REGISTRY_STATE"] = str(tmp / STATE)
+        icon_state = tmp / "icon-state.json"
+        env["REGISTRY_NEXT_STATE"] = str(icon_state)
         result = command(tool, "icons", tmp / FILE, previous_pack, OUT / ICONS, env=env)
         print("icons", json.loads(result))
         shutil.copyfile(tmp / FILE, OUT / FILE)
-        shutil.copyfile(tmp / STATE, OUT / STATE)
+        checkpoint = icon_state.read_bytes()
+        progress = json.loads(checkpoint)
+        require(progress["source_commit"] == source and len(checkpoint) <= STATE_LIMIT
+                and progress["snapshot_hash"] == sha((tmp / FILE).read_bytes().rstrip(b"\n")),
+                "inconsistent icon rotation")
+        (OUT / STATE).write_bytes(checkpoint)
     except Exception:
         # A failed run never supplies new progress. Carry over only the
         # global cooldown on the old snapshot and its previously committed entries.

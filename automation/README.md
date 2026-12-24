@@ -41,6 +41,10 @@
 
 写入前重读 master 与 catalog。master 更新由后续运行重建，发布分支变化时停止本轮，等待新运行重新比较。网络响应丢失时先比对远端 SHA，原基线未变时最多再试一次。失败后检查日志、限流时间与实际远端，再从最新 master 新建一次 Publish catalog 手动运行，保持 initialize 关闭。禁止直接重跑旧任务推进游标。需要撤销内容时用维护 PR 恢复旧定义，发布更高修订，不能回退 catalog 引用。
 
+## 图标续跑
+
+从 Registry CLI 0.4.13 起，生成作业把本轮目录核验完成的检查点作为 `REGISTRY_STATE` 交给 `icons`，验证其 `REGISTRY_NEXT_STATE` 的来源提交、目录摘要和大小后再保存到轮转制品。目录核验未完成时只保存包进度。需要当天续跑时，在 master 上再次触发发布工作流，保持初始化关闭。每次等上一轮成功后再触发，恢复对应快照的进度。
+
 ## 商城图标与应用资料分片
 
 完整图标包需要 [Registry CLI 0.4.11](https://github.com/lifei6671/github-downloader-registry/releases/tag/registry-v0.4.11) 或后续兼容版本。升级时先核验正式附件再更新工具锁。0.4.10 会在输出前裁剪数据，回退时应保留含完整分片的发布提交，避免后续轮转丢失图标和附件。
