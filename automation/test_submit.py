@@ -85,6 +85,52 @@ class Approval(unittest.TestCase):
         with self.assertRaises(ValueError):
             submit.trusted_run(lambda _: run(), dict(run=123), BASE)
 
+    def test_bot_updated_twice_rechecks_original_plan_with_current_tool(self):
+        p = plan()
+        pr = dict(number=7, user=dict(type="Bot", id=BOT),
+                  head=dict(repo={"id":int(SOURCE)}, ref=PREFIX+RID))
+        parents = {"update2": "update1 current", "update1": HEAD+" intermediate", HEAD: BASE}
+        files = {HEAD: "original", "update2": "original"}
+
+        def git(operation, *args):
+            if operation == "diff":
+                return p["path"]
+            if operation == "ls-tree":
+                return files[args[0]]
+            if operation == "merge-base":
+                return args[0]
+            if "--format=%P" in args:
+                return parents[args[-1]]
+            self.assertEqual(args[-1], HEAD)
+            return submit.stamp(p)
+
+        with (tempfile.TemporaryDirectory() as root, patch("submit.git", side_effect=git),
+              patch("submit.fetch") as fetch, patch("submit.blob", return_value=b"old lock") as blob,
+              patch("submit.verify_report", return_value=p) as report, patch("discover.cli") as cli):
+            tree = Path(root)
+            dest = tree/p["path"]
+            dest.parent.mkdir(parents=True)
+            dest.write_bytes(p["package"].encode())
+            cli.return_value = dict(p, status="ready")
+
+            def validate():
+                submit.validate_bot(pr, "github:"+RID, "current", "update2", tree, "new tool", BOT)
+
+            validate()
+            fetch.assert_called_once_with("refs/pull/7/head", "update2", depth=submit.SYNC_DEPTH)
+            self.assertEqual(blob.call_args.args[0], BASE)
+            self.assertEqual(report.call_args.args[2:], (BASE, hashlib.sha256(b"old lock").hexdigest()))
+            self.assertEqual(cli.call_args.args[0], "new tool")
+            cli.return_value = dict(p, status="ready", evidence="changed")
+            with self.assertRaises(ValueError):
+                validate()
+            files["update2"] = "modified"
+            with self.assertRaisesRegex(ValueError, "differs from original"):
+                validate()
+            parents["update2"] = "update1 unrelated"
+            with self.assertRaisesRegex(ValueError, "current master"):
+                validate()
+
     @patch("submit.time.time", return_value=NOW)
     def test_bot_check_freshness(self, clock):
         p = plan()

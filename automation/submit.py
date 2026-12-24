@@ -16,7 +16,7 @@ from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoc
 from issue_submission import confirmed_stars, verify_issue
 from model import encode
 from policy import check, load, parse
-from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, git, remote, digest, CandidateDeferred
+from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, blob, fetch, git, remote, digest, CandidateDeferred
 
 TICKET = TEMP / "proposal.json"
 # Two ledger scans, four live issue checks, parent/tree/commit/ref, five
@@ -48,14 +48,48 @@ def scope(policy, rid):
         check(not os.environ.get("TEST_ID"), "unexpected test id")
 
 
+# Only deepen the shallow PR checkout for a master update. Fail closed if
+# the original submission or its ancestry falls outside this window.
+SYNC_DEPTH = 32
+
+
+def submission_commit(pr, base, head):
+    parents = git("show", "-s", "--format=%P", head).split()
+    if parents == [base]:
+        return head, base
+    check(len(parents) == 2 and parents[1] == base, "expected merge of current master")
+    fetch(f"refs/pull/{int(pr['number'])}/head", head, depth=SYNC_DEPTH)
+    commit, baseline = parents
+    while True:
+        parents = git("show", "-s", "--format=%P", commit).split()
+        check(len(parents) in (1, 2), "missing original bot submission")
+        previous = parents[-1]
+        check(previous != baseline and git("merge-base", previous, baseline) == previous,
+              "unrelated submission baseline")
+        if len(parents) == 1:
+            return commit, previous
+        commit, baseline = parents
+
+
 def validate_bot(pr, package, base, head, tree, tool, bot_id):
     check(bot_id and pr["user"]["type"] == "Bot" and pr["user"]["id"] == bot_id
-          and pr["head"]["repo"]["id"] == int(SOURCE) and pr["head"]["ref"] == PREFIX+package.removeprefix("github:")
-          and git("show", "-s", "--format=%P", head) == base, "untrusted bot submission")
-    msg = git("show", "-s", "--format=%B", head).splitlines()[-1]
+          and pr["head"]["repo"]["id"] == int(SOURCE) and pr["head"]["ref"] == PREFIX+package.removeprefix("github:"),
+          "untrusted bot submission")
+    original, baseline = submission_commit(pr, base, head)
+    msg = git("show", "-s", "--format=%B", original).splitlines()[-1]
     check(msg.startswith(STAMP), "missing review evidence")
     evidence = parse(msg[len(STAMP):])
-    plan = verify_report(Budget().api, evidence, base)
+    # Authenticate the historical report with its original lock. Re-sample
+    # below using only the current trusted binary, policy and catalog.
+    lock_hash = digest(LOCK) if original == head else hashlib.sha256(
+        blob(baseline, LOCK.as_posix(), 64 << 10)).hexdigest()
+    plan = verify_report(Budget().api, evidence, baseline, lock_hash)
+    if original != head:
+        path = plan["path"]
+        check(re.fullmatch(PACKAGE, path) and git("diff", "--name-only", baseline, original) == path
+              and git("ls-tree", original, "--", path) == git("ls-tree", head, "--", path),
+              "updated bot definition differs from original")
+        print("Revalidating original bot submission", original, baseline, "against", base, flush=True)
     path = git("diff", "--name-only", base, head)
     check(re.fullmatch(PACKAGE, path))
     proposal = parse((tree/path).read_bytes())
@@ -219,7 +253,7 @@ def trusted_run(read, evidence, base):
           and 0 <= time.time()-epoch(run["created_at"]) <= MAX_AGE, "expired or unrelated evidence")
 
 
-def verify_report(read, evidence, base):
+def verify_report(read, evidence, base, lock_hash):
     trusted_run(read, evidence, base)
     rid = int(evidence["run"])
     items = read(f"actions/runs/{rid}/artifacts?name=discovery-report")["artifacts"]
@@ -232,7 +266,7 @@ def verify_report(read, evidence, base):
     plans = [p for p in report["plans"] if p["id"] == evidence["id"]]
     check(identity["repo"] == SOURCE and identity["run"] == rid and identity["attempt"] == 1
           and identity["base"] == base and identity["policy"] == digest(POLICY)
-          and identity["tool"] == digest(LOCK) and not report["counts"].get("incomplete")
+          and identity["tool"] == lock_hash and not report["counts"].get("incomplete")
           and [attestation(p) for p in plans] == [attestation(evidence)],
           "missing attested candidate")
     return plans[0]
@@ -258,7 +292,7 @@ def find_branch(api, base, branch, plan):
     line = commit["commit"]["message"].splitlines()[-1]
     check(line.startswith(STAMP), "unrecognized submission")
     evidence = parse(line[len(STAMP):])
-    verify_report(api, evidence, base)
+    verify_report(api, evidence, base, digest(LOCK))
     check([p["sha"] for p in commit["parents"]] == [base] and
           attestation(evidence) == attestation(plan) and
           (commit["author"] or {}).get("id") == int(os.environ["BOT_ID"]) and
