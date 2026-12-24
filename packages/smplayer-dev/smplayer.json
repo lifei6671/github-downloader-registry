@@ -168,5 +168,6 @@
       ]
     }
   ],
-  "description": "播放本地音视频文件"
+  "description": "播放本地音视频文件",
+  "icon_url": "https://raw.githubusercontent.com/smplayer-dev/smplayer/master/src/default-theme/logo.png"
 }

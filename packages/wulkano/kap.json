@@ -100,5 +100,6 @@
   "tags": [
     "screen-recorder",
     "screenshot-tool"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/wulkano/Kap/main/renderer/public/static/kap-icon.png"
 }

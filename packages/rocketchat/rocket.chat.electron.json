@@ -348,5 +348,6 @@
       ]
     }
   ],
-  "description": "团队消息与协作"
+  "description": "团队消息与协作",
+  "icon_url": "https://raw.githubusercontent.com/RocketChat/Rocket.Chat.Electron/dev/build/icon.ico"
 }

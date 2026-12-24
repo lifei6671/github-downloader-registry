@@ -75,5 +75,6 @@
       ]
     }
   ],
-  "description": "制作可启动的 USB 驱动器"
+  "description": "制作可启动的 USB 驱动器",
+  "icon_url": "https://raw.githubusercontent.com/pbatard/rufus/master/res/appstore/Images/Square44x44Logo.altform-lightunplated_targetsize-256.png"
 }

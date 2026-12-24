@@ -264,5 +264,6 @@
       ]
     }
   ],
-  "description": "自动执行本地开发任务"
+  "description": "自动执行本地开发任务",
+  "icon_url": "https://raw.githubusercontent.com/aaif-goose/goose/main/ui/desktop/src/images/icon.png"
 }

@@ -193,5 +193,6 @@
       ]
     }
   ],
-  "description": "编辑本地 Markdown 笔记"
+  "description": "编辑本地 Markdown 笔记",
+  "icon_url": "https://raw.githubusercontent.com/s1dashu/quiet-md/main/assets/branding/app-icon.png"
 }

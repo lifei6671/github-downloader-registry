@@ -104,5 +104,6 @@
   "description": "管理剪贴板历史",
   "tags": [
     "clipboard-manager"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/hluk/CopyQ/master/src/images/icon.svg"
 }

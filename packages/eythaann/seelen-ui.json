@@ -161,5 +161,6 @@
       ]
     }
   ],
-  "description": "自定义 Windows 桌面布局"
+  "description": "自定义 Windows 桌面布局",
+  "icon_url": "https://raw.githubusercontent.com/eythaann/Seelen-UI/master/src/static/icons/app/icon.svg"
 }

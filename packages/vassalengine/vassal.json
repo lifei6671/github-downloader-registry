@@ -139,5 +139,6 @@
       ]
     }
   ],
-  "description": "在线游玩棋盘和卡牌游戏"
+  "description": "在线游玩棋盘和卡牌游戏",
+  "icon_url": "https://raw.githubusercontent.com/vassalengine/vassal/master/vassal-app/src/main/resources/icons/32x32/VASSAL.png"
 }

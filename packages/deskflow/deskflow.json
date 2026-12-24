@@ -231,5 +231,6 @@
       ]
     }
   ],
-  "description": "跨电脑共享键盘和鼠标"
+  "description": "跨电脑共享键盘和鼠标",
+  "icon_url": "https://raw.githubusercontent.com/deskflow/deskflow/master/docs/dev/deskflow-logo.png"
 }

@@ -270,5 +270,6 @@
       ]
     }
   ],
-  "description": "协调多个编程智能体"
+  "description": "协调多个编程智能体",
+  "icon_url": "https://raw.githubusercontent.com/stablyai/orca/HEAD/resources/build/icon.png"
 }

@@ -120,5 +120,6 @@
       ]
     }
   ],
-  "description": "网易云音乐第三方客户端"
+  "description": "网易云音乐第三方客户端",
+  "icon_url": "https://raw.githubusercontent.com/qier222/YesPlayMusic/main/mygo/packaging/macos/app_icon_512.png"
 }

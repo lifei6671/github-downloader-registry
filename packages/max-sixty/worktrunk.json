@@ -124,5 +124,6 @@
       ]
     }
   ],
-  "description": "管理 Git 工作树"
+  "description": "管理 Git 工作树",
+  "icon_url": "https://raw.githubusercontent.com/max-sixty/worktrunk/main/docs/public/logo.png"
 }

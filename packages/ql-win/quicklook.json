@@ -73,5 +73,6 @@
       ]
     }
   ],
-  "description": "快速预览文件内容"
+  "description": "快速预览文件内容",
+  "icon_url": "https://raw.githubusercontent.com/QL-Win/QuickLook/master/Build/Assets/Square44x44Logo.altform-unplated_targetsize-256.png"
 }

@@ -259,5 +259,6 @@
       ]
     }
   ],
-  "description": "管理双向链接笔记和知识库"
+  "description": "管理双向链接笔记和知识库",
+  "icon_url": "https://raw.githubusercontent.com/siyuan-note/siyuan/master/app/src/assets/icon.png"
 }

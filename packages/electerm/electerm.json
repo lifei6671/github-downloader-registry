@@ -103,5 +103,6 @@
       ]
     }
   ],
-  "description": "终端与远程连接管理"
+  "description": "终端与远程连接管理",
+  "icon_url": "https://raw.githubusercontent.com/electerm/electerm-resource/master/build-res/appx/StoreLogo.png"
 }

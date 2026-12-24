@@ -164,5 +164,6 @@
       ]
     }
   ],
-  "description": "设计和调试 API"
+  "description": "设计和调试 API",
+  "icon_url": "https://raw.githubusercontent.com/Kong/insomnia/develop/packages/insomnia-inso/assets/logo.svg"
 }

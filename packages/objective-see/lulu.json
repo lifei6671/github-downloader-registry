@@ -33,5 +33,6 @@
       ]
     }
   ],
-  "description": "控制 macOS 应用的出站连接"
+  "description": "控制 macOS 应用的出站连接",
+  "icon_url": "https://raw.githubusercontent.com/objective-see/LuLu/master/LuLu/App/Assets.xcassets/AppIcon.appiconset/icon_512x512.png"
 }

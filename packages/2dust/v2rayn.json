@@ -330,5 +330,6 @@
       ]
     }
   ],
-  "description": "管理代理服务器和路由规则"
+  "description": "管理代理服务器和路由规则",
+  "icon_url": "https://raw.githubusercontent.com/2dust/v2rayN/master/v2rayN/v2rayN.Desktop/v2rayN.png"
 }

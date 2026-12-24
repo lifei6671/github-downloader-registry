@@ -119,5 +119,6 @@
       ]
     }
   ],
-  "description": "制作二维手绘动画"
+  "description": "制作二维手绘动画",
+  "icon_url": "https://raw.githubusercontent.com/pencil2d/pencil/master/app/data/icons/icon.png"
 }

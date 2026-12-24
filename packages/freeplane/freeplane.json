@@ -145,5 +145,6 @@
       ]
     }
   ],
-  "description": "绘制和整理思维导图"
+  "description": "绘制和整理思维导图",
+  "icon_url": "https://raw.githubusercontent.com/freeplane/freeplane/1.13.x/freeplane/src/editor/resources/images/Freeplane_frame_icon_512x512.png"
 }

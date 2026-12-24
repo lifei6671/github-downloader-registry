@@ -33,5 +33,6 @@
       ]
     }
   ],
-  "description": "浏览图片和实况照片"
+  "description": "浏览图片和实况照片",
+  "icon_url": "https://raw.githubusercontent.com/jark006/JarkViewer/main/JarkViewer/file/aboutIcon.png"
 }

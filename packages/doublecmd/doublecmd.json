@@ -142,5 +142,6 @@
   "description": "双栏文件管理器",
   "tags": [
     "file-manager"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/doublecmd/doublecmd/master/pixmaps/mainicon/alt/doublecmd.svg"
 }

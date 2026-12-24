@@ -148,5 +148,6 @@
       ]
     }
   ],
-  "description": "下载在线视频与音频"
+  "description": "下载在线视频与音频",
+  "icon_url": "https://raw.githubusercontent.com/NickvisionApps/Parabolic/main/extension/chrome/icons/icon128.png"
 }

@@ -80,5 +80,6 @@
   "description": "GPU 加速终端",
   "tags": [
     "terminal-emulator"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/alacritty/alacritty/master/extra/logo/compat/alacritty-term.png"
 }

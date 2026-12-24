@@ -141,5 +141,6 @@
       ]
     }
   ],
-  "description": "桌面视频剪辑"
+  "description": "桌面视频剪辑",
+  "icon_url": "https://raw.githubusercontent.com/CutWire-Studios/Drift/main/resources/drift.png"
 }

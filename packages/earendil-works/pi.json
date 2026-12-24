@@ -139,5 +139,6 @@
       ]
     }
   ],
-  "description": "在终端使用编程智能体"
+  "description": "在终端使用编程智能体",
+  "icon_url": "https://raw.githubusercontent.com/earendil-works/pi/main/apps/p2/public/icons/icon-512.png"
 }

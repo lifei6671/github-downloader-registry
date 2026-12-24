@@ -329,5 +329,6 @@
       ]
     }
   ],
-  "description": "管理模型连接和对话"
+  "description": "管理模型连接和对话",
+  "icon_url": "https://raw.githubusercontent.com/CherryHQ/cherry-studio/main/build/icon.png"
 }

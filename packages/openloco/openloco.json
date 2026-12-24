@@ -80,5 +80,6 @@
       ]
     }
   ],
-  "description": "运输经营游戏引擎，需原版资源"
+  "description": "运输经营游戏引擎，需原版资源",
+  "icon_url": "https://raw.githubusercontent.com/OpenLoco/OpenLoco/master/src/Resources/src/logo/icon_x1024.png"
 }

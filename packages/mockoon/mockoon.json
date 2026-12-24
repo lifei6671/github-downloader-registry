@@ -272,5 +272,6 @@
       ]
     }
   ],
-  "description": "模拟 HTTP 接口"
+  "description": "模拟 HTTP 接口",
+  "icon_url": "https://raw.githubusercontent.com/mockoon/mockoon/main/packages/app/build-res/icon_1024x1024x32.png"
 }

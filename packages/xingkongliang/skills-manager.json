@@ -264,5 +264,6 @@
   "tags": [
     "ai-coding",
     "cli"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/xingkongliang/skills-manager/main/src-tauri/icons/icon.png"
 }

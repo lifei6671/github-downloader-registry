@@ -55,5 +55,6 @@
       ]
     }
   ],
-  "description": "横版平台跳跃游戏"
+  "description": "横版平台跳跃游戏",
+  "icon_url": "https://raw.githubusercontent.com/SuperTux/supertux/master/data/images/engine/icons/supertux.png"
 }

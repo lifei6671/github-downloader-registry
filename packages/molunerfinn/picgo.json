@@ -223,5 +223,6 @@
       ]
     }
   ],
-  "description": "上传图片到图床"
+  "description": "上传图片到图床",
+  "icon_url": "https://raw.githubusercontent.com/Molunerfinn/PicGo/dev/build/icons/512x512.png"
 }

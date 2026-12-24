@@ -170,5 +170,6 @@
       ]
     }
   ],
-  "description": "编辑和编译 LaTeX 文档"
+  "description": "编辑和编译 LaTeX 文档",
+  "icon_url": "https://raw.githubusercontent.com/texstudio-org/texstudio/master/utilities/texstudio.svg"
 }

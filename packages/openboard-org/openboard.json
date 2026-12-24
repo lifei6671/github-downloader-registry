@@ -77,5 +77,6 @@
       ]
     }
   ],
-  "description": "交互式教学白板"
+  "description": "交互式教学白板",
+  "icon_url": "https://raw.githubusercontent.com/OpenBoard-org/OpenBoard/master/resources/images/OpenBoard.png"
 }

@@ -55,5 +55,6 @@
       ]
     }
   ],
-  "description": "制作电子音乐和编排音轨"
+  "description": "制作电子音乐和编排音轨",
+  "icon_url": "https://raw.githubusercontent.com/LMMS/lmms/master/cmake/linux/icons/256x256/apps/lmms.png"
 }

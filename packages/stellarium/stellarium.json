@@ -144,5 +144,6 @@
       ]
     }
   ],
-  "description": "模拟星空并查找天体"
+  "description": "模拟星空并查找天体",
+  "icon_url": "https://raw.githubusercontent.com/Stellarium/stellarium/master/data/icons/512x512/stellarium.png"
 }

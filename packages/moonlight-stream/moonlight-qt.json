@@ -74,5 +74,6 @@
       ]
     }
   ],
-  "description": "接收远程桌面与游戏串流"
+  "description": "接收远程桌面与游戏串流",
+  "icon_url": "https://raw.githubusercontent.com/moonlight-stream/moonlight-stream.github.io/master/images/manifest/icons-512.png"
 }

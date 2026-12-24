@@ -279,5 +279,6 @@
       ]
     }
   ],
-  "description": "过山车大亨 2 的开源实现，需原版资源"
+  "description": "过山车大亨 2 的开源实现，需原版资源",
+  "icon_url": "https://raw.githubusercontent.com/OpenRCT2/OpenRCT2/develop/resources/g2/logo.png"
 }

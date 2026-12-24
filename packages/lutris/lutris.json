@@ -37,5 +37,6 @@
   "description": "管理和运行 Linux 游戏",
   "tags": [
     "game-launcher"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/lutris/lutris/master/share/lutris/media/logo.png"
 }

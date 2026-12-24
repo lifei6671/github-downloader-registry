@@ -243,5 +243,6 @@
       ]
     }
   ],
-  "description": "管理代理订阅和分流规则"
+  "description": "管理代理订阅和分流规则",
+  "icon_url": "https://raw.githubusercontent.com/clash-verge-rev/clash-verge-rev/dev/src-tauri/icons/icon.png"
 }

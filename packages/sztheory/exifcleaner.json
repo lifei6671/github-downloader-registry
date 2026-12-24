@@ -160,5 +160,6 @@
       ]
     }
   ],
-  "description": "移除照片和文档中的元数据"
+  "description": "移除照片和文档中的元数据",
+  "icon_url": "https://raw.githubusercontent.com/szTheory/exifcleaner/master/.resources/icon.png"
 }

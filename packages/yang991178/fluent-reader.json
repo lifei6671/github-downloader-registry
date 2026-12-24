@@ -79,5 +79,6 @@
       ]
     }
   ],
-  "description": "聚合阅读 RSS 订阅"
+  "description": "聚合阅读 RSS 订阅",
+  "icon_url": "https://raw.githubusercontent.com/yang991178/fluent-reader/master/build/icon.png"
 }

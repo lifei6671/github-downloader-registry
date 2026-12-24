@@ -36,5 +36,6 @@
       ]
     }
   ],
-  "description": "快速切换音频输入输出设备"
+  "description": "快速切换音频输入输出设备",
+  "icon_url": "https://raw.githubusercontent.com/Belphemur/SoundSwitch/dev/SoundSwitch/Resources/Switch-Logo.ico"
 }

@@ -53,5 +53,6 @@
       ]
     }
   ],
-  "description": "探索随机地牢的回合制游戏"
+  "description": "探索随机地牢的回合制游戏",
+  "icon_url": "https://raw.githubusercontent.com/00-Evan/shattered-pixel-dungeon/master/desktop/src/main/assets/icons/icon_256.png"
 }

@@ -251,5 +251,6 @@
       ]
     }
   ],
-  "description": "即时战略与基地建设游戏"
+  "description": "即时战略与基地建设游戏",
+  "icon_url": "https://raw.githubusercontent.com/Warzone2100/warzone2100/master/icons/warzone2100.png"
 }

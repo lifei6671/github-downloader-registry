@@ -76,5 +76,6 @@
       ]
     }
   ],
-  "description": "支持加密聊天的 Matrix 客户端"
+  "description": "支持加密聊天的 Matrix 客户端",
+  "icon_url": "https://raw.githubusercontent.com/Nheko-Reborn/nheko/master/resources/nheko.png"
 }

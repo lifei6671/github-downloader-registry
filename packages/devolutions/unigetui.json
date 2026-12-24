@@ -291,5 +291,6 @@
       ]
     }
   ],
-  "description": "图形化管理软件包和更新"
+  "description": "图形化管理软件包和更新",
+  "icon_url": "https://raw.githubusercontent.com/Devolutions/UniGetUI/main/media/icon.png"
 }

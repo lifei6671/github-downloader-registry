@@ -76,5 +76,6 @@
       ]
     }
   ],
-  "description": "浏览数据库并编辑数据"
+  "description": "浏览数据库并编辑数据",
+  "icon_url": "https://raw.githubusercontent.com/HeidiSQL/HeidiSQL/master/res/Assets/Square44x44Logo.targetsize-256.png"
 }

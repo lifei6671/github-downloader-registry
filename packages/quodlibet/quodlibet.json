@@ -57,5 +57,6 @@
       ]
     }
   ],
-  "description": "管理音乐库并编辑音频标签"
+  "description": "管理音乐库并编辑音频标签",
+  "icon_url": "https://raw.githubusercontent.com/quodlibet/quodlibet/main/docs/favicon/favicon.ico"
 }

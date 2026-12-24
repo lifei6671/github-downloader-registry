@@ -300,5 +300,6 @@
       ]
     }
   ],
-  "description": "跨数据库查询和数据管理"
+  "description": "跨数据库查询和数据管理",
+  "icon_url": "https://raw.githubusercontent.com/dbgate/dbgate/master/misc/icon.png"
 }

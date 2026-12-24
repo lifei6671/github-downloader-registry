@@ -119,5 +119,6 @@
       ]
     }
   ],
-  "description": "支持自定义布局的浏览器"
+  "description": "支持自定义布局的浏览器",
+  "icon_url": "https://raw.githubusercontent.com/Floorp-Projects/Floorp/main/static/installers/stub-win64-installer/src-tauri/icons/icon.png"
 }

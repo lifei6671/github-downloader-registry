@@ -97,5 +97,6 @@
       ]
     }
   ],
-  "description": "连接 Jellyfin 媒体服务器播放视频"
+  "description": "连接 Jellyfin 媒体服务器播放视频",
+  "icon_url": "https://raw.githubusercontent.com/jellyfin/jellyfin-desktop/master/resources/images/icon.png"
 }

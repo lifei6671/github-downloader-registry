@@ -231,5 +231,6 @@
       ]
     }
   ],
-  "description": "通过电子邮件聊天"
+  "description": "通过电子邮件聊天",
+  "icon_url": "https://raw.githubusercontent.com/deltachat/deltachat-desktop/main/packages/target-electron/build/icon.png"
 }

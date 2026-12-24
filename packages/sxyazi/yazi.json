@@ -377,5 +377,6 @@
   "tags": [
     "cli",
     "file-manager"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/sxyazi/yazi/main/assets/logo.png"
 }

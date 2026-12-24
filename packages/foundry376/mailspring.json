@@ -117,5 +117,6 @@
       ]
     }
   ],
-  "description": "管理多个电子邮箱"
+  "description": "管理多个电子邮箱",
+  "icon_url": "https://raw.githubusercontent.com/Foundry376/Mailspring/master/app/internal_packages/open-tracking/icon.png"
 }

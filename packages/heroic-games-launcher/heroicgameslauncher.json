@@ -273,5 +273,6 @@
       ]
     }
   ],
-  "description": "管理多个商店的游戏"
+  "description": "管理多个商店的游戏",
+  "icon_url": "https://raw.githubusercontent.com/Heroic-Games-Launcher/HeroicGamesLauncher/main/public/icon.png"
 }

@@ -143,5 +143,6 @@
       ]
     }
   ],
-  "description": "参加视频会议"
+  "description": "参加视频会议",
+  "icon_url": "https://raw.githubusercontent.com/jitsi/jitsi-meet-electron/master/resources/icon.png"
 }

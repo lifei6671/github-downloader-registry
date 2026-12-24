@@ -122,5 +122,6 @@
       ]
     }
   ],
-  "description": "扫描局域网地址和端口"
+  "description": "扫描局域网地址和端口",
+  "icon_url": "https://raw.githubusercontent.com/angryip/ipscan/master/resources/images/icon.png"
 }

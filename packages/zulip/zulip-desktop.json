@@ -181,5 +181,6 @@
       ]
     }
   ],
-  "description": "按话题组织团队讨论"
+  "description": "按话题组织团队讨论",
+  "icon_url": "https://raw.githubusercontent.com/zulip/zulip-desktop/main/public/resources/Icon.png"
 }

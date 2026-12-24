@@ -181,5 +181,6 @@
       ]
     }
   ],
-  "description": "管理 Redis 数据"
+  "description": "管理 Redis 数据",
+  "icon_url": "https://raw.githubusercontent.com/qishibo/AnotherRedisDesktopManager/master/pack/electron/icons/icon.png"
 }

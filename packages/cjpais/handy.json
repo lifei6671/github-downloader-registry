@@ -273,5 +273,6 @@
       ]
     }
   ],
-  "description": "本地语音转文字输入"
+  "description": "本地语音转文字输入",
+  "icon_url": "https://raw.githubusercontent.com/cjpais/Handy/main/src-tauri/icons/icon.png"
 }

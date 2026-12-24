@@ -78,5 +78,6 @@
       ]
     }
   ],
-  "description": "离线查询开发文档"
+  "description": "离线查询开发文档",
+  "icon_url": "https://raw.githubusercontent.com/zealdocs/zeal/main/assets/freedesktop/512-apps-zeal.png"
 }

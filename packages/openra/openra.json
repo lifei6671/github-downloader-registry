@@ -143,5 +143,6 @@
       ]
     }
   ],
-  "description": "经典即时战略游戏的开源重实现"
+  "description": "经典即时战略游戏的开源重实现",
+  "icon_url": "https://raw.githubusercontent.com/OpenRA/OpenRA/bleed/packaging/artwork/ra_512x512.png"
 }

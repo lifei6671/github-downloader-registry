@@ -77,5 +77,6 @@
       ]
     }
   ],
-  "description": "挂载和管理加密目录"
+  "description": "挂载和管理加密目录",
+  "icon_url": "https://raw.githubusercontent.com/mhogomchungu/sirikali/master/icons/256x256/sirikali.png"
 }

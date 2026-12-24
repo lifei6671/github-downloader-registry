@@ -81,5 +81,6 @@
       ]
     }
   ],
-  "description": "Game Boy Advance 模拟器"
+  "description": "Game Boy Advance 模拟器",
+  "icon_url": "https://raw.githubusercontent.com/mgba-emu/mgba/master/res/gba-icon-256.png"
 }

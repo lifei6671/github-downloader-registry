@@ -77,5 +77,6 @@
       ]
     }
   ],
-  "description": "使用 mpv 接收 DLNA 投屏"
+  "description": "使用 mpv 接收 DLNA 投屏",
+  "icon_url": "https://raw.githubusercontent.com/xfangfang/Macast/main/macast/assets/icon.png"
 }

@@ -142,5 +142,6 @@
       ]
     }
   ],
-  "description": "管理参考文献和引用"
+  "description": "管理参考文献和引用",
+  "icon_url": "https://raw.githubusercontent.com/JabRef/jabref/main/jabgui/src/main/resources/icons/jabref.svg"
 }

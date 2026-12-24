@@ -76,5 +76,6 @@
       ]
     }
   ],
-  "description": "支持键盘操作的浏览器"
+  "description": "支持键盘操作的浏览器",
+  "icon_url": "https://raw.githubusercontent.com/qutebrowser/qutebrowser/main/qutebrowser/icons/qutebrowser.svg"
 }

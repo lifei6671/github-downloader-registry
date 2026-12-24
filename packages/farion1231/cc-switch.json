@@ -298,5 +298,6 @@
       ]
     }
   ],
-  "description": "切换编程助手的模型与服务配置"
+  "description": "切换编程助手的模型与服务配置",
+  "icon_url": "https://raw.githubusercontent.com/farion1231/cc-switch/main/src/assets/icons/logo.svg"
 }

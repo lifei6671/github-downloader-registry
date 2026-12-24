@@ -61,5 +61,6 @@
       ]
     }
   ],
-  "description": "管理 Windows 桌面定制模块"
+  "description": "管理 Windows 桌面定制模块",
+  "icon_url": "https://raw.githubusercontent.com/ramensoftware/windhawk/main/src/windhawk-core/ui/icons/icon.ico"
 }

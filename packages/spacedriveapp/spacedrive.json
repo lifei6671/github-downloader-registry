@@ -79,5 +79,6 @@
   "description": "跨设备整理文件",
   "tags": [
     "file-manager"
-  ]
+  ],
+  "icon_url": "https://raw.githubusercontent.com/spacedriveapp/spacedrive/main/apps/tauri/src-tauri/icons/icon.png"
 }

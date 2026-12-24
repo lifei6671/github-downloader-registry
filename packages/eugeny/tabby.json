@@ -349,5 +349,6 @@
       ]
     }
   ],
-  "description": "多标签终端与 SSH 客户端"
+  "description": "多标签终端与 SSH 客户端",
+  "icon_url": "https://raw.githubusercontent.com/Eugeny/tabby/master/build/icons/512x512.png"
 }

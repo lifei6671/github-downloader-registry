@@ -100,5 +100,6 @@
       ]
     }
   ],
-  "description": "分析二进制程序"
+  "description": "分析二进制程序",
+  "icon_url": "https://raw.githubusercontent.com/rizinorg/cutter/dev/src/img/cutter.svg"
 }
