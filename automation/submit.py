@@ -12,7 +12,7 @@ import time
 from candidates import QuotaFull, enforce_active, remaining
 from discover import (BaselineChanged, require_baseline, WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT,
                       POLICY, issue_run, warn_deferred, verify_candidate)
-from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW, STAMP
+from discovery_state import SYNC_DEPTH, Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW, STAMP
 from issue_submission import confirmed_stars, verify_issue
 from model import encode
 from policy import check, load, parse
@@ -50,9 +50,6 @@ def scope(policy, rid):
 
 # Only deepen the shallow PR checkout for a master update. Fail closed if
 # the original submission or its ancestry falls outside this window.
-SYNC_DEPTH = 32
-
-
 def submission_commit(pr, base, head):
     parents = git("show", "-s", "--format=%P", head).split()
     if parents == [base]:

@@ -214,7 +214,7 @@ class History(unittest.TestCase):
         if path == "pulls/1":
             return self.pr
         if path == "commits/"+HEAD:
-            return dict(sha=HEAD, author=dict(id=BOT),
+            return dict(sha=HEAD, parents=[dict(sha=BASE)], author=dict(id=BOT),
                         commit=dict(message="title\n\nDiscovery-v1 "+json.dumps(self.proof)))
         if "/files?" in path:
             return [dict(filename="packages/user/renamed.json", status="added", sha=HEAD)]
@@ -222,6 +222,35 @@ class History(unittest.TestCase):
             return [dict(event="labeled", label={"name": "rejected"}, actor={"id": self.actor})]
         self.assertEqual(path, "git/blobs/"+HEAD)
         return dict(encoding="base64", sha=HEAD, size=len(self.data), content=base64.b64encode(self.data))
+
+    def test_quota_after_two_master_updates(self):
+        self.pr.update(state="closed", closed_at=WHEN, merged_at=WHEN)
+        first, second = "c"*40, "d"*40
+        self.pr["head"]["sha"] = second
+        original = self.api("commits/"+HEAD)
+        original["files"] = self.api("pulls/1/files?per_page=100")
+        def api(path):
+            if path == "commits/"+HEAD:
+                return original
+            for sha, parent in ((second, first), (first, HEAD)):
+                if path == "commits/"+sha:
+                    return dict(sha=sha, parents=[dict(sha=parent), dict(sha=BASE)])
+            return self.api(path)
+
+        cfg = dict(load()["submission"], max_issue_prs_per_utc_day=1)
+        for issue in (None, 74):
+            if issue:
+                self.proof["issue"] = issue
+                original["commit"] = self.api("commits/"+HEAD)["commit"]
+            history = ledger(api, [], {}, BOT, NOW)
+            self.assertEqual(remaining(cfg, history, NOW, issue=True), 0 if issue else 1)
+            self.assertEqual(remaining(cfg, history, NOW), 3 if issue else 2)
+        original["files"][0]["sha"] = BASE
+        with self.assertRaisesRegex(ValueError, "submission changed"):
+            ledger(api, [], {}, BOT, NOW)
+        original["author"]["id"] = OWNER
+        with self.assertRaisesRegex(ValueError, "unverified submission origin"):
+            ledger(api, [], {}, BOT, NOW)
 
     def test_closed_issue_pr_keeps_its_origin(self):
         self.pr.update(state="closed", closed_at=WHEN, merged_at=WHEN, body="edited")
