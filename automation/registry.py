@@ -186,6 +186,10 @@ def run_cli(tool, tree, previous, directory, source, checking, state, budget=Non
         budget.left -= summary["requests"]
         require(budget.left >= 0, "request budget exhausted")
     require(summary["source_commit"] == source, "resolution commit mismatch")
+    if summary.get("pending"):
+        require(not checking and previous != "--init" and 0 < summary["pending"] < summary["packages"],
+                "unexpected partial resolution")
+        return summary, None
     if checking:
         require(not summary["identity_changed"], "upstream identity changed")
         if candidate_id and summary["retry"] == [candidate_id]:

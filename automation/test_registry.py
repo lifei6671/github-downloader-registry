@@ -273,6 +273,46 @@ class WorkflowTest(unittest.TestCase):
             self.assertEqual(json.loads((out / publish.ICONS).read_bytes())["apps"], pack["apps"] + [app])
             self.assertFalse(json.loads((out / "manifest.json").read_bytes())["changed"])
 
+    def test_partial_rotation_only_saves_progress(self):
+        old = b'{"revision":26}\n'
+        entry = dict(package_id="github:123", failures=0, next_due_at=500, staged={})
+        checkpoint = dict(source_commit="main", snapshot_hash=publish.sha(old.rstrip()), pending=95,
+                          entries=[entry], cooldown=0)
+        summary = dict(source_commit="main", pending=95, packages=344)
+
+        def cli(tool, mode, *args, **kwargs):
+            if mode == "validate":
+                return b"{}"
+            self.assertEqual(mode, "resolve")
+            self.assertIn("--rotate", args)
+            Path(kwargs["env"]["REGISTRY_NEXT_STATE"]).write_bytes(publish.compact(checkpoint))
+            return publish.compact(summary)
+
+        with tempfile.TemporaryDirectory() as folder:
+            tmp = Path(folder)
+            out = tmp / "output"
+            with (patch("publish.OUT", out), patch("publish.fetch"), patch("publish.git", return_value="main"),
+                  patch("publish.restore", return_value=None), patch("publish.remote", return_value="main"),
+                  patch("publish.acquire"), patch("publish.previous_icons", return_value=None),
+                  patch("publish.blob", return_value=old), patch("publish.output") as output,
+                  patch("registry.command", side_effect=cli), patch("publish.command") as icons,
+                  patch.dict("os.environ", GITHUB_EVENT_NAME="push", GITHUB_RUN_ATTEMPT="1", INITIALIZE="false")):
+                publish.generate(tmp)
+            output.assert_not_called()
+            icons.assert_not_called()
+            state = out / publish.STATE
+            self.assertEqual(list(out.iterdir()), [state])
+            self.assertTrue(publish.rotation_due("47 0 * * *", 30, state, 100))
+            publish.backfill_missing_apps(state, None, 100)
+            self.assertEqual(json.loads(state.read_bytes()), checkpoint)
+
+    def test_partial_rotation_cannot_approve_a_submission(self):
+        partial = dict(source_commit="main", pending=1, packages=2)
+        with (tempfile.TemporaryDirectory() as folder,
+              patch("registry.command", side_effect=[b"{}", b"{}", publish.compact(partial)]),
+              self.assertRaisesRegex(ValueError, "unexpected partial resolution")):
+            registry.run_cli("tool", ".", "old", Path(folder), "main", True, None)
+
     def test_delayed_daily_slot(self):
         daily, other = "47 12 * * *", "47 0,3,6,9,15,18,21 * * *"
         deadline = 1800000000
