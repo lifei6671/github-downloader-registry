@@ -78,6 +78,16 @@ def issue_run():
             and os.environ.get("GITHUB_WORKFLOW_REF") == REPO+"/"+ISSUE_WORKFLOW+"@"+HEAD)
 
 
+class BaselineChanged(ValueError):
+    """The trusted checkout or publication was superseded before submission."""
+
+
+def require_baseline(expected, actual):
+    check(actual, "missing baseline ref")
+    if expected != actual:
+        raise BaselineChanged("submission baseline changed")
+
+
 def guard():
     allowed = [REPO+"/"+WORKFLOW+"@"+HEAD]
     if os.environ["GITHUB_EVENT_NAME"] == "issues":
@@ -89,7 +99,8 @@ def guard():
     check(os.environ["GITHUB_WORKFLOW_REF"] in allowed and os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REPOSITORY_ID"] == SOURCE
           and os.environ["GITHUB_REF"] == HEAD and os.environ["GITHUB_EVENT_NAME"] in ALLOWED
           and os.environ["GITHUB_RUN_ATTEMPT"] == "1" and git("rev-parse", "HEAD") ==
-          os.environ["GITHUB_SHA"] == remote(HEAD), "not current trusted master")
+          os.environ["GITHUB_SHA"], "not current trusted master")
+    require_baseline(os.environ["GITHUB_SHA"], remote(HEAD))
 
 
 def check_published(source, catalog, packages):
@@ -100,9 +111,9 @@ def check_published(source, catalog, packages):
         package = parse(path.read_bytes())
         package.pop("icon_url", None)
         definitions.append(package)
-    check(all(catalog.get(k) == v for k, v in source.items())
-          and sorted(definitions, key=lambda p: p["id"]) == sorted(catalog["packages"], key=lambda p: p["id"]),
-          "catalog is behind master; check Publish catalog before starting a new submission")
+    if not (all(catalog.get(k) == v for k, v in source.items())
+            and sorted(definitions, key=lambda p: p["id"]) == sorted(catalog["packages"], key=lambda p: p["id"])):
+        raise BaselineChanged("catalog is behind master; check Publish catalog before starting a new submission")
 
 
 def snapshot(directory, *, for_submission=False):

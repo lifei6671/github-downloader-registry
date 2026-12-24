@@ -10,7 +10,7 @@ import tempfile
 import time
 
 from candidates import QuotaFull, enforce_active, remaining
-from discover import (WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT,
+from discover import (BaselineChanged, require_baseline, WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT,
                       POLICY, issue_run, warn_deferred, verify_candidate)
 from discovery_state import Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW, STAMP
 from issue_submission import confirmed_stars, verify_issue
@@ -110,7 +110,8 @@ def prepare(tmp):
     report = parse((WORK/REPORT).read_bytes())
     sha, previous, old = snapshot(tmp)
     identity = binding(git("rev-parse", "HEAD"), old)
-    check(report["identity"] == identity and report["catalog_sha"] == sha, "review baseline changed")
+    check(report["identity"] == identity, "review identity changed")
+    require_baseline(report["catalog_sha"], sha)
     by_issue = issue_run()
     check(0 < len(report["plans"]) <= (1 if by_issue else policy["submission"]["max_new_prs_per_utc_day"]))
     tool = acquire(tmp, parse(LOCK.read_bytes()))
@@ -157,7 +158,8 @@ def prepare(tmp):
         # Only remove failed members of the original selection. Never promote a reserve.
         check(approved, "no verified candidates remain; no write token requested")
         report["plans"] = approved
-        check(remote(HEAD) == identity["base"] and remote(CAT) == sha, "submission baseline changed")
+        require_baseline(identity["base"], remote(HEAD))
+        require_baseline(sha, remote(CAT))
         reserve = PLAN_REQUESTS * len(report["plans"])
         if by_issue:
             reserve = ISSUE_REQUESTS + 2 * (ledger_cost - 1)
@@ -325,7 +327,8 @@ def send(plan, base, catalog_sha, budget, history, token):
                        mode="100644", type="blob", content=plan["package"])]), token, budget)
         commit = request("git/commits", dict(message=title+"\n\n"+stamp(plan),
                          tree=tree["sha"], parents=[base]), token, budget)
-        check(remote(HEAD) == base and remote(CAT) == catalog_sha)
+        require_baseline(base, remote(HEAD))
+        require_baseline(catalog_sha, remote(CAT))
         if "issue" in plan:
             verify_issue([plan], budget)
         request("git/refs", dict(ref="refs/heads/"+branch, sha=commit["sha"]), token, budget)
@@ -392,8 +395,9 @@ if __name__ == "__main__":
                 prepare(Path(root))
         elif sys.argv[1] == "submit":
             submit()
-    except QuotaFull:
+    except (QuotaFull, BaselineChanged) as exc:
         if not issue_run():
             raise
         with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
-            print("result=quota", file=output)
+            result = "quota" if isinstance(exc, QuotaFull) else "baseline"
+            print("result="+result, file=output)
