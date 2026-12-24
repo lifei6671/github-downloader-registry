@@ -1,0 +1,128 @@
+{
+  "id": "github:1078528927",
+  "repository": {
+    "id": "1078528927",
+    "owner": "max-sixty",
+    "name": "worktrunk"
+  },
+  "name": "Worktrunk",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "worktrunk-darwin-amd64-tar.xz",
+      "name": "worktrunk-darwin-amd64-tar.xz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "worktrunk",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "worktrunk-x86_64-apple-darwin.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "worktrunk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "worktrunk-darwin-arm64-tar.xz",
+      "name": "worktrunk-darwin-arm64-tar.xz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "worktrunk",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "worktrunk-aarch64-apple-darwin.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "worktrunk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "worktrunk-linux-amd64-tar.xz-musl",
+      "name": "worktrunk-linux-amd64-tar.xz-musl",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "worktrunk",
+      "build": "musl",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "build": "musl",
+          "pattern": "worktrunk-x86_64-unknown-linux-musl.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "worktrunk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "worktrunk-linux-arm64-tar.xz-musl",
+      "name": "worktrunk-linux-arm64-tar.xz-musl",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "worktrunk",
+      "build": "musl",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "build": "musl",
+          "pattern": "worktrunk-aarch64-unknown-linux-musl.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "worktrunk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "worktrunk-windows-amd64-zip-msvc",
+      "name": "worktrunk-windows-amd64-zip-msvc",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "worktrunk",
+      "build": "msvc",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "msvc",
+          "pattern": "worktrunk-x86_64-pc-windows-msvc.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "worktrunk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理 Git 工作树"
+}

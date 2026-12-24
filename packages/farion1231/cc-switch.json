@@ -1,0 +1,302 @@
+{
+  "id": "github:1031912724",
+  "repository": {
+    "id": "1031912724",
+    "owner": "farion1231",
+    "name": "cc-switch"
+  },
+  "name": "CC Switch",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "cc-switch-darwin--dmg",
+      "name": "cc-switch-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "cc-switch",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "cc-switch-{version}-macos.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-darwin--tar.gz",
+      "name": "cc-switch-darwin--tar.gz",
+      "os": "darwin",
+      "arch": "any",
+      "product": "cc-switch",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "cc-switch-{version}-macos.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-darwin--zip",
+      "name": "cc-switch-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "cc-switch",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "cc-switch-{version}-macos.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-linux-amd64-appimage",
+      "name": "cc-switch-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "cc-switch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "cc-switch-{version}-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-linux-amd64-deb",
+      "name": "cc-switch-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "cc-switch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "cc-switch-{version}-linux-x86_64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-linux-amd64-rpm",
+      "name": "cc-switch-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "cc-switch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "cc-switch-{version}-linux-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-linux-arm64-appimage",
+      "name": "cc-switch-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "cc-switch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "cc-switch-{version}-linux-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-linux-arm64-deb",
+      "name": "cc-switch-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "cc-switch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "cc-switch-{version}-linux-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-linux-arm64-rpm",
+      "name": "cc-switch-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "cc-switch",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "cc-switch-{version}-linux-arm64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-windows--msi",
+      "name": "cc-switch-windows--msi",
+      "os": "windows",
+      "arch": "any",
+      "product": "cc-switch",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "cc-switch-{version}-windows.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-windows--zip-portable",
+      "name": "cc-switch-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "cc-switch",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "cc-switch-{version}-windows-portable.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-windows-arm64-msi",
+      "name": "cc-switch-windows-arm64-msi",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "cc-switch",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "cc-switch-{version}-windows-arm64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cc-switch-windows-arm64-zip-portable",
+      "name": "cc-switch-windows-arm64-zip-portable",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "cc-switch",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "portable",
+          "pattern": "cc-switch-{version}-windows-arm64-portable.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "cc",
+            "switch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "切换编程助手的模型与服务配置"
+}

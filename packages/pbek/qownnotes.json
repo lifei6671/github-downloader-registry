@@ -1,0 +1,122 @@
+{
+  "id": "github:27436491",
+  "repository": {
+    "id": "27436491",
+    "owner": "pbek",
+    "name": "QOwnNotes"
+  },
+  "name": "QOwnNotes",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "qownnotes-darwin--dmg",
+      "name": "qownnotes-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "qownnotes",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "qownnotes.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "qownnotes"
+          ],
+          "exclude_keywords": [
+            "qownnotesqt5"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qownnotes-linux-amd64-appimage",
+      "name": "qownnotes-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "qownnotes",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "qownnotes-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "qownnotes"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qownnotes-linux-amd64-snap",
+      "name": "qownnotes-linux-amd64-snap",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "qownnotes",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "qownnotes-amd64.snap",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "snap",
+          "include_keywords": [
+            "qownnotes"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qownnotes-windows--msi",
+      "name": "qownnotes-windows--msi",
+      "os": "windows",
+      "arch": "any",
+      "product": "qownnotes",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "qownnotes.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "qownnotes"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qownnotesqt5-darwin--dmg",
+      "name": "qownnotesqt5-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "qownnotesqt5",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "qownnotesqt5.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "qownnotesqt5"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理本地 Markdown 笔记"
+}

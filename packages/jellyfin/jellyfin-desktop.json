@@ -1,0 +1,101 @@
+{
+  "id": "github:354476107",
+  "repository": {
+    "id": "354476107",
+    "owner": "jellyfin",
+    "name": "jellyfin-desktop"
+  },
+  "name": "Jellyfin Media Player",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "jellyfinmediaplayer-applesilicon-darwin--dmg",
+      "name": "jellyfinmediaplayer-applesilicon-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "jellyfinmediaplayer-applesilicon",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "jellyfinmediaplayer-{version}-applesilicon.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "jellyfinmediaplayer",
+            "applesilicon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "jellyfinmediaplayer-intel-darwin--dmg",
+      "name": "jellyfinmediaplayer-intel-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "jellyfinmediaplayer-intel",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "jellyfinmediaplayer-{version}-intel.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "jellyfinmediaplayer",
+            "intel"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "jellyfinmediaplayer-windows-386-exe",
+      "name": "jellyfinmediaplayer-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "jellyfinmediaplayer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "jellyfinmediaplayer-{version}-windows-x86.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "jellyfinmediaplayer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "jellyfinmediaplayer-windows-amd64-exe",
+      "name": "jellyfinmediaplayer-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "jellyfinmediaplayer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "jellyfinmediaplayer-{version}-windows-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "jellyfinmediaplayer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "连接 Jellyfin 媒体服务器播放视频"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "github:448262991",
+  "repository": {
+    "id": "448262991",
+    "owner": "ramensoftware",
+    "name": "windhawk"
+  },
+  "name": "Windhawk",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windhawk-offline-windows--exe-installer",
+      "name": "windhawk-offline-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "windhawk-offline",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "windhawk_setup_offline.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "windhawk",
+            "offline"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windhawk-windows--exe-installer",
+      "name": "windhawk-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "windhawk",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "windhawk_setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "windhawk"
+          ],
+          "exclude_keywords": [
+            "offline"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理 Windows 桌面定制模块"
+}

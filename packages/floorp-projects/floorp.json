@@ -1,0 +1,123 @@
+{
+  "id": "github:437505831",
+  "repository": {
+    "id": "437505831",
+    "owner": "Floorp-Projects",
+    "name": "Floorp"
+  },
+  "name": "Floorp",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "floorp-darwin-universal-dmg",
+      "name": "floorp-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "floorp",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "floorp-macos-universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "floorp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "floorp-linux--deb",
+      "name": "floorp-linux--deb",
+      "os": "linux",
+      "arch": "any",
+      "product": "floorp",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "floorp-{version}.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "floorp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "floorp-linux-amd64-tar.xz",
+      "name": "floorp-linux-amd64-tar.xz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "floorp",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "floorp-linux-x86_64.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "floorp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "floorp-linux-arm64-tar.xz",
+      "name": "floorp-linux-arm64-tar.xz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "floorp",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "floorp-linux-aarch64.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "floorp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "floorp-windows-amd64-exe-installer",
+      "name": "floorp-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "floorp",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "floorp-windows-x86_64.installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "floorp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "支持自定义布局的浏览器"
+}

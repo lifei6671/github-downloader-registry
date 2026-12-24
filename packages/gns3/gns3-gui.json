@@ -1,0 +1,60 @@
+{
+  "id": "github:13111393",
+  "repository": {
+    "id": "13111393",
+    "owner": "GNS3",
+    "name": "gns3-gui"
+  },
+  "name": "GNS3",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "gns3-all-in-one-windows--exe",
+      "name": "gns3-all-in-one-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "gns3-all-in-one",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "gns3-{version}-all-in-one.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "gns3",
+            "all",
+            "in",
+            "one"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gns3-darwin--dmg",
+      "name": "gns3-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "gns3",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "gns3-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "gns3"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "搭建虚拟网络实验环境"
+}

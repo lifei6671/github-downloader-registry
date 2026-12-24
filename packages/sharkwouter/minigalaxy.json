@@ -1,0 +1,38 @@
+{
+  "id": "github:163598129",
+  "repository": {
+    "id": "163598129",
+    "owner": "sharkwouter",
+    "name": "minigalaxy"
+  },
+  "name": "MiniGalaxy",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "minigalaxy-all-linux--deb",
+      "name": "minigalaxy-all-linux--deb",
+      "os": "linux",
+      "arch": "any",
+      "product": "minigalaxy-all",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "minigalaxy_{version}_all.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "minigalaxy",
+            "all"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理并运行 GOG 游戏"
+}

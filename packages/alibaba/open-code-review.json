@@ -1,0 +1,59 @@
+{
+  "id": "github:1241960226",
+  "repository": {
+    "id": "1241960226",
+    "owner": "alibaba",
+    "name": "open-code-review"
+  },
+  "name": "open-code-review",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "opencodereview-windows-amd64-exe",
+      "name": "opencodereview-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "opencodereview",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "opencodereview-windows-amd64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "opencodereview"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "opencodereview-windows-arm64-exe",
+      "name": "opencodereview-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "opencodereview",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "opencodereview-windows-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "opencodereview"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "辅助审查代码变更"
+}

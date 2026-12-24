@@ -1,0 +1,141 @@
+{
+  "id": "github:226408450",
+  "repository": {
+    "id": "226408450",
+    "owner": "neovide",
+    "name": "neovide"
+  },
+  "name": "Neovide",
+  "category_id": "editors",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "neovide-darwin-amd64-dmg",
+      "name": "neovide-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "neovide",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "neovide-x86_64-apple-darwin.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "neovide"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "neovide-darwin-arm64-dmg",
+      "name": "neovide-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "neovide",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "neovide-aarch64-apple-darwin.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "neovide"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "neovide-linux--appimage",
+      "name": "neovide-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "neovide",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "neovide.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "neovide"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "neovide-linux-amd64-tar.gz",
+      "name": "neovide-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "neovide",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "neovide-linux-x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "neovide"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "neovide-windows--msi",
+      "name": "neovide-windows--msi",
+      "os": "windows",
+      "arch": "any",
+      "product": "neovide",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "neovide.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "neovide"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "neovide-windows-amd64-zip",
+      "name": "neovide-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "neovide",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "neovide-windows-x86_64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "neovide"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "Neovim 图形客户端"
+}

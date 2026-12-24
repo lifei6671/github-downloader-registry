@@ -1,0 +1,191 @@
+{
+  "id": "github:100884109",
+  "repository": {
+    "id": "100884109",
+    "owner": "enzo1982",
+    "name": "freac"
+  },
+  "name": "fre:ac",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "freac-linux-386-appimage",
+      "name": "freac-linux-386-appimage",
+      "os": "linux",
+      "arch": "386",
+      "product": "freac",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "freac-{version}-linux-i686.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "freac"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freac-linux-amd64-appimage",
+      "name": "freac-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "freac",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "freac-{version}-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "freac"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freac-linux-arm64-appimage",
+      "name": "freac-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "freac",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "freac-{version}-linux-aarch64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "freac"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freac-linux-armv7-appimage",
+      "name": "freac-linux-armv7-appimage",
+      "os": "linux",
+      "arch": "other",
+      "product": "freac",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "armv7",
+          "pattern": "freac-{version}-linux-armhf.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "freac"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freac-macos10-darwin--dmg",
+      "name": "freac-macos10-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "freac-macos10",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "freac-{version}-macos10.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "freac",
+            "macos10"
+          ],
+          "exclude_keywords": [
+            "5a"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freac-macos11-darwin--dmg",
+      "name": "freac-macos11-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "freac-macos11",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "freac-{version}-macos11.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "freac",
+            "macos11"
+          ],
+          "exclude_keywords": [
+            "5a"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freac-windows-amd64-exe",
+      "name": "freac-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "freac",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "freac-{version}-windows-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "freac"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "freac-windows-amd64-zip",
+      "name": "freac-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "freac",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "freac-{version}-windows-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "freac"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "音频格式转换和 CD 抓轨"
+}

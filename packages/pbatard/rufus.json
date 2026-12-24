@@ -1,0 +1,79 @@
+{
+  "id": "github:2810292",
+  "repository": {
+    "id": "2810292",
+    "owner": "pbatard",
+    "name": "rufus"
+  },
+  "name": "Rufus",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "rufus-windows--exe",
+      "name": "rufus-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "rufus",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "rufus-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rufus"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rufus-windows-386-exe",
+      "name": "rufus-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "rufus",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "rufus-{version}_x86.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rufus"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rufus-windows-arm64-exe",
+      "name": "rufus-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "rufus",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "rufus-{version}_arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rufus"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "制作可启动的 USB 驱动器"
+}

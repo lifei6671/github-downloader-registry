@@ -1,0 +1,59 @@
+{
+  "id": "github:15778896",
+  "repository": {
+    "id": "15778896",
+    "owner": "LMMS",
+    "name": "lmms"
+  },
+  "name": "LMMS",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "lmms-windows-386-exe",
+      "name": "lmms-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "lmms",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "lmms-{version}-win32.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "lmms"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lmms-windows-amd64-exe",
+      "name": "lmms-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "lmms",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "lmms-{version}-win64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "lmms"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "制作电子音乐和编排音轨"
+}

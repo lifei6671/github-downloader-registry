@@ -1,0 +1,346 @@
+{
+  "id": "github:698328708",
+  "repository": {
+    "id": "698328708",
+    "owner": "EasyTier",
+    "name": "EasyTier"
+  },
+  "name": "EasyTier",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "easytier-armv7hf-linux--zip",
+      "name": "easytier-armv7hf-linux--zip",
+      "os": "linux",
+      "arch": "any",
+      "product": "easytier-armv7hf",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "easytier-linux-armv7hf-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "easytier",
+            "armv7hf"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-darwin-amd64-zip",
+      "name": "easytier-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "easytier",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "easytier-macos-x86_64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "easytier"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-darwin-arm64-zip",
+      "name": "easytier-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "easytier",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "easytier-macos-aarch64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "easytier"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-gui-darwin-amd64-dmg",
+      "name": "easytier-gui-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "easytier-gui",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "easytier-gui_{version}_x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "easytier",
+            "gui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-gui-darwin-arm64-dmg",
+      "name": "easytier-gui-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "easytier-gui",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "easytier-gui_{version}_aarch64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "easytier",
+            "gui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-gui-linux-amd64-appimage",
+      "name": "easytier-gui-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "easytier-gui",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "easytier-gui_{version}_amd64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "easytier",
+            "gui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-gui-linux-amd64-deb",
+      "name": "easytier-gui-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "easytier-gui",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "easytier-gui_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "easytier",
+            "gui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-gui-linux-arm64-deb",
+      "name": "easytier-gui-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "easytier-gui",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "easytier-gui_{version}_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "easytier",
+            "gui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-gui-windows-386-exe-installer",
+      "name": "easytier-gui-windows-386-exe-installer",
+      "os": "windows",
+      "arch": "386",
+      "product": "easytier-gui",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "build": "installer",
+          "pattern": "easytier-gui_{version}_x86-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "easytier",
+            "gui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-gui-windows-amd64-exe-installer",
+      "name": "easytier-gui-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "easytier-gui",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "easytier-gui_{version}_x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "easytier",
+            "gui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-gui-windows-arm64-exe-installer",
+      "name": "easytier-gui-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "easytier-gui",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "easytier-gui_{version}_arm64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "easytier",
+            "gui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-linux-amd64-zip",
+      "name": "easytier-linux-amd64-zip",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "easytier",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "easytier-linux-x86_64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "easytier"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-linux-arm-zip",
+      "name": "easytier-linux-arm-zip",
+      "os": "linux",
+      "arch": "arm",
+      "product": "easytier",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm",
+          "pattern": "easytier-linux-arm-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "easytier"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-linux-arm64-zip",
+      "name": "easytier-linux-arm64-zip",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "easytier",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "easytier-linux-aarch64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "easytier"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "easytier-linux-riscv64-zip",
+      "name": "easytier-linux-riscv64-zip",
+      "os": "linux",
+      "arch": "riscv64",
+      "product": "easytier",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "riscv64",
+          "pattern": "easytier-linux-riscv64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "easytier"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "组建跨设备虚拟网络"
+}

@@ -1,0 +1,121 @@
+{
+  "id": "github:70777180",
+  "repository": {
+    "id": "70777180",
+    "owner": "Foundry376",
+    "name": "Mailspring"
+  },
+  "name": "Mailspring",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "mailspring-linux-amd64-deb",
+      "name": "mailspring-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "mailspring",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "mailspring-{version}-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "mailspring"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mailspring-linux-amd64-rpm",
+      "name": "mailspring-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "mailspring",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "mailspring-{version}-0.1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "mailspring"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mailspring-linux-arm64-deb",
+      "name": "mailspring-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "mailspring",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "mailspring-{version}-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "mailspring"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mailspring-linux-arm64-rpm",
+      "name": "mailspring-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "mailspring",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "mailspring-{version}-0.1.aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "mailspring"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mailspringsetup-windows--exe",
+      "name": "mailspringsetup-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "mailspringsetup",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "mailspringsetup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "mailspringsetup"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理多个电子邮箱"
+}

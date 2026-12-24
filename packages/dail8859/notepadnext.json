@@ -1,0 +1,81 @@
+{
+  "id": "github:224468265",
+  "repository": {
+    "id": "224468265",
+    "owner": "dail8859",
+    "name": "NotepadNext"
+  },
+  "name": "Notepad Next",
+  "category_id": "editors",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "notepadnext-linux-amd64-appimage",
+      "name": "notepadnext-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "notepadnext",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "notepadnext-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "notepadnext"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "notepadnext-windows--exe-installer",
+      "name": "notepadnext-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "notepadnext",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "notepadnext-{version}-installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "notepadnext"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "notepadnext-windows-amd64-zip",
+      "name": "notepadnext-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "notepadnext",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "notepadnext-{version}-win64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "notepadnext"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "多标签文本与代码编辑器"
+}

@@ -1,0 +1,108 @@
+{
+  "id": "github:344809",
+  "repository": {
+    "id": "344809",
+    "owner": "hluk",
+    "name": "CopyQ"
+  },
+  "name": "CopyQ",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "copyq-darwin--dmg",
+      "name": "copyq-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "copyq",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "copyq-{version}-macos-13.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "copyq"
+          ],
+          "exclude_keywords": [
+            "m1"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "copyq-m1-darwin--dmg",
+      "name": "copyq-m1-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "copyq-m1",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "copyq-{version}-macos-13-m1.dmg",
+          "rule_id": "target",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "copyq",
+            "m1"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "previous",
+          "selector": {
+            "max_exclusive": "17.0.0"
+          },
+          "rules": [
+            {
+              "os": "darwin",
+              "pattern": "copyq-{version}-macos-12-m1.dmg",
+              "rule_id": "target",
+              "enabled": true,
+              "extension": "dmg",
+              "include_keywords": [
+                "copyq",
+                "m1"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "copyq-windows--exe-installer",
+      "name": "copyq-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "copyq",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "copyq-{version}-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "copyq"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理剪贴板历史",
+  "tags": [
+    "clipboard-manager"
+  ]
+}

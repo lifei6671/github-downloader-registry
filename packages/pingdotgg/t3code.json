@@ -1,0 +1,298 @@
+{
+  "id": "github:1153130349",
+  "repository": {
+    "id": "1153130349",
+    "owner": "pingdotgg",
+    "name": "t3code"
+  },
+  "name": "T3 Code",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "t3-code-darwin-amd64-dmg",
+      "name": "t3-code-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "t3-code",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "t3-code-{version}-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "t3",
+            "code"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-code-darwin-arm64-dmg",
+      "name": "t3-code-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "t3-code",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "t3-code-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "t3",
+            "code"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-code-linux-amd64-appimage",
+      "name": "t3-code-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "t3-code",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "t3-code-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "t3",
+            "code"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-code-linux-amd64-deb",
+      "name": "t3-code-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "t3-code",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "t3-code-{version}-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "t3",
+            "code"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-code-linux-arm64-appimage",
+      "name": "t3-code-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "t3-code",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "t3-code-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "t3",
+            "code"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-code-linux-arm64-deb",
+      "name": "t3-code-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "t3-code",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "t3-code-{version}-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "t3",
+            "code"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-code-windows-amd64-exe",
+      "name": "t3-code-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "t3-code",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "t3-code-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "t3",
+            "code"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-code-windows-arm64-exe",
+      "name": "t3-code-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "t3-code",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "t3-code-{version}-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "t3",
+            "code"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-darwin-arm64-tar.gz",
+      "name": "t3-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "t3",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "t3-{version}-darwin-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "t3"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-linux-amd64-tar.gz",
+      "name": "t3-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "t3",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "t3-{version}-linux-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "t3"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-linux-arm64-tar.gz",
+      "name": "t3-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "t3",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "t3-{version}-linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "t3"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-windows-amd64-zip",
+      "name": "t3-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "t3",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "t3-{version}-win32-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "t3"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "t3-windows-arm64-zip",
+      "name": "t3-windows-arm64-zip",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "t3",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "t3-{version}-win32-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "t3"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理编程助手会话"
+}

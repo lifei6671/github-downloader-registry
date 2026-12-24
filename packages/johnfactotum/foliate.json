@@ -1,0 +1,38 @@
+{
+  "id": "github:188673216",
+  "repository": {
+    "id": "188673216",
+    "owner": "johnfactotum",
+    "name": "foliate"
+  },
+  "name": "Foliate",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "foliate-all-linux--deb",
+      "name": "foliate-all-linux--deb",
+      "os": "linux",
+      "arch": "any",
+      "product": "foliate-all",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "foliate_{version}_all.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "foliate",
+            "all"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "阅读和批注电子书"
+}

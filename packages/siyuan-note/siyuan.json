@@ -1,0 +1,263 @@
+{
+  "id": "github:291438522",
+  "repository": {
+    "id": "291438522",
+    "owner": "siyuan-note",
+    "name": "siyuan"
+  },
+  "name": "SiYuan",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "siyuan-darwin--dmg",
+      "name": "siyuan-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "siyuan-{version}-mac.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-darwin-arm64-dmg",
+      "name": "siyuan-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "siyuan-{version}-mac-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-linux--appimage",
+      "name": "siyuan-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "siyuan-{version}-linux.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-linux--deb",
+      "name": "siyuan-linux--deb",
+      "os": "linux",
+      "arch": "any",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "siyuan-{version}-linux.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-linux--rpm",
+      "name": "siyuan-linux--rpm",
+      "os": "linux",
+      "arch": "any",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "siyuan-{version}-linux.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-linux--tar.gz",
+      "name": "siyuan-linux--tar.gz",
+      "os": "linux",
+      "arch": "any",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "siyuan-{version}-linux.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-linux-arm64-appimage",
+      "name": "siyuan-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "siyuan-{version}-linux-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-linux-arm64-deb",
+      "name": "siyuan-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "siyuan-{version}-linux-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-linux-arm64-rpm",
+      "name": "siyuan-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "siyuan-{version}-linux-arm64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-linux-arm64-tar.gz",
+      "name": "siyuan-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "siyuan-{version}-linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-windows--exe",
+      "name": "siyuan-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "siyuan-{version}-win.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "siyuan-windows-arm64-exe",
+      "name": "siyuan-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "siyuan",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "siyuan-{version}-win-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "siyuan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理双向链接笔记和知识库"
+}

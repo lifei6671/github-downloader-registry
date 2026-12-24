@@ -1,0 +1,342 @@
+{
+  "id": "github:519895363",
+  "repository": {
+    "id": "519895363",
+    "owner": "GyulyVGC",
+    "name": "sniffnet"
+  },
+  "name": "Sniffnet",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "sniffnet-applesilicon-darwin--dmg",
+      "name": "sniffnet-applesilicon-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "sniffnet-applesilicon",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "sniffnet_macos_applesilicon.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "sniffnet",
+            "applesilicon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-intel-darwin--dmg",
+      "name": "sniffnet-intel-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "sniffnet-intel",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "sniffnet_macos_intel.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "sniffnet",
+            "intel"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-linuxappimage-linux-386-appimage",
+      "name": "sniffnet-linuxappimage-linux-386-appimage",
+      "os": "linux",
+      "arch": "386",
+      "product": "sniffnet-linuxappimage",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "sniffnet_linuxappimage_i386.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "sniffnet",
+            "linuxappimage"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-linuxappimage-linux-amd64-appimage",
+      "name": "sniffnet-linuxappimage-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "sniffnet-linuxappimage",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "sniffnet_linuxappimage_amd64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "sniffnet",
+            "linuxappimage"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-linuxappimage-linux-arm64-appimage",
+      "name": "sniffnet-linuxappimage-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "sniffnet-linuxappimage",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "sniffnet_linuxappimage_arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "sniffnet",
+            "linuxappimage"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-linuxappimage-linux-armv7-appimage",
+      "name": "sniffnet-linuxappimage-linux-armv7-appimage",
+      "os": "linux",
+      "arch": "other",
+      "product": "sniffnet-linuxappimage",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "armv7",
+          "pattern": "sniffnet_linuxappimage_armhf.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "sniffnet",
+            "linuxappimage"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-linuxdeb-linux-386-deb",
+      "name": "sniffnet-linuxdeb-linux-386-deb",
+      "os": "linux",
+      "arch": "386",
+      "product": "sniffnet-linuxdeb",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "sniffnet_linuxdeb_i386.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "sniffnet",
+            "linuxdeb"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-linuxdeb-linux-amd64-deb",
+      "name": "sniffnet-linuxdeb-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "sniffnet-linuxdeb",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "sniffnet_linuxdeb_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "sniffnet",
+            "linuxdeb"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-linuxdeb-linux-arm64-deb",
+      "name": "sniffnet-linuxdeb-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "sniffnet-linuxdeb",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "sniffnet_linuxdeb_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "sniffnet",
+            "linuxdeb"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-linuxdeb-linux-armv7-deb",
+      "name": "sniffnet-linuxdeb-linux-armv7-deb",
+      "os": "linux",
+      "arch": "other",
+      "product": "sniffnet-linuxdeb",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "armv7",
+          "pattern": "sniffnet_linuxdeb_armhf.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "sniffnet",
+            "linuxdeb"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-linuxrpm-linux-amd64-rpm",
+      "name": "sniffnet-linuxrpm-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "sniffnet-linuxrpm",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "sniffnet_linuxrpm_x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "sniffnet",
+            "linuxrpm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-linuxrpm-linux-arm64-rpm",
+      "name": "sniffnet-linuxrpm-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "sniffnet-linuxrpm",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "sniffnet_linuxrpm_aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "sniffnet",
+            "linuxrpm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-windows-386-msi",
+      "name": "sniffnet-windows-386-msi",
+      "os": "windows",
+      "arch": "386",
+      "product": "sniffnet",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "sniffnet_windows_x86.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "sniffnet"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-windows-amd64-msi",
+      "name": "sniffnet-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "sniffnet",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "sniffnet_windows_x64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "sniffnet"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sniffnet-windows-arm64-msi",
+      "name": "sniffnet-windows-arm64-msi",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "sniffnet",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "sniffnet_windows_arm64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "sniffnet"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "监测应用网络流量"
+}

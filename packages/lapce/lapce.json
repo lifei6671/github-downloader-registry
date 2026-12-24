@@ -1,0 +1,309 @@
+{
+  "id": "github:120425779",
+  "repository": {
+    "id": "120425779",
+    "owner": "lapce",
+    "name": "lapce"
+  },
+  "name": "Lapce",
+  "category_id": "editors",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "lapce-darwin--dmg",
+      "name": "lapce-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "lapce",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "lapce-macos.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "lapce"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-debian-bookworm-linux-amd64-deb",
+      "name": "lapce-debian-bookworm-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "lapce-debian-bookworm",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "lapce.debian.bookworm.amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "lapce",
+            "debian",
+            "bookworm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-debian-bookworm-linux-arm64-deb",
+      "name": "lapce-debian-bookworm-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "lapce-debian-bookworm",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "lapce.debian.bookworm.arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "lapce",
+            "debian",
+            "bookworm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-debian-bullseye-linux-amd64-deb",
+      "name": "lapce-debian-bullseye-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "lapce-debian-bullseye",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "lapce.debian.bullseye.amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "lapce",
+            "debian",
+            "bullseye"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-debian-bullseye-linux-arm64-deb",
+      "name": "lapce-debian-bullseye-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "lapce-debian-bullseye",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "lapce.debian.bullseye.arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "lapce",
+            "debian",
+            "bullseye"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-linux-amd64-tar.gz",
+      "name": "lapce-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "lapce",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "lapce-linux-amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "lapce"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-linux-arm64-tar.gz",
+      "name": "lapce-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "lapce",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "lapce-linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "lapce"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-ubuntu-jammy-linux-amd64-deb",
+      "name": "lapce-ubuntu-jammy-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "lapce-ubuntu-jammy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "lapce.ubuntu.jammy.amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "lapce",
+            "ubuntu",
+            "jammy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-ubuntu-jammy-linux-arm64-deb",
+      "name": "lapce-ubuntu-jammy-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "lapce-ubuntu-jammy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "lapce.ubuntu.jammy.arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "lapce",
+            "ubuntu",
+            "jammy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-ubuntu-noble-linux-amd64-deb",
+      "name": "lapce-ubuntu-noble-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "lapce-ubuntu-noble",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "lapce.ubuntu.noble.amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "lapce",
+            "ubuntu",
+            "noble"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-ubuntu-noble-linux-arm64-deb",
+      "name": "lapce-ubuntu-noble-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "lapce-ubuntu-noble",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "lapce.ubuntu.noble.arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "lapce",
+            "ubuntu",
+            "noble"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-windows--msi",
+      "name": "lapce-windows--msi",
+      "os": "windows",
+      "arch": "any",
+      "product": "lapce",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "lapce-windows.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "lapce"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "lapce-windows--zip-portable",
+      "name": "lapce-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "lapce",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "lapce-windows-portable.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "lapce"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "支持远程开发的代码编辑器",
+  "tags": [
+    "code-editor",
+    "text-editor"
+  ]
+}

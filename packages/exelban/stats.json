@@ -1,0 +1,37 @@
+{
+  "id": "github:189285554",
+  "repository": {
+    "id": "189285554",
+    "owner": "exelban",
+    "name": "stats"
+  },
+  "name": "Stats",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "stats-darwin--dmg",
+      "name": "stats-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "stats",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "stats.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "stats"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "在菜单栏监控系统资源"
+}

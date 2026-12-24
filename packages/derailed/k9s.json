@@ -1,0 +1,311 @@
+{
+  "id": "github:167596393",
+  "repository": {
+    "id": "167596393",
+    "owner": "derailed",
+    "name": "k9s"
+  },
+  "name": "K9s",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "k9s-darwin-amd64-tar.gz",
+      "name": "k9s-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "k9s_darwin_amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-darwin-arm64-tar.gz",
+      "name": "k9s-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "k9s_darwin_arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-amd64-deb",
+      "name": "k9s-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "k9s_linux_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-amd64-rpm",
+      "name": "k9s-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "k9s_linux_amd64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-amd64-tar.gz",
+      "name": "k9s-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "k9s_linux_amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-arm-deb",
+      "name": "k9s-linux-arm-deb",
+      "os": "linux",
+      "arch": "arm",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm",
+          "pattern": "k9s_linux_arm.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-arm-rpm",
+      "name": "k9s-linux-arm-rpm",
+      "os": "linux",
+      "arch": "arm",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm",
+          "pattern": "k9s_linux_arm.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-arm64-deb",
+      "name": "k9s-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "k9s_linux_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-arm64-rpm",
+      "name": "k9s-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "k9s_linux_arm64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-arm64-tar.gz",
+      "name": "k9s-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "k9s_linux_arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-armv7-tar.gz",
+      "name": "k9s-linux-armv7-tar.gz",
+      "os": "linux",
+      "arch": "other",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "armv7",
+          "pattern": "k9s_linux_armv7.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-ppc64le-deb",
+      "name": "k9s-linux-ppc64le-deb",
+      "os": "linux",
+      "arch": "other",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "ppc64le",
+          "pattern": "k9s_linux_ppc64le.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-ppc64le-rpm",
+      "name": "k9s-linux-ppc64le-rpm",
+      "os": "linux",
+      "arch": "other",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "ppc64le",
+          "pattern": "k9s_linux_ppc64le.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "k9s-linux-ppc64le-tar.gz",
+      "name": "k9s-linux-ppc64le-tar.gz",
+      "os": "linux",
+      "arch": "other",
+      "product": "k9s",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "ppc64le",
+          "pattern": "k9s_linux_ppc64le.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "k9s"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "在终端管理 Kubernetes 集群"
+}

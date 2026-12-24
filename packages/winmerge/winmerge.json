@@ -1,0 +1,112 @@
+{
+  "id": "github:26494018",
+  "repository": {
+    "id": "26494018",
+    "owner": "WinMerge",
+    "name": "winmerge"
+  },
+  "name": "WinMerge",
+  "category_id": "files",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "winmerge-peruser-windows-amd64-exe-installer",
+      "name": "winmerge-peruser-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "winmerge-peruser",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "winmerge-{version}-x64-peruser-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "winmerge",
+            "peruser"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winmerge-windows--exe-installer",
+      "name": "winmerge-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "winmerge",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "winmerge-{version}-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "winmerge"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winmerge-windows-amd64-exe-installer",
+      "name": "winmerge-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "winmerge",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "winmerge-{version}-x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "winmerge"
+          ],
+          "exclude_keywords": [
+            "peruser"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "winmerge-windows-arm64-exe-installer",
+      "name": "winmerge-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "winmerge",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "winmerge-{version}-arm64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "winmerge"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "对比和合并文件及目录"
+}

@@ -1,0 +1,123 @@
+{
+  "id": "github:10978577",
+  "repository": {
+    "id": "10978577",
+    "owner": "pencil2d",
+    "name": "pencil"
+  },
+  "name": "Pencil2D",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "pencil2d-linux-386-appimage",
+      "name": "pencil2d-linux-386-appimage",
+      "os": "linux",
+      "arch": "386",
+      "product": "pencil2d",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "pencil2d-linux-i686-{version}.appimage",
+          "rule_id": "target",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "pencil2d"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "previous",
+          "selector": {
+            "max_exclusive": "0.7.1"
+          },
+          "rules": [
+            {
+              "os": "linux",
+              "arch": "386",
+              "pattern": "pencil2d-linux-i386-{version}.appimage",
+              "rule_id": "target",
+              "enabled": true,
+              "extension": "appimage",
+              "include_keywords": [
+                "pencil2d"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pencil2d-linux-amd64-appimage",
+      "name": "pencil2d-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pencil2d",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "pencil2d-linux-amd64-{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "pencil2d"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pencil2d-windows-386-zip",
+      "name": "pencil2d-windows-386-zip",
+      "os": "windows",
+      "arch": "386",
+      "product": "pencil2d",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "pencil2d-win32-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pencil2d"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "pencil2d-windows-amd64-zip",
+      "name": "pencil2d-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "pencil2d",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "pencil2d-win64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "pencil2d"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "制作二维手绘动画"
+}

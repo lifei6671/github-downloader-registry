@@ -1,0 +1,81 @@
+{
+  "id": "github:14849992",
+  "repository": {
+    "id": "14849992",
+    "owner": "KiCad",
+    "name": "kicad-source-mirror"
+  },
+  "name": "KiCad",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "kicad-unified-darwin-universal-dmg",
+      "name": "kicad-unified-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "kicad-unified",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "kicad-unified-universal-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "kicad",
+            "unified"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "kicad-windows-amd64-exe",
+      "name": "kicad-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "kicad",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "kicad-{version}-x86_64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "kicad"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "kicad-windows-arm64-exe",
+      "name": "kicad-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "kicad",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "kicad-{version}-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "kicad"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "绘制电路原理图和设计印刷电路板"
+}

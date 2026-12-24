@@ -1,0 +1,63 @@
+{
+  "id": "github:131334717",
+  "repository": {
+    "id": "131334717",
+    "owner": "YACReader",
+    "name": "yacreader"
+  },
+  "name": "YACReader",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "yacreader-winarm64-7z-qt6-windows--exe",
+      "name": "yacreader-winarm64-7z-qt6-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "yacreader-winarm64-7z-qt6",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "yacreader-{version}-winarm64-7z-qt6.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "yacreader",
+            "winarm64",
+            "7z",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "yacreader-winx64-7z-qt6-windows--exe",
+      "name": "yacreader-winx64-7z-qt6-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "yacreader-winx64-7z-qt6",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "yacreader-{version}-winx64-7z-qt6.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "yacreader",
+            "winx64",
+            "7z",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "阅读漫画与管理收藏"
+}

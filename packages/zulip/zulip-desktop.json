@@ -1,0 +1,185 @@
+{
+  "id": "github:60656871",
+  "repository": {
+    "id": "60656871",
+    "owner": "zulip",
+    "name": "zulip-desktop"
+  },
+  "name": "Zulip",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "zulip-darwin-amd64-dmg",
+      "name": "zulip-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "zulip",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "zulip-{version}-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "zulip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zulip-darwin-amd64-pkg",
+      "name": "zulip-darwin-amd64-pkg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "zulip",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "zulip-{version}-x64.pkg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "pkg",
+          "include_keywords": [
+            "zulip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zulip-darwin-arm64-dmg",
+      "name": "zulip-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "zulip",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "zulip-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "zulip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zulip-darwin-arm64-pkg",
+      "name": "zulip-darwin-arm64-pkg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "zulip",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "zulip-{version}-arm64.pkg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "pkg",
+          "include_keywords": [
+            "zulip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zulip-linux-amd64-appimage",
+      "name": "zulip-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zulip",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "zulip-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "zulip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zulip-linux-amd64-deb",
+      "name": "zulip-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zulip",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "zulip-{version}-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "zulip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zulip-linux-amd64-snap",
+      "name": "zulip-linux-amd64-snap",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "zulip",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "zulip-{version}-amd64.snap",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "snap",
+          "include_keywords": [
+            "zulip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "zulip-windows-amd64-msi",
+      "name": "zulip-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "zulip",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "zulip-{version}-x64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "zulip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "按话题组织团队讨论"
+}

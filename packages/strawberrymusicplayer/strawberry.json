@@ -1,0 +1,86 @@
+{
+  "id": "github:28609243",
+  "repository": {
+    "id": "28609243",
+    "owner": "strawberrymusicplayer",
+    "name": "strawberry"
+  },
+  "name": "Strawberry",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "strawberry-bookworm-linux-amd64-deb",
+      "name": "strawberry-bookworm-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "strawberry-bookworm",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "strawberry_{version}-bookworm_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "strawberry",
+            "bookworm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "strawberry-fc43-linux-amd64-rpm",
+      "name": "strawberry-fc43-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "strawberry-fc43",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "strawberry-{version}-1.fc43.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "strawberry",
+            "fc43"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "strawberry-fc44-linux-amd64-rpm",
+      "name": "strawberry-fc44-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "strawberry-fc44",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "strawberry-{version}-1.fc44.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "strawberry",
+            "fc44"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "播放音乐并整理本地曲库",
+  "tags": [
+    "music-player"
+  ]
+}

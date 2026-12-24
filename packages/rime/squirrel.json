@@ -1,0 +1,37 @@
+{
+  "id": "github:3777210",
+  "repository": {
+    "id": "3777210",
+    "owner": "rime",
+    "name": "squirrel"
+  },
+  "name": "Squirrel",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "squirrel-darwin--pkg",
+      "name": "squirrel-darwin--pkg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "squirrel",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "squirrel-{version}.pkg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "pkg",
+          "include_keywords": [
+            "squirrel"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "适用于 macOS 的 Rime 输入法"
+}

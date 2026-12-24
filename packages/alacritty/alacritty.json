@@ -1,0 +1,84 @@
+{
+  "id": "github:51980455",
+  "repository": {
+    "id": "51980455",
+    "owner": "alacritty",
+    "name": "alacritty"
+  },
+  "name": "Alacritty",
+  "category_id": "cli",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "alacritty-darwin--dmg",
+      "name": "alacritty-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "alacritty",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "alacritty-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "alacritty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "alacritty-windows--exe-portable",
+      "name": "alacritty-windows--exe-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "alacritty",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "alacritty-{version}-portable.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "alacritty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "alacritty-windows--msi-installer",
+      "name": "alacritty-windows--msi-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "alacritty",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "alacritty-{version}-installer.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "alacritty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "GPU 加速终端",
+  "tags": [
+    "terminal-emulator"
+  ]
+}

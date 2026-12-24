@@ -1,0 +1,37 @@
+{
+  "id": "github:103010090",
+  "repository": {
+    "id": "103010090",
+    "owner": "objective-see",
+    "name": "LuLu"
+  },
+  "name": "LuLu",
+  "category_id": "security",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "lulu-darwin--dmg",
+      "name": "lulu-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "lulu",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "lulu_{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "lulu"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "控制 macOS 应用的出站连接"
+}

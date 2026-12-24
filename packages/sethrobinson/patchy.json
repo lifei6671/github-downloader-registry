@@ -1,0 +1,140 @@
+{
+  "id": "github:1253008832",
+  "repository": {
+    "id": "1253008832",
+    "owner": "SethRobinson",
+    "name": "Patchy"
+  },
+  "name": "Patchy",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "patchylinux-linux--appimage",
+      "name": "patchylinux-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "patchylinux",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "patchylinux.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "patchylinux"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "patchylinux-linux--flatpak",
+      "name": "patchylinux-linux--flatpak",
+      "os": "linux",
+      "arch": "any",
+      "product": "patchylinux",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "patchylinux.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "patchylinux"
+          ],
+          "exclude_keywords": [
+            "patchylinuxarm64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "patchylinuxarm64-linux--flatpak",
+      "name": "patchylinuxarm64-linux--flatpak",
+      "os": "linux",
+      "arch": "any",
+      "product": "patchylinuxarm64",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "patchylinuxarm64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "patchylinuxarm64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "patchymacos-darwin--dmg",
+      "name": "patchymacos-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "patchymacos",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "patchymacos.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "patchymacos"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "patchywindowsarm64installer-windows--exe",
+      "name": "patchywindowsarm64installer-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "patchywindowsarm64installer",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "patchywindowsarm64installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "patchywindowsarm64installer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "patchywindowsinstaller-windows--exe",
+      "name": "patchywindowsinstaller-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "patchywindowsinstaller",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "patchywindowsinstaller.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "patchywindowsinstaller"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "编辑 PSD 文件及图层"
+}

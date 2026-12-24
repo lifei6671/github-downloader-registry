@@ -1,0 +1,268 @@
+{
+  "id": "github:377496562",
+  "repository": {
+    "id": "377496562",
+    "owner": "AppFlowy-IO",
+    "name": "AppFlowy"
+  },
+  "name": "AppFlowy",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "appflowy-android--apk",
+      "name": "appflowy-android--apk",
+      "os": "android",
+      "arch": "any",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "android",
+          "pattern": "appflowy-{version}-android.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "appflowy-darwin-amd64-dmg",
+      "name": "appflowy-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "appflowy-{version}-macos-x86_64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "appflowy-darwin-arm64-dmg",
+      "name": "appflowy-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "appflowy-{version}-macos-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "appflowy-darwin-arm64-zip",
+      "name": "appflowy-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "appflowy-{version}-macos-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "appflowy-darwin-universal-dmg",
+      "name": "appflowy-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "appflowy-{version}-macos-universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "appflowy-darwin-universal-zip",
+      "name": "appflowy-darwin-universal-zip",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "appflowy-{version}-macos-universal.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "appflowy-linux-amd64-appimage",
+      "name": "appflowy-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "appflowy-{version}-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "appflowy-linux-amd64-deb",
+      "name": "appflowy-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "appflowy-{version}-linux-x86_64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "appflowy-linux-amd64-rpm",
+      "name": "appflowy-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "appflowy-{version}-linux-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "appflowy-linux-amd64-tar.gz",
+      "name": "appflowy-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "appflowy-{version}-linux-x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "appflowy-windows-amd64-exe",
+      "name": "appflowy-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "appflowy-{version}-windows-x86_64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "appflowy-windows-amd64-zip",
+      "name": "appflowy-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "appflowy",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "appflowy-{version}-windows-x86_64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "appflowy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "协作管理文档和项目"
+}

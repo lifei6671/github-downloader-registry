@@ -1,0 +1,77 @@
+{
+  "id": "github:88064357",
+  "repository": {
+    "id": "88064357",
+    "owner": "QL-Win",
+    "name": "QuickLook"
+  },
+  "name": "QuickLook",
+  "category_id": "files",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "quicklook-windows--appx",
+      "name": "quicklook-windows--appx",
+      "os": "windows",
+      "arch": "any",
+      "product": "quicklook",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "quicklook-{version}.appx",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appx",
+          "include_keywords": [
+            "quicklook"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "quicklook-windows--exe",
+      "name": "quicklook-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "quicklook",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "quicklook-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "quicklook"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "quicklook-windows--msi",
+      "name": "quicklook-windows--msi",
+      "os": "windows",
+      "arch": "any",
+      "product": "quicklook",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "quicklook-{version}.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "quicklook"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "快速预览文件内容"
+}

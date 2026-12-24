@@ -1,0 +1,104 @@
+{
+  "id": "github:175405157",
+  "repository": {
+    "id": "175405157",
+    "owner": "JanDeDobbeleer",
+    "name": "oh-my-posh"
+  },
+  "name": "Oh My Posh",
+  "category_id": "cli",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "install-windows-amd64-msix",
+      "name": "install-windows-amd64-msix",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "install",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "install-x64.msix",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msix",
+          "include_keywords": [
+            "install"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "install-windows-arm64-msix",
+      "name": "install-windows-arm64-msix",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "install",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "install-arm64.msix",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msix",
+          "include_keywords": [
+            "install"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "posh-windows-amd64-exe",
+      "name": "posh-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "posh",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "posh-windows-amd64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "posh"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "posh-windows-arm64-exe",
+      "name": "posh-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "posh",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "posh-windows-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "posh"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "自定义命令行提示符",
+  "tags": [
+    "shell-prompt"
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "github:1333111893",
+  "repository": {
+    "id": "1333111893",
+    "owner": "ccch1mneyyy",
+    "name": "dsh-TUI"
+  },
+  "name": "dsh-TUI",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "dsh-tui-standalone-darwin-amd64-tar.gz",
+      "name": "dsh-tui-standalone-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "dsh-tui-standalone",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "dsh-tui-standalone-darwin-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "dsh",
+            "tui",
+            "standalone"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-tui-standalone-darwin-arm64-tar.gz",
+      "name": "dsh-tui-standalone-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "dsh-tui-standalone",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "dsh-tui-standalone-darwin-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "dsh",
+            "tui",
+            "standalone"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-tui-standalone-linux-amd64-tar.gz",
+      "name": "dsh-tui-standalone-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "dsh-tui-standalone",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "dsh-tui-standalone-linux-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "dsh",
+            "tui",
+            "standalone"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-tui-standalone-linux-arm64-tar.gz",
+      "name": "dsh-tui-standalone-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "dsh-tui-standalone",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "dsh-tui-standalone-linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "dsh",
+            "tui",
+            "standalone"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-tui-standalone-windows-amd64-zip",
+      "name": "dsh-tui-standalone-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "dsh-tui-standalone",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "dsh-tui-standalone-win-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "dsh",
+            "tui",
+            "standalone"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dsh-tui-windows-amd64-exe-installer",
+      "name": "dsh-tui-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "dsh-tui",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "dsh-tui-setup-win-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "dsh",
+            "tui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "DeepSeek Harness 终端界面"
+}

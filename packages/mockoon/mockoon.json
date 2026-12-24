@@ -1,0 +1,276 @@
+{
+  "id": "github:97478419",
+  "repository": {
+    "id": "97478419",
+    "owner": "mockoon",
+    "name": "mockoon"
+  },
+  "name": "Mockoon",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "mockoon-darwin-amd64-dmg-installer",
+      "name": "mockoon-darwin-amd64-dmg-installer",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "mockoon",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "mockoon.setup.{version}.x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mockoon-darwin-arm64-dmg-installer",
+      "name": "mockoon-darwin-arm64-dmg-installer",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "mockoon",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "mockoon.setup.{version}.arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mockoon-darwin-universal-dmg-installer",
+      "name": "mockoon-darwin-universal-dmg-installer",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "mockoon",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "build": "installer",
+          "pattern": "mockoon.setup.{version}.universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mockoon-linux-amd64-appimage",
+      "name": "mockoon-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "mockoon",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "mockoon-{version}.x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mockoon-linux-amd64-deb",
+      "name": "mockoon-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "mockoon",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "mockoon-{version}.amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mockoon-linux-amd64-rpm",
+      "name": "mockoon-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "mockoon",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "mockoon-{version}.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mockoon-linux-amd64-snap",
+      "name": "mockoon-linux-amd64-snap",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "mockoon",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "mockoon-{version}.amd64.snap",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "snap",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mockoon-linux-arm64-appimage",
+      "name": "mockoon-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "mockoon",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "mockoon-{version}.arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mockoon-linux-arm64-deb",
+      "name": "mockoon-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "mockoon",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "mockoon-{version}.arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mockoon-windows--appx",
+      "name": "mockoon-windows--appx",
+      "os": "windows",
+      "arch": "any",
+      "product": "mockoon",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "mockoon.{version}.appx",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appx",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mockoon-windows--exe-installer",
+      "name": "mockoon-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "mockoon",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "mockoon.setup.{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mockoon-windows--exe-portable",
+      "name": "mockoon-windows--exe-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "mockoon",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "mockoon.portable.{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "mockoon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "模拟 HTTP 接口"
+}

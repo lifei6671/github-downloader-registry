@@ -1,0 +1,219 @@
+{
+  "id": "github:514553345",
+  "repository": {
+    "id": "514553345",
+    "owner": "OrcaSlicer",
+    "name": "OrcaSlicer"
+  },
+  "name": "OrcaSlicer",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "orcaslicer-appimage-ubuntu2404-linux--appimage",
+      "name": "orcaslicer-appimage-ubuntu2404-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "orcaslicer-appimage-ubuntu2404",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "orcaslicer_linux_appimage_ubuntu2404_{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "orcaslicer",
+            "appimage",
+            "ubuntu2404"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "orcaslicer-appimage-ubuntu2404-linux-arm64-appimage",
+      "name": "orcaslicer-appimage-ubuntu2404-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "orcaslicer-appimage-ubuntu2404",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "orcaslicer_linux_appimage_ubuntu2404_aarch64_{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "orcaslicer",
+            "appimage",
+            "ubuntu2404"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "orcaslicer-darwin-universal-dmg",
+      "name": "orcaslicer-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "orcaslicer",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "orcaslicer_mac_universal_{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "orcaslicer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "orcaslicer-flatpak-linux-amd64-flatpak",
+      "name": "orcaslicer-flatpak-linux-amd64-flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "orcaslicer-flatpak",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "orcaslicer-linux-flatpak_{version}_x86_64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "orcaslicer",
+            "flatpak"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "orcaslicer-flatpak-linux-arm64-flatpak",
+      "name": "orcaslicer-flatpak-linux-arm64-flatpak",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "orcaslicer-flatpak",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "orcaslicer-linux-flatpak_{version}_aarch64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "orcaslicer",
+            "flatpak"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "orcaslicer-windows-amd64-exe-installer",
+      "name": "orcaslicer-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "orcaslicer",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "orcaslicer_windows_installer_{version}_x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "orcaslicer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "orcaslicer-windows-amd64-zip-portable",
+      "name": "orcaslicer-windows-amd64-zip-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "orcaslicer",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "orcaslicer_windows_{version}_x64_portable.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "orcaslicer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "orcaslicer-windows-arm64-exe-installer",
+      "name": "orcaslicer-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "orcaslicer",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "orcaslicer_windows_installer_{version}_arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "orcaslicer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "orcaslicer-windows-arm64-zip-portable",
+      "name": "orcaslicer-windows-arm64-zip-portable",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "orcaslicer",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "portable",
+          "pattern": "orcaslicer_windows_{version}_arm64_portable.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "orcaslicer"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "为三维打印模型切片"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "github:246335987",
+  "repository": {
+    "id": "246335987",
+    "owner": "ventoy",
+    "name": "Ventoy"
+  },
+  "name": "Ventoy",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "ventoy-linux--tar.gz",
+      "name": "ventoy-linux--tar.gz",
+      "os": "linux",
+      "arch": "any",
+      "product": "ventoy",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "ventoy-{version}-linux.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "ventoy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ventoy-windows--zip",
+      "name": "ventoy-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "ventoy",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "ventoy-{version}-windows.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "ventoy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "从同一 USB 设备启动多个系统镜像"
+}

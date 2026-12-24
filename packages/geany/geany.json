@@ -1,0 +1,45 @@
+{
+  "id": "github:2532922",
+  "repository": {
+    "id": "2532922",
+    "owner": "geany",
+    "name": "geany"
+  },
+  "name": "Geany",
+  "category_id": "editors",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "geany-windows--exe-installer",
+      "name": "geany-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "geany",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "geany-{version}_setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "geany"
+          ],
+          "exclude_keywords": [
+            "unsigned"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "轻量代码编辑与构建环境",
+  "tags": [
+    "text-editor"
+  ]
+}

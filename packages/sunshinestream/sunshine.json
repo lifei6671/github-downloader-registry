@@ -1,0 +1,68 @@
+{
+  "id": "github:438803890",
+  "repository": {
+    "id": "438803890",
+    "owner": "SunshineStream",
+    "name": "Sunshine"
+  },
+  "name": "Sunshine",
+  "category_id": "remote",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "sunshine-linux-amd64-flatpak",
+      "name": "sunshine-linux-amd64-flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "sunshine",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "sunshine_x86_64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "sunshine"
+          ],
+          "exclude_keywords": [
+            "debug"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sunshine-linux-arm64-flatpak",
+      "name": "sunshine-linux-arm64-flatpak",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "sunshine",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "sunshine_aarch64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "sunshine"
+          ],
+          "exclude_keywords": [
+            "debug"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "将电脑桌面和游戏串流到其他设备",
+  "tags": [
+    "remote-desktop"
+  ]
+}

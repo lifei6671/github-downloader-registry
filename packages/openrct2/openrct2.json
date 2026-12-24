@@ -1,0 +1,283 @@
+{
+  "id": "github:18348651",
+  "repository": {
+    "id": "18348651",
+    "owner": "OpenRCT2",
+    "name": "OpenRCT2"
+  },
+  "name": "OpenRCT2",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "openrct2-android--apk",
+      "name": "openrct2-android--apk",
+      "os": "android",
+      "arch": "any",
+      "product": "openrct2",
+      "rules": [
+        {
+          "os": "android",
+          "pattern": "openrct2-{version}-android.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "openrct2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openrct2-darwin-universal-zip",
+      "name": "openrct2-darwin-universal-zip",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "openrct2",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "openrct2-{version}-macos-universal.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "openrct2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openrct2-linux-amd64-appimage",
+      "name": "openrct2-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openrct2",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openrct2-{version}-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "openrct2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openrct2-noble-linux-amd64-tar.gz",
+      "name": "openrct2-noble-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openrct2-noble",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openrct2-{version}-linux-noble-x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "openrct2",
+            "noble"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openrct2-resolute-linux-amd64-tar.gz",
+      "name": "openrct2-resolute-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openrct2-resolute",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openrct2-{version}-linux-resolute-x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "openrct2",
+            "resolute"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openrct2-trixie-linux-amd64-tar.gz",
+      "name": "openrct2-trixie-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openrct2-trixie",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openrct2-{version}-linux-trixie-x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "openrct2",
+            "trixie"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openrct2-win32-windows--exe-installer",
+      "name": "openrct2-win32-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "openrct2-win32",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "openrct2-{version}-windows-installer-win32.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "openrct2",
+            "win32"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openrct2-win32-windows--zip-portable",
+      "name": "openrct2-win32-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "openrct2-win32",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "openrct2-{version}-windows-portable-win32.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "openrct2",
+            "win32"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openrct2-windows-amd64-exe-installer",
+      "name": "openrct2-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "openrct2",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "openrct2-{version}-windows-installer-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "openrct2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openrct2-windows-amd64-zip-portable",
+      "name": "openrct2-windows-amd64-zip-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "openrct2",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "openrct2-{version}-windows-portable-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "openrct2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openrct2-windows-arm64-exe-installer",
+      "name": "openrct2-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "openrct2",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "openrct2-{version}-windows-installer-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "openrct2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openrct2-windows-arm64-zip-portable",
+      "name": "openrct2-windows-arm64-zip-portable",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "openrct2",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "portable",
+          "pattern": "openrct2-{version}-windows-portable-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "openrct2"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "过山车大亨 2 的开源实现，需原版资源"
+}

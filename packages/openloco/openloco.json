@@ -1,0 +1,84 @@
+{
+  "id": "github:116523281",
+  "repository": {
+    "id": "116523281",
+    "owner": "OpenLoco",
+    "name": "OpenLoco"
+  },
+  "name": "OpenLoco",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "openloco-darwin-arm64-zip",
+      "name": "openloco-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "openloco",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "openloco-{version}-macos-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "openloco"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openloco-win32-windows--zip-portable",
+      "name": "openloco-win32-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "openloco-win32",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "openloco-{version}-windows-portable-win32.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "openloco",
+            "win32"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openloco-windows-amd64-zip-portable",
+      "name": "openloco-windows-amd64-zip-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "openloco",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "openloco-{version}-windows-portable-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "openloco"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "运输经营游戏引擎，需原版资源"
+}

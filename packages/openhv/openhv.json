@@ -1,0 +1,100 @@
+{
+  "id": "github:230754486",
+  "repository": {
+    "id": "230754486",
+    "owner": "OpenHV",
+    "name": "OpenHV"
+  },
+  "name": "OpenHV",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "openhv-darwin--dmg",
+      "name": "openhv-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "openhv",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "openhv-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "openhv"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openhv-linux-amd64-appimage",
+      "name": "openhv-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "openhv",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "openhv-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "openhv"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openhv-windows-386-exe",
+      "name": "openhv-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "openhv",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "openhv-{version}-x86.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "openhv"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openhv-windows-amd64-exe",
+      "name": "openhv-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "openhv",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "openhv-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "openhv"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "即时战略游戏"
+}

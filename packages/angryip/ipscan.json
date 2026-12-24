@@ -1,0 +1,126 @@
+{
+  "id": "github:1968850",
+  "repository": {
+    "id": "1968850",
+    "owner": "angryip",
+    "name": "ipscan"
+  },
+  "name": "Angry IP Scanner",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "ipscan-all-linux--deb",
+      "name": "ipscan-all-linux--deb",
+      "os": "linux",
+      "arch": "any",
+      "product": "ipscan-all",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "ipscan_{version}_all.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "ipscan",
+            "all"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ipscan-linux-amd64-deb",
+      "name": "ipscan-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "ipscan",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "ipscan_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "ipscan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ipscan-linux-amd64-rpm",
+      "name": "ipscan-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "ipscan",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "ipscan-{version}-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "ipscan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ipscan-windows--exe",
+      "name": "ipscan-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "ipscan",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "ipscan-{version}-win.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "ipscan"
+          ],
+          "exclude_keywords": [
+            "debug",
+            "symbols"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ipscan-windows--exe-installer",
+      "name": "ipscan-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "ipscan",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "ipscan-{version}-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "ipscan"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "扫描局域网地址和端口"
+}

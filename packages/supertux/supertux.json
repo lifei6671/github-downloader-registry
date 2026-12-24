@@ -1,0 +1,59 @@
+{
+  "id": "github:14650917",
+  "repository": {
+    "id": "14650917",
+    "owner": "SuperTux",
+    "name": "supertux"
+  },
+  "name": "SuperTux",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "supertux-windows-386-msi",
+      "name": "supertux-windows-386-msi",
+      "os": "windows",
+      "arch": "386",
+      "product": "supertux",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "supertux-{version}-win32.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "supertux"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "supertux-windows-amd64-msi",
+      "name": "supertux-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "supertux",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "supertux-{version}-win64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "supertux"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "横版平台跳跃游戏"
+}

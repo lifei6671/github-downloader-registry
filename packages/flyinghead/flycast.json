@@ -1,0 +1,121 @@
+{
+  "id": "github:131286494",
+  "repository": {
+    "id": "131286494",
+    "owner": "flyinghead",
+    "name": "flycast"
+  },
+  "name": "Flycast",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "flycast-darwin--zip",
+      "name": "flycast-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "flycast",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "flycast-macos-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "flycast"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flycast-linux-amd64-appimage",
+      "name": "flycast-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "flycast",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "flycast-x86_64-{version}.appimage",
+          "rule_id": "target",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "flycast"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "previous",
+          "selector": {
+            "max_exclusive": "2.7.0"
+          },
+          "rules": [
+            {
+              "os": "linux",
+              "arch": "amd64",
+              "pattern": "flycast-x86_64.appimage",
+              "rule_id": "target",
+              "enabled": true,
+              "extension": "appimage",
+              "include_keywords": [
+                "flycast"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flycast-windows--appx",
+      "name": "flycast-windows--appx",
+      "os": "windows",
+      "arch": "any",
+      "product": "flycast",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "flycast-{version}.appx",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appx",
+          "include_keywords": [
+            "flycast"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "flycast-windows-amd64-zip",
+      "name": "flycast-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "flycast",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "flycast-win64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "flycast"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "Dreamcast 和街机模拟器"
+}

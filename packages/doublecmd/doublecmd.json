@@ -1,0 +1,146 @@
+{
+  "id": "github:122294881",
+  "repository": {
+    "id": "122294881",
+    "owner": "doublecmd",
+    "name": "doublecmd"
+  },
+  "name": "Double Commander",
+  "category_id": "files",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "doublecmd-windows-386-exe",
+      "name": "doublecmd-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "doublecmd",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "doublecmd-{version}.i386-win32.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "doublecmd"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "doublecmd-windows-386-msi",
+      "name": "doublecmd-windows-386-msi",
+      "os": "windows",
+      "arch": "386",
+      "product": "doublecmd",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "doublecmd-{version}.i386-win32.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "doublecmd"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "doublecmd-windows-386-zip",
+      "name": "doublecmd-windows-386-zip",
+      "os": "windows",
+      "arch": "386",
+      "product": "doublecmd",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "doublecmd-{version}.i386-win32.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "doublecmd"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "doublecmd-windows-amd64-exe",
+      "name": "doublecmd-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "doublecmd",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "doublecmd-{version}.x86_64-win64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "doublecmd"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "doublecmd-windows-amd64-msi",
+      "name": "doublecmd-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "doublecmd",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "doublecmd-{version}.x86_64-win64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "doublecmd"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "doublecmd-windows-amd64-zip",
+      "name": "doublecmd-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "doublecmd",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "doublecmd-{version}.x86_64-win64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "doublecmd"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "双栏文件管理器",
+  "tags": [
+    "file-manager"
+  ]
+}

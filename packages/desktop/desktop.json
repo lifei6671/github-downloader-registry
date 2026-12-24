@@ -1,0 +1,59 @@
+{
+  "id": "github:58559694",
+  "repository": {
+    "id": "58559694",
+    "owner": "desktop",
+    "name": "desktop"
+  },
+  "name": "GitHub Desktop",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "githubdesktopsetup-windows-amd64-exe",
+      "name": "githubdesktopsetup-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "githubdesktopsetup",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "githubdesktopsetup-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "githubdesktopsetup"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "githubdesktopsetup-windows-amd64-msi",
+      "name": "githubdesktopsetup-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "githubdesktopsetup",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "githubdesktopsetup-x64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "githubdesktopsetup"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理 Git 仓库与分支"
+}

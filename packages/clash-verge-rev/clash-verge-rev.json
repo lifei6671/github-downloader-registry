@@ -1,0 +1,247 @@
+{
+  "id": "github:721767116",
+  "repository": {
+    "id": "721767116",
+    "owner": "clash-verge-rev",
+    "name": "clash-verge-rev"
+  },
+  "name": "Clash Verge Rev",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "clash-verge-armhfp-linux--rpm",
+      "name": "clash-verge-armhfp-linux--rpm",
+      "os": "linux",
+      "arch": "any",
+      "product": "clash-verge-armhfp",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "clash.verge-{version}-1.armhfp.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "clash",
+            "verge",
+            "armhfp"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-verge-darwin-amd64-dmg",
+      "name": "clash-verge-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "clash-verge",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "clash.verge_{version}_x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "clash",
+            "verge"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-verge-darwin-arm64-dmg",
+      "name": "clash-verge-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "clash-verge",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "clash.verge_{version}_aarch64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "clash",
+            "verge"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-verge-linux-amd64-deb",
+      "name": "clash-verge-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "clash-verge",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "clash.verge_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "clash",
+            "verge"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-verge-linux-amd64-rpm",
+      "name": "clash-verge-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "clash-verge",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "clash.verge-{version}-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "clash",
+            "verge"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-verge-linux-arm64-deb",
+      "name": "clash-verge-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "clash-verge",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "clash.verge_{version}_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "clash",
+            "verge"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-verge-linux-arm64-rpm",
+      "name": "clash-verge-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "clash-verge",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "clash.verge-{version}-1.aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "clash",
+            "verge"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-verge-linux-armv7-deb",
+      "name": "clash-verge-linux-armv7-deb",
+      "os": "linux",
+      "arch": "other",
+      "product": "clash-verge",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "armv7",
+          "pattern": "clash.verge_{version}_armhf.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "clash",
+            "verge"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-verge-windows-amd64-exe-installer",
+      "name": "clash-verge-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "clash-verge",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "clash.verge_{version}_x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "clash",
+            "verge"
+          ],
+          "exclude_keywords": [
+            "fixed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-verge-windows-arm64-exe-installer",
+      "name": "clash-verge-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "clash-verge",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "clash.verge_{version}_arm64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "clash",
+            "verge"
+          ],
+          "exclude_keywords": [
+            "fixed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理代理订阅和分流规则"
+}

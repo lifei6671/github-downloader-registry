@@ -1,0 +1,163 @@
+{
+  "id": "github:658928958",
+  "repository": {
+    "id": "658928958",
+    "owner": "ollama",
+    "name": "ollama"
+  },
+  "name": "Ollama",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "ollama-darwin--dmg",
+      "name": "ollama-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "ollama",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "ollama.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "ollama"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ollama-darwin--zip",
+      "name": "ollama-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "ollama",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "ollama-darwin.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "ollama"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ollama-mlx-windows-amd64-zip",
+      "name": "ollama-mlx-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "ollama-mlx",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "ollama-windows-amd64-mlx.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "ollama",
+            "mlx"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ollama-rocm-windows-amd64-zip",
+      "name": "ollama-rocm-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "ollama-rocm",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "ollama-windows-amd64-rocm.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "ollama",
+            "rocm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ollama-windows-amd64-zip",
+      "name": "ollama-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "ollama",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "ollama-windows-amd64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "ollama"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ollama-windows-arm64-zip",
+      "name": "ollama-windows-arm64-zip",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "ollama",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "ollama-windows-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "ollama"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ollamasetup-windows--exe",
+      "name": "ollamasetup-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "ollamasetup",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "ollamasetup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "ollamasetup"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "在本机运行和管理语言模型"
+}

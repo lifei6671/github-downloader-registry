@@ -1,0 +1,201 @@
+{
+  "id": "github:23906078",
+  "repository": {
+    "id": "23906078",
+    "owner": "martinrotter",
+    "name": "rssguard"
+  },
+  "name": "RSS Guard",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "rssguard-text-qt5-linux-amd64-appimage",
+      "name": "rssguard-text-qt5-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rssguard-text-qt5",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rssguard-{version}-text-qt5-linux64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "rssguard",
+            "text",
+            "qt5"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rssguard-text-qt5-win7-windows--exe",
+      "name": "rssguard-text-qt5-win7-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "rssguard-text-qt5-win7",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "rssguard-{version}-text-qt5-win7.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rssguard",
+            "text",
+            "qt5",
+            "win7"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rssguard-text-qt6-linux-amd64-appimage",
+      "name": "rssguard-text-qt6-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rssguard-text-qt6",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rssguard-{version}-text-qt6-linux64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "rssguard",
+            "text",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rssguard-text-qt6-win10-windows--exe",
+      "name": "rssguard-text-qt6-win10-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "rssguard-text-qt6-win10",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "rssguard-{version}-text-qt6-win10.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rssguard",
+            "text",
+            "qt6",
+            "win10"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rssguard-web-qt5-linux-amd64-appimage",
+      "name": "rssguard-web-qt5-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rssguard-web-qt5",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rssguard-{version}-web-qt5-linux64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "rssguard",
+            "web",
+            "qt5"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rssguard-web-qt5-win7-windows--exe",
+      "name": "rssguard-web-qt5-win7-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "rssguard-web-qt5-win7",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "rssguard-{version}-web-qt5-win7.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rssguard",
+            "web",
+            "qt5",
+            "win7"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rssguard-web-qt6-linux-amd64-appimage",
+      "name": "rssguard-web-qt6-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rssguard-web-qt6",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rssguard-{version}-web-qt6-linux64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "rssguard",
+            "web",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rssguard-web-qt6-win10-windows--exe",
+      "name": "rssguard-web-qt6-win10-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "rssguard-web-qt6-win10",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "rssguard-{version}-web-qt6-win10.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rssguard",
+            "web",
+            "qt6",
+            "win10"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "订阅和阅读 RSS 资讯"
+}

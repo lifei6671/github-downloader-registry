@@ -1,0 +1,147 @@
+{
+  "id": "github:76293911",
+  "repository": {
+    "id": "76293911",
+    "owner": "jitsi",
+    "name": "jitsi-meet-electron"
+  },
+  "name": "Jitsi Meet",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "jitsi-meet-darwin--dmg",
+      "name": "jitsi-meet-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "jitsi-meet",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "jitsi-meet.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "jitsi",
+            "meet"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "jitsi-meet-linux-amd64-appimage",
+      "name": "jitsi-meet-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "jitsi-meet",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "jitsi-meet-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "jitsi",
+            "meet"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "jitsi-meet-linux-amd64-deb",
+      "name": "jitsi-meet-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "jitsi-meet",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "jitsi-meet-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "jitsi",
+            "meet"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "jitsi-meet-linux-arm64-appimage",
+      "name": "jitsi-meet-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "jitsi-meet",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "jitsi-meet-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "jitsi",
+            "meet"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "jitsi-meet-linux-arm64-deb",
+      "name": "jitsi-meet-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "jitsi-meet",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "jitsi-meet-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "jitsi",
+            "meet"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "jitsi-meet-windows--exe",
+      "name": "jitsi-meet-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "jitsi-meet",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "jitsi-meet.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "jitsi",
+            "meet"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "参加视频会议"
+}

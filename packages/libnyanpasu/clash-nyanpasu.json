@@ -1,0 +1,181 @@
+{
+  "id": "github:716838500",
+  "repository": {
+    "id": "716838500",
+    "owner": "libnyanpasu",
+    "name": "clash-nyanpasu"
+  },
+  "name": "Clash Nyanpasu",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "clash-nyanpasu-darwin-amd64-dmg",
+      "name": "clash-nyanpasu-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "clash-nyanpasu",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "clash.nyanpasu_{version}_x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "clash",
+            "nyanpasu"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-nyanpasu-darwin-arm64-dmg",
+      "name": "clash-nyanpasu-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "clash-nyanpasu",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "clash.nyanpasu_{version}_aarch64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "clash",
+            "nyanpasu"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-nyanpasu-linux-amd64-appimage",
+      "name": "clash-nyanpasu-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "clash-nyanpasu",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "clash.nyanpasu_{version}_amd64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "clash",
+            "nyanpasu"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-nyanpasu-linux-amd64-deb",
+      "name": "clash-nyanpasu-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "clash-nyanpasu",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "clash.nyanpasu_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "clash",
+            "nyanpasu"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-nyanpasu-linux-arm64-deb",
+      "name": "clash-nyanpasu-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "clash-nyanpasu",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "clash.nyanpasu_{version}_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "clash",
+            "nyanpasu"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-nyanpasu-windows-amd64-exe-installer",
+      "name": "clash-nyanpasu-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "clash-nyanpasu",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "clash.nyanpasu_{version}_x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "clash",
+            "nyanpasu"
+          ],
+          "exclude_keywords": [
+            "fixed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "clash-nyanpasu-windows-arm64-exe-installer",
+      "name": "clash-nyanpasu-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "clash-nyanpasu",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "clash.nyanpasu_{version}_arm64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "clash",
+            "nyanpasu"
+          ],
+          "exclude_keywords": [
+            "fixed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理代理节点与规则"
+}

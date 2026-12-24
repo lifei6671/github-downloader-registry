@@ -1,0 +1,202 @@
+{
+  "id": "github:946087422",
+  "repository": {
+    "id": "946087422",
+    "owner": "Kilo-Org",
+    "name": "kilocode"
+  },
+  "name": "Kilo Code",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "kilo-darwin-amd64-zip",
+      "name": "kilo-darwin-amd64-zip",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "kilo",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "kilo-darwin-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "kilo"
+          ],
+          "exclude_keywords": [
+            "baseline"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "kilo-darwin-arm64-zip",
+      "name": "kilo-darwin-arm64-zip",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "kilo",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "kilo-darwin-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "kilo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "kilo-linux-amd64-tar.gz",
+      "name": "kilo-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "kilo",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "kilo-linux-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "kilo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "kilo-linux-amd64-tar.gz-musl",
+      "name": "kilo-linux-amd64-tar.gz-musl",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "kilo",
+      "build": "musl",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "build": "musl",
+          "pattern": "kilo-linux-x64-musl.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "kilo"
+          ],
+          "exclude_keywords": [
+            "baseline"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "kilo-linux-arm64-tar.gz",
+      "name": "kilo-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "kilo",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "kilo-linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "kilo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "kilo-linux-arm64-tar.gz-musl",
+      "name": "kilo-linux-arm64-tar.gz-musl",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "kilo",
+      "build": "musl",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "build": "musl",
+          "pattern": "kilo-linux-arm64-musl.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "kilo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "kilo-windows-amd64-zip",
+      "name": "kilo-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "kilo",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "kilo-windows-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "kilo"
+          ],
+          "exclude_keywords": [
+            "baseline"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "kilo-windows-arm64-zip",
+      "name": "kilo-windows-arm64-zip",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "kilo",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "kilo-windows-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "kilo"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "在命令行使用编程助手",
+  "tags": [
+    "ai-coding",
+    "cli"
+  ]
+}

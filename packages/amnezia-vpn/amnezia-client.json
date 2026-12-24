@@ -1,0 +1,235 @@
+{
+  "id": "github:315035371",
+  "repository": {
+    "id": "315035371",
+    "owner": "amnezia-vpn",
+    "name": "amnezia-client"
+  },
+  "name": "AmneziaVPN",
+  "category_id": "network",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "amneziavpn-android11-android-386-apk",
+      "name": "amneziavpn-android11-android-386-apk",
+      "os": "android",
+      "arch": "386",
+      "product": "amneziavpn-android11",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "386",
+          "pattern": "amneziavpn_{version}_android11+_x86.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "amneziavpn",
+            "android11"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "amneziavpn-android11-android-amd64-apk",
+      "name": "amneziavpn-android11-android-amd64-apk",
+      "os": "android",
+      "arch": "amd64",
+      "product": "amneziavpn-android11",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "amd64",
+          "pattern": "amneziavpn_{version}_android11+_x86_64.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "amneziavpn",
+            "android11"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "amneziavpn-android11-android-arm64-apk",
+      "name": "amneziavpn-android11-android-arm64-apk",
+      "os": "android",
+      "arch": "arm64",
+      "product": "amneziavpn-android11",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "amneziavpn_{version}_android11+_arm64-v8a.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "amneziavpn",
+            "android11"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "amneziavpn-android11-android-armv7-apk",
+      "name": "amneziavpn-android11-android-armv7-apk",
+      "os": "android",
+      "arch": "other",
+      "product": "amneziavpn-android11",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "armv7",
+          "pattern": "amneziavpn_{version}_android11+_armeabi-v7a.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "amneziavpn",
+            "android11"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "amneziavpn-android9-android-386-apk",
+      "name": "amneziavpn-android9-android-386-apk",
+      "os": "android",
+      "arch": "386",
+      "product": "amneziavpn-android9",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "386",
+          "pattern": "amneziavpn_{version}_android9-10_x86.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "amneziavpn",
+            "android9"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "amneziavpn-android9-android-amd64-apk",
+      "name": "amneziavpn-android9-android-amd64-apk",
+      "os": "android",
+      "arch": "amd64",
+      "product": "amneziavpn-android9",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "amd64",
+          "pattern": "amneziavpn_{version}_android9-10_x86_64.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "amneziavpn",
+            "android9"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "amneziavpn-android9-android-arm64-apk",
+      "name": "amneziavpn-android9-android-arm64-apk",
+      "os": "android",
+      "arch": "arm64",
+      "product": "amneziavpn-android9",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "amneziavpn_{version}_android9-10_arm64-v8a.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "amneziavpn",
+            "android9"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "amneziavpn-android9-android-armv7-apk",
+      "name": "amneziavpn-android9-android-armv7-apk",
+      "os": "android",
+      "arch": "other",
+      "product": "amneziavpn-android9",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "armv7",
+          "pattern": "amneziavpn_{version}_android9-10_armeabi-v7a.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "amneziavpn",
+            "android9"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "amneziavpn-darwin-amd64-pkg",
+      "name": "amneziavpn-darwin-amd64-pkg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "amneziavpn",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "amneziavpn_{version}_macos_x64.pkg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "pkg",
+          "include_keywords": [
+            "amneziavpn"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "amneziavpn-windows-amd64-exe",
+      "name": "amneziavpn-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "amneziavpn",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "amneziavpn_{version}_windows_x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "amneziavpn"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理个人 VPN 连接"
+}

@@ -1,0 +1,308 @@
+{
+  "id": "github:546129875",
+  "repository": {
+    "id": "546129875",
+    "owner": "raphamorim",
+    "name": "rio"
+  },
+  "name": "Rio",
+  "category_id": "cli",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "rio-darwin--dmg",
+      "name": "rio-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "rio",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "rio.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "rio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rio-windows-amd64-exe-portable",
+      "name": "rio-windows-amd64-exe-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "rio",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "rio-portable-x86_64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rio-windows-amd64-msi-installer",
+      "name": "rio-windows-amd64-msi-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "rio",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "rio-installer-x86_64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "rio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rio-windows-arm64-exe-portable",
+      "name": "rio-windows-arm64-exe-portable",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "rio",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "portable",
+          "pattern": "rio-portable-aarch64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rio-windows-arm64-msi-installer",
+      "name": "rio-windows-arm64-msi-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "rio",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "rio-installer-aarch64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "rio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rioterm-wayland-linux-amd64-deb",
+      "name": "rioterm-wayland-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rioterm-wayland",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rioterm_{version}_amd64_wayland.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "rioterm",
+            "wayland"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rioterm-wayland-linux-amd64-rpm",
+      "name": "rioterm-wayland-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rioterm-wayland",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rioterm-{version}-1.x86_64_wayland.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "rioterm",
+            "wayland"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rioterm-wayland-linux-arm64-deb",
+      "name": "rioterm-wayland-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "rioterm-wayland",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "rioterm_{version}_arm64_wayland.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "rioterm",
+            "wayland"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rioterm-wayland-linux-arm64-rpm",
+      "name": "rioterm-wayland-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "rioterm-wayland",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "rioterm-{version}-1.aarch64_wayland.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "rioterm",
+            "wayland"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rioterm-x11-linux-amd64-deb",
+      "name": "rioterm-x11-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rioterm-x11",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rioterm_{version}_amd64_x11.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "rioterm",
+            "x11"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rioterm-x11-linux-amd64-rpm",
+      "name": "rioterm-x11-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rioterm-x11",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rioterm-{version}-1.x86_64_x11.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "rioterm",
+            "x11"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rioterm-x11-linux-arm64-deb",
+      "name": "rioterm-x11-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "rioterm-x11",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "rioterm_{version}_arm64_x11.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "rioterm",
+            "x11"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rioterm-x11-linux-arm64-rpm",
+      "name": "rioterm-x11-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "rioterm-x11",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "rioterm-{version}-1.aarch64_x11.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "rioterm",
+            "x11"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "跨平台终端模拟器",
+  "tags": [
+    "terminal-emulator"
+  ]
+}

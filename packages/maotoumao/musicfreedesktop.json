@@ -1,0 +1,135 @@
+{
+  "id": "github:646034058",
+  "repository": {
+    "id": "646034058",
+    "owner": "maotoumao",
+    "name": "MusicFreeDesktop"
+  },
+  "name": "MusicFree Desktop",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "musicfree-darwin-amd64-dmg",
+      "name": "musicfree-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "musicfree",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "musicfree-{version}-darwin-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "musicfree"
+          ],
+          "exclude_keywords": [
+            "legacy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "musicfree-darwin-arm64-dmg",
+      "name": "musicfree-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "musicfree",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "musicfree-{version}-darwin-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "musicfree"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "musicfree-linux-amd64-deb",
+      "name": "musicfree-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "musicfree",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "musicfree-{version}-linux-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "musicfree"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "musicfree-windows-amd64-exe-installer",
+      "name": "musicfree-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "musicfree",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "musicfree-{version}-win32-x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "musicfree"
+          ],
+          "exclude_keywords": [
+            "legacy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "musicfree-windows-amd64-zip-portable",
+      "name": "musicfree-windows-amd64-zip-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "musicfree",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "musicfree-{version}-win32-x64-portable.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "musicfree"
+          ],
+          "exclude_keywords": [
+            "legacy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "支持插件的桌面音乐播放器"
+}

@@ -1,0 +1,227 @@
+{
+  "id": "github:486815039",
+  "repository": {
+    "id": "486815039",
+    "owner": "actualbudget",
+    "name": "actual"
+  },
+  "name": "Actual",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "actual-darwin-amd64-dmg",
+      "name": "actual-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "actual",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "actual-mac-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "actual"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "actual-darwin-arm64-dmg",
+      "name": "actual-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "actual",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "actual-mac-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "actual"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "actual-linux-amd64-appimage",
+      "name": "actual-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "actual",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "actual-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "actual"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "actual-linux-arm64-appimage",
+      "name": "actual-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "actual",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "actual-linux-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "actual"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "actual-windows-386-appx",
+      "name": "actual-windows-386-appx",
+      "os": "windows",
+      "arch": "386",
+      "product": "actual",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "actual-windows-ia32.appx",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appx",
+          "include_keywords": [
+            "actual"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "actual-windows-386-exe",
+      "name": "actual-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "actual",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "actual-windows-ia32.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "actual"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "actual-windows-amd64-appx",
+      "name": "actual-windows-amd64-appx",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "actual",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "actual-windows-x64.appx",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appx",
+          "include_keywords": [
+            "actual"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "actual-windows-amd64-exe",
+      "name": "actual-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "actual",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "actual-windows-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "actual"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "actual-windows-arm64-appx",
+      "name": "actual-windows-arm64-appx",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "actual",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "actual-windows-arm64.appx",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appx",
+          "include_keywords": [
+            "actual"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "actual-windows-arm64-exe",
+      "name": "actual-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "actual",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "actual-windows-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "actual"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理个人预算与收支"
+}

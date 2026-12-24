@@ -1,0 +1,38 @@
+{
+  "id": "github:743704912",
+  "repository": {
+    "id": "743704912",
+    "owner": "mihonapp",
+    "name": "mihon"
+  },
+  "name": "Mihon",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "mihon-android-arm64-apk",
+      "name": "mihon-android-arm64-apk",
+      "os": "android",
+      "arch": "arm64",
+      "product": "mihon",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "mihon-arm64-v8a-{version}.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "mihon"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "在 Android 上阅读漫画"
+}

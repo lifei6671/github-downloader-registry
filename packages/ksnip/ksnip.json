@@ -1,0 +1,141 @@
+{
+  "id": "github:64607359",
+  "repository": {
+    "id": "64607359",
+    "owner": "ksnip",
+    "name": "ksnip"
+  },
+  "name": "Ksnip",
+  "category_id": "capture",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "ksnip-darwin--dmg",
+      "name": "ksnip-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "ksnip",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "ksnip-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "ksnip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ksnip-linux--deb",
+      "name": "ksnip-linux--deb",
+      "os": "linux",
+      "arch": "any",
+      "product": "ksnip",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "ksnip-{version}.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "ksnip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ksnip-linux--rpm",
+      "name": "ksnip-linux--rpm",
+      "os": "linux",
+      "arch": "any",
+      "product": "ksnip",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "ksnip-{version}.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "ksnip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ksnip-linux-amd64-appimage",
+      "name": "ksnip-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "ksnip",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "ksnip-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "ksnip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ksnip-windows--msi",
+      "name": "ksnip-windows--msi",
+      "os": "windows",
+      "arch": "any",
+      "product": "ksnip",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "ksnip-{version}.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "ksnip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ksnip-windows--zip",
+      "name": "ksnip-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "ksnip",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "ksnip-{version}-windows.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "ksnip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "截图、标注与分享",
+  "tags": [
+    "screenshot-tool"
+  ]
+}

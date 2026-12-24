@@ -1,0 +1,101 @@
+{
+  "id": "github:8986217",
+  "repository": {
+    "id": "8986217",
+    "owner": "koreader",
+    "name": "koreader"
+  },
+  "name": "KOReader",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "koreader-android-386-apk",
+      "name": "koreader-android-386-apk",
+      "os": "android",
+      "arch": "386",
+      "product": "koreader",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "386",
+          "pattern": "koreader-android-x86-{version}.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "koreader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-android-arm-apk",
+      "name": "koreader-android-arm-apk",
+      "os": "android",
+      "arch": "arm",
+      "product": "koreader",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm",
+          "pattern": "koreader-android-arm-{version}.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "koreader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-android-arm64-apk",
+      "name": "koreader-android-arm64-apk",
+      "os": "android",
+      "arch": "arm64",
+      "product": "koreader",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "koreader-android-arm64-{version}.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "koreader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-linux-amd64-tar.xz",
+      "name": "koreader-linux-amd64-tar.xz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "koreader",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "koreader-linux-x86_64-{version}.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "koreader"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "阅读电子书和 PDF 文档"
+}

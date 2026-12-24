@@ -1,0 +1,174 @@
+{
+  "id": "github:112370765",
+  "repository": {
+    "id": "112370765",
+    "owner": "texstudio-org",
+    "name": "texstudio"
+  },
+  "name": "TeXstudio",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "texstudio-darwin--zip",
+      "name": "texstudio-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "texstudio",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "texstudio-{version}-osx.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "texstudio"
+          ],
+          "exclude_keywords": [
+            "m1"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "texstudio-linux-amd64-appimage",
+      "name": "texstudio-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "texstudio",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "texstudio-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "texstudio"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "texstudio-m1-darwin--zip",
+      "name": "texstudio-m1-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "texstudio-m1",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "texstudio-{version}-osx-m1.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "texstudio",
+            "m1"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "texstudio-qt6-signed-windows--exe",
+      "name": "texstudio-qt6-signed-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "texstudio-qt6-signed",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "texstudio-{version}-win-qt6-signed.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "texstudio",
+            "qt6",
+            "signed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "texstudio-qt6-signed-windows-arm-exe",
+      "name": "texstudio-qt6-signed-windows-arm-exe",
+      "os": "windows",
+      "arch": "arm",
+      "product": "texstudio-qt6-signed",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm",
+          "pattern": "texstudio-{version}-win-arm-qt6-signed.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "texstudio",
+            "qt6",
+            "signed"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "texstudio-qt6-windows--zip-portable",
+      "name": "texstudio-qt6-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "texstudio-qt6",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "texstudio-{version}-win-portable-qt6.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "texstudio",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "texstudio-qt6-windows-arm-zip-portable",
+      "name": "texstudio-qt6-windows-arm-zip-portable",
+      "os": "windows",
+      "arch": "arm",
+      "product": "texstudio-qt6",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm",
+          "build": "portable",
+          "pattern": "texstudio-{version}-win-arm-portable-qt6.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "texstudio",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "编辑和编译 LaTeX 文档"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "github:257526212",
+  "repository": {
+    "id": "257526212",
+    "owner": "Flow-Launcher",
+    "name": "Flow.Launcher"
+  },
+  "name": "Flow Launcher",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "flow-launcher-windows--exe-installer",
+      "name": "flow-launcher-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "flow-launcher",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "flow-launcher-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "flow",
+            "launcher"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "搜索文件并快速启动应用"
+}

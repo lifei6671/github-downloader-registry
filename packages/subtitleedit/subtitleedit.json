@@ -1,0 +1,187 @@
+{
+  "id": "github:16473585",
+  "repository": {
+    "id": "16473585",
+    "owner": "SubtitleEdit",
+    "name": "subtitleedit"
+  },
+  "name": "Subtitle Edit",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "subtitleedit-darwin-amd64-dmg",
+      "name": "subtitleedit-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "subtitleedit",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "subtitleedit-macos-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "subtitleedit"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "subtitleedit-darwin-arm64-dmg",
+      "name": "subtitleedit-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "subtitleedit",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "subtitleedit-macos-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "subtitleedit"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "subtitleedit-linux-amd64-flatpak",
+      "name": "subtitleedit-linux-amd64-flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "subtitleedit",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "subtitleedit-linux-x64.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "subtitleedit"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "subtitleedit-linux-amd64-tar.gz",
+      "name": "subtitleedit-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "subtitleedit",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "subtitleedit-linux-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "subtitleedit"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "subtitleedit-linux-arm64-tar.gz",
+      "name": "subtitleedit-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "subtitleedit",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "subtitleedit-linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "subtitleedit"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "subtitleedit-windows-amd64-exe-installer",
+      "name": "subtitleedit-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "subtitleedit",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "subtitleedit-windows-x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "subtitleedit"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "subtitleedit-windows-amd64-zip",
+      "name": "subtitleedit-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "subtitleedit",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "subtitleedit-windows-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "subtitleedit"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "subtitleedit-windows-arm64-zip",
+      "name": "subtitleedit-windows-arm64-zip",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "subtitleedit",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "subtitleedit-windows-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "subtitleedit"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "编辑字幕并校准时间轴"
+}

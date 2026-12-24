@@ -1,0 +1,295 @@
+{
+  "id": "github:377163326",
+  "repository": {
+    "id": "377163326",
+    "owner": "Devolutions",
+    "name": "UniGetUI"
+  },
+  "name": "UniGetUI",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "unigetui-darwin-amd64-dmg",
+      "name": "unigetui-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "unigetui",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "unigetui.macos-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-darwin-amd64-tar.gz",
+      "name": "unigetui-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "unigetui",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "unigetui.macos-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-darwin-arm64-dmg",
+      "name": "unigetui-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "unigetui",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "unigetui.macos-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-darwin-arm64-tar.gz",
+      "name": "unigetui-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "unigetui",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "unigetui.macos-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-linux-amd64-deb",
+      "name": "unigetui-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "unigetui",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "unigetui.linux-x64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-linux-amd64-rpm",
+      "name": "unigetui-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "unigetui",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "unigetui.linux-x64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-linux-amd64-tar.gz",
+      "name": "unigetui-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "unigetui",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "unigetui.linux-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-linux-arm64-deb",
+      "name": "unigetui-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "unigetui",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "unigetui.linux-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-linux-arm64-rpm",
+      "name": "unigetui-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "unigetui",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "unigetui.linux-arm64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-linux-arm64-tar.gz",
+      "name": "unigetui-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "unigetui",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "unigetui.linux-arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-windows--exe-installer",
+      "name": "unigetui-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "unigetui",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "unigetui.installer.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-windows-amd64-exe-installer",
+      "name": "unigetui-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "unigetui",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "unigetui.installer.x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unigetui-windows-arm64-exe-installer",
+      "name": "unigetui-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "unigetui",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "unigetui.installer.arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "unigetui"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "图形化管理软件包和更新"
+}

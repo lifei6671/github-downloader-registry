@@ -1,0 +1,81 @@
+{
+  "id": "github:65425538",
+  "repository": {
+    "id": "65425538",
+    "owner": "mhogomchungu",
+    "name": "sirikali"
+  },
+  "name": "SiriKali",
+  "category_id": "security",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "sirikaliqt5-windows--exe-installer",
+      "name": "sirikaliqt5-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "sirikaliqt5",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "sirikaliqt5-{version}.setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "sirikaliqt5"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sirikaliqt6-darwin--dmg",
+      "name": "sirikaliqt6-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "sirikaliqt6",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "sirikaliqt6-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "sirikaliqt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "sirikaliqt6-windows--exe-installer",
+      "name": "sirikaliqt6-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "sirikaliqt6",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "sirikaliqt6-{version}.setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "sirikaliqt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "挂载和管理加密目录"
+}

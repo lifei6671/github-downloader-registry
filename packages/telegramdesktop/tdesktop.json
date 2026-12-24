@@ -1,0 +1,200 @@
+{
+  "id": "github:19374812",
+  "repository": {
+    "id": "19374812",
+    "owner": "telegramdesktop",
+    "name": "tdesktop"
+  },
+  "name": "Telegram Desktop",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "td-darwin--dmg-installer",
+      "name": "td-darwin--dmg-installer",
+      "os": "darwin",
+      "arch": "any",
+      "product": "td",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "darwin",
+          "build": "installer",
+          "pattern": "td-setup-mac-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "td"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "td-linux-amd64-tar.xz-installer",
+      "name": "td-linux-amd64-tar.xz-installer",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "td",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "td-setup-linux-x64-{version}.tar.xz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.xz",
+          "include_keywords": [
+            "td"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "td-windows-386-exe-installer",
+      "name": "td-windows-386-exe-installer",
+      "os": "windows",
+      "arch": "386",
+      "product": "td",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "build": "installer",
+          "pattern": "td-setup-win-x86-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "td"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "td-windows-386-zip-portable",
+      "name": "td-windows-386-zip-portable",
+      "os": "windows",
+      "arch": "386",
+      "product": "td",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "build": "portable",
+          "pattern": "td-portable-win-x86-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "td"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "td-windows-amd64-exe-installer",
+      "name": "td-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "td",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "td-setup-win-x64-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "td"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "td-windows-amd64-zip-portable",
+      "name": "td-windows-amd64-zip-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "td",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "td-portable-win-x64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "td"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "td-windows-arm-exe-installer",
+      "name": "td-windows-arm-exe-installer",
+      "os": "windows",
+      "arch": "arm",
+      "product": "td",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm",
+          "build": "installer",
+          "pattern": "td-setup-win-arm-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "td"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "td-windows-arm-zip-portable",
+      "name": "td-windows-arm-zip-portable",
+      "os": "windows",
+      "arch": "arm",
+      "product": "td",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm",
+          "build": "portable",
+          "pattern": "td-portable-win-arm-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "td"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "收发 Telegram 消息和文件"
+}

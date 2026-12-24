@@ -1,0 +1,355 @@
+{
+  "id": "github:553135896",
+  "repository": {
+    "id": "553135896",
+    "owner": "PrismLauncher",
+    "name": "PrismLauncher"
+  },
+  "name": "PrismLauncher",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "prismlauncher-darwin--dmg",
+      "name": "prismlauncher-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "prismlauncher",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "prismlauncher-macos-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "prismlauncher"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-darwin--zip",
+      "name": "prismlauncher-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "prismlauncher",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "prismlauncher-macos-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "prismlauncher"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-linux-amd64-appimage",
+      "name": "prismlauncher-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "prismlauncher",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "prismlauncher-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "prismlauncher"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-linux-arm64-appimage",
+      "name": "prismlauncher-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "prismlauncher",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "prismlauncher-linux-aarch64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "prismlauncher"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-mingw-w64-windows--exe-installer",
+      "name": "prismlauncher-mingw-w64-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "prismlauncher-mingw-w64",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "prismlauncher-windows-mingw-w64-setup-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "prismlauncher",
+            "mingw",
+            "w64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-mingw-w64-windows--zip",
+      "name": "prismlauncher-mingw-w64-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "prismlauncher-mingw-w64",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "prismlauncher-windows-mingw-w64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "prismlauncher",
+            "mingw",
+            "w64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-mingw-w64-windows--zip-portable",
+      "name": "prismlauncher-mingw-w64-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "prismlauncher-mingw-w64",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "prismlauncher-windows-mingw-w64-portable-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "prismlauncher",
+            "mingw",
+            "w64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-msvc-windows--exe-installer",
+      "name": "prismlauncher-msvc-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "prismlauncher-msvc",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "prismlauncher-windows-msvc-setup-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "prismlauncher",
+            "msvc"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-msvc-windows--zip-portable",
+      "name": "prismlauncher-msvc-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "prismlauncher-msvc",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "prismlauncher-windows-msvc-portable-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "prismlauncher",
+            "msvc"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-msvc-windows-arm64-exe-installer",
+      "name": "prismlauncher-msvc-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "prismlauncher-msvc",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "prismlauncher-windows-msvc-arm64-setup-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "prismlauncher",
+            "msvc"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-msvc-windows-arm64-zip-portable",
+      "name": "prismlauncher-msvc-windows-arm64-zip-portable",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "prismlauncher-msvc",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "portable",
+          "pattern": "prismlauncher-windows-msvc-arm64-portable-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "prismlauncher",
+            "msvc"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-qt6-linux--tar.gz-portable",
+      "name": "prismlauncher-qt6-linux--tar.gz-portable",
+      "os": "linux",
+      "arch": "any",
+      "product": "prismlauncher-qt6",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "linux",
+          "build": "portable",
+          "pattern": "prismlauncher-linux-qt6-portable-{version}.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "prismlauncher",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-qt6-linux-arm64-tar.gz-portable",
+      "name": "prismlauncher-qt6-linux-arm64-tar.gz-portable",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "prismlauncher-qt6",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "build": "portable",
+          "pattern": "prismlauncher-linux-aarch64-qt6-portable-{version}.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "prismlauncher",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-windows--zip-msvc",
+      "name": "prismlauncher-windows--zip-msvc",
+      "os": "windows",
+      "arch": "any",
+      "product": "prismlauncher",
+      "build": "msvc",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "msvc",
+          "pattern": "prismlauncher-windows-msvc-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "prismlauncher"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "prismlauncher-windows-arm64-zip-msvc",
+      "name": "prismlauncher-windows-arm64-zip-msvc",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "prismlauncher",
+      "build": "msvc",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "msvc",
+          "pattern": "prismlauncher-windows-msvc-arm64-{version}.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "prismlauncher"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理 Minecraft 实例与模组"
+}

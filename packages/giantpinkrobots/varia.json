@@ -1,0 +1,86 @@
+{
+  "id": "github:722267905",
+  "repository": {
+    "id": "722267905",
+    "owner": "giantpinkrobots",
+    "name": "varia"
+  },
+  "name": "Varia",
+  "category_id": "downloads",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "io-github-giantpinkrobots-varia-linux--flatpak",
+      "name": "io-github-giantpinkrobots-varia-linux--flatpak",
+      "os": "linux",
+      "arch": "any",
+      "product": "io-github-giantpinkrobots-varia",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "io.github.giantpinkrobots.varia.flatpak",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "flatpak",
+          "include_keywords": [
+            "io",
+            "github",
+            "giantpinkrobots",
+            "varia"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "varia-windows-amd64-exe-installer",
+      "name": "varia-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "varia",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "varia-windows-setup-amd64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "varia"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "varia-windows-amd64-zip-portable",
+      "name": "varia-windows-amd64-zip-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "varia",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "varia-windows-portable-amd64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "varia"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理文件和种子下载"
+}

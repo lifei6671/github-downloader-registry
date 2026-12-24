@@ -1,0 +1,175 @@
+{
+  "id": "github:15634981",
+  "repository": {
+    "id": "15634981",
+    "owner": "godotengine",
+    "name": "godot"
+  },
+  "name": "Godot Engine",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "godot-stable-arm32-linux--zip",
+      "name": "godot-stable-arm32-linux--zip",
+      "os": "linux",
+      "arch": "any",
+      "product": "godot-stable-arm32",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "godot_{version}-stable_linux.arm32.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "godot",
+            "stable",
+            "arm32"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "godot-stable-editor-android--apk",
+      "name": "godot-stable-editor-android--apk",
+      "os": "android",
+      "arch": "any",
+      "product": "godot-stable-editor",
+      "rules": [
+        {
+          "os": "android",
+          "pattern": "godot_{version}-stable_android_editor.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "godot",
+            "stable",
+            "editor"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "godot-stable-exe-windows-386-zip",
+      "name": "godot-stable-exe-windows-386-zip",
+      "os": "windows",
+      "arch": "386",
+      "product": "godot-stable-exe",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "godot_{version}-stable_win32.exe.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "godot",
+            "stable",
+            "exe"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "godot-stable-exe-windows-amd64-zip",
+      "name": "godot-stable-exe-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "godot-stable-exe",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "godot_{version}-stable_win64.exe.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "godot",
+            "stable",
+            "exe"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "godot-stable-linux-arm64-zip",
+      "name": "godot-stable-linux-arm64-zip",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "godot-stable",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "godot_{version}-stable_linux.arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "godot",
+            "stable"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "godot-stable-mono-windows-386-zip",
+      "name": "godot-stable-mono-windows-386-zip",
+      "os": "windows",
+      "arch": "386",
+      "product": "godot-stable-mono",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "godot_{version}-stable_mono_win32.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "godot",
+            "stable",
+            "mono"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "godot-stable-mono-windows-amd64-zip",
+      "name": "godot-stable-mono-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "godot-stable-mono",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "godot_{version}-stable_mono_win64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "godot",
+            "stable",
+            "mono"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "开发二维与三维游戏"
+}

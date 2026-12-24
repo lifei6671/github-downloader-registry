@@ -1,0 +1,82 @@
+{
+  "id": "github:231104091",
+  "repository": {
+    "id": "231104091",
+    "owner": "undergroundwires",
+    "name": "privacy.sexy"
+  },
+  "name": "privacy.sexy",
+  "category_id": "security",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "privacy-sexy-darwin--dmg",
+      "name": "privacy-sexy-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "privacy-sexy",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "privacy.sexy-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "privacy",
+            "sexy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "privacy-sexy-linux--appimage",
+      "name": "privacy-sexy-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "privacy-sexy",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "privacy.sexy-{version}.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "privacy",
+            "sexy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "privacy-sexy-windows--exe-installer",
+      "name": "privacy-sexy-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "privacy-sexy",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "privacy.sexy-setup-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "privacy",
+            "sexy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理系统隐私设置"
+}

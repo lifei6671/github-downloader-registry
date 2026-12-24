@@ -1,0 +1,108 @@
+{
+  "id": "github:486999699",
+  "repository": {
+    "id": "486999699",
+    "owner": "cinnyapp",
+    "name": "cinny-desktop"
+  },
+  "name": "Cinny",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "cinny-desktop-darwin-universal-dmg",
+      "name": "cinny-desktop-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "cinny-desktop",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "cinny_desktop-universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "cinny",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cinny-desktop-linux-amd64-appimage",
+      "name": "cinny-desktop-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "cinny-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "cinny_desktop-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "cinny",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cinny-desktop-linux-amd64-deb",
+      "name": "cinny-desktop-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "cinny-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "cinny_desktop-x86_64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "cinny",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cinny-desktop-windows-amd64-msi",
+      "name": "cinny-desktop-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "cinny-desktop",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "cinny_desktop-x86_64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "cinny",
+            "desktop"
+          ],
+          "exclude_keywords": [
+            "no"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "访问 Matrix 聊天室"
+}

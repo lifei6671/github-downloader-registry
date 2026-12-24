@@ -1,0 +1,145 @@
+{
+  "id": "github:123522764",
+  "repository": {
+    "id": "123522764",
+    "owner": "jurplel",
+    "name": "qView"
+  },
+  "name": "qView",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "qview-darwin--dmg",
+      "name": "qview-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "qview",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "qview-{version}.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "qview"
+          ],
+          "exclude_keywords": [
+            "legacy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qview-linux-amd64-appimage",
+      "name": "qview-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "qview",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "qview-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "qview"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qview-windows-386-exe",
+      "name": "qview-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "qview",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "qview-{version}-win32.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "qview"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qview-windows-386-zip",
+      "name": "qview-windows-386-zip",
+      "os": "windows",
+      "arch": "386",
+      "product": "qview",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "qview-{version}-win32.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "qview"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qview-windows-amd64-exe",
+      "name": "qview-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "qview",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "qview-{version}-win64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "qview"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qview-windows-amd64-zip",
+      "name": "qview-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "qview",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "qview-{version}-win64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "qview"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "快速浏览本地图片"
+}

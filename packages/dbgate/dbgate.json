@@ -1,0 +1,304 @@
+{
+  "id": "github:229959677",
+  "repository": {
+    "id": "229959677",
+    "owner": "dbgate",
+    "name": "dbgate"
+  },
+  "name": "DbGate",
+  "category_id": "development",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "dbgate-latest-windows--exe",
+      "name": "dbgate-latest-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "dbgate-latest",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "dbgate-latest.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "dbgate",
+            "latest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-latest-windows--zip",
+      "name": "dbgate-latest-windows--zip",
+      "os": "windows",
+      "arch": "any",
+      "product": "dbgate-latest",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "dbgate-windows-latest.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "dbgate",
+            "latest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-latest-windows-arm64-exe",
+      "name": "dbgate-latest-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "dbgate-latest",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "dbgate-windows-latest-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "dbgate",
+            "latest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-latest-windows-arm64-zip",
+      "name": "dbgate-latest-windows-arm64-zip",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "dbgate-latest",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "dbgate-windows-latest-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "dbgate",
+            "latest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-premium-latest-linux--appimage",
+      "name": "dbgate-premium-latest-linux--appimage",
+      "os": "linux",
+      "arch": "any",
+      "product": "dbgate-premium-latest",
+      "rules": [
+        {
+          "os": "linux",
+          "pattern": "dbgate-premium-latest.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "dbgate",
+            "premium",
+            "latest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-premium-latest-windows--exe",
+      "name": "dbgate-premium-latest-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "dbgate-premium-latest",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "dbgate-premium-latest.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "dbgate",
+            "premium",
+            "latest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-premium-linux-amd64-appimage",
+      "name": "dbgate-premium-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "dbgate-premium",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "dbgate-premium-{version}-linux_x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "dbgate",
+            "premium"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-premium-windows-amd64-exe",
+      "name": "dbgate-premium-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "dbgate-premium",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "dbgate-premium-{version}-win_x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "dbgate",
+            "premium"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-windows--exe",
+      "name": "dbgate-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "dbgate",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "dbgate-{version}-win.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "dbgate"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-windows-amd64-exe",
+      "name": "dbgate-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "dbgate",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "dbgate-{version}-win_x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "dbgate"
+          ],
+          "exclude_keywords": [
+            "premium"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-windows-amd64-zip",
+      "name": "dbgate-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "dbgate",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "dbgate-{version}-win_x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "dbgate"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-windows-arm64-exe",
+      "name": "dbgate-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "dbgate",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "dbgate-{version}-win_arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "dbgate"
+          ],
+          "exclude_keywords": [
+            "latest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "dbgate-windows-arm64-zip",
+      "name": "dbgate-windows-arm64-zip",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "dbgate",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "dbgate-{version}-win_arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "dbgate"
+          ],
+          "exclude_keywords": [
+            "latest"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "跨数据库查询和数据管理"
+}

@@ -1,0 +1,352 @@
+{
+  "id": "github:38767563",
+  "repository": {
+    "id": "38767563",
+    "owner": "RocketChat",
+    "name": "Rocket.Chat.Electron"
+  },
+  "name": "Rocket.Chat",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "rocketchat-darwin--dmg",
+      "name": "rocketchat-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "rocketchat-{version}-mac.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-darwin--pkg",
+      "name": "rocketchat-darwin--pkg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "rocketchat-{version}-mac.pkg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "pkg",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "exclude_keywords": [
+            "mas"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-darwin--zip",
+      "name": "rocketchat-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "rocketchat-{version}-mac.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-linux-amd64-appimage",
+      "name": "rocketchat-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rocketchat-{version}-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-linux-amd64-deb",
+      "name": "rocketchat-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rocketchat-{version}-linux-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-linux-amd64-rpm",
+      "name": "rocketchat-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rocketchat-{version}-linux-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-linux-amd64-tar.gz",
+      "name": "rocketchat-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "rocketchat-{version}-linux-x64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-mas-darwin--pkg",
+      "name": "rocketchat-mas-darwin--pkg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "rocketchat-mas",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "rocketchat-{version}-mas.pkg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "pkg",
+          "include_keywords": [
+            "rocketchat",
+            "mas"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-windows--exe",
+      "name": "rocketchat-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "rocketchat-{version}-win.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-windows-386-appx",
+      "name": "rocketchat-windows-386-appx",
+      "os": "windows",
+      "arch": "386",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "rocketchat-{version}-win-ia32.appx",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appx",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-windows-386-exe",
+      "name": "rocketchat-windows-386-exe",
+      "os": "windows",
+      "arch": "386",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "rocketchat-{version}-win-ia32.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-windows-386-msi",
+      "name": "rocketchat-windows-386-msi",
+      "os": "windows",
+      "arch": "386",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "rocketchat-{version}-win-ia32.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-windows-amd64-appx",
+      "name": "rocketchat-windows-amd64-appx",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "rocketchat-{version}-win-x64.appx",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appx",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-windows-amd64-exe",
+      "name": "rocketchat-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "rocketchat-{version}-win-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-windows-amd64-msi",
+      "name": "rocketchat-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "rocketchat-{version}-win-x64.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "rocketchat-windows-arm64-appx",
+      "name": "rocketchat-windows-arm64-appx",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "rocketchat",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "rocketchat-{version}-win-arm64.appx",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appx",
+          "include_keywords": [
+            "rocketchat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "团队消息与协作"
+}

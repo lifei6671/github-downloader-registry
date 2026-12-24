@@ -1,0 +1,39 @@
+{
+  "id": "github:66016134",
+  "repository": {
+    "id": "66016134",
+    "owner": "henrypp",
+    "name": "simplewall"
+  },
+  "name": "simplewall",
+  "category_id": "security",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "simplewall-windows--exe-installer",
+      "name": "simplewall-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "simplewall",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "simplewall-{version}-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "simplewall"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "管理 Windows 应用联网规则"
+}

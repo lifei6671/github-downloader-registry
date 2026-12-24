@@ -1,0 +1,185 @@
+{
+  "id": "github:738733003",
+  "repository": {
+    "id": "738733003",
+    "owner": "danielmiessler",
+    "name": "Fabric"
+  },
+  "name": "Fabric",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "fabric-darwin-amd64-tar.gz",
+      "name": "fabric-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "fabric",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "fabric_darwin_x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "fabric"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fabric-darwin-arm64-tar.gz",
+      "name": "fabric-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "fabric",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "fabric_darwin_arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "fabric"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fabric-linux-386-tar.gz",
+      "name": "fabric-linux-386-tar.gz",
+      "os": "linux",
+      "arch": "386",
+      "product": "fabric",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "386",
+          "pattern": "fabric_linux_i386.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "fabric"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fabric-linux-amd64-tar.gz",
+      "name": "fabric-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "fabric",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "fabric_linux_x86_64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "fabric"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fabric-linux-arm64-tar.gz",
+      "name": "fabric-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "fabric",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "fabric_linux_arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "fabric"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fabric-windows-386-zip",
+      "name": "fabric-windows-386-zip",
+      "os": "windows",
+      "arch": "386",
+      "product": "fabric",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "386",
+          "pattern": "fabric_windows_i386.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "fabric"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fabric-windows-amd64-zip",
+      "name": "fabric-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "fabric",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "fabric_windows_x86_64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "fabric"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fabric-windows-arm64-zip",
+      "name": "fabric-windows-arm64-zip",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "fabric",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "fabric_windows_arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "fabric"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "在命令行运行提示词模板"
+}

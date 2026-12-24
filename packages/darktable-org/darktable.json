@@ -1,0 +1,122 @@
+{
+  "id": "github:3791835",
+  "repository": {
+    "id": "3791835",
+    "owner": "darktable-org",
+    "name": "darktable"
+  },
+  "name": "darktable",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "darktable-darwin-arm64-dmg",
+      "name": "darktable-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "darktable",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "darktable-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "darktable"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darktable-linux-amd64-appimage",
+      "name": "darktable-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "darktable",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "darktable-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "darktable"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darktable-linux-arm64-appimage",
+      "name": "darktable-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "darktable",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "darktable-{version}-aarch64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "darktable"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darktable-windows-amd64-exe",
+      "name": "darktable-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "darktable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "darktable-{version}-win64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "darktable"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darktable-woa64-windows--exe",
+      "name": "darktable-woa64-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "darktable-woa64",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "darktable-{version}-woa64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "darktable",
+            "woa64"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "处理 RAW 照片与管理图库"
+}

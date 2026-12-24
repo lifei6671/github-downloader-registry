@@ -1,0 +1,235 @@
+{
+  "id": "github:145452984",
+  "repository": {
+    "id": "145452984",
+    "owner": "deltachat",
+    "name": "deltachat-desktop"
+  },
+  "name": "Delta Chat",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "deltachat-darwin-arm64-dmg",
+      "name": "deltachat-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "deltachat",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "deltachat-{version}-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "deltachat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "deltachat-darwin-universal-dmg",
+      "name": "deltachat-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "deltachat",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "deltachat-{version}-universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "deltachat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "deltachat-desktop-linux-amd64-deb",
+      "name": "deltachat-desktop-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "deltachat-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "deltachat-desktop_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "deltachat",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "deltachat-desktop-linux-amd64-rpm",
+      "name": "deltachat-desktop-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "deltachat-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "deltachat-desktop-{version}.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "deltachat",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "deltachat-desktop-linux-arm64-deb",
+      "name": "deltachat-desktop-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "deltachat-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "deltachat-desktop_{version}_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "deltachat",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "deltachat-desktop-linux-arm64-rpm",
+      "name": "deltachat-desktop-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "deltachat-desktop",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "deltachat-desktop-{version}.aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "deltachat",
+            "desktop"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "deltachat-linux-amd64-appimage",
+      "name": "deltachat-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "deltachat",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "deltachat-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "deltachat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "deltachat-linux-arm64-appimage",
+      "name": "deltachat-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "deltachat",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "deltachat-{version}-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "deltachat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "deltachat-windows-amd64-exe-installer",
+      "name": "deltachat-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "deltachat",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "deltachat-{version}-setup.x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "deltachat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "deltachat-windows-amd64-exe-portable",
+      "name": "deltachat-windows-amd64-exe-portable",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "deltachat",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "portable",
+          "pattern": "deltachat-{version}-portable.x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "deltachat"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "通过电子邮件聊天"
+}

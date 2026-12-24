@@ -1,0 +1,109 @@
+{
+  "id": "github:40539005",
+  "repository": {
+    "id": "40539005",
+    "owner": "RawTherapee",
+    "name": "RawTherapee"
+  },
+  "name": "RawTherapee",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "rawtherapee-windows-amd64-exe-release",
+      "name": "rawtherapee-windows-amd64-exe-release",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "rawtherapee",
+      "build": "release",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "release",
+          "pattern": "rawtherapee_{version}_win64_x86_64_release.exe",
+          "rule_id": "target",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "rawtherapee"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "previous",
+          "selector": {
+            "max_exclusive": "5.13.0"
+          },
+          "rules": [
+            {
+              "os": "windows",
+              "arch": "amd64",
+              "build": "release",
+              "pattern": "rawtherapee_{version}_win64_release.exe",
+              "rule_id": "target",
+              "enabled": true,
+              "extension": "exe",
+              "include_keywords": [
+                "rawtherapee"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rawtherapee-windows-amd64-zip-release",
+      "name": "rawtherapee-windows-amd64-zip-release",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "rawtherapee",
+      "build": "release",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "release",
+          "pattern": "rawtherapee_{version}_win64_x86_64_release.zip",
+          "rule_id": "target",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "rawtherapee"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "previous",
+          "selector": {
+            "max_exclusive": "5.13.0"
+          },
+          "rules": [
+            {
+              "os": "windows",
+              "arch": "amd64",
+              "build": "release",
+              "pattern": "rawtherapee_{version}_win64_release.zip",
+              "rule_id": "target",
+              "enabled": true,
+              "extension": "zip",
+              "include_keywords": [
+                "rawtherapee"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "description": "处理相机 RAW 照片"
+}

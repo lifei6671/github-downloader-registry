@@ -1,0 +1,148 @@
+{
+  "id": "github:18719856",
+  "repository": {
+    "id": "18719856",
+    "owner": "Stellarium",
+    "name": "stellarium"
+  },
+  "name": "Stellarium",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "stellarium-qt5-linux-amd64-appimage",
+      "name": "stellarium-qt5-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "stellarium-qt5",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "stellarium-{version}-qt5-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "stellarium",
+            "qt5"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "stellarium-qt5-windows-amd64-exe",
+      "name": "stellarium-qt5-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "stellarium-qt5",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "stellarium-{version}-qt5-win64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "stellarium",
+            "qt5"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "stellarium-qt6-darwin--zip",
+      "name": "stellarium-qt6-darwin--zip",
+      "os": "darwin",
+      "arch": "any",
+      "product": "stellarium-qt6",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "stellarium-{version}-qt6-macos.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "stellarium",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "stellarium-qt6-linux-amd64-appimage",
+      "name": "stellarium-qt6-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "stellarium-qt6",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "stellarium-{version}-qt6-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "stellarium",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "stellarium-qt6-windows-amd64-exe",
+      "name": "stellarium-qt6-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "stellarium-qt6",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "stellarium-{version}-qt6-win64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "stellarium",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "stellarium-qt6-windows-arm64-exe",
+      "name": "stellarium-qt6-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "stellarium-qt6",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "stellarium-{version}-qt6-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "stellarium",
+            "qt6"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "模拟星空并查找天体"
+}

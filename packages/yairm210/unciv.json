@@ -1,0 +1,58 @@
+{
+  "id": "github:111605778",
+  "repository": {
+    "id": "111605778",
+    "owner": "yairm210",
+    "name": "Unciv"
+  },
+  "name": "Unciv",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "unciv-linux-amd64-zip",
+      "name": "unciv-linux-amd64-zip",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "unciv",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "unciv-linux64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "unciv"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "unciv-windows--msi",
+      "name": "unciv-windows--msi",
+      "os": "windows",
+      "arch": "any",
+      "product": "unciv",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "unciv.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "unciv"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "回合制文明策略游戏"
+}

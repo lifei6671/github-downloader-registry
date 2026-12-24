@@ -1,0 +1,211 @@
+{
+  "id": "github:338719962",
+  "repository": {
+    "id": "338719962",
+    "owner": "team-spotube",
+    "name": "spotube"
+  },
+  "name": "Spotube",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "spotube-all-arch-android--apk",
+      "name": "spotube-all-arch-android--apk",
+      "os": "android",
+      "arch": "any",
+      "product": "spotube-all-arch",
+      "rules": [
+        {
+          "os": "android",
+          "pattern": "spotube-android-all-arch.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "spotube",
+            "all",
+            "arch"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "spotube-ios--ipa",
+      "name": "spotube-ios--ipa",
+      "os": "ios",
+      "arch": "any",
+      "product": "spotube",
+      "rules": [
+        {
+          "os": "ios",
+          "pattern": "spotube-ios.ipa",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "ipa",
+          "include_keywords": [
+            "spotube"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "spotube-linux-amd64-appimage",
+      "name": "spotube-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "spotube",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "spotube-linux-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "spotube"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "spotube-linux-amd64-deb",
+      "name": "spotube-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "spotube",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "spotube-linux-x86_64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "spotube"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "spotube-linux-amd64-rpm",
+      "name": "spotube-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "spotube",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "spotube-linux-x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "spotube"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "spotube-linux-arm64-appimage",
+      "name": "spotube-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "spotube",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "spotube-linux-aarch64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "spotube"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "spotube-linux-arm64-deb",
+      "name": "spotube-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "spotube",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "spotube-linux-aarch64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "spotube"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "spotube-linux-arm64-rpm",
+      "name": "spotube-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "spotube",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "spotube-linux-aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "spotube"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "spotube-windows-amd64-exe-installer",
+      "name": "spotube-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "spotube",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "spotube-windows-x86_64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "spotube"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "跨平台音乐播放器",
+  "tags": [
+    "music-player"
+  ]
+}

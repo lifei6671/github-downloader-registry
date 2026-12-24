@@ -1,0 +1,87 @@
+{
+  "id": "github:48986680",
+  "repository": {
+    "id": "48986680",
+    "owner": "Lymphatus",
+    "name": "caesium-image-compressor"
+  },
+  "name": "Caesium",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "caesium-image-compressor-darwin--dmg",
+      "name": "caesium-image-compressor-darwin--dmg",
+      "os": "darwin",
+      "arch": "any",
+      "product": "caesium-image-compressor",
+      "rules": [
+        {
+          "os": "darwin",
+          "pattern": "caesium-image-compressor-{version}-macos.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "caesium",
+            "image",
+            "compressor"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "caesium-image-compressor-windows--exe-installer",
+      "name": "caesium-image-compressor-windows--exe-installer",
+      "os": "windows",
+      "arch": "any",
+      "product": "caesium-image-compressor",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "installer",
+          "pattern": "caesium-image-compressor-{version}-win-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "caesium",
+            "image",
+            "compressor"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "caesium-image-compressor-windows--zip-portable",
+      "name": "caesium-image-compressor-windows--zip-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "caesium-image-compressor",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "caesium-image-compressor-{version}-win-portable.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "caesium",
+            "image",
+            "compressor"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "批量压缩图片"
+}

@@ -1,0 +1,62 @@
+{
+  "id": "github:46883559",
+  "repository": {
+    "id": "46883559",
+    "owner": "RandomEngy",
+    "name": "VidCoder"
+  },
+  "name": "VidCoder",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "vidcoder-windows--exe",
+      "name": "vidcoder-windows--exe",
+      "os": "windows",
+      "arch": "any",
+      "product": "vidcoder",
+      "rules": [
+        {
+          "os": "windows",
+          "pattern": "vidcoder-{version}.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "vidcoder"
+          ],
+          "exclude_keywords": [
+            "portable"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vidcoder-windows--exe-portable",
+      "name": "vidcoder-windows--exe-portable",
+      "os": "windows",
+      "arch": "any",
+      "product": "vidcoder",
+      "build": "portable",
+      "rules": [
+        {
+          "os": "windows",
+          "build": "portable",
+          "pattern": "vidcoder-{version}-portable.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "vidcoder"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "视频转码与压缩"
+}

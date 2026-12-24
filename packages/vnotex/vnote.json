@@ -1,0 +1,129 @@
+{
+  "id": "github:70038437",
+  "repository": {
+    "id": "70038437",
+    "owner": "vnotex",
+    "name": "vnote"
+  },
+  "name": "VNote",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "vnote-darwin-universal-dmg",
+      "name": "vnote-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "vnote",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "vnote-{version}-mac-universal.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "vnote"
+          ],
+          "exclude_keywords": [
+            "macos12"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vnote-linux-amd64-appimage",
+      "name": "vnote-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "vnote",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "vnote-{version}-linux-x64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "vnote"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vnote-linux-arm64-appimage",
+      "name": "vnote-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "vnote",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "vnote-{version}-linux-arm64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "vnote"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vnote-macos12-darwin-universal-dmg",
+      "name": "vnote-macos12-darwin-universal-dmg",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "vnote-macos12",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "universal",
+          "pattern": "vnote-{version}-mac-universal-macos12.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "vnote",
+            "macos12"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "vnote-windows-amd64-zip",
+      "name": "vnote-windows-amd64-zip",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "vnote",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "vnote-{version}-win64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "vnote"
+          ],
+          "exclude_keywords": [
+            "delta"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "整理 Markdown 笔记"
+}

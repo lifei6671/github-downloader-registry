@@ -1,0 +1,277 @@
+{
+  "id": "github:931888694",
+  "repository": {
+    "id": "931888694",
+    "owner": "cjpais",
+    "name": "Handy"
+  },
+  "name": "Handy",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "handy-darwin-amd64-dmg",
+      "name": "handy-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "handy",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "handy_{version}_x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "handy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "handy-darwin-arm64-dmg",
+      "name": "handy-darwin-arm64-dmg",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "handy",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "handy_{version}_aarch64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "handy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "handy-en-us-windows-amd64-msi",
+      "name": "handy-en-us-windows-amd64-msi",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "handy-en-us",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "handy_{version}_x64_en-us.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "handy",
+            "en",
+            "us"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "handy-en-us-windows-arm64-msi",
+      "name": "handy-en-us-windows-arm64-msi",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "handy-en-us",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "handy_{version}_arm64_en-us.msi",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "msi",
+          "include_keywords": [
+            "handy",
+            "en",
+            "us"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "handy-linux-amd64-appimage",
+      "name": "handy-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "handy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "handy_{version}_amd64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "handy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "handy-linux-amd64-deb",
+      "name": "handy-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "handy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "handy_{version}_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "handy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "handy-linux-amd64-rpm",
+      "name": "handy-linux-amd64-rpm",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "handy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "handy-{version}-1.x86_64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "handy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "handy-linux-arm64-appimage",
+      "name": "handy-linux-arm64-appimage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "handy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "handy_{version}_aarch64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "handy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "handy-linux-arm64-deb",
+      "name": "handy-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "handy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "handy_{version}_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "handy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "handy-linux-arm64-rpm",
+      "name": "handy-linux-arm64-rpm",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "handy",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "handy-{version}-1.aarch64.rpm",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "handy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "handy-windows-amd64-exe-installer",
+      "name": "handy-windows-amd64-exe-installer",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "handy",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "handy_{version}_x64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "handy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "handy-windows-arm64-exe-installer",
+      "name": "handy-windows-arm64-exe-installer",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "handy",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "build": "installer",
+          "pattern": "handy_{version}_arm64-setup.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "handy"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "description": "本地语音转文字输入"
+}
