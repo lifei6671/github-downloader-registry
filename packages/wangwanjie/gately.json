@@ -1,0 +1,277 @@
+{
+  "id": "github:1421416261",
+  "repository": {
+    "id": "1421416261",
+    "owner": "wangwanjie",
+    "name": "gately"
+  },
+  "name": "Gately",
+  "description": "通过网页管理自托管网关，支持反向代理、自动 HTTPS、动态 DNS、内网穿透和 Web 应用防火墙。",
+  "category_id": "network",
+  "tags": [
+    "ddns",
+    "nat-traversal",
+    "reverse-proxy",
+    "self-hosted",
+    "waf"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "gately-darwin-amd64-tar.gz",
+      "name": "gately-darwin-amd64-tar.gz",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "gately_{version}_darwin_amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gately-darwin-arm64-tar.gz",
+      "name": "gately-darwin-arm64-tar.gz",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "gately_{version}_darwin_arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gately-freebsd-amd64-tar.gz",
+      "name": "gately-freebsd-amd64-tar.gz",
+      "os": "other",
+      "arch": "other",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "freebsd",
+          "arch": "amd64",
+          "pattern": "gately_{version}_freebsd_amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gately-linux-amd64-deb",
+      "name": "gately-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "gately_{version}_linux_amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gately-linux-amd64-tar.gz",
+      "name": "gately-linux-amd64-tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "gately_{version}_linux_amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gately-linux-arm-deb",
+      "name": "gately-linux-arm-deb",
+      "os": "linux",
+      "arch": "arm",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm",
+          "pattern": "gately_{version}_linux_arm.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gately-linux-arm-tar.gz",
+      "name": "gately-linux-arm-tar.gz",
+      "os": "linux",
+      "arch": "arm",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm",
+          "pattern": "gately_{version}_linux_arm.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gately-linux-arm64-deb",
+      "name": "gately-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "gately_{version}_linux_arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gately-linux-arm64-tar.gz",
+      "name": "gately-linux-arm64-tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "gately_{version}_linux_arm64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gately-linux-riscv64-deb",
+      "name": "gately-linux-riscv64-deb",
+      "os": "linux",
+      "arch": "riscv64",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "riscv64",
+          "pattern": "gately_{version}_linux_riscv64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gately-linux-riscv64-tar.gz",
+      "name": "gately-linux-riscv64-tar.gz",
+      "os": "linux",
+      "arch": "riscv64",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "riscv64",
+          "pattern": "gately_{version}_linux_riscv64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "gately-windows-amd64-tar.gz",
+      "name": "gately-windows-amd64-tar.gz",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "gately",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "gately_{version}_windows_amd64.tar.gz",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "gately"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "icon_url": "https://raw.githubusercontent.com/wangwanjie/gately/main/docs/images/logo.svg"
+}
