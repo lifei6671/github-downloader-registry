@@ -1,0 +1,23 @@
+{
+  "id": "github:1376092823",
+  "repository": {
+    "id": "1376092823",
+    "owner": "aozorae",
+    "name": "EdgeSSH"
+  },
+  "icon_url": "https://raw.githubusercontent.com/aozorae/EdgeSSH/6aacc4293a4c1712dd38a5cb3bc7178e72f61aa9/frontend/public/favicon.svg",
+  "name": "EdgeSSH",
+  "description": "在 Cloudflare Workers 上自托管的 WebSSH 工作台，支持主机管理、浏览器 SSH 终端、SFTP 文件传输和进程监控。",
+  "category_id": "remote",
+  "tags": [
+    "webssh",
+    "ssh-client",
+    "sftp",
+    "cloudflare-workers",
+    "self-hosted"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  }
+}
