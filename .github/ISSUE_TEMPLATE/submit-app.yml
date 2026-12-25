@@ -5,20 +5,31 @@ body:
   - type: markdown
     attributes:
       value: |
-        标题中请保留「[收录]」并填入应用名。先查看 [已有应用](https://github.com/lifei6671/github-downloader-registry/tree/master/packages) 和 [待审 PR](https://github.com/lifei6671/github-downloader-registry/pulls)。
-        只需填写仓库地址。低于 500 Star 或无法确认 Star 数时转人工审核。达到门槛并通过其他检查后，机器人创建待审 PR 供维护者审核。
+        标题请写成 `[收录] 应用名`，例如 `[收录] LocalSend`。先查阅[已收录应用](https://github.com/lifei6671/github-downloader-registry/tree/master/packages)和[待审申请](https://github.com/lifei6671/github-downloader-registry/pulls)，避免重复提交。
+
+        **自动收录条件**
+        - 公开的 GitHub 原仓库，未归档、非 Fork，至少 **500 Star**。
+        - 使用[支持的开源许可证](https://github.com/lifei6671/github-downloader-registry#收录标准)，例如 MIT 或 Apache-2.0。
+        - 能确定应用分类，并能在最近 4 个稳定版 Release 中按同一规则找到对应的下载文件。
+
+        **符合条件**时，机器人会创建收录 PR，通过独立校验后自动合并，目录发布成功后即可在商城找到应用。
+
+        **未达标或无法确认**时，申请由维护者人工审核。名额已满时会自动排队，无需重复提交。
+
+        除标题外，只需填写仓库地址。其余三项可留空，详见[分类说明和示例](https://github.com/lifei6671/github-downloader-registry#分类示例)。
   - type: input
     id: repository
     attributes:
       label: GitHub 仓库地址
-      placeholder: https://github.com/owner/repo
+      description: 请复制项目首页的完整地址，去掉末尾的 /releases、版本号或文件路径。
+      placeholder: https://github.com/localsend/localsend
     validations:
       required: true
   - type: dropdown
     id: category
     attributes:
       label: 建议分类
-      description: 仅在自动分类依据不足时采用。
+      description: 选填。按主要用途选择一项，例如 LocalSend 用于在设备间传文件，选「文件传输与同步」。不确定可留空，机器人会优先自动分类。
       options:
         - AI 工具
         - 开发工具
@@ -44,10 +55,11 @@ body:
     id: description
     attributes:
       label: 应用简介
-      description: 最多 120 个字，使用单行纯文本，不含链接或用户提及。
-      placeholder: 用一句话介绍应用的主要功能
+      description: 选填。用一句话说明应用能帮用户做什么。限 120 个字符，单行纯文本，请勿添加链接、Markdown 或 @用户。
+      placeholder: 在同一局域网内，直接在手机和电脑之间互传照片和文件。
   - type: input
     id: icon
     attributes:
       label: GitHub 图标地址
-      description: 请用本项目 GitHub 仓库的图片文件链接或 raw 地址。留空则自动采集。
+      description: 选填。打开上述仓库中的图标文件，复制文件页地址或 Raw 原图链接。支持 PNG、JPG、JPEG、SVG 和 ICO。留空则自动采集。
+      placeholder: https://github.com/localsend/localsend/blob/main/app/assets/img/logo-512.png

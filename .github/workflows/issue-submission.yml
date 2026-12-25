@@ -78,15 +78,16 @@ jobs:
     env:
       RETRY_ISSUE: ${{ needs.review.outputs.retry }}
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     permissions:
       contents: read
       actions: read
       pull-requests: read
       issues: read
+      statuses: read
     outputs:
       pr: ${{ steps.send.outputs.pr }}
-      result: ${{ steps.send.outputs.result || steps.prepare.outputs.result }}
+      result: ${{ steps.merge.outputs.result || steps.send.outputs.result || steps.prepare.outputs.result }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -121,6 +122,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           APP_TOKEN: ${{ steps.app.outputs.token }}
         run: python3 automation/submit.py submit
+      - name: Merge this Issue PR after independent validation
+        id: merge
+        if: steps.send.outputs.pr != '' && vars.ISSUE_AUTO_MERGE == 'true'
+        timeout-minutes: 13
+        env:
+          GH_TOKEN: ${{ github.token }}
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+          PR_NUMBER: ${{ steps.send.outputs.pr }}
+          PR_HEAD: ${{ steps.send.outputs.head }}
+        run: python3 automation/submit.py merge
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always() && !cancelled()
         with:
@@ -131,7 +142,7 @@ jobs:
   reply:
     needs: [review, submit]
     if: >-
-      always() && !cancelled() && needs.review.result != 'skipped' &&
+      always() && !cancelled() && needs.review.result != 'skipped' && needs.submit.outputs.result != 'merged' &&
       (github.event_name == 'issues' || needs.review.outputs.retry != '')
     runs-on: ubuntu-latest
     timeout-minutes: 3

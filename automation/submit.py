@@ -13,7 +13,7 @@ from candidates import QuotaFull, enforce_active, remaining
 from discover import (BaselineChanged, require_baseline, WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT,
                       POLICY, issue_run, warn_deferred, verify_candidate)
 from discovery_state import SYNC_DEPTH, Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW, STAMP
-from issue_submission import confirmed_stars, verify_issue
+from issue_submission import ACTIONS_BOT_ID, confirmed_stars, verify_issue
 from model import encode
 from policy import check, load, parse
 from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, blob, fetch, git, remote, digest, CandidateDeferred
@@ -25,6 +25,8 @@ TICKET = TEMP / "proposal.json"
 ISSUE_REQUESTS = 19
 PLAN_REQUESTS = 15
 BOT = re.compile(r"bot/discover/([1-9][0-9]{0,18})")
+VALIDATION_INTERVAL = 15
+VALIDATION_POLLS = 40
 
 
 def scope(policy, rid):
@@ -271,11 +273,11 @@ def verify_report(read, evidence, base, lock_hash):
     return plans[0]
 
 
-def request(path, data, token, budget):
+def request(path, data, token, budget, *, method="POST"):
     budget.charge()
     env = dict(os.environ, GH_TOKEN=token)
     env.pop("APP_TOKEN", None)
-    result = subprocess.run(["gh", "api", "-i", "--method", "POST", f"repos/{REPO}/{path}", "--input", "-"],
+    result = subprocess.run(["gh", "api", "-i", "--method", method, f"repos/{REPO}/{path}", "--input", "-"],
                             input=encode(data).encode(), env=env, capture_output=True, timeout=30)
     return budget.response(result)
 
@@ -345,7 +347,7 @@ def send(plan, base, catalog_sha, budget, history, token):
     created = request("pulls", dict(base="master", head=branch, title=title, body=content, draft=draft), token, budget)
     check(created["user"]["id"] == int(os.environ["BOT_ID"]) and created["head"]["sha"] == existing)
     print("Submitted", created["number"], created["head"]["sha"])
-    return created["number"]
+    return created["number"], existing
 
 
 def submit():
@@ -373,19 +375,88 @@ def submit():
                 # Re-estimate the second scan if PR activity changed after prepare.
                 check(budget.left >= ISSUE_REQUESTS - 2 + max(0, before - budget.left - 1),
                       "insufficient submission budget")
-            number = send(plan, base, ticket["catalog_sha"], budget, history, os.environ["APP_TOKEN"])
-            if "issue" in plan:
+            created = send(plan, base, ticket["catalog_sha"], budget, history, os.environ["APP_TOKEN"])
+            if created is None:
+                check("issue" in plan)
                 with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
-                    if number is None:
-                        print("result=stars", file=output)
-                        return
+                    print("result=stars", file=output)
+                return
+            number, head = created
+            if "issue" in plan:
+                check(re.fullmatch(SHA, head))
+                with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
                     print("pr="+str(int(number)), file=output)
+                    print("head="+head, file=output)
             submitted.append(dict(id=plan["id"], number=number))
             with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf8") as summary:
                 print("Submitted", len(submitted), "repository", plan["id"], "PR", number, file=summary)
 
 
+def validated(api, head, branch):
+    """Only accept the independent package workflow's latest status on the submitted commit."""
+    prefix = f"https://github.com/{REPO}/actions/runs/"
+    for attempt in range(VALIDATION_POLLS):
+        if attempt:
+            time.sleep(VALIDATION_INTERVAL)
+        statuses = api(f"commits/{head}/statuses")
+        status = next((s for s in statuses if s["context"] == "registry/validated"), None)
+        if not status or status["state"] == "pending":
+            continue
+        if status["state"] != "success" or status["creator"]["id"] != ACTIONS_BOT_ID:
+            return False
+        match = re.fullmatch(re.escape(prefix)+r"([0-9]+)", status.get("target_url") or "")
+        if not match:
+            return False
+        run = api("actions/runs/"+match[1])
+        if run["status"] == "completed":
+            return (run["conclusion"] == "success" and run["event"] == "pull_request_target"
+                    and run["path"] == ".github/workflows/validate.yml" and run["head_sha"] == head
+                    and run["head_branch"] == branch and run["head_repository"]["id"] == int(SOURCE))
+    return False
+
+
+def merge_issue():
+    guard()
+    check(issue_run(), "only Issue submissions can merge")
+    policy = load()
+    ticket = parse(TICKET.read_bytes())
+    plan, = ticket["plans"]
+    scope(policy, plan["id"])
+    base = os.environ["GITHUB_SHA"]
+    check("issue" in plan and ticket["identity"] == binding(base, parse(Path("catalog.source.json").read_bytes())))
+    number = int(os.environ["PR_NUMBER"])
+    head = os.environ["PR_HEAD"]
+    branch = PREFIX+plan["id"]
+    check(number > 0 and re.fullmatch(SHA, head) and BOT.fullmatch(branch))
+    budget = Budget()
+    with record_limit(WORK, ticket["identity"], budget):
+        if not validated(budget.api, head, branch):
+            print("Independent check failed or timed out. Leaving PR for manual review.", number)
+            return
+        pr = budget.api(f"pulls/{number}")
+        check(pr["state"] == "open" and pr["draft"] is False and not pr["locked"]
+              and pr["user"]["id"] == int(os.environ["BOT_ID"]) and pr["user"]["type"] == "Bot"
+              and pr["head"]["repo"]["id"] == int(SOURCE) and pr["head"]["ref"] == branch
+              and pr["head"]["sha"] == head and pr["base"]["ref"] == "master" and pr["base"]["sha"] == base
+              and pr["body"].replace("\r\n", "\n") == body(plan)
+              and not any(label["name"] == "rejected" for label in pr["labels"]), "submission changed")
+        name = verify_issue([plan], budget)
+        if not confirmed_stars(budget, name, plan["id"], licenses=policy["discovery"]["licenses"]):
+            print("Repository no longer meets automatic inclusion criteria.", number)
+            return
+        check(remote(HEAD) == base and remote(CAT) == ticket["catalog_sha"], "submission baseline changed")
+        result = request(f"pulls/{number}/merge", dict(sha=head, merge_method="merge"),
+                         os.environ["APP_TOKEN"], budget, method="PUT")
+        check(result["merged"] is True, "automatic merge refused")
+        with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
+            print("result=merged", file=output)
+        print("Merged Issue PR", number, result["sha"])
+
+
 if __name__ == "__main__":
+    if sys.argv[1] == "merge":
+        merge_issue()
+        sys.exit(0)
     try:
         if sys.argv[1] == "prepare":
             with tempfile.TemporaryDirectory() as root:

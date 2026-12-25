@@ -22,7 +22,7 @@
 本仓使用仓库级 Actions 事件策略，允许 `pull_request`、`pull_request_target`、`push`、`workflow_dispatch` 和 `schedule`。启用自动投稿还需在 Settings → Actions → Policies 的事件白名单中允许 `issues`，核对触发者范围覆盖普通申请人。公开仓库的[默认策略](https://docs.github.com/en/actions/reference/security/securely-using-pull_request_target)可能在作业启动前拦截可信检查。请先核对基线代码、权限及未受信任输入的处理，再配置策略。启动失败不能作为投稿已通过或已拒绝的依据。
 
 - master 禁删、禁强推，所有变更经 PR。普通投稿只改一份定义，必须基于最新 master，重新提交须重新审核。必需检查 `registry/validated` 限 GitHub Actions 应用。基线作业只读、检查回报作业只能写状态。普通反馈不提供可信结果。所有 Action 版本固定完整提交。
-- CODEOWNERS 由维护者审核。单人维护期间，管理员只能在 PR 上豁免人工批准，仍须独立核对差异和验证记录。首批工作流、锁和样本通过引导 PR 合入，随后启用必需检查。其他人不能自行确认自己的变更。
+- CODEOWNERS 由维护者审核。单人维护期间，管理员只能在 PR 上豁免人工批准，仍须独立核对差异和验证记录。首批工作流、锁和样本通过引导 PR 合入，随后启用必需检查。[Issue 自动收录](discovery.md#issue-自动投稿)仅允许投稿 App 通过 PR 豁免 Owner review，保留独立校验、最新基线和禁止直推规则。其他投稿仍需人工审核。
 - 维护 PR 仅适用于维护者本人在本仓库的 `dev/maintenance-*` 分支。锁升级或回退先用双方工具回读已发布清单、重放相同输入、比较语义差异。先将 PR 转为待审。工作流核对目标仓库和分支、作者及来源仓库的数字 ID，并区分大小写检查分支前缀。仅符合条件的维护 PR 跳过单包路径和内容校验，必需状态 `registry/validated` 置为 `pending`。等待 Trusted package check 回报该状态后再审核。重新打开、推送新提交或从草稿转为待审都会重新等待审核。来自其他作者、分叉仓库或其他分支的 PR 仍需通过完整的单包校验。核验源码、工作流权限和附件哈希后，维护者在 master 手动运行 Approve maintenance，填写 PR 编号、完整 head 和独立审核测试记录。该作业只读 PR 信息并为对应 SHA 回报状态，不能改写分支。后续提交必须重验。
 - catalog 禁删、禁强推，要求 GitHub Actions 对目标提交回报 `registry/publication`。catalog 环境只接受 master。只读作业生成清单，写入作业校验同次产物、锁、修订和父提交，在同一提交写入 `catalog.json`、`icons.json` 及需要的索引和分片。独立身份回报状态后执行普通快进推送。发布作业不运行 Registry CLI，不读 PR 产物。
 - 发布时通过 `REGISTRY_MARKET_DATA` 把本轮采集的 Star、主要语言、检查时间和附件交给 `registry icons`。仅在生成作业中使用临时文件，图标采集不传递 GitHub 令牌。未轮到的应用沿用仓库和版本匹配的资料。仅元数据变化时更新同一修订的发布提交。

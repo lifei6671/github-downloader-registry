@@ -195,7 +195,8 @@ def suggestions(body, name):
 
 def current(issue, budget):
     live = budget.api("issues/"+str(issue["number"]))
-    check(live["state"] == "open" and "pull_request" not in live
+    check(live["state"] == "open" and "pull_request" not in live and not live.get("locked")
+          and not any(label["name"] == "rejected" for label in live.get("labels", []))
           and all(live[k] == issue[k] for k in ("number", "title", "body"))
           and live["user"]["id"] == issue["user"]["id"], "issue closed or changed")
 
@@ -212,7 +213,7 @@ def verify_issue(plans, budget):
     return name
 
 
-def confirmed_stars(budget, name, rid):
+def confirmed_stars(budget, name, rid, *, licenses=None):
     """Use the live repository behind the validated Issue URL, never applicant or report data."""
     try:
         repo = budget.get("repos/" + name)
@@ -220,7 +221,9 @@ def confirmed_stars(budget, name, rid):
         return False
     return (isinstance(repo, dict) and type(repo.get("id")) is int and str(repo["id"]) == rid
             and isinstance(repo.get("full_name"), str) and repo["full_name"].lower() == name.lower()
-            and type(repo.get("stargazers_count")) is int and repo["stargazers_count"] >= MIN_ISSUE_STARS)
+            and type(repo.get("stargazers_count")) is int and repo["stargazers_count"] >= MIN_ISSUE_STARS
+            and (licenses is None or (repo.get("archived") is False and repo.get("fork") is False
+                 and repo.get("private") is False and (repo.get("license") or {}).get("spdx_id") in licenses)))
 
 
 def review(tmp):
@@ -318,7 +321,7 @@ def respond():
     issue = event_issue(budget)
     pr = os.environ.get("PR_NUMBER", "")
     if status == "ready" and re.fullmatch("[1-9][0-9]*", pr):
-        message = "已创建收录 PR #"+pr+"，请等待维护者审核。"
+        message = "已创建收录 PR #"+pr+"，未自动合并，已转交维护者审核。"
     else:
         message = REPLIES.get(status, REPLIES["failed"])
     if status in ("quota", "baseline"):

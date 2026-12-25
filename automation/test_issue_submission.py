@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import ANY, Mock, patch
 
 import discover
 import issue_submission as form
@@ -15,7 +15,7 @@ import submit
 from discovery_state import COOLDOWN, ISSUE_WORKFLOW, REPORT, STATE, epoch
 from policy import load, parse
 from registry import HEAD, REPO, SOURCE
-from test_discovery_state import BASE, BOT, NOW, RID, execution, proposal as bot_pr
+from test_discovery_state import BASE, BOT, HEAD as PR_HEAD, NOW, RID, execution, proposal as bot_pr
 from test_registry import state_zip
 from test_submit import plan, simulated_env
 
@@ -30,6 +30,27 @@ FULL = (form.FIELD + "\r\n\r\n" + URL + "\r\n\r\n### 建议分类\r\n\r\n开发�
 
 
 class SubmissionTemplate(unittest.TestCase):
+    def test_form_examples_are_accepted_together(self):
+        import yaml
+
+        template = form.ROOT/".github/ISSUE_TEMPLATE/submit-app.yml"
+        fields = yaml.safe_load(template.read_text(encoding="utf-8"))["body"]
+        intro = fields[0]["attributes"]["value"]
+        self.assertIn(f"{form.MIN_ISSUE_STARS} Star", intro)
+        body = []
+        for field in fields[1:]:
+            attributes = field["attributes"]
+            self.assertTrue(attributes["description"])
+            value = "文件传输与同步" if field["id"] == "category" else attributes["placeholder"]
+            body.append(f"### {attributes['label']}\n\n{value}")
+        body = "\n\n".join(body)
+        name = form.repository(body)
+        self.assertTrue(name)
+        hints = form.suggestions(body, name)
+        self.assertEqual(hints["category"], "transfer")
+        self.assertTrue(hints["description"])
+        self.assertTrue(hints["icon"])
+
     def test_optional_category_matches_catalog(self):
         import yaml
 
@@ -44,6 +65,9 @@ class SubmissionTemplate(unittest.TestCase):
 
         categories = parse(discover.SOURCE_FILE.read_bytes())["categories"]
         self.assertEqual(attributes["options"], [item["name"] for item in categories])
+        guide = (form.ROOT/"README.md").read_text(encoding="utf-8").split("## 分类示例\n", 1)[1].split("\n## ", 1)[0]
+        examples = re.findall(r"^\| ([^|]+) \| [^|]+ \| [^|]+ \|$", guide, re.MULTILINE)
+        self.assertEqual(examples[2:], attributes["options"])
         for item in categories:
             with self.subTest(category=item["id"]):
                 body = f"{form.FIELD}\n\n{URL}\n\n### {attributes['label']}\n\n{item['name']}"
@@ -89,6 +113,83 @@ class SubmissionForm(unittest.TestCase):
                                         topics=["terminal-emulator"], description="Terminal")
         self.inspect = self.enterContext(patch("issue_submission.cli", return_value=dict(self.candidate, status="manual")))
         self.propose = self.enterContext(patch("issue_submission.proposal", return_value=self.candidate))
+
+    def merge_fixture(self):
+        self.candidate.update(issue=ISSUE["number"], suggestions=dict(description=None))
+        identity = discover.binding(BASE, parse(discover.SOURCE_FILE.read_bytes()))
+        submit.TICKET.write_text(json.dumps(dict(identity=identity, catalog_sha=BASE, plans=[self.candidate])))
+        output = self.tmp/"merge-output"
+        self.enterContext(patch.dict(os.environ, PR_NUMBER="52", PR_HEAD=PR_HEAD,
+                                     GITHUB_OUTPUT=str(output), APP_TOKEN="fake"))
+        self.enterContext(patch("submit.remote", return_value=BASE))
+        self.enterContext(patch("submit.time.sleep"))
+        self.upstream.return_value.update(archived=False, fork=False, private=False, license=dict(spdx_id="MIT"))
+        branch = submit.PREFIX+RID
+        self.pr = dict(state="open", draft=False, locked=False, labels=[], body=submit.body(self.candidate),
+                       user=dict(id=BOT, type="Bot"), head=dict(repo=dict(id=int(SOURCE)), ref=branch, sha=PR_HEAD),
+                       base=dict(ref="master", sha=BASE))
+        self.status = dict(context="registry/validated", state="success", creator=dict(id=form.ACTIONS_BOT_ID),
+                           target_url=f"https://github.com/{REPO}/actions/runs/1234")
+        self.run_info = dict(head_branch=branch, head_sha=PR_HEAD, head_repository=dict(id=int(SOURCE)),
+                             path=".github/workflows/validate.yml", event="pull_request_target",
+                             status="completed", conclusion="success")
+        self.responses = {f"commits/{PR_HEAD}/statuses": [self.status], "actions/runs/1234": self.run_info,
+                          "pulls/52": self.pr, "issues/47": ISSUE}
+        self.live.side_effect = self.responses.__getitem__
+        self.merge = self.enterContext(patch("submit.request", return_value=dict(merged=True, sha="c"*40)))
+        return output
+
+    def test_merge_only_validated_issue_head(self):
+        output = self.merge_fixture()
+        submit.merge_issue()
+        self.merge.assert_called_once_with("pulls/52/merge", dict(sha=PR_HEAD, merge_method="merge"),
+                                           "fake", ANY, method="PUT")
+        self.assertEqual(output.read_text().strip(), "result=merged")
+
+    def test_merge_waits_and_stops_on_timeout_or_untrusted_status(self):
+        self.merge_fixture()
+        read = Mock(side_effect=[[], [dict(self.status, state="pending")], [self.status], self.run_info])
+        self.assertTrue(submit.validated(read, PR_HEAD, submit.PREFIX+RID))
+        for change in (dict(state="failure"), dict(state="pending"), dict(creator=dict(id=BOT)),
+                       dict(target_url="https://example.org"), dict(context="other")):
+            with self.subTest(change=change), patch.dict(self.status, change):
+                submit.merge_issue()
+        for change in (dict(path=".github/workflows/maintenance.yml"), dict(head_sha=BASE),
+                       dict(head_repository=dict(id=2)), dict(conclusion="cancelled")):
+            with self.subTest(change=change), patch.dict(self.run_info, change):
+                submit.merge_issue()
+        self.merge.assert_not_called()
+
+    def test_merge_rechecks_issue_pr_repository_and_baseline(self):
+        self.merge_fixture()
+        for update in (dict(stargazers_count=499), dict(license=None), dict(fork=True),
+                       dict(archived=True), dict(private=True), dict(id=999)):
+            with self.subTest(update=update), patch.dict(self.upstream.return_value, update):
+                submit.merge_issue()
+        for update in (dict(locked=True), dict(labels=[dict(name="rejected")]), dict(state="closed"),
+                       dict(body=FULL)):
+            with self.subTest(update=update), patch.dict(self.responses, {"issues/47": dict(ISSUE, **update)}):
+                with self.assertRaises(ValueError):
+                    submit.merge_issue()
+        for update in (dict(state="closed"), dict(draft=True), dict(user=dict(id=2)), dict(body="changed"),
+                       dict(head=dict(self.pr["head"], sha=BASE)), dict(head=dict(self.pr["head"], repo=dict(id=1))),
+                       dict(base=dict(ref="master", sha=PR_HEAD)), dict(labels=[dict(name="rejected")])):
+            with self.subTest(update=update), patch.dict(self.pr, update), self.assertRaises(ValueError):
+                submit.merge_issue()
+        with patch("submit.remote", side_effect=[BASE, PR_HEAD]), self.assertRaises(ValueError):
+            submit.merge_issue()
+        with patch.dict(os.environ, **simulated_env()), self.assertRaises(ValueError):
+            submit.merge_issue()
+        self.merge.assert_not_called()
+
+    def test_scheduled_issue_merge_refusal_does_not_report_success(self):
+        output = self.merge_fixture()
+        self.merge.return_value = dict(merged=False)
+        with patch.dict(os.environ, GITHUB_EVENT_NAME="schedule", RETRY_ISSUE=form.issue_key(ISSUE)):
+            with self.assertRaisesRegex(ValueError, "automatic merge refused"):
+                submit.merge_issue()
+        self.merge.assert_called_once()
+        self.assertFalse(output.exists())
 
     def test_issue_stars_require_live_confirmation(self):
         self.inspect.return_value["stars"] = 9000
@@ -582,7 +683,7 @@ class SubmissionForm(unittest.TestCase):
         budget.api.side_effect = lambda path: ISSUE if path == "issues/47" else []
         request.return_value = dict(number=52, user=dict(id=BOT), head=dict(sha=BASE), draft=False)
         with patch("submit.ledger", return_value=self.history):
-            self.assertEqual(submit.send(self.candidate, BASE, BASE, budget, self.history, "fake"), 52)
+            self.assertEqual(submit.send(self.candidate, BASE, BASE, budget, self.history, "fake"), (52, BASE))
         request.assert_called_once()
         endpoint, payload = request.call_args.args[:2]
         self.assertEqual(endpoint, "pulls")
@@ -747,7 +848,7 @@ class SubmissionForm(unittest.TestCase):
             submit.prepare(self.tmp)
             checked.assert_called_once()
         output = self.tmp/"output"
-        with (patch("submit.send", return_value=52) as send, patch("submit.ledger", return_value=self.history),
+        with (patch("submit.send") as send, patch("submit.ledger", return_value=self.history),
               patch("submit.binding", return_value=report["identity"]),
               patch.dict(os.environ, APP_TOKEN="fake", GITHUB_OUTPUT=str(output), GITHUB_STEP_SUMMARY=str(self.tmp/"summary"))):
             self.live.return_value = dict(ISSUE, state="closed")
@@ -760,10 +861,10 @@ class SubmissionForm(unittest.TestCase):
             self.assertEqual(output.read_text().strip(), "result=stars")
             output.write_text("")
             send.reset_mock()
-            send.return_value = 52
+            send.return_value = (52, PR_HEAD)
             submit.submit()
             send.assert_called_once()
-            self.assertEqual(output.read_text().strip(), "pr=52")
+            self.assertEqual(output.read_text().splitlines(), ["pr=52", "head="+PR_HEAD])
 
     @patch("submit.remote", return_value=BASE)
     @patch("submit.ledger")
@@ -817,7 +918,7 @@ class SubmissionForm(unittest.TestCase):
 
     @patch("submit.request")
     def test_response_is_fixed(self, request):
-        for result, pr, expected in (("ready", "52", "已创建收录 PR #52，请等待维护者审核。"), ("ready", "bad", form.REPLIES["failed"]),
+        for result, pr, expected in (("ready", "52", "已创建收录 PR #52，未自动合并，已转交维护者审核。"), ("ready", "bad", form.REPLIES["failed"]),
                                      ("stars", "", form.REPLIES["stars"]), ("existing", "", form.REPLIES["existing"]),
                                      ("@untrusted", "", form.REPLIES["failed"])):
             with patch.dict(os.environ, GH_TOKEN="fake", RESULT=result, PR_NUMBER=pr):
