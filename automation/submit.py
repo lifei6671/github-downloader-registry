@@ -13,7 +13,7 @@ from candidates import QuotaFull, enforce_active, remaining
 from discover import (BaselineChanged, require_baseline, WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT,
                       POLICY, issue_run, warn_deferred, verify_candidate)
 from discovery_state import SYNC_DEPTH, Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW, STAMP
-from issue_submission import ACTIONS_BOT_ID, confirmed_stars, verify_issue
+from issue_submission import ACTIONS_BOT_ID, confirmed_for_merge, confirmed_repository, verify_issue
 from model import encode
 from policy import check, load, parse
 from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, blob, fetch, git, remote, digest, CandidateDeferred
@@ -319,7 +319,7 @@ def send(plan, base, catalog_sha, budget, history, token):
     else:
         if "issue" in plan:
             name = verify_issue([plan], budget)
-            if not confirmed_stars(budget, name, rid):
+            if not confirmed_repository(budget, name, rid):
                 return None
         parent = api("git/commits/"+base)["tree"]["sha"]
         tree = request("git/trees", dict(base_tree=parent, tree=[dict(path=plan["path"],
@@ -339,7 +339,7 @@ def send(plan, base, catalog_sha, budget, history, token):
     check(not api(f"pulls?state=open&base=master&head=lifei6671:{branch}"), "PR already exists")
     if "issue" in plan:
         name = verify_issue([plan], budget)
-        if not confirmed_stars(budget, name, rid):
+        if not confirmed_repository(budget, name, rid):
             return None
     check(remote(HEAD) == base and remote(CAT) == catalog_sha)
     # Only production submissions enter review directly. Keep the restricted test run in draft.
@@ -441,7 +441,7 @@ def merge_issue():
               and pr["body"].replace("\r\n", "\n") == body(plan)
               and not any(label["name"] == "rejected" for label in pr["labels"]), "submission changed")
         name = verify_issue([plan], budget)
-        if not confirmed_stars(budget, name, plan["id"], licenses=policy["discovery"]["licenses"]):
+        if not confirmed_for_merge(budget, name, plan, policy["discovery"]["licenses"]):
             print("Repository no longer meets automatic inclusion criteria.", number)
             return
         check(remote(HEAD) == base and remote(CAT) == ticket["catalog_sha"], "submission baseline changed")
