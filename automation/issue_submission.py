@@ -1,4 +1,6 @@
 """Turn a single public repository request into a reviewed discovery plan."""
+import base64
+import binascii
 import hashlib
 import os
 from pathlib import Path
@@ -24,6 +26,7 @@ MAX_BASELINE_RETRIES = 3
 QUEUE_MARKER = "<!-- registry-quota:"
 TITLE = "[收录]"
 MIN_ISSUE_STARS = 500
+MITNC = "LicenseRef-MITNC-1.0"
 FIELD = "### GitHub 仓库地址"
 FIELDS = {"建议分类": "category", "应用简介": "description", "GitHub 图标地址": "icon"}
 RAW = "https://raw.githubusercontent.com/"
@@ -213,17 +216,42 @@ def verify_issue(plans, budget):
     return name
 
 
-def confirmed_stars(budget, name, rid, *, licenses=None):
+def confirmed_repository(budget, name, rid):
     """Use the live repository behind the validated Issue URL, never applicant or report data."""
     try:
         repo = budget.get("repos/" + name)
     except (ValueError, subprocess.TimeoutExpired):
-        return False
-    return (isinstance(repo, dict) and type(repo.get("id")) is int and str(repo["id"]) == rid
+        return None
+    if (isinstance(repo, dict) and type(repo.get("id")) is int and str(repo["id"]) == rid
             and isinstance(repo.get("full_name"), str) and repo["full_name"].lower() == name.lower()
-            and type(repo.get("stargazers_count")) is int and repo["stargazers_count"] >= MIN_ISSUE_STARS
-            and (licenses is None or (repo.get("archived") is False and repo.get("fork") is False
-                 and repo.get("private") is False and (repo.get("license") or {}).get("spdx_id") in licenses)))
+            and type(repo.get("stargazers_count")) is int and repo["stargazers_count"] >= MIN_ISSUE_STARS):
+        return repo
+    return None
+
+
+def confirmed_for_merge(budget, name, plan, licenses):
+    repo = confirmed_repository(budget, name, plan["id"])
+    if not repo or any(repo.get(key) is not False for key in ("archived", "fork", "private")):
+        return False
+    current = (repo.get("license") or {}).get("spdx_id")
+    sample = plan["sample"]
+    if sample.get("license") != MITNC:
+        return current != MITNC and current in licenses
+    # The pinned CLI has checked the frozen terms during inspection and independent verification.
+    # The last read must match the exact file included in that evidence, including attribution.
+    if MITNC not in licenses or current not in ("NOASSERTION", "Other", "MITNC-1.0", MITNC):
+        return False
+    expected = sample.get("license_sha256")
+    if not expected:
+        return False
+    try:
+        file = budget.get("repos/"+name+"/license")
+        if file.get("encoding") != "base64" or not file.get("content"):
+            return False
+        raw = base64.b64decode(file["content"].replace("\n", "").replace("\r", ""), validate=True)
+    except (ValueError, subprocess.TimeoutExpired, binascii.Error):
+        return False
+    return hashlib.sha256(raw).hexdigest() == expected
 
 
 def review(tmp):
@@ -272,7 +300,7 @@ def review(tmp):
             return {"already registered": "existing", "open": "open"}.get(reason, "blocked")
         if result["status"] in ("invalid", "deferred"):
             return "failed"
-        if not confirmed_stars(budget, name, rid):
+        if not confirmed_repository(budget, name, rid):
             return "stars"
         if budget.cooldown > time.time():
             return "cooldown"

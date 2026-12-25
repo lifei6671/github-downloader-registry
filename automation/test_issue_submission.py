@@ -1,3 +1,4 @@
+import base64
 import hashlib
 import json
 import os
@@ -145,6 +146,38 @@ class SubmissionForm(unittest.TestCase):
         self.merge.assert_called_once_with("pulls/52/merge", dict(sha=PR_HEAD, merge_method="merge"),
                                            "fake", ANY, method="PUT")
         self.assertEqual(output.read_text().strip(), "result=merged")
+
+    def test_mitnc_merge_requires_same_file_as_reviewed_sample(self):
+        raw = b"reviewed license bytes"
+        sample = self.candidate["sample"]
+        sample.update(license=form.MITNC, license_sha256=hashlib.sha256(raw).hexdigest())
+        self.policy["discovery"]["licenses"].append(form.MITNC)
+        output = self.merge_fixture()
+        repo = dict(self.upstream.return_value, license=dict(spdx_id="NOASSERTION"))
+        file = dict(encoding="base64", content=base64.encodebytes(raw).decode())
+        reads = {"repos/test/tool": repo, "repos/test/tool/license": file}
+        self.upstream.side_effect = reads.__getitem__
+        for change in (dict(encoding="none"), dict(content="!"), dict(content=""),
+                       dict(content=base64.b64encode(raw+b" amended").decode())):
+            with self.subTest(change=change), patch.dict(file, change):
+                submit.merge_issue()
+        with patch.dict(repo, license=dict(spdx_id="MIT")):
+            submit.merge_issue()
+        self.merge.assert_not_called()
+        self.assertFalse(output.exists())
+        submit.merge_issue()
+        self.merge.assert_called_once()
+        self.assertEqual(output.read_text().strip(), "result=merged")
+
+    def test_mitnc_identifier_and_unknown_license_cannot_authorize_merge(self):
+        budget = Mock()
+        repo = dict(self.upstream.return_value, archived=False, fork=False, private=False)
+        for label in ("NOASSERTION", form.MITNC):
+            budget.get.return_value = dict(repo, license=dict(spdx_id=label))
+            for observed in ("MIT", form.MITNC, "NOASSERTION"):
+                self.candidate["sample"]["license"] = observed
+                self.assertFalse(form.confirmed_for_merge(budget, "test/tool", self.candidate, ["MIT", form.MITNC]))
+        self.assertTrue(all(call.args == ("repos/test/tool",) for call in budget.get.call_args_list))
 
     def test_merge_waits_and_stops_on_timeout_or_untrusted_status(self):
         self.merge_fixture()
