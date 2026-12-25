@@ -29,6 +29,27 @@ FULL = (form.FIELD + "\r\n\r\n" + URL + "\r\n\r\n### 建议分类\r\n\r\n开发�
         + URL + "/blob/main/art/icon.svg")
 
 
+class SubmissionTemplate(unittest.TestCase):
+    def test_optional_category_matches_catalog(self):
+        import yaml
+
+        template = form.ROOT/".github/ISSUE_TEMPLATE/submit-app.yml"
+        fields = yaml.safe_load(template.read_text(encoding="utf-8"))["body"]
+        category, = [field for field in fields if field.get("id") == "category"]
+        self.assertEqual(category["type"], "dropdown")
+        self.assertIs(category.get("validations", {}).get("required", False), False)
+        attributes = category["attributes"]
+        self.assertIs(attributes.get("multiple", False), False)
+        self.assertNotIn("default", attributes)
+
+        categories = parse(discover.SOURCE_FILE.read_bytes())["categories"]
+        self.assertEqual(attributes["options"], [item["name"] for item in categories])
+        for item in categories:
+            with self.subTest(category=item["id"]):
+                body = f"{form.FIELD}\n\n{URL}\n\n### {attributes['label']}\n\n{item['name']}"
+                self.assertEqual(form.suggestions(body, "test/tool"), {"category": item["id"]})
+
+
 class SubmissionForm(unittest.TestCase):
     def setUp(self):
         temp = tempfile.TemporaryDirectory()

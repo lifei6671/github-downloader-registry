@@ -14,12 +14,32 @@ body:
       placeholder: https://github.com/owner/repo
     validations:
       required: true
-  - type: input
+  - type: dropdown
     id: category
     attributes:
       label: 建议分类
-      description: 填写商城已有分类的名称或 ID。自动分类依据不足时使用。
-      placeholder: 例如视频与直播
+      description: 仅在自动分类依据不足时采用。
+      options:
+        - AI 工具
+        - 开发工具
+        - 代码编辑器
+        - 终端与命令行
+        - 系统工具
+        - 文件管理
+        - 文件传输与同步
+        - 下载工具
+        - 网络工具
+        - 远程控制
+        - 安全与隐私
+        - 音乐与音频
+        - 视频与直播
+        - 截图与录屏
+        - 图像与设计
+        - 办公与文档
+        - 效率工具
+        - 游戏与娱乐
+    validations:
+      required: false
   - type: input
     id: description
     attributes:
