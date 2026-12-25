@@ -28,7 +28,8 @@
       "MPL-2.0",
       "AGPL-3.0",
       "ISC",
-      "BSD-2-Clause"
+      "BSD-2-Clause",
+      "LicenseRef-MITNC-1.0"
     ],
     "star_reference": 500,
     "new_repo_days": 30,

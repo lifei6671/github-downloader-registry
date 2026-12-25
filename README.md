@@ -11,7 +11,8 @@
 符合以下条件时，机器人会创建收录 PR。独立校验通过后自动合并，目录发布成功后应用上架。未达标、信息无法确认或校验未通过时，保留申请交由维护者审核。
 
 - 公开的 GitHub 原仓库，未归档、非 Fork，至少 **500 Star**。已收录、已有待审 PR 或仍在冷却期的仓库不会重复投稿。
-- GitHub 能识别[支持的许可证](automation/policy.json)，包括 MIT、Apache-2.0、GPL-3.0、GPL-2.0、LGPL-3.0、LGPL-2.1、BSD-3-Clause、MPL-2.0、AGPL-3.0、ISC 和 BSD-2-Clause。
+- 采用[支持的许可](automation/policy.json)。常规开源许可证包括 MIT、Apache-2.0、GPL-3.0、GPL-2.0、LGPL-3.0、LGPL-2.1、BSD-3-Clause、MPL-2.0、AGPL-3.0、ISC 和 BSD-2-Clause。
+  另接受带使用限制的源码可见许可 **MIT + NO CLAUDE（MITNC-1.0）**。请在仓库根目录提供完整的 [1.0 版许可原文](https://github.com/the-shop/mitnc/blob/main/versions/MITNC-1.0/LICENSE)，可替换单行版权年份和署名。仅贴徽章、在 README 声明、改写条款或使用 1.1 版均无法通过该项自动核验。
 - 可确定主分类，且最近 4 个稳定版 Release 都能按同一规则找到相应的下载文件。例如每版都提供带版本号的 Windows x64 安装包。只有预发布版或只有源码压缩包时需要人工核对。
 - 机器人会重新核对仓库身份、版本和下载文件，确认本次只新增该应用，且能正常生成商城目录。收录不能保证软件安全，下载前请自行核实来源。
 
