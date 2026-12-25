@@ -1,0 +1,57 @@
+{
+  "id": "github:661957079",
+  "repository": {
+    "id": "661957079",
+    "owner": "gkd-kit",
+    "name": "gkd"
+  },
+  "icon_url": "https://raw.githubusercontent.com/gkd-kit/gkd/301e7e0a2aeb6ede954dcb93dbf53e56ae45a57d/gkd-app/src/jvmMain/resources/gkd.ico",
+  "name": "GKD",
+  "description": "通过 Android 无障碍服务，按自定义规则或订阅规则自动点击指定的界面元素。Windows 版仅供体验界面。",
+  "category_id": "productivity",
+  "tags": [
+    "android",
+    "accessibility",
+    "automation",
+    "auto-click"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-apk",
+      "name": "Android APK",
+      "os": "android",
+      "arch": "any",
+      "product": "gkd",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "pattern": "gkd-{version}.apk",
+          "extension": "apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-preview",
+      "name": "Windows x64 界面预览版",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "gkd",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "preview",
+          "enabled": true,
+          "pattern": "gkd-{version}.win-x86_64.zip",
+          "extension": "zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
