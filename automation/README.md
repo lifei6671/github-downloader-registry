@@ -8,7 +8,7 @@
 
 维护者独立审核工具升级。仅历史版本 0.4.1 至 0.4.10 使用 `lifei6671/github-downloader` 的 `vX.Y.Z` 正式发行附件。新版本固定使用 `lifei6671/github-downloader-registry` 的 `registry-vX.Y.Z` 正式发行附件。两者均要求标签与版本精确匹配，commit 必须等于主仓库构建提交，附件文件名中的版本和目标平台也要一致。每个平台的 SHA-256 从受信任构建记录独立核对。禁止从投稿目录读取锁、工具路径、脚本或取件地址。
 
-先校验最终文件的字节摘要，再赋予执行权限，运行 version 对照 version、commit、platform、schema_version 和 match_version。任何缺失或不一致立即停止。缓存命中也重验，不能改用 latest、源码编译或未验证的备份。在仓库根目录执行 `python3 -m unittest discover -s automation` 检查维护脚本。工作流分流测试需要 Bash、jq 和 PyYAML，缺少依赖时单独跳过。预览、轮转和聚合使用同一把锁。
+先校验最终文件的字节摘要，再赋予执行权限，运行 version 对照 version、commit、platform、schema_version 和 match_version。任何缺失或不一致立即停止。缓存命中也重验，不能改用 latest、源码编译或未验证的备份。在仓库根目录执行 `python3 -m unittest discover -s automation` 检查维护脚本。投稿表单的分类一致性检查需要 PyYAML。工作流分流测试还需要 Bash 和 jq，缺少依赖时单独跳过。预览、轮转和聚合使用同一把锁。
 
 ## 独立发行 Registry CLI
 

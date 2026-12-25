@@ -54,8 +54,10 @@ class WorkflowTest(unittest.TestCase):
                     patch("registry.blob", return_value=b'{"id":"github:123"}'):
                 self.assertEqual(registry.candidate(tree, "base", "head"), ("github:123", name))
             self.assertEqual((tree/name).read_bytes(), b'{"id":"github:123"}')
-            for icon in Path("icons").iterdir():
-                self.assertEqual((tree/icon).read_bytes(), icon.read_bytes())
+            for icon in Path("icons").rglob("*"):
+                if icon.is_file():
+                    with self.subTest(path=icon):
+                        self.assertEqual((tree/icon).read_bytes(), icon.read_bytes())
 
     def test_failed_candidate_cooldown(self):
         from discovery_state import Budget
