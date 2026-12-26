@@ -1,0 +1,173 @@
+{
+  "id": "github:1281033762",
+  "repository": {
+    "id": "1281033762",
+    "owner": "tianma-if",
+    "name": "edgeever"
+  },
+  "icon_url": "https://raw.githubusercontent.com/tianma-if/edgeever/ad0831a1b5d19a6ddf9019aa0780fc7d626e845f/apps/desktop/assets/icon-desktop.png",
+  "name": "EdgeEver",
+  "description": "可自托管的跨平台笔记与知识库，支持多端同步、网页剪藏、白板、思维导图和 AI 助手。",
+  "category_id": "productivity",
+  "tags": [
+    "note-taking",
+    "knowledge-base",
+    "self-hosted",
+    "web-clipper",
+    "markdown"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "edgeever-android-arm64-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "product": "edgeever",
+      "rules": [
+        {
+          "os": "android",
+          "arch": "arm64",
+          "pattern": "edgeever-android-{version}-arm64-v8a.apk",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "edgeever"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "edgeever-darwin-amd64-dmg",
+      "name": "macOS Intel DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "edgeever",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "edgeever-{version}-mac-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "edgeever"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "edgeever-darwin-amd64-zip",
+      "name": "macOS Intel ZIP",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "edgeever",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "edgeever-{version}-mac-x64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "edgeever"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "edgeever-darwin-arm64-dmg",
+      "name": "macOS Apple 芯片 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "edgeever",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "edgeever-{version}-mac-arm64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "edgeever"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "edgeever-darwin-arm64-zip",
+      "name": "macOS Apple 芯片 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "edgeever",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "edgeever-{version}-mac-arm64.zip",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "edgeever"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "edgeever-linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "edgeever",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "edgeever-{version}-linux-x64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "edgeever"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "edgeever-windows-amd64-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "edgeever",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "edgeever-{version}-windows-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "edgeever"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "build": "installer"
+    }
+  ]
+}
