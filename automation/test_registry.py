@@ -21,6 +21,79 @@ def state_zip(state, name="state.json"):
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_pr_checks_against_master_while_catalog_catches_up(self):
+        pending, candidate = "github:1093624725", "github:1471141160"
+        old = dict(catalog_id="catalog", updated_at="2026-12-26T07:00:00Z", packages=[])
+        pr = dict(number=112, head=dict(ref="dev/octans"))
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            event = root / "event.json"
+            event.write_text(json.dumps(dict(pull_request=pr)))
+            pending_file = root / "pending.json"
+            package = dict(id=pending, repository=dict(id="1093624725"), release=dict(mode="latest"))
+            pending_file.write_text(json.dumps(package))
+
+            def offline(tool, op, tree, previous, *args, **kwargs):
+                self.assertEqual(Path(tree), Path("."))
+                self.assertEqual(json.loads(previous.read_bytes()), old)
+                if op == "resolve":
+                    facts, rows = args
+                    observation, = json.loads(facts.read_bytes())["observations"]
+                    self.assertEqual(observation["package_id"], pending)
+                    self.assertEqual((observation["status"], observation["issue"]), ("unavailable", "retry"))
+                    rows.write_bytes(facts.read_bytes())
+                elif op == "build":
+                    rows, _, output = args
+                    self.assertTrue(rows.exists())
+                    output.write_text(json.dumps(dict(old, packages=[package])))
+                else:
+                    self.fail(op)
+                return b"{}"
+
+            def trial(tool, tree, previous, tmp, *args):
+                base = json.loads(previous.read_bytes())
+                changed = sorted({pending, candidate} - {p["id"] for p in base["packages"]})
+                (tmp / "catalog.json").write_text(json.dumps(dict(display=[dict(package_id=candidate)])))
+                return {}, dict(changed=True, definitions=changed, removed=[], source_changed=False)
+
+            with (patch.dict("os.environ", GITHUB_EVENT_PATH=str(event), BOT_ID=""),
+                  patch("registry.current_pr", return_value=("base", "head")) as current,
+                  patch("registry.git", return_value="base"), patch("registry.fetch"),
+                  patch("registry.remote", return_value="new-publication"),
+                  patch.object(Path, "glob", return_value=[pending_file]),
+                  patch("registry.candidate", return_value=(candidate, "packages/example/octans.json")),
+                  patch("registry.blob", return_value=json.dumps(old).encode()),
+                  patch("registry.acquire", return_value="tool"), patch("registry.LOCK", event),
+                  patch("registry.command", side_effect=offline), patch("registry.run_cli", side_effect=trial) as cli):
+                registry.validate_pr(root)
+                self.assertEqual(current.call_count, 2)
+                cli.side_effect = None
+                for change in (dict(definitions=[candidate, pending]), dict(removed=[pending]),
+                               dict(source_changed=True)):
+                    delta = dict(changed=True, definitions=[candidate], removed=[], source_changed=False)
+                    cli.return_value = {}, {**delta, **change}
+                    with self.subTest(change=change), self.assertRaisesRegex(ValueError, "not one package"):
+                        registry.validate_pr(root)
+
+    def test_repair_still_requires_its_published_snapshot(self):
+        package = "github:123"
+        pr = dict(number=1, head=dict(ref="bot/repair/123"))
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            event = root / "event.json"
+            event.write_text(json.dumps(dict(pull_request=pr)))
+            (root / "catalog.json").write_text(json.dumps(dict(display=[dict(package_id=package)])))
+            delta = dict(changed=True, definitions=[package], removed=[], source_changed=False)
+            with (patch.dict("os.environ", GITHUB_EVENT_PATH=str(event)),
+                  patch("registry.current_pr", return_value=("base", "head")),
+                  patch("registry.git", return_value="base"), patch("registry.fetch"),
+                  patch("registry.remote", return_value="new-publication"),
+                  patch("registry.candidate", return_value=(package, "packages/a/b.json")),
+                  patch("registry.blob", return_value=b"{}"), patch("registry.acquire"),
+                  patch("repair.validate_repair"), patch("registry.run_cli", return_value=({}, delta)),
+                  self.assertRaisesRegex(ValueError, "publication changed")):
+                registry.validate_pr(root)
+
     def test_trial_build_isolates_only_its_own_retry(self):
         package = "github:123"
         for candidate, retry, changed, expected in (

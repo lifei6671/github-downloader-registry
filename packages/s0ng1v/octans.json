@@ -1,0 +1,40 @@
+{
+  "id": "github:1471141160",
+  "repository": {
+    "id": "1471141160",
+    "owner": "s0ng1v",
+    "name": "Octans"
+  },
+  "icon_url": "https://raw.githubusercontent.com/s0ng1v/Octans/24d48bed7cdc801a516a66ebe82406a202a46ca4/assets/octans.ico",
+  "name": "Octans",
+  "description": "在 Windows 任务栏实时显示无线鼠标、键盘、耳机和手柄的电量，支持 2.4 GHz 接收器和蓝牙连接。",
+  "category_id": "system",
+  "tags": [
+    "windows",
+    "taskbar",
+    "battery",
+    "bluetooth"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 EXE 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "octans",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Octans-Setup-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
