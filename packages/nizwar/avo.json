@@ -1,0 +1,43 @@
+{
+  "id": "github:1423554329",
+  "repository": {
+    "id": "1423554329",
+    "owner": "nizwar",
+    "name": "avo"
+  },
+  "icon_url": "https://raw.githubusercontent.com/nizwar/avo/8758854f168bcc1f13e9988e3177d2f03407994a/branding/png/avo-icon-macos-1024.png",
+  "name": "Avo",
+  "description": "在搭载 Apple 芯片的 Mac 上运行 Android 应用和游戏，每个应用使用独立窗口。需要 macOS 15 或更高版本。",
+  "category_id": "system",
+  "tags": [
+    "macos",
+    "apple-silicon",
+    "android",
+    "virtualization"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "avo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "avo-",
+            "-b"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
