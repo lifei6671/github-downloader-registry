@@ -1,0 +1,40 @@
+{
+  "id": "github:1510691550",
+  "repository": {
+    "id": "1510691550",
+    "owner": "fursonek",
+    "name": "smooth"
+  },
+  "icon_url": "https://raw.githubusercontent.com/fursonek/smooth/42bcc18a8b64c7e0c5b82c5d0191aff53a04daea/crates/shell/res/smooth.ico",
+  "name": "Smooth",
+  "description": "为 Windows 11 提供可自定义的悬浮任务栏、开始菜单、窗口切换器和快捷设置面板，支持多显示器。",
+  "category_id": "system",
+  "tags": [
+    "windows",
+    "taskbar",
+    "start-menu",
+    "window-switcher"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows 11 x64 免安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "smooth",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "smooth.exe",
+          "match_policy": "unique"
+        }
+      ],
+      "build": "portable"
+    }
+  ]
+}
