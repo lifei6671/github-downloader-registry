@@ -1,0 +1,40 @@
+{
+  "id": "github:1444330305",
+  "repository": {
+    "id": "1444330305",
+    "owner": "aglose",
+    "name": "apksim"
+  },
+  "icon_url": "https://raw.githubusercontent.com/aglose/apksim/b981cb8169808c6c44f76b2f80394c1482f9c076/website/assets/logo.svg",
+  "name": "apksim",
+  "description": "在搭载 Apple 芯片的 Mac 上运行和测试 Android 应用，支持 Jetpack Compose、React Native 和 Flutter。",
+  "category_id": "development",
+  "tags": [
+    "macos",
+    "apple-silicon",
+    "android",
+    "apk",
+    "ui-testing"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "darwin-arm64-tar-gz",
+      "name": "macOS ARM64 TAR.GZ",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "apksim",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "apksim-{version}-macos-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
