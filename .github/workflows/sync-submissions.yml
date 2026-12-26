@@ -1,0 +1,37 @@
+name: Sync open submissions
+on:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+concurrency:
+  group: registry-sync-submissions
+  # A pending run for a newer master supersedes older pending scans.
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository_id == '1500376503' && github.ref == 'refs/heads/master' && vars.DISCOVERY_WRITE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: discovery-submission
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      # App-authored branch updates trigger the independent pull_request_target check.
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        id: app
+        with:
+          app-id: ${{ vars.DISCOVERY_APP_ID }}
+          private-key: ${{ secrets.DISCOVERY_PRIVATE_KEY }}
+          owner: lifei6671
+          repositories: github-downloader-registry
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Update eligible bot branches
+        env:
+          BOT_ID: ${{ vars.DISCOVERY_BOT_ID }}
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 automation/sync_submissions.py
