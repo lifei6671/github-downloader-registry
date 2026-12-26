@@ -1,0 +1,41 @@
+{
+  "id": "github:1448505867",
+  "repository": {
+    "id": "1448505867",
+    "owner": "wingedpanther",
+    "name": "openshelf"
+  },
+  "icon_url": "https://raw.githubusercontent.com/wingedpanther/openshelf/c00234bf962ca2b65aebcd151cf859dcb11bf63e/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+  "name": "Open Shelf",
+  "description": "面向 Android TV、Google TV 和 Fire TV 的开源应用商店，可用遥控器从 GitHub 发行版安装和更新电视应用。",
+  "category_id": "system",
+  "tags": [
+    "android-tv",
+    "google-tv",
+    "fire-tv",
+    "app-store",
+    "openshelf"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-tv-apk",
+      "name": "Android TV APK",
+      "os": "android",
+      "arch": "any",
+      "product": "openshelf",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "pattern": "OpenShelf-{version}.apk",
+          "extension": "apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
