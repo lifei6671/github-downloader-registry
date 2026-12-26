@@ -1,0 +1,40 @@
+{
+  "id": "github:1243130061",
+  "repository": {
+    "id": "1243130061",
+    "owner": "kksimp",
+    "name": "Mac.apk"
+  },
+  "icon_url": "https://raw.githubusercontent.com/kksimp/Mac.apk/a1828c3bcb1d72c39af1cd6050a7e7acb0402dea/images/mac_apk_icon_512.png",
+  "name": "Mac.apk",
+  "description": "在搭载 Apple 芯片的 Mac 上直接运行 Android 应用，无需虚拟机。需要 macOS 26.4 或更高版本。",
+  "category_id": "system",
+  "tags": [
+    "macos",
+    "apple-silicon",
+    "android",
+    "apk",
+    "compatibility-layer"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "macapk",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "macapk.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
