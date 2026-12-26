@@ -1,0 +1,397 @@
+{
+  "id": "github:1446574077",
+  "repository": {
+    "id": "1446574077",
+    "owner": "FleetingEcho",
+    "name": "lazygitGo"
+  },
+  "icon_url": "https://raw.githubusercontent.com/FleetingEcho/lazygitGo/9a7a69d85fb2bd01ad923d7e821876d9b4a081d2/docs/icon.png",
+  "name": "lazygitGo",
+  "description": "原生 Git 和 Jujutsu（jj）桌面客户端，支持审查代码变更、追溯提交历史、管理分支和编辑代码。",
+  "category_id": "development",
+  "tags": [
+    "git",
+    "jujutsu",
+    "jj",
+    "git-client",
+    "code-review"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 EXE 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "lazygitgo",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-setup-{version}-amd64.exe",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "tangit",
+          "selector": {
+            "max_exclusive": "1.24.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "tangit-setup-{version}-amd64.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-exe",
+      "name": "Windows ARM64 EXE 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "lazygitgo",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-setup-{version}-arm64.exe",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "tangit",
+          "selector": {
+            "max_exclusive": "1.24.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "tangit-setup-{version}-arm64.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-tar-gz",
+      "name": "Windows x64 TAR.GZ 压缩包",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-{version}-windows-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "tangit",
+          "selector": {
+            "max_exclusive": "1.24.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "tangit-{version}-windows-amd64.tar.gz",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-tar-gz",
+      "name": "Windows ARM64 TAR.GZ 压缩包",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-{version}-windows-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "tangit",
+          "selector": {
+            "max_exclusive": "1.24.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "tangit-{version}-windows-arm64.tar.gz",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-{version}-amd64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-{version}-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-universal-dmg",
+      "name": "macOS 通用 DMG",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "tangit",
+          "selector": {
+            "max_exclusive": "1.24.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "tangit-{version}.dmg",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-tar-gz",
+      "name": "macOS x64 TAR.GZ 压缩包",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-{version}-darwin-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-tar-gz",
+      "name": "macOS ARM64 TAR.GZ 压缩包",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-{version}-darwin-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-universal-tar-gz",
+      "name": "macOS 通用 TAR.GZ 压缩包",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-{version}-darwin-universal.tar.gz",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "tangit",
+          "selector": {
+            "max_exclusive": "1.24.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "tangit-{version}-darwin-universal.tar.gz",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB 安装包",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo_{version}_amd64.deb",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "tangit",
+          "selector": {
+            "max_exclusive": "1.24.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "tangit_{version}_amd64.deb",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-deb",
+      "name": "Linux ARM64 DEB 安装包",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo_{version}_arm64.deb",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "tangit",
+          "selector": {
+            "max_exclusive": "1.24.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "tangit_{version}_arm64.deb",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-tar-gz",
+      "name": "Linux x64 TAR.GZ 压缩包",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-{version}-linux-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "tangit",
+          "selector": {
+            "max_exclusive": "1.24.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "tangit-{version}-linux-amd64.tar.gz",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-tar-gz",
+      "name": "Linux ARM64 TAR.GZ 压缩包",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "lazygitgo",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lazygitgo-{version}-linux-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "tangit",
+          "selector": {
+            "max_exclusive": "1.24.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "tangit-{version}-linux-arm64.tar.gz",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
