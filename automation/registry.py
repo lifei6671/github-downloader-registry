@@ -57,10 +57,14 @@ def remote(ref):
     return sha
 
 
+def fetch_tip(ref, depth=1):
+    git("fetch", "--no-tags", f"--depth={depth}", "--no-recurse-submodules", "origin", ref)
+    return git("rev-parse", "FETCH_HEAD^{commit}")
+
+
 def fetch(ref, expected, depth=1):
     require(re.fullmatch(SHA, expected), "invalid commit")
-    git("fetch", "--no-tags", f"--depth={depth}", "--no-recurse-submodules", "origin", ref)
-    require(git("rev-parse", "FETCH_HEAD^{commit}") == expected, "ref moved")
+    require(fetch_tip(ref, depth) == expected, "ref moved")
 
 
 def tool_release(version):
@@ -211,6 +215,24 @@ def icon_only_change(before, after):
             {k: v for k, v in after.items() if k != "icon_url"})
 
 
+def review_baseline(tool, published, tmp):
+    """Replay trusted master offline. Only unchanged packages inherit published displays."""
+    old = json.loads(published.read_bytes())
+    observations = []
+    for path in Path("packages").glob("*/*.json"):
+        package = json.loads(path.read_bytes())
+        # No upstream observation here. The CLI retains matching displays and
+        # marks unpublished definitions unavailable in this temporary file.
+        observations.append(dict(package_id=package["id"], repository=package["repository"],
+                                 policy=package["release"], observed_at=old["updated_at"],
+                                 status="unavailable", issue="retry", complete=False, assets=[]))
+    facts, rows, baseline = tmp / "base-facts.json", tmp / "base-rows.json", tmp / "base.json"
+    facts.write_bytes(json.dumps(dict(catalog_id=old["catalog_id"], observations=observations)).encode())
+    command(tool, "resolve", ".", published, facts, rows)
+    command(tool, "build", ".", published, rows, old["updated_at"], baseline)
+    return baseline
+
+
 def validate_pr(tmp):
     event = json.loads(Path(os.environ["GITHUB_EVENT_PATH"]).read_bytes())
     pr = event["pull_request"]
@@ -220,30 +242,35 @@ def validate_pr(tmp):
     tree = tmp / "source"
     package, name = candidate(tree, base, head)
     old = tmp / "old.json"
-    prior = remote(CAT)
-    fetch(CAT, prior)
+    prior = fetch_tip(CAT)
     old.write_bytes(blob(prior, "catalog.json", LIMIT))
     tool = acquire(tmp, json.loads(LOCK.read_bytes()))
     branch = pr["head"]["ref"]
     bot_id = int(os.environ.get("BOT_ID") or 0)
-    if branch.startswith("bot/repair/"):
+    repair = branch.startswith("bot/repair/")
+    if repair:
         from repair import validate_repair
         validate_repair(pr, package, base, head, tree, tool, bot_id)
     elif branch.startswith("bot/discover/") or bot_id and pr["user"]["id"] == bot_id:
         from submit import validate_bot
         validate_bot(pr, package, base, head, tree, tool, bot_id)
-    _, delta = run_cli(tool, tree, old, tmp, head, True, None)
+    # Repairs are bound to a specific published incident. Other PRs are
+    # reviewed against their exact master commit, even during publication.
+    baseline = old if repair else review_baseline(tool, old, tmp)
+    _, delta = run_cli(tool, tree, baseline, tmp, head, True, None)
     # The strict v1 snapshot deliberately excludes publisher-only icon URLs.
     if not delta["changed"]:
         require(icon_only_change(json.loads(blob(base, name, 256 << 10)),
                                  json.loads((tree / name).read_bytes())), "no icon change")
     else:
-        require(delta["definitions"] == [package] and not delta["removed"], "not one package")
+        require(not delta["source_changed"] and delta["definitions"] == [package]
+                and not delta["removed"], "not one package")
     catalog = json.loads((tmp / "catalog.json").read_bytes())
     row = next(item for item in catalog["display"] if item["package_id"] == package)
     print("official preview", json.dumps(row, ensure_ascii=True)[:8192])
     current_pr(pr)
-    require(remote(CAT) == prior, "publication changed, rerun validation")
+    if repair:
+        require(remote(CAT) == prior, "publication changed, rerun validation")
 
 
 if __name__ == "__main__":
