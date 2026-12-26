@@ -7,7 +7,7 @@
 
 维护者使用可信工具只读检查上游，核对原始 tag、附件 ID、原名、大小、漏选和冲突。以 Neovim 为例，v0.10.3 使用 nvim-linux64.tar.gz，v0.10.4 开始使用 nvim-linux-x86_64.tar.gz，nightly 另按原始标签匹配。边界两侧分别回放，零命中不回退。检查规则未放宽锁定范围、差异和总量预警后再接受。维护时不要执行上游安装包。
 
-普通 PR 限新增或修改一个 JSON 文件。初步反馈只检查路径。必需检查 `registry/validated` 由基线上的只读工作流执行，检查当前 master 和 PR head 的完整 Git 树差异，验证全部包，再单独核验变更仓库并试聚合。上游限流、附件不完整或目录基线变化时应等待后重试。版本分界预览最多取前 5 页和 16 个候选版本，日志中出现 `review_boundaries` 时须人工核对未覆盖边界。合并后在 [发布工作流](.github/workflows/publish.yml) 核对实际发布结果。
+普通 PR 限新增或修改一个 JSON 文件。初步反馈只检查路径。必需检查 `registry/validated` 由基线上的只读工作流执行，检查当前 master 和 PR head 的完整 Git 树差异，验证全部包，再单独核验变更仓库并试聚合。普通投稿可以在上一批目录发布期间校验。若 master 已前进，先同步最新 master 再校验。上游限流或附件不完整时应等待后重试。版本分界预览最多取前 5 页和 16 个候选版本，日志中出现 `review_boundaries` 时须人工核对未覆盖边界。合并后在 [发布工作流](.github/workflows/publish.yml) 核对实际发布结果。
 
 可在定义中填写 `icon_url` 指定 GitHub 仓库内的图标，省略时自动采集。外站图标先由维护者收录到本仓库，再引用对应的 GitHub 地址。参见[图标地址与来源](icons/README.md)。
 
