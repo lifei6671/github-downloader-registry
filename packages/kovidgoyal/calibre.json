@@ -1,0 +1,102 @@
+{
+  "id": "github:10332822",
+  "repository": {
+    "id": "10332822",
+    "owner": "kovidgoyal",
+    "name": "calibre"
+  },
+  "name": "calibre",
+  "description": "管理电子书库、转换电子书格式并与阅读设备同步。",
+  "category_id": "documents",
+  "icon_url": "https://raw.githubusercontent.com/kovidgoyal/calibre/b28f7506a3cae09cec1f5a3e45c520f51130dc50/icons/calibre.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-msi",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "calibre-64bit-{version}.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-txz",
+      "name": "Linux x64 TXZ",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "calibre-{version}-x86_64.txz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-msi",
+      "name": "Windows ARM64 MSI",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "calibre-arm64-{version}.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-txz",
+      "name": "Linux ARM64 TXZ",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "calibre-{version}-arm64.txz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "calibre-portable-installer-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-universal-dmg",
+      "name": "macOS 通用版 DMG",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "calibre-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

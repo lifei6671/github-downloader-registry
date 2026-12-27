@@ -1,0 +1,88 @@
+{
+  "id": "github:1103012935",
+  "repository": {
+    "id": "1103012935",
+    "owner": "openclaw",
+    "name": "openclaw"
+  },
+  "name": "OpenClaw",
+  "description": "通过桌面客户端连接 OpenClaw 网关，管理 AI 助手和会话。",
+  "category_id": "ai",
+  "icon_url": "https://raw.githubusercontent.com/openclaw/carapace/e00b00baa81ce88840300192342dcc306732d669/brand-kit/openclaw/mascot/openclaw-mascot-128w.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "openclaw-{version}-amd64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "openclaw-{version}-amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-universal-dmg",
+      "name": "macOS 通用版 DMG",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "openclaw-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS Apple 芯片 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "openclaw-{version}-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS Intel DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "openclaw-{version}-x86_64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

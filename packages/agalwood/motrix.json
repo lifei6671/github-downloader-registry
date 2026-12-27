@@ -1,0 +1,250 @@
+{
+  "id": "github:162279822",
+  "repository": {
+    "id": "162279822",
+    "owner": "agalwood",
+    "name": "Motrix"
+  },
+  "name": "Motrix",
+  "description": "管理 HTTP、FTP、BT 和磁力链接下载任务，支持桌面端和 NAS。",
+  "category_id": "downloads",
+  "icon_url": "https://raw.githubusercontent.com/agalwood/Motrix/c96ed0e0d2d16d445268cef91838f86d7e0206ef/public/app-icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-setup-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-{version}-x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-{version}-x86_64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix_{version}_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-{version}.x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-flatpak",
+      "name": "Linux x64 Flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-{version}-x86_64.flatpak",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "other-amd64-dsm",
+      "name": "群晖 DSM x64 SPK 实验版",
+      "os": "other",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "spk",
+          "include_keywords": [
+            "motrix-",
+            "-dsm-x64.spk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "other-amd64-fnos",
+      "name": "飞牛 fnOS x64 FPK",
+      "os": "other",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-{version}-fnos-x64.fpk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-exe",
+      "name": "Windows ARM64 安装版",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-setup-{version}-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-{version}-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-{version}-arm64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix_{version}_arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-{version}.aarch64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-flatpak",
+      "name": "Linux ARM64 Flatpak",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-{version}-aarch64.flatpak",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "other-arm64-dsm",
+      "name": "群晖 DSM ARM64 SPK 实验版",
+      "os": "other",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "spk",
+          "include_keywords": [
+            "motrix-",
+            "-dsm-arm64.spk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "other-arm64-fnos",
+      "name": "飞牛 fnOS ARM64 FPK",
+      "os": "other",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "motrix-{version}-fnos-arm64.fpk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

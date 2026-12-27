@@ -1,0 +1,101 @@
+{
+  "id": "github:64677873",
+  "repository": {
+    "id": "64677873",
+    "owner": "BCUninstaller",
+    "name": "Bulk-Crap-Uninstaller"
+  },
+  "name": "BCUninstaller",
+  "description": "批量卸载 Windows 软件，查找残留文件和注册表项。",
+  "category_id": "system",
+  "icon_url": "https://raw.githubusercontent.com/BCUninstaller/Bulk-Crap-Uninstaller/30da609384c98ba6e35c6530129541ea4ff3970a/source/BulkCrapUninstaller/Resources/logo.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-any-exe",
+      "name": "Windows 安装版",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "bcuninstaller_",
+            "_setup.exe"
+          ],
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "tag": "v6.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "extension": "exe",
+              "include_keywords": [
+                "bcuninstaller_6.1.0.1_setup.exe"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-any-portable",
+      "name": "Windows 便携版（含运行时）",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "7z",
+          "include_keywords": [
+            "bcuninstaller_",
+            "_portable"
+          ],
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "zip",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "bcuninstaller_",
+            "_portable"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-any-net8",
+      "name": "Windows 便携版（需 .NET 8）",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "bcuninstaller_",
+            "_net8.0-windows"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

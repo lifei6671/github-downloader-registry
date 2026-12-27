@@ -1,0 +1,168 @@
+{
+  "id": "github:527600676",
+  "repository": {
+    "id": "527600676",
+    "owner": "maotoumao",
+    "name": "MusicFree"
+  },
+  "name": "MusicFree",
+  "description": "通过插件管理音乐来源、播放歌曲和整理 Android 本地歌单。",
+  "category_id": "audio",
+  "icon_url": "https://raw.githubusercontent.com/maotoumao/MusicFree/c7ba2797f5c0c4fb9582c9dfd2d8cb826053ad31/android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-universal-apk",
+      "name": "Android 通用版 APK",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "musicfree-{version}-universal.apk",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "max_exclusive": "1.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "app-universal-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-arm64-apk",
+      "name": "Android arm64-v8a APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "musicfree-{version}-arm64-v8a.apk",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "max_exclusive": "1.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "app-arm64-v8a-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-arm-apk",
+      "name": "Android armeabi-v7a APK",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "musicfree-{version}-armeabi-v7a.apk",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "max_exclusive": "1.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "app-armeabi-v7a-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-amd64-apk",
+      "name": "Android x86_64 APK",
+      "os": "android",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "musicfree-{version}-x86_64.apk",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "max_exclusive": "1.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "app-x86_64-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-386-apk",
+      "name": "Android x86 APK",
+      "os": "android",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "musicfree-{version}-x86.apk",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "max_exclusive": "1.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "app-x86-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
