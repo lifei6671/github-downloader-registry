@@ -8,6 +8,7 @@
   "name": "AB Download Manager",
   "description": "管理多任务下载、下载队列和传输速度。",
   "category_id": "downloads",
+  "icon_url": "https://raw.githubusercontent.com/amir1376/ab-download-manager/7d7c936248930637f304193ccf2af14e39d4ee31/desktop/app/icons/icon.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

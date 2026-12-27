@@ -8,6 +8,7 @@
   "name": "WinDynamicDesktop",
   "description": "按时段切换桌面壁纸。",
   "category_id": "system",
+  "icon_url": "https://raw.githubusercontent.com/t1m0thyj/WinDynamicDesktop/04d5796e59d368b555f6901334da2bafc1bd7f8c/uwp/Images/Square44x44Logo.altform-unplated_targetsize-256.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

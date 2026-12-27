@@ -8,6 +8,7 @@
   "name": "Easydict",
   "description": "在 macOS 上查词、划词翻译和识别屏幕文字。",
   "category_id": "productivity",
+  "icon_url": "https://raw.githubusercontent.com/tisfeng/Easydict/747ba0640ae6eef9fb03cfc26666b4c255141e67/website/public/images/icon.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

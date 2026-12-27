@@ -8,6 +8,7 @@
   "name": "KillerPDF",
   "description": "阅读、编辑和标注 PDF 文档。",
   "category_id": "documents",
+  "icon_url": "https://raw.githubusercontent.com/SteveTheKiller/KillerPDF/681794006fce2ef2b218281d64fb289b0e653dca/Resources/kp-icon.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

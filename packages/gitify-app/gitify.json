@@ -8,6 +8,7 @@
   "name": "Gitify",
   "description": "在桌面查看 GitHub 通知。",
   "category_id": "development",
+  "icon_url": "https://raw.githubusercontent.com/gitify-app/gitify/d7f587a5b1a2aff1f5898e50086aa31b4b75d101/assets/images/app-icon.ico",
   "release": {
     "mode": "latest",
     "channel": "stable"

@@ -8,6 +8,7 @@
   "name": "Meetily",
   "description": "在本地转录会议并整理会议笔记。",
   "category_id": "ai",
+  "icon_url": "https://raw.githubusercontent.com/Zackriya-Solutions/meetily/7591fb68ab4fa7c2092f20525d4df7c7efec2d80/frontend/src-tauri/icons/128x128.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

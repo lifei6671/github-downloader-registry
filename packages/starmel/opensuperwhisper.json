@@ -8,6 +8,7 @@
   "name": "OpenSuperWhisper",
   "description": "语音听写与输入。",
   "category_id": "productivity",
+  "icon_url": "https://raw.githubusercontent.com/lifei6671/github-downloader-registry/master/icons/928610758.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

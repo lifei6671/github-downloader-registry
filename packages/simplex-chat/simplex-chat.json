@@ -8,6 +8,7 @@
   "name": "SimpleX Chat",
   "description": "私密即时通信。",
   "category_id": "security",
+  "icon_url": "https://raw.githubusercontent.com/simplex-chat/simplex-chat/7150ace7cd9a48ccb48eff5bf5cd53136a7d7df9/fastlane/metadata/android/en-US/images/icon.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

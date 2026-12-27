@@ -8,6 +8,7 @@
   "name": "File Converter",
   "description": "在 Windows 右键菜单中转换图片、音频、视频和文档格式。",
   "category_id": "system",
+  "icon_url": "https://raw.githubusercontent.com/Tichau/FileConverter/5dce6c0980635e3a6ae8d8acff235bcc9b1441a4/Resources/Icons/ApplicationIcon-256x256.ico",
   "release": {
     "mode": "latest",
     "channel": "stable"

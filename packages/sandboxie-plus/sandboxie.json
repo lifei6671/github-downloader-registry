@@ -8,6 +8,7 @@
   "name": "Sandboxie Plus",
   "description": "在独立沙盒中运行软件。",
   "category_id": "security",
+  "icon_url": "https://raw.githubusercontent.com/sandboxie-plus/Sandboxie/0d4d16377f0f83173bb55db380e223be52256ab8/SandboxiePlus/SandMan/Resources/SandMan.ico",
   "release": {
     "mode": "latest",
     "channel": "stable"

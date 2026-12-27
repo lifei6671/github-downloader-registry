@@ -8,6 +8,7 @@
   "name": "Escrcpy",
   "description": "通过图形界面投屏并控制 Android 设备。",
   "category_id": "remote",
+  "icon_url": "https://raw.githubusercontent.com/viarotel-org/escrcpy/90b5b94856427b19535ab200131314a8ffc73a04/desktop/electron/resources/build/logo.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

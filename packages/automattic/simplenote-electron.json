@@ -8,6 +8,7 @@
   "name": "Simplenote",
   "description": "记录和同步纯文本笔记。",
   "category_id": "documents",
+  "icon_url": "https://raw.githubusercontent.com/Automattic/simplenote-electron/c82488b50206c8dc7fa2061dea81276990f9011b/lib/icons/app-icon/icon_256x256.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

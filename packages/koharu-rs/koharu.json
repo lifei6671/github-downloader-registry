@@ -8,6 +8,7 @@
   "name": "Koharu",
   "description": "漫画翻译与排版。",
   "category_id": "ai",
+  "icon_url": "https://raw.githubusercontent.com/koharu-rs/koharu/3983cf819887410963e0245965f94a017dbf96ad/crates/koharu/icons/128x128.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

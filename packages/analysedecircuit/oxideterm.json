@@ -8,6 +8,7 @@
   "name": "OxideTerm",
   "description": "管理 SSH 连接和远程终端会话。",
   "category_id": "cli",
+  "icon_url": "https://raw.githubusercontent.com/AnalyseDeCircuit/oxideterm/caa9a210ccef2190daa883f27e37f893f8251864/crates/app/oxideterm-gpui-app/resources/icons/icon.png",
   "release": {
     "mode": "latest",
     "channel": "stable"
