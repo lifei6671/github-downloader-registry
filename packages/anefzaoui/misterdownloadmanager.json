@@ -1,0 +1,255 @@
+{
+  "id": "github:1437814166",
+  "repository": {
+    "id": "1437814166",
+    "owner": "anefzaoui",
+    "name": "misterdownloadmanager"
+  },
+  "name": "Mister Download Manager",
+  "description": "跨平台下载管理器，支持多线程分段下载、断点续传、BT 和磁力链接，可通过浏览器扩展接管下载。",
+  "category_id": "downloads",
+  "tags": [
+    "MDM",
+    "下载管理器",
+    "BitTorrent",
+    "磁力链接",
+    "断点续传"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-installer",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-installer",
+      "name": "Windows ARM64 安装版",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-setup-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-portable",
+      "name": "Windows ARM64 便携版",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-portable-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-386-installer",
+      "name": "Windows x86 安装版",
+      "os": "windows",
+      "arch": "386",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-setup-x86.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-386-portable",
+      "name": "Windows x86 便携版",
+      "os": "windows",
+      "arch": "386",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-portable-x86.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS Apple Silicon DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS Intel DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-macos-x86_64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-linux-x86_64.AppImage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-linux-x86_64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-linux-x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-linux-arm64.AppImage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-linux-arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-linux-arm64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-universal-apk",
+      "name": "Android 通用版 APK",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-android-universal.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MisterDownloadManager-{version}-android-arm64-v8a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "icon_url": "https://raw.githubusercontent.com/anefzaoui/misterdownloadmanager/d891c222688a5488372048307d20342723438534/docs/images/logo.png"
+}
