@@ -1,0 +1,144 @@
+{
+  "id": "github:41215835",
+  "repository": {
+    "id": "41215835",
+    "owner": "HandBrake",
+    "name": "HandBrake"
+  },
+  "name": "HandBrake",
+  "description": "转换视频编码和封装格式，支持批量转码、字幕和设备预设。",
+  "category_id": "video",
+  "icon_url": "https://raw.githubusercontent.com/HandBrake/HandBrake/da3b5c9cb5b740a6e7d57dd256cd7f7e63a60115/gtk/icons/256x256/apps/fr.handbrake.ghb.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 图形版 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "handbrake-{version}-x86_64-win_gui.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-zip",
+      "name": "Windows x64 图形版 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "handbrake-{version}-x86_64-win_gui.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-exe",
+      "name": "Windows ARM64 图形版 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "handbrake-{version}-arm64-win_gui.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-zip",
+      "name": "Windows ARM64 图形版 ZIP",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "handbrake-{version}-arm64-win_gui.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-universal-dmg",
+      "name": "macOS 图形版 DMG",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "handbrake-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-flatpak",
+      "name": "Linux x64 图形版 Flatpak",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "handbrake-{version}-x86_64.flatpak",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-cli",
+      "name": "Windows x64 命令行版 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "handbrakecli-{version}-win-x86_64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-cli",
+      "name": "Windows ARM64 命令行版 ZIP",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "handbrakecli-{version}-win-aarch64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-universal-cli",
+      "name": "macOS 命令行版 DMG",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "handbrakecli-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

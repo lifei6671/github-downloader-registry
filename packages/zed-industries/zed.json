@@ -1,0 +1,102 @@
+{
+  "id": "github:340547520",
+  "repository": {
+    "id": "340547520",
+    "owner": "zed-industries",
+    "name": "zed"
+  },
+  "name": "Zed",
+  "description": "支持多人实时协作和 AI 辅助编程的代码编辑器。",
+  "category_id": "editors",
+  "icon_url": "https://raw.githubusercontent.com/zed-industries/zed/653d9b9fb1201edc55902db5996e190e260f720c/crates/zed/resources/app-icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zed-x86_64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zed-x86_64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-tar-gz",
+      "name": "Linux x64 TAR.GZ",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zed-linux-x86_64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-exe",
+      "name": "Windows ARM64 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zed-aarch64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zed-aarch64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-tar-gz",
+      "name": "Linux ARM64 TAR.GZ",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zed-linux-aarch64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "id": "github:193162629",
+  "repository": {
+    "id": "193162629",
+    "owner": "rxhanson",
+    "name": "Rectangle"
+  },
+  "name": "Rectangle",
+  "description": "通过快捷键或拖动吸附，在 macOS 上调整窗口大小和位置。",
+  "category_id": "system",
+  "icon_url": "https://raw.githubusercontent.com/rxhanson/Rectangle/79a922da41a8ecb19c5844591e19cdd90a9fb67c/Rectangle/Assets.xcassets/AppIcon.appiconset/mac256pts1x.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "darwin-any-dmg",
+      "name": "macOS DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "rectangle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-any-pkg",
+      "name": "macOS PKG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "pkg",
+          "include_keywords": [
+            "rectangle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-any-zip",
+      "name": "macOS ZIP",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "rectangle"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

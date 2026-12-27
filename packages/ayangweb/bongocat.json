@@ -1,0 +1,60 @@
+{
+  "id": "github:956337638",
+  "repository": {
+    "id": "956337638",
+    "owner": "ayangweb",
+    "name": "BongoCat"
+  },
+  "name": "BongoCat",
+  "description": "随键盘敲击和鼠标操作同步做出动作的桌面猫咪。",
+  "category_id": "games",
+  "icon_url": "https://raw.githubusercontent.com/ayangweb/BongoCat/47a73ed1765b13fdd674ec356d51b5b16a6b5a5b/resources/icons/logo-windows.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bongocat_{version}_x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bongocat-{version}-x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bongocat-{version}-aarch64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

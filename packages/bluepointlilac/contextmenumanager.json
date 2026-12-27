@@ -1,0 +1,66 @@
+{
+  "id": "github:304230333",
+  "repository": {
+    "id": "304230333",
+    "owner": "BluePointLilac",
+    "name": "ContextMenuManager"
+  },
+  "name": "ContextMenuManager",
+  "description": "管理 Windows Vista 至 Windows 10 的文件、文件夹和桌面右键菜单。",
+  "category_id": "system",
+  "icon_url": "https://raw.githubusercontent.com/BluePointLilac/ContextMenuManager/55507155dd8e49c7ab4606da97f2af192d590dfe/ContextMenuManager/Properties/AppIcon.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-any-zip",
+      "name": "Windows ZIP",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "contextmenumanager.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-any-net40",
+      "name": "Windows .NET 4.0 EXE",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "contextmenumanager.net.4.0.exe"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-any-net35",
+      "name": "Windows .NET 3.5 EXE",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "contextmenumanager.net.3.5.exe"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
