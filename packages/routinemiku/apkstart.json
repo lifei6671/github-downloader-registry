@@ -1,0 +1,73 @@
+{
+  "id": "github:1438478196",
+  "repository": {
+    "id": "1438478196",
+    "owner": "RoutineMiku",
+    "name": "apkstart"
+  },
+  "name": "ApkStart",
+  "description": "在 Windows 上双击 APK 安装安卓应用，通过桌面快捷方式以独立窗口运行。",
+  "category_id": "system",
+  "tags": [
+    "Android",
+    "APK",
+    "安卓模拟器",
+    "QEMU"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-installer",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ApkStart-{version}-Setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-portable",
+      "name": "Windows x64 轻量便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ApkStart-{version}-win64-portable.zip",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "portable-fix",
+          "selector": {
+            "tag": "v0.5.0-fix"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "extension": "zip",
+              "include_keywords": [
+                "ApkStart-v0.5.0-fix-win64-portable.zip"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "icon_url": "https://raw.githubusercontent.com/RoutineMiku/apkstart/4d3dba4daeaa829159ce68f013f2791d4d6a89e3/docs/images/logo.png"
+}
