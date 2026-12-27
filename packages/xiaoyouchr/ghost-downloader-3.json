@@ -1,0 +1,143 @@
+{
+  "id": "github:679086250",
+  "repository": {
+    "id": "679086250",
+    "owner": "XiaoYouChR",
+    "name": "Ghost-Downloader-3"
+  },
+  "name": "Ghost Downloader",
+  "description": "多线程文件下载。",
+  "category_id": "downloads",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ghost-downloader-{version}-windows-x86_64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ghost-downloader-{version}-windows-x86_64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-exe",
+      "name": "Windows ARM64 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ghost-downloader-{version}-windows-arm64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-zip",
+      "name": "Windows ARM64 ZIP",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ghost-downloader-{version}-windows-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ghost-downloader-{version}-macos-x86_64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ghost-downloader-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ghost-downloader-{version}-linux-x86_64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ghost-downloader-{version}-linux-arm64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ghost-downloader-{version}-android-arm64-v8a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "id": "github:1212023769",
+  "repository": {
+    "id": "1212023769",
+    "owner": "SteveTheKiller",
+    "name": "KillerPDF"
+  },
+  "name": "KillerPDF",
+  "description": "阅读、编辑和标注 PDF 文档。",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-any-exe",
+      "name": "Windows 安装版 EXE",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "killerpdf.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-any-exe-portable",
+      "name": "Windows 便携版 EXE",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "killerpdf-portable.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-any-exe-store",
+      "name": "Windows 商店版 EXE",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "killerpdf-store.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "killerpdf-x86_64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "killerpdf-linux-amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "killerpdf-linux-x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-any-apk",
+      "name": "Android APK",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "killerpdf.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "github:1141782198",
+  "repository": {
+    "id": "1141782198",
+    "owner": "jamiepine",
+    "name": "voicebox"
+  },
+  "name": "Voicebox",
+  "description": "语音合成与听写。",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "voicebox_{version}_x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-msi",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "voicebox_{version}_x64_en-us.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "voicebox_{version}_x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "voicebox_{version}_aarch64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "voicebox_{version}_amd64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "voicebox_{version}_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

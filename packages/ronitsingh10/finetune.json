@@ -1,0 +1,31 @@
+{
+  "id": "github:1137026567",
+  "repository": {
+    "id": "1137026567",
+    "owner": "ronitsingh10",
+    "name": "FineTune"
+  },
+  "name": "FineTune",
+  "description": "在 macOS 上分别调节各个应用的音量。",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "darwin-any-dmg",
+      "name": "macOS DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "finetune.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

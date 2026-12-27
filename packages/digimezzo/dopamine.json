@@ -1,0 +1,129 @@
+{
+  "id": "github:179523363",
+  "repository": {
+    "id": "179523363",
+    "owner": "digimezzo",
+    "name": "dopamine"
+  },
+  "name": "Dopamine",
+  "description": "本地音乐管理与播放。",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-any-exe",
+      "name": "Windows EXE",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "dopamine-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "dopamine-{version}-intel.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "dopamine-{version}-arm.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-any-appimage",
+      "name": "Linux AppImage",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "dopamine-{version}.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-any-deb",
+      "name": "Linux DEB",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "dopamine-{version}.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-any-pacman",
+      "name": "Linux Pacman",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "dopamine-{version}.pacman",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-any-rpm",
+      "name": "Linux RPM",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "dopamine-{version}.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-any-snap",
+      "name": "Linux Snap",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "dopamine-{version}.snap",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

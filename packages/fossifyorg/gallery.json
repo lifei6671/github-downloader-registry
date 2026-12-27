@@ -1,0 +1,107 @@
+{
+  "id": "github:502586319",
+  "repository": {
+    "id": "502586319",
+    "owner": "FossifyOrg",
+    "name": "Gallery"
+  },
+  "name": "Fossify Gallery",
+  "description": "本地管理照片和视频。",
+  "category_id": "design",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-universal-apk-foss",
+      "name": "Android 通用 APK",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "gallery-",
+            "-foss-release.apk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-amd64-apk-foss",
+      "name": "Android x64 APK",
+      "os": "android",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "gallery-",
+            "-foss-x86_64-release.apk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64-apk-foss",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "gallery-",
+            "-foss-arm64-v8a-release.apk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-386-apk-foss",
+      "name": "Android x86 APK",
+      "os": "android",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "gallery-",
+            "-foss-x86-release.apk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm-apk-foss",
+      "name": "Android ARMv7 APK",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "gallery-",
+            "-foss-armeabi-v7a-release.apk"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

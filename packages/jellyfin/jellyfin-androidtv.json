@@ -1,0 +1,31 @@
+{
+  "id": "github:161651256",
+  "repository": {
+    "id": "161651256",
+    "owner": "jellyfin",
+    "name": "jellyfin-androidtv"
+  },
+  "name": "Jellyfin Android TV",
+  "description": "在 Android TV 上浏览和播放 Jellyfin 媒体库。",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-any-apk-tv",
+      "name": "Android TV APK",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "jellyfin-androidtv-{version}-release.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

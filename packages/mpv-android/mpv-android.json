@@ -1,0 +1,145 @@
+{
+  "id": "github:56722299",
+  "repository": {
+    "id": "56722299",
+    "owner": "mpv-android",
+    "name": "mpv-android"
+  },
+  "name": "mpv-android",
+  "description": "基于 mpv 的 Android 视频播放器。",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-universal-apk",
+      "name": "Android 通用 标准版 APK",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "app-default-universal-release.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-universal-apk-allstorage",
+      "name": "Android 通用 全部存储访问版 APK",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "app-allstorage-universal-release.apk",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "api29-2026-08-11",
+          "selector": {
+            "tag": "2026-08-11"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "app-api29-universal-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "api29-2026-04-25",
+          "selector": {
+            "tag": "2026-04-25"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "app-api29-universal-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "api29-2026-03-22",
+          "selector": {
+            "tag": "2026-03-22"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "app-api29-universal-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-amd64-apk",
+      "name": "Android x64 标准版 APK",
+      "os": "android",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "app-default-x86_64-release.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64-apk",
+      "name": "Android ARM64 标准版 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "app-default-arm64-v8a-release.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-386-apk",
+      "name": "Android x86 标准版 APK",
+      "os": "android",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "app-default-x86-release.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm-apk",
+      "name": "Android ARMv7 标准版 APK",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "app-default-armeabi-v7a-release.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

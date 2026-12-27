@@ -1,0 +1,101 @@
+{
+  "id": "github:482265185",
+  "repository": {
+    "id": "482265185",
+    "owner": "breezy-weather",
+    "name": "breezy-weather"
+  },
+  "name": "Breezy Weather",
+  "description": "天气预报与桌面小组件。",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-universal-apk",
+      "name": "Android 通用 标准版 APK",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "breezy-weather-{version}_standard.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-universal-apk-freenet",
+      "name": "Android 通用 Freenet APK",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "breezy-weather-{version}_freenet.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-amd64-apk",
+      "name": "Android x64 标准版 APK",
+      "os": "android",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "breezy-weather-x86_64-{version}_standard.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64-apk",
+      "name": "Android ARM64 标准版 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "breezy-weather-arm64-v8a-{version}_standard.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-386-apk",
+      "name": "Android x86 标准版 APK",
+      "os": "android",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "breezy-weather-x86-{version}_standard.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm-apk",
+      "name": "Android ARMv7 标准版 APK",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "breezy-weather-armeabi-v7a-{version}_standard.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

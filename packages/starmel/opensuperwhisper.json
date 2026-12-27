@@ -1,0 +1,31 @@
+{
+  "id": "github:928610758",
+  "repository": {
+    "id": "928610758",
+    "owner": "Starmel",
+    "name": "OpenSuperWhisper"
+  },
+  "name": "OpenSuperWhisper",
+  "description": "语音听写与输入。",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "darwin-any-dmg",
+      "name": "macOS DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "opensuperwhisper.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

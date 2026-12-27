@@ -1,0 +1,73 @@
+{
+  "id": "github:862412685",
+  "repository": {
+    "id": "862412685",
+    "owner": "GhostenEditor",
+    "name": "Ghosten-Player"
+  },
+  "name": "Ghosten Player",
+  "description": "播放网盘和媒体库视频。",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-arm64-apk",
+      "name": "Android ARM64 手机版 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "app-arm64-v8a-release.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64-apk-tv",
+      "name": "Android ARM64 电视版 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "app-arm64-v8a-tv-release.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm-apk",
+      "name": "Android ARMv7 手机版 APK",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "app-armeabi-v7a-release.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm-apk-tv",
+      "name": "Android ARMv7 电视版 APK",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "app-armeabi-v7a-tv-release.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

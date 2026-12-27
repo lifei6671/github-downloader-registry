@@ -1,0 +1,101 @@
+{
+  "id": "github:516598834",
+  "repository": {
+    "id": "516598834",
+    "owner": "saber-notes",
+    "name": "saber"
+  },
+  "name": "Saber",
+  "description": "手写笔记、绘图和标注 PDF 文档。",
+  "category_id": "documents",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-any-exe",
+      "name": "Windows EXE",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "saberinstaller_{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "saber-{version}-x86_64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "saber-{version}-arm64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-any-apk-foss",
+      "name": "Android FOSS APK",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "saber_foss_{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-any-apk",
+      "name": "Android 标准版 APK",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "saber_{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ios-any-ipa",
+      "name": "iOS IPA",
+      "os": "ios",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "saber_{version}.ipa",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

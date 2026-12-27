@@ -1,0 +1,31 @@
+{
+  "id": "github:566323731",
+  "repository": {
+    "id": "566323731",
+    "owner": "tisfeng",
+    "name": "Easydict"
+  },
+  "name": "Easydict",
+  "description": "在 macOS 上查词、划词翻译和识别屏幕文字。",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "darwin-any-dmg",
+      "name": "macOS DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "easydict.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

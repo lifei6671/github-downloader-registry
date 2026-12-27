@@ -1,0 +1,45 @@
+{
+  "id": "github:254327261",
+  "repository": {
+    "id": "254327261",
+    "owner": "sandboxie-plus",
+    "name": "Sandboxie"
+  },
+  "name": "Sandboxie Plus",
+  "description": "在独立沙盒中运行软件。",
+  "category_id": "security",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sandboxie-plus-x64-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-exe",
+      "name": "Windows ARM64 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sandboxie-plus-arm64-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

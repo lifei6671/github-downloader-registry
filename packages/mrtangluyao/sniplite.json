@@ -1,0 +1,59 @@
+{
+  "id": "github:1451520438",
+  "repository": {
+    "id": "1451520438",
+    "owner": "MrTangLuyao",
+    "name": "sniplite"
+  },
+  "name": "SnipLite",
+  "description": "快速截图并将图片置顶到桌面。",
+  "category_id": "capture",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 安装版 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sniplite_win_setup_amd64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-exe-portable",
+      "name": "Windows x64 便携版 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sniplite_{version}_portable_x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-exe-portable-ocr",
+      "name": "Windows x64 便携版 OCR EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "sniplite_{version}_portable_with_ocr_x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

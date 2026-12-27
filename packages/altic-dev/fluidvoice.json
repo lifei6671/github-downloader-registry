@@ -1,0 +1,31 @@
+{
+  "id": "github:1061327311",
+  "repository": {
+    "id": "1061327311",
+    "owner": "altic-dev",
+    "name": "FluidVoice"
+  },
+  "name": "FluidVoice",
+  "description": "离线语音输入。",
+  "category_id": "productivity",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "darwin-any-dmg",
+      "name": "macOS DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fluid-oss-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
