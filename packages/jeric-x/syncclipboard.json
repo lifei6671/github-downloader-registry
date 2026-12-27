@@ -8,6 +8,7 @@
   "name": "SyncClipboard",
   "description": "跨设备同步剪贴板并管理复制历史。",
   "category_id": "transfer",
+  "icon_url": "https://raw.githubusercontent.com/Jeric-X/SyncClipboard/bc300809e7f3a587faeb716fef1c5a9f22210e7b/src/SyncClipboard.Desktop/Assets/icon.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

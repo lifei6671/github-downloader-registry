@@ -8,6 +8,7 @@
   "name": "floccus",
   "description": "跨设备同步浏览器书签。",
   "category_id": "transfer",
+  "icon_url": "https://raw.githubusercontent.com/floccusaddon/floccus/fbf2922bc030be0548f86b5ecae25c5dd1f68581/icons/logo_512.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

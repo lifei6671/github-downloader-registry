@@ -8,6 +8,7 @@
   "name": "DashPlayer",
   "description": "通过视频练习外语听力。",
   "category_id": "education",
+  "icon_url": "https://raw.githubusercontent.com/solidSpoon/DashPlayer/7f3d4208ffe95975e0918bb1049b415bb3b418fe/assets/icons/256x256.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

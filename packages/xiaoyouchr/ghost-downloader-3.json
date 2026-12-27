@@ -8,6 +8,7 @@
   "name": "Ghost Downloader",
   "description": "多线程文件下载。",
   "category_id": "downloads",
+  "icon_url": "https://raw.githubusercontent.com/XiaoYouChR/Ghost-Downloader-3/17b7576163af86ffad8d98210b7c6e95df344d3d/app/assets/logo.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

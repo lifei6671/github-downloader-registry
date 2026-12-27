@@ -8,6 +8,7 @@
   "name": "Oink",
   "description": "多台电脑共享键鼠。",
   "category_id": "remote",
+  "icon_url": "https://raw.githubusercontent.com/oinkvm/oink/28899575d79074fdd14900156616517710142b63/apps/oink/src-tauri/icons/icon.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

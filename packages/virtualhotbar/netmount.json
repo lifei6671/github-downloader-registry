@@ -8,6 +8,7 @@
   "name": "NetMount",
   "description": "集中管理云存储并挂载为本地磁盘。",
   "category_id": "files",
+  "icon_url": "https://raw.githubusercontent.com/VirtualHotBar/NetMount/c6bbcb3fc8924cb422b854edcb7162ef13271369/src-tauri/img/icons/icon.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

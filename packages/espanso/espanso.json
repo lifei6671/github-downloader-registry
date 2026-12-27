@@ -8,6 +8,7 @@
   "name": "Espanso",
   "description": "用缩写快速输入常用文本。",
   "category_id": "productivity",
+  "icon_url": "https://raw.githubusercontent.com/espanso/espanso/2338a25e4173b12320bc791bc65969ffbb3390e5/espanso/src/res/icon.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

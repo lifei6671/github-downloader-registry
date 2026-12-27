@@ -8,6 +8,7 @@
   "name": "FluidVoice",
   "description": "离线语音输入。",
   "category_id": "productivity",
+  "icon_url": "https://raw.githubusercontent.com/lifei6671/github-downloader-registry/master/icons/1061327311.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

@@ -36,6 +36,9 @@
 | Sentient OS | [1265617033.png](1265617033.png) | [Sentient OS Labs 的 macOS 应用图标](https://raw.githubusercontent.com/Sentient-OS-Labs/sentient-os/8d1dfb6b664eac9c4db064b65b48344569a86e01/Sentient%20OS%20macOS/Assets.xcassets/AppIcon.appiconset/icon_128.png)，原图未修改，[AGPL-3.0](licenses/1265617033.txt) |
 | Buzz | [1174789082.png](1174789082.png) | [Block 的 Buzz 应用图标](https://raw.githubusercontent.com/block/buzz/091d026fea013d7d579da064528bde2e29afaa00/web/src/assets/app-icon@3x.png)，原图未修改，[Apache-2.0](licenses/1174789082.txt) |
 | 小马错题本 | [1424162608.png](1424162608.png) | [PonyNote 应用图标](https://raw.githubusercontent.com/margrop/wrong-notebook/121c7ab12b4c8eb7cadceca68219b4bb38ec60bf/public/icons/icon.png)，原图未修改，[MIT](licenses/1424162608.txt) |
+| FluidVoice | [1061327311.png](1061327311.png) | [FluidVoice 应用图标](https://raw.githubusercontent.com/altic-dev/FluidVoice/233cfb94c718da4d8e6ceb1bfd4b060615f279e9/Sources/Fluid/Assets.xcassets/AppIcon.appiconset/icon-256%401x.png)，原图未修改，[GPL-3.0](licenses/1061327311.txt) |
+| OpenSuperWhisper | [928610758.png](928610758.png) | [OpenSuperWhisper 应用图标](https://raw.githubusercontent.com/Starmel/OpenSuperWhisper/c8e6fe79d6851078940f459ab7dbc8ee39e2a97d/OpenSuperWhisper/AppIcon.icns)，取自 ICNS 内嵌的 256 × 256 PNG，原图未修改，[MIT](licenses/928610758.txt) |
+| Kaset | [1119794312.png](1119794312.png) | [Kaset 应用图标](https://raw.githubusercontent.com/sozercan/kaset/8e1c0c799c516094ed5f6cd87ec73a449f94374d/Sources/Kaset/Resources/kaset.icns)，取自 ICNS 内嵌的 256 × 256 PNG，原图未修改，[MIT](licenses/1119794312.txt) |
 | CodeNomad | [定义](../packages/neuralnomadsai/codenomad.json) | [项目图标](https://github.com/NeuralNomadsAI/CodeNomad/blob/9856da8913b07638a601a17711ad81eefc1f3f21/images/CodeNomad-Icon.png) |
 | Linux | [定义](../packages/torvalds/linux.json) | [Dashboard Icons 收录的 Tux](https://github.com/homarr-labs/dashboard-icons/blob/a3b1928ca23eb004d33577c7473474aeb0d58bef/png/tux.png)，Tux 原作者 Larry Ewing |
 

@@ -8,6 +8,7 @@
   "name": "Zalith Launcher",
   "description": "在 Android 上启动和管理 Minecraft Java 版。",
   "category_id": "games",
+  "icon_url": "https://raw.githubusercontent.com/ZalithLauncher/ZalithLauncher2/be191e5d7c318ce0d8bb99ece44e6d91d7dadd79/ZalithLauncher/src/main/ic_launcher-playstore.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

@@ -8,6 +8,7 @@
   "name": "Wealthfolio",
   "description": "本地记录资产与投资组合。",
   "category_id": "productivity",
+  "icon_url": "https://raw.githubusercontent.com/wealthfolio/wealthfolio/9de018c185a27e31bad5def2b023323004baf166/apps/tauri/icons/128x128.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

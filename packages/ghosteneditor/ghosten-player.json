@@ -8,6 +8,7 @@
   "name": "Ghosten Player",
   "description": "播放网盘和媒体库视频。",
   "category_id": "video",
+  "icon_url": "https://raw.githubusercontent.com/GhostenEditor/Ghosten-Player/ad3126957fdbfb9e942eda0acc0c733a4a651fe4/assets/common/images/logo.png",
   "release": {
     "mode": "latest",
     "channel": "stable"

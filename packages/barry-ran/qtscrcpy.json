@@ -8,6 +8,7 @@
   "name": "QtScrcpy",
   "description": "在电脑上显示和控制 Android 设备。",
   "category_id": "remote",
+  "icon_url": "https://raw.githubusercontent.com/barry-ran/QtScrcpy/b018bec82cc32113cfd13e4ca7e0f198d71c69ef/QtScrcpy/res/QtScrcpy.ico",
   "release": {
     "mode": "latest",
     "channel": "stable"
