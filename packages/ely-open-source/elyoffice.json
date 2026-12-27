@@ -1,0 +1,181 @@
+{
+  "id": "github:1426270002",
+  "repository": {
+    "id": "1426270002",
+    "owner": "ELY-Open-Source",
+    "name": "ElyOffice"
+  },
+  "name": "Ely Office",
+  "description": "离线办公套件，支持编辑文档、表格和演示文稿，阅读 PDF，撰写 Markdown，收发邮件和管理 Git 仓库。",
+  "category_id": "documents",
+  "tags": [
+    "办公套件",
+    "文档编辑",
+    "电子表格",
+    "演示文稿",
+    "PDF",
+    "Markdown"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-installer",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ElyOffice-{version}-windows-x86_64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-pkg",
+      "name": "macOS Apple Silicon PKG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ElyOffice-{version}-arm64.pkg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-pkg",
+      "name": "macOS Intel PKG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ElyOffice-{version}-x86_64.pkg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ElyOffice-{version}-linux-x86_64.AppImage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ely-office_{version}-1_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ely-office-{version}-1.x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-arch",
+      "name": "Arch Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ely-office-{version}-1-x86_64.pkg.tar.zst",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ElyOffice-{version}-linux-aarch64.AppImage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ely-office_{version}-1_arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ely-office-{version}-1.aarch64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-arch",
+      "name": "Arch Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ely-office-{version}-1-aarch64.pkg.tar.zst",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "icon_url": "https://raw.githubusercontent.com/ELY-Open-Source/ElyOffice/7905ac48271d4f3b0864e92cef5ad607f5ad77f2/site/public/apple-touch-icon.png"
+}
