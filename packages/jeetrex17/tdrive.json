@@ -1,0 +1,185 @@
+{
+  "id": "github:1128903927",
+  "repository": {
+    "id": "1128903927",
+    "owner": "jeetrex17",
+    "name": "TDrive"
+  },
+  "name": "TDrive",
+  "description": "将 Telegram 私有频道用作网盘，支持上传、下载和按文件夹整理文件，可在多台设备上访问同一份资料。",
+  "category_id": "transfer",
+  "tags": [
+    "Telegram",
+    "网盘",
+    "云存储",
+    "文件传输"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-installer",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "TDrive-{version}-windows-amd64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "TDrive-{version}-windows-amd64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-desktop",
+      "name": "macOS Apple Silicon 桌面版",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "TDrive-{version}-macos-arm64.zip",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "universal",
+          "selector": {
+            "max_exclusive": "1.5.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "TDrive-{version}-macos-universal.zip",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-desktop",
+      "name": "Linux x64 桌面版",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "TDrive-{version}-x86_64.AppImage",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "archive",
+          "selector": {
+            "max_exclusive": "1.1.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "TDrive-{version}-linux-amd64.tar.gz",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "appimage",
+          "selector": {
+            "max_exclusive": "2.0.1",
+            "min_inclusive": "1.1.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "TDrive-{version}-linux-amd64.AppImage",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-arm64-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "TDrive-{version}-android-arm64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-cli",
+      "name": "Windows x64 命令行版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "TDrive-{version}-windows-amd64-cli.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-cli",
+      "name": "macOS Apple Silicon 命令行版",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "TDrive-{version}-darwin-arm64-cli.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-cli",
+      "name": "Linux x64 命令行版",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "TDrive-{version}-linux-amd64-cli.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "icon_url": "https://raw.githubusercontent.com/jeetrex17/TDrive/d1f9c32b0dcf01f250a30013faed7f7101668810/build/windows/store/Assets/Square150x150Logo.png"
+}
