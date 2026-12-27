@@ -48,6 +48,7 @@ body:
         - 图像与设计
         - 办公与文档
         - 效率工具
+        - 教育与学习
         - 游戏与娱乐
     validations:
       required: false

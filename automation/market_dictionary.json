@@ -103,6 +103,12 @@
       "icon": "speed-up",
       "color": "Orange"
     },
+    "education": {
+      "zh": "教育与学习",
+      "en": "Education & Learning",
+      "icon": "book-open",
+      "color": "Teal"
+    },
     "games": {
       "zh": "游戏与娱乐",
       "en": "Games & Entertainment",
@@ -249,6 +255,11 @@
     ],
     "network-monitor": [
       "网络监控"
+    ],
+    "mistake-notebook": [
+      "错题本",
+      "错题整理",
+      "wrong-notebook"
     ],
     "game-launcher": [
       "游戏启动器"

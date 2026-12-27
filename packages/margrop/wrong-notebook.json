@@ -1,0 +1,289 @@
+{
+  "id": "github:1424162608",
+  "repository": {
+    "id": "1424162608",
+    "owner": "margrop",
+    "name": "wrong-notebook"
+  },
+  "name": "小马错题本 (PonyNote)",
+  "description": "拍照整理错题，支持 AI 识题讲解、按知识点复习、组卷打印和掌握度跟踪。",
+  "category_id": "education",
+  "tags": [
+    "mistake-notebook"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/margrop/wrong-notebook/121c7ab12b4c8eb7cadceca68219b4bb38ec60bf/public/icons/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "win-setup",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "exe",
+          "enabled": true,
+          "extension": "exe",
+          "pattern": "WrongNotebook-Win-Setup-{version}-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "win-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "exe",
+          "enabled": true,
+          "extension": "exe",
+          "pattern": "WrongNotebook-Win-Portable-{version}-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mac-amd64",
+      "name": "macOS Intel",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "dmg",
+          "enabled": true,
+          "extension": "dmg",
+          "pattern": "WrongNotebook-Mac-{version}-x64.dmg",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "zip",
+          "enabled": true,
+          "extension": "zip",
+          "pattern": "WrongNotebook-Mac-{version}-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "AppImage",
+          "enabled": true,
+          "extension": "AppImage",
+          "pattern": "WrongNotebook-Linux-{version}-x86_64.AppImage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "deb",
+          "enabled": true,
+          "extension": "deb",
+          "pattern": "WrongNotebook-Linux-{version}-amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mac-arm64",
+      "name": "macOS Apple 芯片",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "dmg",
+          "enabled": true,
+          "extension": "dmg",
+          "pattern": "WrongNotebook-Mac-{version}-arm64.dmg",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "zip",
+          "enabled": true,
+          "extension": "zip",
+          "pattern": "WrongNotebook-Mac-{version}-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux arm64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "AppImage",
+          "enabled": true,
+          "extension": "AppImage",
+          "pattern": "WrongNotebook-Linux-{version}-arm64.AppImage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "deb",
+          "enabled": true,
+          "extension": "deb",
+          "pattern": "WrongNotebook-Linux-{version}-arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-phone",
+      "name": "Android 手机单机版",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "extension": "apk",
+          "pattern": "WrongNotebook-Android-Phone-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-phone-client",
+      "name": "Android 手机客户端",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "extension": "apk",
+          "pattern": "WrongNotebook-Android-Client-Phone-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-tablet",
+      "name": "Android 平板单机版",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "extension": "apk",
+          "pattern": "WrongNotebook-Android-Tablet-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-tablet-client",
+      "name": "Android 平板客户端",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "extension": "apk",
+          "pattern": "WrongNotebook-Android-Client-Tablet-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fnos-amd64",
+      "name": "飞牛 OS x64",
+      "os": "other",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "fpk",
+          "enabled": true,
+          "extension": "fpk",
+          "pattern": "WrongNotebook-FnOS-{version}-x86.fpk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fnos-arm64",
+      "name": "飞牛 OS ARM64",
+      "os": "other",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "fpk",
+          "enabled": true,
+          "extension": "fpk",
+          "pattern": "WrongNotebook-FnOS-{version}-arm.fpk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "synology-amd64",
+      "name": "群晖 DSM x64",
+      "os": "other",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "spk",
+          "enabled": true,
+          "extension": "spk",
+          "pattern": "WrongNotebook-Synology-{version}-x86_64.spk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "synology-arm64",
+      "name": "群晖 DSM ARM64",
+      "os": "other",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "spk",
+          "enabled": true,
+          "extension": "spk",
+          "pattern": "WrongNotebook-Synology-{version}-arm64.spk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qnap-amd64",
+      "name": "威联通 QTS x64",
+      "os": "other",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "qpkg",
+          "enabled": true,
+          "extension": "qpkg",
+          "pattern": "WrongNotebook-QNAP-{version}-x86_64.qpkg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "qnap-arm64",
+      "name": "威联通 QTS ARM64",
+      "os": "other",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "qpkg",
+          "enabled": true,
+          "extension": "qpkg",
+          "pattern": "WrongNotebook-QNAP-{version}-arm64.qpkg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
