@@ -87,7 +87,7 @@ def validate_classification(cfg, categories):
     ids = set(data["categories"])
     purposes = set(data["purposes"])
     strong, aliases = cfg["strong"], cfg["synonyms"]
-    check(len(ids) == 18 and data["version"] == cfg["version"])
+    check(len(ids) == 19 and data["version"] == cfg["version"])
     check(not purposes.intersection(data["forms"]))
     check(set(strong.values()) == ids and set(cfg["weak"].values()) <= ids)
     check(not strong.keys() & cfg["weak"].keys())
