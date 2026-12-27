@@ -1,0 +1,94 @@
+{
+  "id": "github:1497571407",
+  "repository": {
+    "id": "1497571407",
+    "owner": "lymvista",
+    "name": "DeskDive"
+  },
+  "name": "DeskDive",
+  "description": "让 AI 助手通过截图观察桌面并操作鼠标和键盘，支持手动接管和本地操作确认。",
+  "category_id": "ai",
+  "tags": [
+    "桌面自动化",
+    "AI Agent",
+    "屏幕控制",
+    "键鼠模拟"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "deskdive-x86_64-pc-windows-msvc.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-archive",
+      "name": "macOS Intel",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "deskdive-x86_64-apple-darwin.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-archive",
+      "name": "macOS Apple Silicon",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "deskdive-aarch64-apple-darwin.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-archive",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "deskdive-x86_64-unknown-linux-gnu.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-archive",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "deskdive-aarch64-unknown-linux-gnu.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "icon_url": "https://raw.githubusercontent.com/lymvista/DeskDive/14618ab32119b60b5bb238c6bb4e2f7264d063ee/site/assets/favicon.png"
+}
