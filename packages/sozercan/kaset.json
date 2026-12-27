@@ -1,0 +1,31 @@
+{
+  "id": "github:1119794312",
+  "repository": {
+    "id": "1119794312",
+    "owner": "sozercan",
+    "name": "kaset"
+  },
+  "name": "Kaset",
+  "description": "在 macOS 上收听 YouTube Music 和管理播放列表。",
+  "category_id": "audio",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "darwin-any-dmg",
+      "name": "macOS DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "kaset-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "id": "github:717491059",
+  "repository": {
+    "id": "717491059",
+    "owner": "codeforreal1",
+    "name": "compressO"
+  },
+  "name": "CompressO",
+  "description": "压缩视频、音频和图片。",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "compresso_{version}_x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "compresso_{version}_x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "compresso_{version}_aarch64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "compresso_{version}_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "compresso_{version}_amd64.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

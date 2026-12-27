@@ -1,0 +1,59 @@
+{
+  "id": "github:78483432",
+  "repository": {
+    "id": "78483432",
+    "owner": "TranslucentTB",
+    "name": "TranslucentTB"
+  },
+  "name": "TranslucentTB",
+  "description": "调整 Windows 任务栏的透明度和外观。",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-universal-msixbundle",
+      "name": "Windows 通用 MSIXBundle",
+      "os": "windows",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bundle.msixbundle",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-zip-portable",
+      "name": "Windows x64 便携版 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "translucenttb-portable-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-zip-portable",
+      "name": "Windows ARM64 便携版 ZIP",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "translucenttb-portable-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

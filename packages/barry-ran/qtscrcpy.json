@@ -1,0 +1,109 @@
+{
+  "id": "github:193305104",
+  "repository": {
+    "id": "193305104",
+    "owner": "barry-ran",
+    "name": "QtScrcpy"
+  },
+  "name": "QtScrcpy",
+  "description": "在电脑上显示和控制 Android 设备。",
+  "category_id": "remote",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "qtscrcpy-win-x64-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-386-zip",
+      "name": "Windows x86 ZIP",
+      "os": "windows",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "qtscrcpy-win-x86-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "qtscrcpy-mac-x64-"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "qtscrcpy-mac-arm64-"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "qtscrcpy-ubuntu-x64-{version}.appimage",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "tag": "v3.3.3"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "qtscrcpy-ubuntu-{version}-gcc_64.appimage",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

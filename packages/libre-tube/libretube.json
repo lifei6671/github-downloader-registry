@@ -1,0 +1,31 @@
+{
+  "id": "github:436609718",
+  "repository": {
+    "id": "436609718",
+    "owner": "libre-tube",
+    "name": "LibreTube"
+  },
+  "name": "LibreTube",
+  "description": "在 Android 上浏览和播放 YouTube 视频。",
+  "category_id": "video",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-any-apk",
+      "name": "Android APK",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "app-release.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

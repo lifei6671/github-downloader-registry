@@ -1,0 +1,335 @@
+{
+  "id": "github:1046807713",
+  "repository": {
+    "id": "1046807713",
+    "owner": "Chevey339",
+    "name": "kelivo"
+  },
+  "name": "Kelivo",
+  "description": "连接多种 AI 服务并管理跨平台对话。",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-any-exe",
+      "name": "Windows EXE",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "kelivo_windows_",
+            "_setup.exe"
+          ],
+          "match_policy": "unique",
+          "exclude_keywords": [
+            "noimpeller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-any-exe-noimpeller",
+      "name": "Windows NoImpeller EXE",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "kelivo_windows_",
+            "-noimpeller_setup.exe"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-any-dmg",
+      "name": "macOS DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "kelivo_macos_",
+            ".dmg"
+          ],
+          "match_policy": "unique",
+          "exclude_keywords": [
+            "noimpeller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "darwin-any-dmg-noimpeller",
+      "name": "macOS NoImpeller DMG",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "kelivo_macos_",
+            "-noimpeller.dmg"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "kelivo-",
+            "-x86_64.appimage"
+          ],
+          "match_policy": "unique",
+          "exclude_keywords": [
+            "noimpeller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "kelivo_linux_",
+            "_amd64.deb"
+          ],
+          "match_policy": "unique",
+          "exclude_keywords": [
+            "noimpeller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "kelivo_linux_",
+            "_arm64.deb"
+          ],
+          "match_policy": "unique",
+          "exclude_keywords": [
+            "noimpeller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-any-rpm",
+      "name": "Linux RPM",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "kelivo_linux_",
+            ".rpm"
+          ],
+          "match_policy": "unique",
+          "exclude_keywords": [
+            "noimpeller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage-noimpeller",
+      "name": "Linux x64 NoImpeller AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "kelivo-",
+            "-noimpeller-x86_64.appimage"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb-noimpeller",
+      "name": "Linux x64 NoImpeller DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "kelivo_linux_",
+            "-noimpeller_amd64.deb"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-deb-noimpeller",
+      "name": "Linux ARM64 NoImpeller DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "kelivo_linux_",
+            "-noimpeller_arm64.deb"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-any-rpm-noimpeller",
+      "name": "Linux NoImpeller RPM",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "kelivo_linux_",
+            "-noimpeller.rpm"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-amd64-apk",
+      "name": "Android x64 APK",
+      "os": "android",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "kelivo_android_",
+            "_x86_64.apk"
+          ],
+          "match_policy": "unique",
+          "exclude_keywords": [
+            "noimpeller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-arm64-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "kelivo_android_",
+            "_arm64-v8a.apk"
+          ],
+          "match_policy": "unique",
+          "exclude_keywords": [
+            "noimpeller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-arm-apk",
+      "name": "Android ARMv7 APK",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "kelivo_android_",
+            "_armeabi-v7a.apk"
+          ],
+          "match_policy": "unique",
+          "exclude_keywords": [
+            "noimpeller"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ios-any-ipa",
+      "name": "iOS IPA",
+      "os": "ios",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "ipa",
+          "include_keywords": [
+            "kelivo_ios_",
+            ".ipa"
+          ],
+          "match_policy": "unique",
+          "exclude_keywords": [
+            "noimpeller"
+          ]
+        }
+      ]
+    }
+  ]
+}

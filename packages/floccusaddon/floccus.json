@@ -1,0 +1,59 @@
+{
+  "id": "github:60434915",
+  "repository": {
+    "id": "60434915",
+    "owner": "floccusaddon",
+    "name": "floccus"
+  },
+  "name": "floccus",
+  "description": "跨设备同步浏览器书签。",
+  "category_id": "transfer",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-any-apk",
+      "name": "Android APK",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "floccus-build-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "other-any-crx",
+      "name": "Chromium 扩展 CRX",
+      "os": "other",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "floccus-build-{version}.crx",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "other-any-xpi",
+      "name": "Firefox 扩展 XPI",
+      "os": "other",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "floccus-build-{version}.xpi",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

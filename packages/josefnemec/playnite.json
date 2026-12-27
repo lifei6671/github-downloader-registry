@@ -1,0 +1,48 @@
+{
+  "id": "github:86182490",
+  "repository": {
+    "id": "86182490",
+    "owner": "JosefNemec",
+    "name": "Playnite"
+  },
+  "name": "Playnite",
+  "description": "管理多平台游戏库。",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-any-exe",
+      "name": "Windows EXE",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "playnite"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-any-7z",
+      "name": "Windows 压缩包 7Z",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "{version}.7z",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+{
+  "id": "github:136674885",
+  "repository": {
+    "id": "136674885",
+    "owner": "t1m0thyj",
+    "name": "WinDynamicDesktop"
+  },
+  "name": "WinDynamicDesktop",
+  "description": "按时段切换桌面壁纸。",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 安装版 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "windynamicdesktop_{version}_x64_setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-exe",
+      "name": "Windows ARM64 安装版 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "windynamicdesktop_{version}_arm64_setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-386-exe",
+      "name": "Windows x86 安装版 EXE",
+      "os": "windows",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "windynamicdesktop_{version}_x86_setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-exe-portable",
+      "name": "Windows x64 便携版 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "windynamicdesktop_{version}_x64_portable.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-exe-portable",
+      "name": "Windows ARM64 便携版 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "windynamicdesktop_{version}_arm64_portable.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-386-exe-portable",
+      "name": "Windows x86 便携版 EXE",
+      "os": "windows",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "windynamicdesktop_{version}_x86_portable.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

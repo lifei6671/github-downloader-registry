@@ -1,0 +1,31 @@
+{
+  "id": "github:946702247",
+  "repository": {
+    "id": "946702247",
+    "owner": "rikkahub",
+    "name": "rikkahub"
+  },
+  "name": "RikkaHub",
+  "description": "连接多种大模型服务进行对话。",
+  "category_id": "ai",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-arm64-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "rikkahub-{version}-arm64-v8a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

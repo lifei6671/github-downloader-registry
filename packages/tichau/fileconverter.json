@@ -1,0 +1,31 @@
+{
+  "id": "github:33476566",
+  "repository": {
+    "id": "33476566",
+    "owner": "Tichau",
+    "name": "FileConverter"
+  },
+  "name": "File Converter",
+  "description": "在 Windows 右键菜单中转换图片、音频、视频和文档格式。",
+  "category_id": "system",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-msi",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "fileconverter-{version}-x64-setup.msi",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}

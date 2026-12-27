@@ -1,0 +1,87 @@
+{
+  "id": "github:954009150",
+  "repository": {
+    "id": "954009150",
+    "owner": "ZalithLauncher",
+    "name": "ZalithLauncher2"
+  },
+  "name": "Zalith Launcher",
+  "description": "在 Android 上启动和管理 Minecraft Java 版。",
+  "category_id": "games",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-universal-apk",
+      "name": "Android 通用 APK",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zalithlauncher-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-amd64-apk",
+      "name": "Android x64 APK",
+      "os": "android",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zalithlauncher-{version}-x86_64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zalithlauncher-{version}-arm64-v8a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-386-apk",
+      "name": "Android x86 APK",
+      "os": "android",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zalithlauncher-{version}-x86.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm-apk",
+      "name": "Android ARMv7 APK",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zalithlauncher-{version}-armeabi-v7a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
