@@ -1,0 +1,240 @@
+{
+  "id": "github:1428714039",
+  "repository": {
+    "id": "1428714039",
+    "owner": "xevrion",
+    "name": "hatchzip"
+  },
+  "icon_url": "https://raw.githubusercontent.com/xevrion/hatchzip/993f49bc74615d008209fa86a40523c78687881c/assets/icon/png/hatchzip-256.png",
+  "name": "HatchZip",
+  "description": "支持 ZIP、7z、RAR、TAR 和分卷压缩包，可在解压过程中逐步释放原压缩包占用的磁盘空间。",
+  "category_id": "files",
+  "tags": [
+    "解压",
+    "压缩包",
+    "ZIP",
+    "7z",
+    "RAR",
+    "分卷",
+    "CLI"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "desktop",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "HatchZip-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-msi",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "desktop",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "HatchZip-x64.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "desktop",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "HatchZip-x64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS Apple Silicon",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "desktop",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "HatchZip-aarch64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS Intel",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "desktop",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "HatchZip-x86_64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "desktop",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "HatchZip-x86_64.AppImage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "desktop",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "hatchzip_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "desktop",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "hatchzip_arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "desktop",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "hatchzip-x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-cli",
+      "name": "Windows x64 命令行版",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "cli",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "hatchzip-x86_64-windows.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-cli",
+      "name": "macOS Apple Silicon 命令行版",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "cli",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "hatchzip-aarch64-macos.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-cli",
+      "name": "macOS Intel 命令行版",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "cli",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "hatchzip-x86_64-macos.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-cli",
+      "name": "Linux x64 命令行版",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "cli",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "hatchzip-x86_64-linux.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-cli",
+      "name": "Linux ARM64 命令行版",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "cli",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "hatchzip-aarch64-linux.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
