@@ -1,0 +1,403 @@
+{
+  "id": "github:214415120",
+  "repository": {
+    "id": "214415120",
+    "owner": "suquant",
+    "name": "wgrest"
+  },
+  "name": "wgrest",
+  "description": "通过网页和 REST API 管理 Linux 服务器或 OpenWrt 路由器上的 WireGuard 设备与连接。",
+  "category_id": "network",
+  "tags": [
+    "wireguard",
+    "vpn",
+    "openwrt"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/suquant/wgrest/7954fe6834d5aab127e2ce93df9082c62200cc35/ui/public/mark.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "linux-x86_64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "tar-gz",
+          "enabled": true,
+          "pattern": "wgrest-{version}-linux-x86_64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-aarch64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "tar-gz",
+          "enabled": true,
+          "pattern": "wgrest-{version}-linux-aarch64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-armv7",
+      "name": "Linux ARMv7",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "tar-gz",
+          "enabled": true,
+          "pattern": "wgrest-{version}-linux-armv7.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-armv6",
+      "name": "Linux ARMv6",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "tar-gz",
+          "enabled": true,
+          "pattern": "wgrest-{version}-linux-armv6.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-i686",
+      "name": "Linux x86",
+      "os": "linux",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "tar-gz",
+          "enabled": true,
+          "pattern": "wgrest-{version}-linux-i686.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-riscv64",
+      "name": "Linux RISC-V 64",
+      "os": "linux",
+      "arch": "riscv64",
+      "rules": [
+        {
+          "rule_id": "tar-gz",
+          "enabled": true,
+          "pattern": "wgrest-{version}-linux-riscv64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openwrt-x86_64-apk",
+      "name": "OpenWrt x64 APK",
+      "os": "other",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "x86-64",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_x86_64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openwrt-aarch64-apk",
+      "name": "OpenWrt ARM64 APK",
+      "os": "other",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "aarch64-cortex-a53",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_aarch64_cortex-a53.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "aarch64-cortex-a72",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_aarch64_cortex-a72.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "aarch64-cortex-a76",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_aarch64_cortex-a76.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "aarch64-generic",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_aarch64_generic.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openwrt-arm-apk",
+      "name": "OpenWrt ARM APK",
+      "os": "other",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "arm-arm1176jzf-s-vfp",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_arm1176jzf-s_vfp.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a15-neon-vfpv4",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a15_neon-vfpv4.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a5-vfpv4",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a5_vfpv4.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a7",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a7.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a7-neon-vfpv4",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a7_neon-vfpv4.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a7-vfpv4",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a7_vfpv4.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a8-vfpv3",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a8_vfpv3.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a9",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a9.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a9-neon",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a9_neon.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a9-vfpv3-d16",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a9_vfpv3-d16.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openwrt-mips-apk",
+      "name": "OpenWrt MIPS APK",
+      "os": "other",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "mips-24kc",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_mips_24kc.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openwrt-mipsel-apk",
+      "name": "OpenWrt MIPSel APK",
+      "os": "other",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "mipsel-24kc",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_mipsel_24kc.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "mipsel-74kc",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_mipsel_74kc.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openwrt-x86_64-ipk",
+      "name": "OpenWrt x64 IPK",
+      "os": "other",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "x86-64",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_x86_64.ipk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openwrt-aarch64-ipk",
+      "name": "OpenWrt ARM64 IPK",
+      "os": "other",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "aarch64-cortex-a53",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_aarch64_cortex-a53.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "aarch64-cortex-a72",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_aarch64_cortex-a72.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "aarch64-cortex-a76",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_aarch64_cortex-a76.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "aarch64-generic",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_aarch64_generic.ipk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openwrt-arm-ipk",
+      "name": "OpenWrt ARM IPK",
+      "os": "other",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "arm-arm1176jzf-s-vfp",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_arm1176jzf-s_vfp.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a15-neon-vfpv4",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a15_neon-vfpv4.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a5-vfpv4",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a5_vfpv4.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a7",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a7.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a7-neon-vfpv4",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a7_neon-vfpv4.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a7-vfpv4",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a7_vfpv4.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a8-vfpv3",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a8_vfpv3.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a9",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a9.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a9-neon",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a9_neon.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arm-cortex-a9-vfpv3-d16",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_arm_cortex-a9_vfpv3-d16.ipk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openwrt-mips-ipk",
+      "name": "OpenWrt MIPS IPK",
+      "os": "other",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "mips-24kc",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_mips_24kc.ipk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "openwrt-mipsel-ipk",
+      "name": "OpenWrt MIPSel IPK",
+      "os": "other",
+      "arch": "other",
+      "rules": [
+        {
+          "rule_id": "mipsel-24kc",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_mipsel_24kc.ipk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "mipsel-74kc",
+          "enabled": true,
+          "pattern": "wgrest_{version}-r1_mipsel_74kc.ipk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
