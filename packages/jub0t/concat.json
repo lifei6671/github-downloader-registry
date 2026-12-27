@@ -1,0 +1,221 @@
+{
+  "id": "github:1346499044",
+  "repository": {
+    "id": "1346499044",
+    "owner": "jub0t",
+    "name": "Concat"
+  },
+  "name": "Concat",
+  "description": "跨平台视频剪辑软件，支持多轨道剪辑、自动生成字幕、人声分离和文字转语音。",
+  "category_id": "video",
+  "tags": [
+    "视频编辑",
+    "剪辑",
+    "自动字幕",
+    "多轨道",
+    "MCP"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-installer",
+      "name": "Windows x64 EXE 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-windows-x86_64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-msi",
+      "name": "Windows x64 MSI 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-windows-x86_64.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS Apple Silicon DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS Intel DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-macos-x86_64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-x86_64.AppImage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy",
+          "enabled": true,
+          "pattern": "Concat-{version}-linux-x86_64.AppImage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-linux-x86_64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-linux-x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-pkg",
+      "name": "Arch Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-linux-x86_64.pkg.tar.zst",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-aarch64.AppImage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy",
+          "enabled": true,
+          "pattern": "Concat-{version}-linux-aarch64.AppImage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-linux-aarch64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-linux-aarch64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-pkg",
+      "name": "Arch Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-linux-aarch64.pkg.tar.zst",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64-apk",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Concat-{version}-android-arm64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "icon_url": "https://raw.githubusercontent.com/jub0t/Concat/00d2365aeb0efbd77ac02a5229e46b8ea7546773/assets/concat_logo_512.png"
+}
