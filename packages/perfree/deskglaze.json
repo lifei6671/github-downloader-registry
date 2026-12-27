@@ -1,0 +1,53 @@
+{
+  "id": "github:1509498801",
+  "repository": {
+    "id": "1509498801",
+    "owner": "perfree",
+    "name": "deskglaze"
+  },
+  "name": "DeskGlaze 琉璃桌面",
+  "description": "用可定制的 Dock 和顶栏替换 Windows 任务栏，支持多屏布局、主题和插件。",
+  "category_id": "system",
+  "tags": [
+    "windows",
+    "dock",
+    "taskbar",
+    "desktop-customization"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "zip",
+          "enabled": true,
+          "pattern": "DeskGlaze-{version}-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-portable",
+      "name": "Windows ARM64 便携版",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "zip",
+          "enabled": true,
+          "pattern": "DeskGlaze-{version}-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
