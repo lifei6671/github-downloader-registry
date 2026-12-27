@@ -1,0 +1,21 @@
+{
+  "id": "github:226096934",
+  "repository": {
+    "id": "226096934",
+    "owner": "jeecgboot",
+    "name": "jimureport"
+  },
+  "icon_url": "https://raw.githubusercontent.com/jeecgboot/jimureport/f8b71b5a6519e90ab619c64c08636c3e9d6ca85b/jimureport-example/src/main/resources/static/favicon.ico",
+  "name": "积木报表",
+  "description": "在线设计报表、仪表盘和数据大屏，支持数据填报与套打。",
+  "category_id": "documents",
+  "tags": [
+    "jimureport",
+    "bi",
+    "reporting"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  }
+}
