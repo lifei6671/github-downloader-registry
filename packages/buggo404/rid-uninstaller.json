@@ -1,0 +1,54 @@
+{
+  "id": "github:1468179748",
+  "repository": {
+    "id": "1468179748",
+    "owner": "Buggo404",
+    "name": "RID-Uninstaller"
+  },
+  "name": "RID Uninstaller",
+  "description": "卸载 Windows 应用并清理残留文件和注册表项，逐项说明判断依据，支持恢复已清理的内容。",
+  "category_id": "system",
+  "tags": [
+    "软件卸载",
+    "残留清理",
+    "注册表",
+    "Windows"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-installer",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "RID-Uninstaller-{version}-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "RID-Uninstaller-{version}-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Buggo404/RID-Uninstaller/ea869a2b1118db4a4e53efb61a95ceefe7d27484/client/crates/rid-app/icons/128x128.png"
+}
