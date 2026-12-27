@@ -1,0 +1,112 @@
+{
+  "id": "github:1440759001",
+  "repository": {
+    "id": "1440759001",
+    "owner": "mofan6",
+    "name": "Moect"
+  },
+  "name": "Moect",
+  "description": "备份和导出微信聊天记录，支持按时间筛选消息、保存图片和音视频，并导出为 HTML、Markdown 等格式。macOS 预览版和 Linux 版需使用本地未加密或已解密的备份。",
+  "category_id": "transfer",
+  "tags": [
+    "微信",
+    "WeChat",
+    "聊天记录",
+    "数据备份",
+    "离线归档"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-installer",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Moect-{version}-Setup-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Moect-{version}-Windows-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-zip",
+      "name": "macOS Apple Silicon 预览版",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Moect-{version}-macOS-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-zip",
+      "name": "macOS Intel 预览版",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Moect-{version}-macOS-x86_64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Moect-{version}-Linux-amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-portable",
+      "name": "Linux x64 便携版",
+      "os": "linux",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Moect-{version}-Linux-x86_64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ],
+  "icon_url": "https://raw.githubusercontent.com/mofan6/Moect/b5c6e15a118329988efebc8e099f3802f5312823/ui/icon.svg"
+}
