@@ -1,0 +1,46 @@
+{
+  "id": "github:1495274279",
+  "repository": {
+    "id": "1495274279",
+    "owner": "Mr-ByeBye",
+    "name": "XFM"
+  },
+  "name": "XFM",
+  "description": "双栏文件管理器，支持树形列表、文件驿站、快速预览和远程文件管理。",
+  "category_id": "files",
+  "icon_url": "https://raw.githubusercontent.com/Mr-ByeBye/XFM/eb6dc325c85f08431a2d42b58f317d3b5ab43f55/assets/icons/xfm.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "xfm-{version}-windows-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS Apple 芯片 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "xfm-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
