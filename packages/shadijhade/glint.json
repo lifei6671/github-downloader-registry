@@ -1,0 +1,53 @@
+{
+  "id": "github:1101881427",
+  "repository": {
+    "id": "1101881427",
+    "owner": "shadijhade",
+    "name": "glint"
+  },
+  "name": "Glint",
+  "description": "Windows 文件管理器，支持快速搜索、双栏浏览、压缩包预览和磁盘空间分析。",
+  "category_id": "files",
+  "tags": [
+    "windows",
+    "file-manager",
+    "search"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/shadijhade/glint/105098536e7bd3832bc4717b6ff18bc3e954b291/crates/glint/msix/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-setup",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Glint_{version}_x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Glint-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
