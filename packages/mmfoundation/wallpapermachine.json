@@ -1,0 +1,37 @@
+{
+  "id": "github:1370071127",
+  "repository": {
+    "id": "1370071127",
+    "owner": "MMFoundation",
+    "name": "WallpaperMachine"
+  },
+  "name": "WallpaperMachine",
+  "description": "在 Apple 芯片的 Mac 上播放 Steam 创意工坊中的场景、视频和网页动态壁纸。",
+  "category_id": "system",
+  "tags": [
+    "wallpaper",
+    "macos",
+    "steam-workshop"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/MMFoundation/WallpaperMachine/7e178168e6853b3ebe8f6324d3a64ba9c75ec6fc/App/Resources/Assets.xcassets/AppIconDay.imageset/day.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "macos-arm64",
+      "name": "macOS Apple 芯片",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "WallpaperMachine-{version}-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
