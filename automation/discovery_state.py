@@ -9,7 +9,7 @@ from datetime import datetime
 
 from candidates import DAY
 from policy import parse, check
-from registry import REPO, SOURCE, STATE_LIMIT, PACKAGE, SHA, command
+from registry import TRANSFER_PREFIX, REPO, SOURCE, STATE_LIMIT, PACKAGE, SHA, command
 
 WORKFLOW = ".github/workflows/discover.yml"
 ISSUE_WORKFLOW = ".github/workflows/issue-submission.yml"
@@ -216,8 +216,14 @@ def record(api, pr, bot_id):
             check(not bot and pr["state"] == "closed" and not pr["merged_at"], "unresolved submission")
             invalid.append(f["filename"])
     if bot:
-        check(head["repo"]["id"] == int(SOURCE) and len(ids) == len(files) == 1 and
-              branch in (PREFIX+ids[0], REPAIR_PREFIX+ids[0]), "unexpected bot diff")
+        check(head["repo"]["id"] == int(SOURCE) and len(ids) == 1, "unexpected bot identity")
+        if branch.startswith(TRANSFER_PREFIX):
+            statuses = sorted(f["status"] for f in files)
+            check(re.fullmatch(TRANSFER_PREFIX+ids[0]+r"-[a-f0-9]{16}", branch)
+                  and statuses in (["renamed"], ["added", "removed"])
+                  and all(re.fullmatch(PACKAGE, f["filename"]) for f in files), "unexpected transfer")
+        else:
+            check(len(files) == 1 and branch in (PREFIX+ids[0], REPAIR_PREFIX+ids[0]), "unexpected bot diff")
     fingerprint = ""
     if bot and branch.startswith(REPAIR_PREFIX):
         commit = api("commits/"+head["sha"])

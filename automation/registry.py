@@ -9,6 +9,7 @@ import subprocess
 import tempfile
 import time
 
+TRANSFER_PREFIX = "bot/transfer/"
 MAIN = "lifei6671/github-downloader"
 REPO = MAIN + "-registry"
 SOURCE = "1500376503"
@@ -143,11 +144,12 @@ def candidate(path, base, head):
 
 
 def current_pr(pr):
+    transfer = pr["head"].get("ref", "").startswith(TRANSFER_PREFIX)
     live = api(f"pulls/{int(pr['number'])}")
     base, head = pr["base"]["sha"], pr["head"]["sha"]
     require(live["state"] == "open" and live["head"]["sha"] == head and
             live["base"]["sha"] == base and live["base"]["ref"] == "master" and
-            live["changed_files"] == 1 and remote(HEAD) == base, "outdated or incomplete PR")
+            live["changed_files"] in ((1, 2) if transfer else (1,)) and remote(HEAD) == base, "outdated or incomplete PR")
     return base, head
 
 
@@ -240,18 +242,23 @@ def validate_pr(tmp):
     require(git("rev-parse", "HEAD") == base, "wrong trusted checkout")
     fetch(f"refs/pull/{int(pr['number'])}/head", head, depth=2)
     tree = tmp / "source"
-    package, name = candidate(tree, base, head)
+    branch = pr["head"]["ref"]
+    bot_id = int(os.environ.get("BOT_ID") or 0)
+    transfer = branch.startswith(TRANSFER_PREFIX)
+    if transfer:
+        from transfer import candidate as transfer_candidate
+        package, name = transfer_candidate(tree, pr, base, head, bot_id)
+    else:
+        package, name = candidate(tree, base, head)
     old = tmp / "old.json"
     prior = fetch_tip(CAT)
     old.write_bytes(blob(prior, "catalog.json", LIMIT))
     tool = acquire(tmp, json.loads(LOCK.read_bytes()))
-    branch = pr["head"]["ref"]
-    bot_id = int(os.environ.get("BOT_ID") or 0)
     repair = branch.startswith("bot/repair/")
     if repair:
         from repair import validate_repair
         validate_repair(pr, package, base, head, tree, tool, bot_id)
-    elif branch.startswith("bot/discover/") or bot_id and pr["user"]["id"] == bot_id:
+    elif not transfer and (branch.startswith("bot/discover/") or bot_id and pr["user"]["id"] == bot_id):
         from submit import validate_bot
         validate_bot(pr, package, base, head, tree, tool, bot_id)
     # Repairs are bound to a specific published incident. Other PRs are

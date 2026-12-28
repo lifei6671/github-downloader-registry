@@ -1,0 +1,51 @@
+name: Propose repository transfers
+on:
+  workflow_run:
+    workflows: ["Check published packages"]
+    types: [completed]
+    branches: [master]
+permissions: {}
+jobs:
+  transfer:
+    if: >-
+      github.repository_id == '1500376503' && github.run_attempt == 1 &&
+      vars.TRANSFER_WRITE == 'true' && github.event.workflow_run.event == 'schedule' &&
+      github.event.workflow_run.run_attempt == 1 && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.id == github.event.repository.id &&
+      github.event.workflow_run.path == '.github/workflows/health-check.yml'
+    concurrency:
+      group: registry-submissions
+      queue: max
+      cancel-in-progress: false
+    environment: discovery-submission
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+      issues: read
+    env:
+      BOT_ID: ${{ vars.DISCOVERY_BOT_ID }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - id: prepare
+        run: python3 automation/transfer.py prepare
+      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        if: steps.prepare.outputs.ready == 'true'
+        id: app
+        with:
+          app-id: ${{ vars.DISCOVERY_APP_ID }}
+          private-key: ${{ secrets.DISCOVERY_PRIVATE_KEY }}
+          owner: lifei6671
+          repositories: github-downloader-registry
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open draft for manual merge
+        if: steps.prepare.outputs.ready == 'true'
+        env:
+          APP_TOKEN: ${{ steps.app.outputs.token }}
+        run: python3 automation/transfer.py submit
