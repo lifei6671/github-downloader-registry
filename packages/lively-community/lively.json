@@ -1,0 +1,83 @@
+{
+  "id": "github:201188122",
+  "repository": {
+    "id": "201188122",
+    "owner": "lively-community",
+    "name": "lively"
+  },
+  "name": "Lively Wallpaper",
+  "description": "将视频、网页和动画设为 Windows 动态壁纸或屏幕保护程序。",
+  "category_id": "system",
+  "tags": [
+    "wallpaper",
+    "windows",
+    "screensaver"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/lively-community/lively/bbffe033a85e5b4b6f65e127bd01efef72ffa703/assets/icons/appicon_538.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x86-setup",
+      "name": "Windows x86 安装包",
+      "os": "windows",
+      "arch": "386",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "exe",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "lively_setup_x86_full_v"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "command",
+      "name": "命令行工具",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lively_command_utility.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "screensaver",
+      "name": "屏幕保护工具",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lively_utility_screensaver.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "cefsharp",
+      "name": "CefSharp 播放器",
+      "os": "windows",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "lively_player_cefsharp.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
