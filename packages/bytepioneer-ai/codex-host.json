@@ -1,0 +1,151 @@
+{
+  "id": "github:1310791404",
+  "repository": {
+    "id": "1310791404",
+    "owner": "BytePioneer-AI",
+    "name": "codex-host"
+  },
+  "name": "CodexHost",
+  "description": "在同一界面中管理多个编程智能体，支持群聊、任务委派和跨设备协作。",
+  "category_id": "ai",
+  "tags": [
+    "codex",
+    "ai-agents",
+    "coding"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/BytePioneer-AI/codex-host/fc394955625edfd491e7e76fc90ec8224ca0e1eb/apps/desktop-shell/icons/icon.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-any-apk",
+      "name": "Android APK",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "codexhost-{version}-android.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-tar",
+      "name": "Linux ARM64 TAR.GZ",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "codexhost-{version}-linux-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-tar",
+      "name": "Linux x64 TAR.GZ",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "codexhost-{version}-linux-x64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64-dmg",
+      "name": "macOS ARM64 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "codexhost-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64-dmg",
+      "name": "macOS x64 DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "codexhost-{version}-macos-x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-exe",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "codexhost-{version}-windows-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-exe",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "codexhost-{version}-windows-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-relay",
+      "name": "Linux x64 中继服务",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "codexhost-relay-v2-linux-amd64",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-relay",
+      "name": "Linux ARM64 中继服务",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "codexhost-relay-v2-linux-arm64",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
