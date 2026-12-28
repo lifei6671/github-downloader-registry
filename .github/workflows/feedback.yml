@@ -21,6 +21,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           NUMBER: ${{ github.event.pull_request.number }}
+          TRANSFER: ${{ github.event.pull_request.user.id == fromJSON(vars.DISCOVERY_BOT_ID || '0') && github.event.pull_request.head.repo.id == github.repository_id && startsWith(github.event.pull_request.head.ref, 'bot/transfer/') }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/pulls/$NUMBER/files" --paginate --slurp | \
-            jq -e 'add | length == 1 and (.[0].filename | test("^packages/[a-z0-9-]+/[a-z0-9_.-]+[.]json$"))'
+            jq -e 'add | all(.[]; .filename | test("^packages/[a-z0-9-]+/[a-z0-9_.-]+[.]json$")) and
+              (length == 1 or (env.TRANSFER == "true" and (map(.status) | sort) == ["added","removed"]))'

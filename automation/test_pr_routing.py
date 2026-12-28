@@ -52,6 +52,16 @@ class PullRequestRouting(unittest.TestCase):
                     output = self.shell(step["run"], GITHUB_EVENT_PATH=event, GITHUB_OUTPUT="/dev/stdout")
                     self.assertEqual(output.strip(), "kind=" + expected)
 
+    def test_feedback_allows_split_rename_only_for_transfer(self):
+        script = 'gh() { echo "$FILES"; }\n' + self.feedback[1]["run"]
+        files = [dict(filename="packages/a/app.json", status="removed"),
+                 dict(filename="packages/b/app.json", status="added")]
+        self.shell(script, FILES=json.dumps([files]), TRANSFER="true")
+        for enabled, paths in [("false", files), ("true", files+[files[0]]),
+                               ("true", [files[0], dict(files[1], filename="automation/registry.py")])]:
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.shell(script, FILES=json.dumps([paths]), TRANSFER=enabled)
+
     def test_only_completed_package_validation_can_report_success(self):
         report = self.trusted["report"]
         self.assertEqual(set(report["needs"]), {"route", "validate"})
