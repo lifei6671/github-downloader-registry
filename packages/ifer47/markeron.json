@@ -1,0 +1,97 @@
+{
+  "id": "github:1183931176",
+  "repository": {
+    "id": "1183931176",
+    "owner": "ifer47",
+    "name": "markeron"
+  },
+  "name": "MarkerOn",
+  "description": "通过快捷键在屏幕上绘图、圈选和高亮标注，适用于演示、教学和会议。",
+  "category_id": "capture",
+  "tags": [
+    "annotation",
+    "screen",
+    "drawing",
+    "presentation"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/ifer47/markeron/d8bd8afcb1a9ca5e702837e544707cf05eedcb79/src-tauri/icons/128x128.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MarkerOn_{version}_x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-msi",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MarkerOn_{version}_x64_zh-CN.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MarkerOn_{version}_x64_portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "macos-arm64",
+      "name": "macOS Apple 芯片",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MarkerOn_{version}_aarch64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "macos-x64",
+      "name": "macOS Intel",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MarkerOn_{version}_x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
