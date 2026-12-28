@@ -1,0 +1,53 @@
+{
+  "id": "github:394318710",
+  "repository": {
+    "id": "394318710",
+    "owner": "valinet",
+    "name": "ExplorerPatcher"
+  },
+  "name": "ExplorerPatcher",
+  "description": "自定义 Windows 任务栏、开始菜单和文件资源管理器的外观与交互。",
+  "category_id": "system",
+  "tags": [
+    "windows",
+    "taskbar",
+    "explorer",
+    "start-menu"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ep_setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64 安装包",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ep_setup_arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
