@@ -1,0 +1,37 @@
+{
+  "id": "github:529213465",
+  "repository": {
+    "id": "529213465",
+    "owner": "Maplespe",
+    "name": "ExplorerBlurMica"
+  },
+  "name": "ExplorerBlurMica",
+  "description": "为 Windows 文件资源管理器添加背景模糊、亚克力和云母效果。",
+  "category_id": "system",
+  "tags": [
+    "windows",
+    "explorer",
+    "mica",
+    "blur"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Release_x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
