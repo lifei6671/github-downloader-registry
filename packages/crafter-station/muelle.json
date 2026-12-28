@@ -1,0 +1,38 @@
+{
+  "id": "github:1457234559",
+  "repository": {
+    "id": "1457234559",
+    "owner": "crafter-station",
+    "name": "Muelle"
+  },
+  "name": "Muelle",
+  "description": "用可定制的 Dock 替换 Windows 任务栏，支持图标放大和可选的顶部菜单栏。",
+  "category_id": "system",
+  "tags": [
+    "windows",
+    "dock",
+    "taskbar"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/crafter-station/Muelle/d6087610fac46bf39444a7ca825c91e80188f4da/apps/settings/src-tauri/icons/icon.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-setup",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Muelle_{version}_x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
