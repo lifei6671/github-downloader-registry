@@ -1,0 +1,156 @@
+{
+  "id": "github:1204405167",
+  "repository": {
+    "id": "1204405167",
+    "owner": "kernalix7",
+    "name": "winpodx"
+  },
+  "name": "WinPodX",
+  "description": "通过虚拟化和 FreeRDP 在 Linux 桌面上以独立窗口运行 Windows 应用。",
+  "category_id": "system",
+  "tags": [
+    "linux",
+    "windows",
+    "kvm",
+    "freerdp"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/kernalix7/winpodx/2f5856e70737bf8446869710f979cb357d4f95d3/packaging/appimage/recipe/winpodx.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winpodx-x86_64.AppImage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "arch",
+      "name": "Arch Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winpodx-{version}-1-x86_64.pkg.tar.zst",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "wheel",
+      "name": "Linux Python Wheel",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "winpodx-{version}-py3-none-any.whl",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "debian",
+      "name": "Debian DEB",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "deb",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "winpodx",
+            "_all_debian"
+          ],
+          "match_policy": "all"
+        }
+      ]
+    },
+    {
+      "id": "ubuntu",
+      "name": "Ubuntu DEB",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "deb",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "winpodx",
+            "_all_ubuntu"
+          ],
+          "match_policy": "all"
+        }
+      ]
+    },
+    {
+      "id": "el",
+      "name": "Enterprise Linux RPM",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "rpm",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "winpodx",
+            ".noarch.el"
+          ],
+          "match_policy": "all"
+        }
+      ]
+    },
+    {
+      "id": "fedora",
+      "name": "Fedora RPM",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "rpm",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "winpodx",
+            ".noarch.fedora_"
+          ],
+          "match_policy": "all"
+        }
+      ]
+    },
+    {
+      "id": "opensuse",
+      "name": "openSUSE RPM",
+      "os": "linux",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "rpm",
+          "enabled": true,
+          "extension": "rpm",
+          "include_keywords": [
+            "winpodx",
+            ".noarch.opensuse_"
+          ],
+          "match_policy": "all"
+        }
+      ]
+    }
+  ]
+}
