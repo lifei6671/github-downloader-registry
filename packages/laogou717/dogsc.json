@@ -1,0 +1,37 @@
+{
+  "id": "github:1343773318",
+  "repository": {
+    "id": "1343773318",
+    "owner": "laogou717",
+    "name": "dogsc"
+  },
+  "name": "DogSC",
+  "description": "录制 Mac 屏幕，自动跟随鼠标点击调整画面，支持剪辑和添加双语字幕。",
+  "category_id": "capture",
+  "tags": [
+    "screen-recorder",
+    "video-editing",
+    "macos"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/laogou717/dogsc/f57b46968b81fbf4bed287fe6e5ee68eb65639bc/Resources/AppIconMaster.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "macos-arm64",
+      "name": "macOS 14 及以上（Apple 芯片）",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "DogSC-{version}-macOS.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
