@@ -1,0 +1,51 @@
+{
+  "id": "github:1514605974",
+  "repository": {
+    "id": "1514605974",
+    "owner": "zhinea",
+    "name": "tinydroid"
+  },
+  "name": "Tinydroid",
+  "description": "在 Windows 和 Linux 上运行 Android 11 应用的轻量级模拟器。非商业使用免费，商用需付费授权。",
+  "category_id": "system",
+  "tags": [
+    "android",
+    "emulator",
+    "apk"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/zhinea/tinydroid/589b0d922eed4cc49c76eee65f0a64b518eceb29/host/win/tinydroid.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "tinydroid-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64",
+      "name": "Linux x64 TAR.XZ",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "tinydroid-{version}-linux-x86_64.tar.xz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
