@@ -1,0 +1,37 @@
+{
+  "id": "github:789761983",
+  "repository": {
+    "id": "789761983",
+    "owner": "lihaoyun6",
+    "name": "QuickRecorder"
+  },
+  "name": "QuickRecorder",
+  "description": "录制 Mac 屏幕、窗口或指定区域，支持录制系统声音和麦克风。",
+  "category_id": "capture",
+  "tags": [
+    "screen-recorder",
+    "audio",
+    "macos"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/lihaoyun6/QuickRecorder/e82051787f013ec2e811fcceab2d7de80e9d4dbe/QuickRecorder/Assets.xcassets/AppIcon.appiconset/icon_256x256.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "macos-dmg",
+      "name": "macOS 12.3 及以上",
+      "os": "darwin",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "QuickRecorder_{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
