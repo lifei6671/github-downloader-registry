@@ -53,6 +53,132 @@
           "match_policy": "unique"
         }
       ]
+    },
+    {
+      "id": "thorium-darwin-amd64-dmg",
+      "name": "thorium-darwin-amd64-dmg",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "thorium",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "thorium-{version}-x64.dmg",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "thorium"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "thorium-linux-amd64-appimage",
+      "name": "thorium-linux-amd64-appimage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "thorium",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "thorium-{version}-x86_64.appimage",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "appimage",
+          "include_keywords": [
+            "thorium"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "thorium-linux-amd64-deb",
+      "name": "thorium-linux-amd64-deb",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "thorium",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "thorium-{version}-amd64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "thorium"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "thorium-linux-arm64-deb",
+      "name": "thorium-linux-arm64-deb",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "thorium",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "thorium-{version}-arm64.deb",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "thorium"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "thorium-windows-amd64-exe",
+      "name": "thorium-windows-amd64-exe",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "thorium",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "pattern": "thorium-{version}-x64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "thorium"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "thorium-windows-arm64-exe",
+      "name": "thorium-windows-arm64-exe",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "thorium",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "arm64",
+          "pattern": "thorium-{version}-arm64.exe",
+          "rule_id": "candidate-1",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "thorium"
+          ],
+          "match_policy": "unique"
+        }
+      ]
     }
   ],
   "description": "阅读 EPUB 电子书与有声书"
