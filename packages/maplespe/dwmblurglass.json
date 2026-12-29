@@ -1,0 +1,59 @@
+{
+  "id": "github:743203327",
+  "repository": {
+    "id": "743203327",
+    "owner": "Maplespe",
+    "name": "DWMBlurGlass"
+  },
+  "name": "DWMBlurGlass",
+  "description": "为 Windows 10 和 11 的窗口标题栏添加模糊、亚克力和云母效果。",
+  "category_id": "system",
+  "tags": [
+    "windows",
+    "dwm",
+    "blur",
+    "mica"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Maplespe/DWMBlurGlass/e3a160c849c35415a4b959462815eebc6870270b/DWMBlurGlass/small.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "pattern": "DWMBlurGlass_{version}_x64.zip",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "dotted",
+          "enabled": true,
+          "pattern": "DWMBlurGlass.{version}_x64.zip",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "rar",
+          "enabled": true,
+          "pattern": "DwmBlurGlass-{version}-x64.rar",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "release_x64.zip"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
