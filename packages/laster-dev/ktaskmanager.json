@@ -1,0 +1,53 @@
+{
+  "id": "github:1487409662",
+  "repository": {
+    "id": "1487409662",
+    "owner": "Laster-dev",
+    "name": "KTaskManager"
+  },
+  "name": "KTaskManager",
+  "description": "轻量级 Windows 任务管理器，可查看进程、监控资源使用情况并分析性能瓶颈。",
+  "category_id": "system",
+  "tags": [
+    "windows",
+    "task-manager",
+    "process-monitor"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Laster-dev/KTaskManager/f222ed10cc4f407e636bf265ab8239ee2e97ce99/ui/resources/ktaskmgr.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "KTaskManager-windows-x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64 便携版",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "KTaskManager-windows-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
