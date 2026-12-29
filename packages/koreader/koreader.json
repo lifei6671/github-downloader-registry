@@ -95,6 +95,279 @@
           "match_policy": "unique"
         }
       ]
+    },
+    {
+      "id": "koreader-linux-amd64",
+      "name": "Linux x64 AppImage / DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "koreader",
+      "rules": [
+        {
+          "rule_id": "appimage",
+          "enabled": true,
+          "pattern": "koreader-{version}-x86_64.appimage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "deb",
+          "enabled": true,
+          "pattern": "koreader_{version}-1_amd64.deb",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-deb",
+          "enabled": true,
+          "pattern": "koreader-{version}-amd64.deb",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-appimage",
+          "enabled": true,
+          "pattern": "koreader-appimage-x86_64-{version}.appimage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "gnu-appimage",
+          "enabled": true,
+          "pattern": "koreader-appimage-x86_64-linux-gnu-{version}.appimage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "koreader",
+      "rules": [
+        {
+          "rule_id": "appimage",
+          "enabled": true,
+          "pattern": "koreader-{version}-aarch64.appimage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "deb",
+          "enabled": true,
+          "pattern": "koreader_{version}-1_arm64.deb",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "tar-xz",
+          "enabled": true,
+          "pattern": "koreader-linux-arm64-{version}.tar.xz",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-deb",
+          "enabled": true,
+          "pattern": "koreader-{version}-arm64.deb",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-appimage",
+          "enabled": true,
+          "pattern": "koreader-appimage-aarch64-{version}.appimage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "aarch64",
+          "enabled": true,
+          "pattern": "koreader-linux-aarch64-{version}.tar.xz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-linux-arm",
+      "name": "Linux ARM",
+      "os": "linux",
+      "arch": "arm",
+      "product": "koreader",
+      "rules": [
+        {
+          "rule_id": "appimage",
+          "enabled": true,
+          "pattern": "koreader-{version}-armhf.appimage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "deb",
+          "enabled": true,
+          "pattern": "koreader_{version}-1_armhf.deb",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "tar-xz",
+          "enabled": true,
+          "pattern": "koreader-linux-armhf-{version}.tar.xz",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-deb",
+          "enabled": true,
+          "pattern": "koreader-{version}-armhf.deb",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "armel-deb",
+          "enabled": true,
+          "pattern": "koreader-{version}-armel.deb",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "armv7l",
+          "enabled": true,
+          "pattern": "koreader-linux-armv7l-{version}.tar.xz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-cervantes",
+      "name": "Cervantes",
+      "os": "other",
+      "arch": "any",
+      "product": "koreader",
+      "rules": [
+        {
+          "rule_id": "cervantes",
+          "enabled": true,
+          "pattern": "koreader-cervantes-{version}.zip",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "targz",
+          "enabled": true,
+          "pattern": "koreader-cervantes-{version}.targz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-kindle",
+      "name": "Kindle / Kindle Legacy",
+      "os": "other",
+      "arch": "any",
+      "product": "koreader",
+      "rules": [
+        {
+          "rule_id": "kindle",
+          "enabled": true,
+          "pattern": "koreader-kindle-{version}.zip",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "kindle-legacy",
+          "enabled": true,
+          "pattern": "koreader-kindle-legacy-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-kindlehf",
+      "name": "Kindle HF",
+      "os": "other",
+      "arch": "any",
+      "product": "koreader",
+      "rules": [
+        {
+          "rule_id": "kindlehf",
+          "enabled": true,
+          "pattern": "koreader-kindlehf-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-kindlepw2",
+      "name": "Kindle PW2",
+      "os": "other",
+      "arch": "any",
+      "product": "koreader",
+      "rules": [
+        {
+          "rule_id": "kindlepw2",
+          "enabled": true,
+          "pattern": "koreader-kindlepw2-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-kobo",
+      "name": "Kobo / Kobo v5",
+      "os": "other",
+      "arch": "any",
+      "product": "koreader",
+      "rules": [
+        {
+          "rule_id": "kobo",
+          "enabled": true,
+          "pattern": "koreader-kobo-{version}.zip",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "kobov5",
+          "enabled": true,
+          "pattern": "koreader-kobov5-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-pocketbook",
+      "name": "PocketBook",
+      "os": "other",
+      "arch": "any",
+      "product": "koreader",
+      "rules": [
+        {
+          "rule_id": "pocketbook",
+          "enabled": true,
+          "pattern": "koreader-pocketbook-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-remarkable-aarch64",
+      "name": "reMarkable ARM64",
+      "os": "other",
+      "arch": "arm64",
+      "product": "koreader",
+      "rules": [
+        {
+          "rule_id": "remarkable-aarch64",
+          "enabled": true,
+          "pattern": "koreader-remarkable-aarch64-{version}.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "koreader-remarkable",
+      "name": "reMarkable",
+      "os": "other",
+      "arch": "any",
+      "product": "koreader",
+      "rules": [
+        {
+          "rule_id": "remarkable",
+          "enabled": true,
+          "pattern": "koreader-remarkable-{version}.zip",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "targz",
+          "enabled": true,
+          "pattern": "koreader-remarkable-{version}.targz",
+          "match_policy": "unique"
+        }
+      ]
     }
   ],
   "description": "阅读电子书和 PDF 文档",
