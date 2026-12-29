@@ -9,6 +9,7 @@ from pathlib import Path
 from unittest.mock import patch
 import zipfile
 
+import listings
 import publish
 import registry
 
@@ -237,7 +238,8 @@ class WorkflowTest(unittest.TestCase):
                 patch("publish.remote", side_effect=lambda ref: "old" if ref == registry.CAT else "main"), \
                 patch("publish.blob") as blob, patch.dict("os.environ", GITHUB_RUN_ID="1",
                                                          GITHUB_RUN_ATTEMPT="1") as env:
-            data = b'{"catalog_id":"test","revision":4}'
+            data = b'{"catalog_id":"test","revision":4,"updated_at":"2026-12-29T00:00:00Z","packages":[]}'
+            history = listings.encode({}, data)
             catalog = publish.OUT / publish.FILE
             catalog.write_bytes(data)
             icons = publish.OUT / publish.ICONS
@@ -250,12 +252,27 @@ class WorkflowTest(unittest.TestCase):
                                                 icons_sha256=registry.digest(icons))))
             env["EXPECTED"] = registry.digest(manifest)
             git.side_effect = lambda cmd, *_: "main" if cmd == "rev-parse" else publish.FILE
-            blob.side_effect = lambda _, name, limit: data if name == publish.FILE else icons.read_bytes()
-            _, files, parents = publish.check_manifest()
-            self.assertEqual(files, {publish.FILE: data, publish.ICONS: icons.read_bytes()})
+            blob.side_effect = lambda _, name, limit: {
+                publish.FILE: data, listings.FILE: history, publish.ICONS: icons.read_bytes()}[name]
+            with patch("listings.bootstrap", return_value=json.loads(history)):
+                _, files, parents = publish.check_manifest()
+            self.assertEqual(files, {publish.FILE: data, publish.ICONS: icons.read_bytes(), listings.FILE: history})
             self.assertEqual(parents, ["old"])
-            git.side_effect = lambda cmd, *_: "main" if cmd == "rev-parse" else "catalog.json\nicons.json"
+            def tree(cmd, *args):
+                if cmd == "rev-parse":
+                    return "main"
+                if args[-1] == listings.FILE:
+                    return listings.FILE
+                return "catalog.json\nicons.json\nlistings.json"
+            git.side_effect = tree
             self.assertIsNone(publish.check_manifest())
+            icons.write_bytes(icons.read_bytes() + b" ")
+            manifest.write_text(json.dumps(dict(json.loads(manifest.read_bytes()), icons_sha256=registry.digest(icons))))
+            env["EXPECTED"] = registry.digest(manifest)
+            blob.side_effect = lambda _, name, limit: {
+                publish.FILE: data, listings.FILE: history, publish.ICONS: icons.read_bytes().rstrip()}[name]
+            _, files, _ = publish.check_manifest()
+            self.assertEqual(files[listings.FILE], history)
             icons.write_bytes(b"{}")
             with self.assertRaisesRegex(ValueError, "icon bytes"):
                 publish.check_manifest()

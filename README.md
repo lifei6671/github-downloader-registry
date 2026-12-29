@@ -103,7 +103,7 @@ registry add https://github.com/OWNER/REPO
 
 应用商城开放后，浏览、收录和下载使用本地快照。
 
-客户端读取 `catalog` 分支根目录的 `catalog.json`。商城还会读取同一提交的图标和可选的 `apps` 数据。大包根据 [分片索引](automation/README.md#商城图标与应用资料分片) 加载，保留 `icons.json` 供旧客户端使用。发布工具从同一次轮询提取 Star 数、主要语言、检查时间和版本附件，通过 `REGISTRY_MARKET_DATA` 指向的临时文件交给 `registry icons`。
+客户端读取 `catalog` 分支根目录的 `catalog.json`。商城从同一提交的 [listings.json](automation/README.md#首次收录时间) 读取首次收录时间，用于「最近收录」排序。商城还会读取同一提交的图标和可选的 `apps` 数据。大包根据 [分片索引](automation/README.md#商城图标与应用资料分片) 加载，保留 `icons.json` 供旧客户端使用。发布工具从同一次轮询提取 Star 数、主要语言、检查时间和版本附件，通过 `REGISTRY_MARKET_DATA` 指向的临时文件交给 `registry icons`。
 
 主仓库编译独立的 Registry CLI。本仓库只保存定义和发布配置，按锁定版本下载并核验二进制，无需安装 Go 或检出主仓库。不要将候选文件、采集输入、缓存或二进制提交到 master。
 

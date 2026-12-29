@@ -13,6 +13,7 @@ import tempfile
 import time
 import zipfile
 
+import listings
 from registry import (REPO, SOURCE, CAT, HEAD, LIMIT, LOCK, STATE_LIMIT, acquire, api,
                       blob, command, digest, fetch, git, remote, require, run_cli)
 
@@ -165,6 +166,8 @@ def icon_files(data):
 
 def previous_icons(prior):
     names = git("ls-tree", "--name-only", prior).splitlines()
+    if listings.FILE in names:
+        names.remove(listings.FILE)
     if ICON_INDEX not in names:
         require(names in ([FILE], [FILE, ICONS]), "invalid publication tree")
         return blob(prior, ICONS, PART_BYTES) if ICONS in names else None
@@ -328,6 +331,7 @@ def check_manifest():
             "wrong icon snapshot")
     revision = 0
     parent = []
+    old = previous_listings = None
     if prior:
         fetch(CAT, prior)
         old = blob(prior, FILE, LIMIT)
@@ -335,16 +339,21 @@ def check_manifest():
         require(previous["catalog_id"] == c["catalog_id"], "identity changed")
         revision = previous["revision"]
         parent = [prior]
+        if git("ls-tree", "--name-only", prior, "--", listings.FILE) == listings.FILE:
+            previous_listings = blob(prior, listings.FILE, listings.MAX_BYTES)
         if not m["changed"]:
             require(data == old, "unexpected publication")
-            if previous_icons(prior) == icons:
-                print("unchanged", prior, revision)
-                return
     else:
         require(os.environ.get("INIT_COMMIT") == source, "initialization not authorized")
     require(c["revision"] == m["revision"] == revision + int(not prior or m["changed"]),
             "unexpected revision")
-    return m, {FILE: data, **icon_files(icons)}, parent
+    # Derive dates only from the checked manifest and its pinned parent.
+    # A legacy tree needs one publication even if the catalog bytes are unchanged.
+    history = listings.publication(data, prior, old, previous_listings)
+    if prior and not m["changed"] and previous_listings == history and previous_icons(prior) == icons:
+        print("unchanged", prior, revision)
+        return
+    return m, {FILE: data, listings.FILE: history, **icon_files(icons)}, parent
 
 
 def create(endpoint, **body):
