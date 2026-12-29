@@ -1,0 +1,60 @@
+{
+  "id": "github:1511928763",
+  "repository": {
+    "id": "1511928763",
+    "owner": "saboorsarem",
+    "name": "Blood-Office"
+  },
+  "name": "Blood Office",
+  "description": "集文字处理、电子表格和演示文稿编辑于一体，支持 DOCX、XLSX 和 PPTX 格式。",
+  "category_id": "documents",
+  "tags": [
+    "office",
+    "documents",
+    "spreadsheets",
+    "presentations"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/saboorsarem/Blood-Office/9de6a1141abbe95e7fa779921b8ea3aabd7dcf03/assets/icon/blood-office.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-zip",
+      "name": "Windows x64 便携包",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "blood-office-windows-x86_64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-exe",
+      "name": "Windows x64 单文件版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "exe",
+          "enabled": true,
+          "pattern": "blood-office-{version}.exe",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy",
+          "enabled": true,
+          "pattern": "blood-office.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
