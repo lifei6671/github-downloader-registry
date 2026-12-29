@@ -46,6 +46,12 @@
 
 从 Registry CLI 0.4.13 起，生成作业把本轮目录核验完成的检查点作为 `REGISTRY_STATE` 交给 `icons`，验证其 `REGISTRY_NEXT_STATE` 的来源提交、目录摘要和大小后再保存到轮转制品。目录核验未完成时只保存包进度。需要当天续跑时，在 master 上再次触发发布工作流，保持初始化关闭。每次等上一轮成功后再触发，恢复对应快照的进度。
 
+## 首次收录时间
+
+发布时由 [listings.py](listings.py) 根据已校验的清单和父提交生成 `listings.json`，与 `catalog.json` 同一提交发布。文件包含目录 ID、修订、清单原始字节的 SHA-256 和按包 ID 排序的 `entries`。每条记录的 `listed_at` 取首次包含该 `package_id` 的清单 `updated_at`，精确到 UTC 秒。同批收录共用时间。后续发布只增加新 ID，保留下架项目的记录。改名、仓库转移、更新版本和图标不会重置时间。投稿者无需填写日期。
+
+[迁移基线](listings.json) 由 `catalog` 分支修订 1 至 101 回放生成，覆盖 525 个 ID。可在拥有完整发布历史的仓库根目录运行 `python3 automation/listings.py b08b672` 重建。首次迁移核对基线的清单摘要，若发布分支已前进，补读中间修订。之后直接继承父提交的索引。缺失修订、重复 ID、日期无效、摘要不符或文件超过 1 MiB 时停止发布。首次添加索引无需递增清单修订，也不改变 v1 清单格式。
+
 ## 商城图标与应用资料分片
 
 完整图标包需要 [Registry CLI 0.4.11](https://github.com/lifei6671/github-downloader-registry/releases/tag/registry-v0.4.11) 或后续兼容版本。升级时先核验正式附件再更新工具锁。0.4.10 会在输出前裁剪数据，回退时应保留含完整分片的发布提交，避免后续轮转丢失图标和附件。
