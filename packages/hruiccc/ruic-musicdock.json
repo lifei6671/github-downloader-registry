@@ -1,0 +1,109 @@
+{
+  "id": "github:1486744672",
+  "repository": {
+    "id": "1486744672",
+    "owner": "HRuiCcc",
+    "name": "RuiC-MusicDock"
+  },
+  "name": "RuiC-MusicDock（音乐坞）",
+  "description": "播放和管理本地音乐，支持同步歌词、多音源搜索与歌单导入。",
+  "category_id": "audio",
+  "tags": [
+    "music",
+    "player",
+    "lyrics"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/HRuiCcc/RuiC-MusicDock/8ff34bdc0011dab174e3c84b3b31eab061bbb065/assets/logo.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-setup",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MusicDock-Setup-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MusicDock-{version}-Windows-x64-portable.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mac-dmg",
+      "name": "macOS Apple 芯片 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MusicDock-{version}-macOS-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mac-zip",
+      "name": "macOS Apple 芯片 ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MusicDock-{version}-macOS-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MusicDock-{version}-Linux-x64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-tar.gz",
+      "name": "Linux x64 TAR.GZ",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MusicDock-{version}-Linux-x64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
