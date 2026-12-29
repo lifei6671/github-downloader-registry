@@ -1,0 +1,154 @@
+{
+  "id": "github:1380866691",
+  "repository": {
+    "id": "1380866691",
+    "owner": "Calcium-Ion",
+    "name": "AstrLink"
+  },
+  "name": "AstrLink",
+  "description": "本地 AI 网关，统一管理订阅和 API 服务，支持模型路由和敏感信息脱敏。",
+  "category_id": "ai",
+  "tags": [
+    "ai",
+    "gateway",
+    "privacy"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Calcium-Ion/AstrLink/8a4d882a38240120727362cf8d0c40579e508c8a/apps/desktop/icons/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-setup",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "astrlink-setup-{version}-amd64.exe",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy",
+          "enabled": true,
+          "pattern": "AstrLink_{version}_x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mac-arm64-dmg",
+      "name": "macOS Apple 芯片 DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "astrlink-{version}-arm64.dmg",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy",
+          "enabled": true,
+          "pattern": "AstrLink_{version}_aarch64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mac-arm64-archive",
+      "name": "macOS Apple 芯片 TAR.GZ",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "astrlink-{version}-darwin-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mac-amd64-dmg",
+      "name": "macOS Intel DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "astrlink-{version}-amd64.dmg",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy",
+          "enabled": true,
+          "pattern": "AstrLink_{version}_x64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mac-amd64-archive",
+      "name": "macOS Intel TAR.GZ",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "astrlink-{version}-darwin-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "astrlink_{version}_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "AstrLink_{version}_amd64.AppImage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-archive",
+      "name": "Linux x64 TAR.GZ",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "astrlink-{version}-linux-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
