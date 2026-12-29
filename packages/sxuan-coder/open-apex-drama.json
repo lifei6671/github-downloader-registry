@@ -1,0 +1,123 @@
+{
+  "id": "github:1447846791",
+  "repository": {
+    "id": "1447846791",
+    "owner": "Sxuan-Coder",
+    "name": "open-apex-drama"
+  },
+  "name": "ApexDrama",
+  "description": "观看真人短剧与漫剧，支持选集、倍速播放和离线下载。",
+  "category_id": "video",
+  "tags": [
+    "drama",
+    "video",
+    "short-drama"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/Sxuan-Coder/open-apex-drama/2400da13fcf3a71550c1455988eadf07c54e0a0c/assets/images/logo-transparent-sizes/logo-transparent-256.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-setup",
+      "name": "Windows x64 安装包",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ApexDrama-{version}-windows-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ApexDrama-{version}-windows-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "mac-universal",
+      "name": "macOS 通用版",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ApexDrama-{version}-macos-universal.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ApexDrama-{version}-linux-x64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64",
+      "name": "Android ARM64",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ApexDrama-{version}-arm64-v8a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-arm",
+      "name": "Android ARMv7",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ApexDrama-{version}-armeabi-v7a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ios-ipa",
+      "name": "iOS 未签名 IPA（需自行签名）",
+      "os": "ios",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ApexDrama-{version}_ios_unsigned.ipa",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
