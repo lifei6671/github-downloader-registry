@@ -1,0 +1,38 @@
+{
+  "id": "github:1415089296",
+  "repository": {
+    "id": "1415089296",
+    "owner": "ingriddaleusag-dotcom",
+    "name": "Koreplay"
+  },
+  "name": "Koreplay",
+  "description": "适用于 Android 手机和平板的媒体播放器，支持 TVBox 配置、直播和跨设备同步播放进度。",
+  "category_id": "video",
+  "tags": [
+    "android",
+    "video",
+    "player",
+    "tvbox"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/ingriddaleusag-dotcom/Koreplay/50c960eaa1043f6338b7eb1fe3a71f27a4e85518/core/src/main/res/drawable-xxxhdpi/app_icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "mobile-universal",
+      "name": "Android ARM32 / ARM64 通用版",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Koreplay-mobile-universal-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
