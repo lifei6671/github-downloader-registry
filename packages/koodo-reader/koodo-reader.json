@@ -302,6 +302,64 @@
           "match_policy": "unique"
         }
       ]
+    },
+    {
+      "id": "koodo-reader-android-apk",
+      "name": "Android APK",
+      "os": "android",
+      "arch": "any",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "rule_id": "arm64",
+          "enabled": true,
+          "pattern": "koodo-reader-{version}-arm64.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "universal",
+          "enabled": true,
+          "pattern": "koodo-reader-{version}-universal.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "signed",
+          "enabled": true,
+          "pattern": "koodo-reader-{version}-signed.apk",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "skip-stale-apks",
+          "selector": {
+            "tag": "v2.3.4"
+          },
+          "rules": [
+            {
+              "rule_id": "stale-apk",
+              "pattern": "koodo-reader-{version}-arm64.apk",
+              "enabled": false,
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "koodo-reader-linux-arm64-snap",
+      "name": "Linux ARM64 Snap",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "koodo-reader",
+      "rules": [
+        {
+          "rule_id": "snap",
+          "enabled": true,
+          "pattern": "koodo-reader-{version}-arm64.snap",
+          "match_policy": "unique"
+        }
+      ]
     }
   ],
   "description": "管理与阅读多格式电子书",
