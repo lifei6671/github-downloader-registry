@@ -11,7 +11,7 @@ from discover import TEMP, MAX_REPORT, ALLOWED, snapshot, save
 from discovery_state import Budget, OWNER, MAX_AGE, epoch, unpack
 from policy import check, parse
 from registry import (SOURCE, REPO, LOCK, HEAD, CAT, STATE_LIMIT, SHA, acquire, command,
-                      digest, git, remote)
+                      digest, git, remote, supported_protocol)
 
 WORKFLOW = ".github/workflows/health-check.yml"
 REPAIR = ".github/workflows/repair.yml"
@@ -67,7 +67,7 @@ def checker():
 
 
 def validate_state(state, request, now):
-    check(state["state_version"] == 1 and state["schema_version"] == state["match_version"] == 1
+    check(state["state_version"] == 1 and supported_protocol(state)
           and state["source_repo_id"] == SOURCE and state["owner_id"] == str(OWNER)
           and state["catalog_id"] == request["catalog_id"] and state["replay"] is False
           and now-MAX_AGE <= state["run_started_at"] <= state["run_completed_at"] <= now
