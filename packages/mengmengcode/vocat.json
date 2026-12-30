@@ -1,0 +1,81 @@
+{
+  "id": "github:1328517501",
+  "repository": {
+    "id": "1328517501",
+    "owner": "MengMengCode",
+    "name": "VoCat"
+  },
+  "name": "VoCat",
+  "category_id": "network",
+  "tags": [
+    "蜂窝网络",
+    "短信",
+    "eSIM",
+    "WiFi Calling",
+    "4G"
+  ],
+  "description": "面向移远 EC20、EC25 和中移物联 ML307 等蜂窝模块的 Linux 管理面板，支持信号监测、短信、WiFi 通话与 eSIM 管理。默认仅限美国境内非商业研究与测试，评估期最长 14 天。",
+  "icon_url": "https://raw.githubusercontent.com/MengMengCode/VoCat/cdcc910b20f20124c7906437588f8bb537ad549c/web/public/favicon.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vocat-linux-amd64",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-386",
+      "name": "Linux x86",
+      "os": "linux",
+      "arch": "386",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vocat-linux-386",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vocat-linux-arm64",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-armv7",
+      "name": "Linux ARMv7",
+      "os": "linux",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "vocat-linux-armv7",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
