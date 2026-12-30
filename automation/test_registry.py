@@ -12,6 +12,7 @@ import zipfile
 import listings
 import publish
 import registry
+import stats
 
 
 def state_zip(state, name="state.json"):
@@ -22,6 +23,13 @@ def state_zip(state, name="state.json"):
 
 
 class WorkflowTest(unittest.TestCase):
+    def test_catalog_stats_protocol(self):
+        lock = json.loads(registry.LOCK.read_bytes())
+        registry.verify_lock(lock)
+        for schema, match in ((1, 2), (2, 1), (2, 2), (3, 1), (True, 1), (1, 1.0)):
+            with self.assertRaises(ValueError):
+                registry.verify_lock(dict(lock, schema_version=schema, match_version=match))
+
     def test_pr_checks_against_master_while_catalog_catches_up(self):
         pending, candidate = "github:1093624725", "github:1471141160"
         old = dict(catalog_id="catalog", updated_at="2026-12-26T07:00:00Z", packages=[])
@@ -238,34 +246,48 @@ class WorkflowTest(unittest.TestCase):
                 patch("publish.remote", side_effect=lambda ref: "old" if ref == registry.CAT else "main"), \
                 patch("publish.blob") as blob, patch.dict("os.environ", GITHUB_RUN_ID="1",
                                                          GITHUB_RUN_ATTEMPT="1") as env:
-            data = b'{"catalog_id":"test","revision":4,"updated_at":"2026-12-29T00:00:00Z","packages":[]}'
+            data = publish.compact(dict(schema_version=1, match_version=1, catalog_id="test", revision=4,
+                                        updated_at="2026-12-29T00:00:00Z", packages=[]))
             history = listings.encode({}, data)
             catalog = publish.OUT / publish.FILE
             catalog.write_bytes(data)
             icons = publish.OUT / publish.ICONS
             icons.write_text(json.dumps(dict(catalog_id="test", snapshot_hash=registry.digest(catalog),
                                              icons=[])))
+            observations = publish.OUT / stats.FILE
+            observations.write_bytes(stats.publication(data, {}, {}, json.loads(icons.read_bytes())))
             manifest = publish.OUT / "manifest.json"
             manifest.write_text(json.dumps(dict(source="main", prior="old", revision=4, changed=False,
                                                 sha256=registry.digest(catalog), run="1", attempt="1",
                                                 lock=registry.digest(registry.LOCK),
-                                                icons_sha256=registry.digest(icons))))
+                                                icons_sha256=registry.digest(icons),
+                                                stats_sha256=registry.digest(observations))))
             env["EXPECTED"] = registry.digest(manifest)
             git.side_effect = lambda cmd, *_: "main" if cmd == "rev-parse" else publish.FILE
             blob.side_effect = lambda _, name, limit: {
                 publish.FILE: data, listings.FILE: history, publish.ICONS: icons.read_bytes()}[name]
             with patch("listings.bootstrap", return_value=json.loads(history)):
                 _, files, parents = publish.check_manifest()
-            self.assertEqual(files, {publish.FILE: data, publish.ICONS: icons.read_bytes(), listings.FILE: history})
+            index = files[publish.CATALOG_INDEX]
+            self.assertEqual(json.loads(index)["snapshot_hash"], registry.digest(catalog))
+            self.assertEqual(files, {publish.FILE: data, publish.ICONS: icons.read_bytes(), listings.FILE: history,
+                                     publish.CATALOG_INDEX: index, stats.FILE: observations.read_bytes()})
             self.assertEqual(parents, ["old"])
             def tree(cmd, *args):
                 if cmd == "rev-parse":
                     return "main"
-                if args[-1] == listings.FILE:
-                    return listings.FILE
-                return "catalog.json\nicons.json\nlistings.json"
+                if args[-1] in (listings.FILE, publish.CATALOG_INDEX, stats.FILE):
+                    return args[-1]
+                return "catalog-index.json\ncatalog.json\nicons.json\nlistings.json\nstats.json"
             git.side_effect = tree
+            blob.side_effect = lambda _, name, limit: {
+                publish.FILE: data, listings.FILE: history, publish.ICONS: icons.read_bytes(),
+                publish.CATALOG_INDEX: index, stats.FILE: observations.read_bytes()}[name]
             self.assertIsNone(publish.check_manifest())
+            observations.write_bytes(b"{}")
+            with self.assertRaisesRegex(ValueError, "statistics bytes"):
+                publish.check_manifest()
+            observations.write_bytes(files[stats.FILE])
             icons.write_bytes(icons.read_bytes() + b" ")
             manifest.write_text(json.dumps(dict(json.loads(manifest.read_bytes()), icons_sha256=registry.digest(icons))))
             env["EXPECTED"] = registry.digest(manifest)
@@ -318,10 +340,15 @@ class WorkflowTest(unittest.TestCase):
             tmp = Path(folder)
             out = tmp / "output"
             state = tmp / "prior.json"
-            old = b'{"catalog_id":"test","revision":9}'
+            known = dict(id="12", owner="example", name="known")
+            missing = dict(id="15", owner="example", name="missing")
+            date = "2026-12-29T00:00:00Z"
+            old = publish.compact(dict(schema_version=1, match_version=1, catalog_id="test", revision=9,
+                                       packages=[dict(id="known", repository=known),
+                                                 dict(id="missing", repository=missing)]))
             sha = hashlib.sha256(old).hexdigest()
             pack = dict(catalog_id="test", snapshot_hash=sha, icons=[],
-                        apps=[dict(package_id="known", stars=0, language="")])
+                        apps=[dict(package_id="known", repository=known, stars=0, language="", checked_at=date)])
             entries = [dict(package_id=name, next_due_at=200, failures=0)
                        for name in ("known", "missing", "retry", "deferred", "overdue")]
             entries[2]["failures"] = 1
@@ -330,7 +357,7 @@ class WorkflowTest(unittest.TestCase):
             state.write_text(json.dumps(dict(entries=entries)))
             lock = tmp / "lock"
             lock.write_bytes(registry.LOCK.read_bytes())
-            app = dict(package_id="missing", stars=42, language="Rust")
+            app = dict(package_id="missing", repository=missing, stars=42, language="Rust", checked_at=date)
             checkpoint = dict(source_commit="main", snapshot_hash=sha, entries=entries)
 
             def cli(tool, operation, *args, env, **kwargs):
@@ -338,6 +365,8 @@ class WorkflowTest(unittest.TestCase):
                     prior = json.loads(Path(env["REGISTRY_STATE"]).read_bytes())
                     self.assertEqual([e["next_due_at"] for e in prior["entries"]], [200, 100, 200, 200, 50])
                     Path(env["REGISTRY_MARKET_DATA"]).write_text(json.dumps({"missing": app}))
+                    Path(env["REGISTRY_STATS_DATA"]).write_text(json.dumps(
+                        {"missing": dict(stars=42, language="Rust", topics=["tools"], checked_at=date)}))
                     Path(env["REGISTRY_NEXT_STATE"]).write_text(json.dumps(checkpoint))
                     return b'{"source_commit":"main"}'
                 if operation == "build":
@@ -368,7 +397,11 @@ class WorkflowTest(unittest.TestCase):
             self.assertEqual(json.loads((out / publish.STATE).read_bytes()), checkpoint)
             self.assertEqual((out / publish.FILE).read_bytes(), old)
             self.assertEqual(json.loads((out / publish.ICONS).read_bytes())["apps"], pack["apps"] + [app])
-            self.assertFalse(json.loads((out / "manifest.json").read_bytes())["changed"])
+            emitted = json.loads((out / stats.FILE).read_bytes())
+            self.assertEqual(emitted["apps"], pack["apps"] + [dict(app, topics=["tools"])])
+            manifest = json.loads((out / "manifest.json").read_bytes())
+            self.assertEqual(manifest["stats_sha256"], registry.digest(out / stats.FILE))
+            self.assertFalse(manifest["changed"])
 
     def test_partial_rotation_only_saves_progress(self):
         old = b'{"revision":26}\n'
