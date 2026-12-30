@@ -1,7 +1,7 @@
 {
   "catalog_id": "96893f84-8b64-4537-aec9-70cef06f4ec2",
-  "revision": 115,
-  "snapshot_hash": "23e3fb0b938a9fe9f5ae845b91644755a1c9e9da0657646c71bf580f38d3ad41",
+  "revision": 116,
+  "snapshot_hash": "ee8fc90ce0794659c384b5a9e431d3904d99176dec8d1eea2b03a7330e8760c6",
   "entries": [
     {
       "package_id": "github:100820555",
