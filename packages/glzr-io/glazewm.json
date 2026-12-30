@@ -75,8 +75,22 @@
           "match_policy": "unique"
         }
       ]
+    },
+    {
+      "id": "macos-universal",
+      "name": "macOS 通用版",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "glazewm-{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
     }
   ],
-  "description": "平铺管理 Windows 窗口",
+  "description": "适用于 Windows 和 macOS 的平铺式窗口管理器，支持使用快捷键排列窗口和切换工作区。",
   "icon_url": "https://raw.githubusercontent.com/glzr-io/glazewm/main/resources/assets/icon.png"
 }
