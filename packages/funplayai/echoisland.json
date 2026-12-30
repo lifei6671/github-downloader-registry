@@ -1,0 +1,139 @@
+{
+  "id": "github:1206785625",
+  "repository": {
+    "id": "1206785625",
+    "owner": "FunplayAI",
+    "name": "EchoIsland"
+  },
+  "name": "EchoIsland",
+  "category_id": "ai",
+  "tags": [
+    "AI",
+    "编程助手",
+    "Codex",
+    "Claude",
+    "灵动岛"
+  ],
+  "description": "通过桌面悬浮栏集中查看 Codex、Claude Code 和 OpenClaw 等工具的会话状态，快速返回对应终端。macOS 支持仍处于实验阶段。",
+  "icon_url": "https://raw.githubusercontent.com/FunplayAI/EchoIsland/a7ebfff5887f7edae285f71fac049d025361880f/apps/desktop/src-tauri/icons/icon-512.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-setup",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "EchoIsland_{version}_x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-msi",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "EchoIsland_{version}_x64_en-US.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "macos-arm64",
+      "name": "macOS Apple Silicon",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "EchoIsland-{version}-mac-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "0.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "EchoIsland_{version}_aarch64.dmg",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-x64",
+      "name": "macOS Intel",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "EchoIsland-{version}-mac-x64.dmg",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "0.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "EchoIsland_{version}_x64.dmg",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "min_inclusive": "0.1.1",
+            "max_exclusive": "0.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "EchoIsland_{version}_x64-portable.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
