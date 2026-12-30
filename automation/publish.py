@@ -35,6 +35,7 @@ STATE = "state.json"
 MAX_AGE = 14 * 86400
 RUN_WINDOW = 12  # Include the seven extra schedule slots on small sources.
 MAX_CHECKPOINTS = 5
+FIRST_TOPICS_CLI = (0, 4, 16)
 
 
 def usable(run, current, now):
@@ -218,12 +219,18 @@ def previous_icons(prior):
     return bytes(data)
 
 
-def backfill_missing_apps(state, artwork, now):
+def backfill_missing_apps(state, artwork, now, version, previous):
     # Reuse the normal CLI request budget, validators and upstream backoff.
     if state is None:
         return
     apps = json.loads(artwork).get("apps", []) if artwork is not None else []
     known = {app["package_id"] for app in apps}
+    # The old CLI only supplied stars and language. Queue the first Topics
+    # scan once. Unprocessed entries stay due in the normal rotation state.
+    # Even an empty Topics array proves the new projection is already active.
+    if (tuple(map(int, version.split("."))) >= FIRST_TOPICS_CLI and previous
+            and not any("topics" in row for row in previous.values())):
+        known.difference_update(previous)
     progress = json.loads(state.read_bytes())
     missing = []
     for entry in progress["entries"]:
@@ -232,7 +239,7 @@ def backfill_missing_apps(state, artwork, now):
             entry["next_due_at"] = now
             missing.append(entry["package_id"])
     if missing:
-        print("backfill", missing)
+        print("backfill", len(missing))
         state.write_bytes(json.dumps(progress, ensure_ascii=False, separators=(",", ":")).encode())
 
 
@@ -268,7 +275,8 @@ def generate(tmp):
         print("small source, no overdue packages")
         return
     lock = json.loads(LOCK.read_bytes())
-    backfill_missing_apps(state, artwork, int(time.time()))
+    previous_rows = previous_stats(prior, old)
+    backfill_missing_apps(state, artwork, int(time.time()), lock["version"], previous_rows)
     tool = acquire(tmp, lock)
     OUT.mkdir()
     try:
@@ -296,7 +304,7 @@ def generate(tmp):
         shutil.copyfile(tmp / FILE, OUT / FILE)
         observations = tmp / STATS_DATA
         updates = parse(observations.read_bytes()) if observations.is_file() else None
-        (OUT / stats.FILE).write_bytes(stats.publication((OUT / FILE).read_bytes(), previous_stats(prior, old),
+        (OUT / stats.FILE).write_bytes(stats.publication((OUT / FILE).read_bytes(), previous_rows,
                                                        updates, parse((OUT / ICONS).read_bytes())))
         checkpoint = icon_state.read_bytes()
         progress = json.loads(checkpoint)
