@@ -175,12 +175,20 @@ def restore(api, identity, now, current, include_test=False):
             continue
         result["cooldown"] = max(obj["cooldown"], result["cooldown"])
         # Manual and issue runs can extend cooldown, never advance the scheduled queue.
-        if (run["path"] == WORKFLOW and run["event"] == "schedule" and run["conclusion"] == "success"
-                and obj["policy"] == identity["policy"] and obj["tool"] == identity["tool"]):
-            for k in ("queue", "cursor", "history", "last_success", "cache", "evaluated"):
-                if k in obj:
-                    result[k] = obj[k]
-            break
+        if (run["path"] != WORKFLOW or run["event"] != "schedule" or run["conclusion"] != "success"
+                or obj["policy"] != identity["policy"]):
+            continue
+        if obj["tool"] != identity["tool"]:
+            # PR facts come from GitHub, independent of the CLI. Omit sync so ledger
+            # lists every page and reuses only unchanged, closed PRs for the same bot.
+            history = obj.get("history", {})
+            if "history" not in result and history.get("complete"):
+                result["history"] = dict(bot_id=history["bot_id"], records=history["records"], complete=False)
+            continue
+        for k in ("queue", "cursor", "history", "last_success", "cache", "evaluated"):
+            if k in obj:
+                result[k] = obj[k]
+        break
     return result
 
 
