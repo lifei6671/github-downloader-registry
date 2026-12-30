@@ -1,0 +1,312 @@
+{
+  "id": "github:1186595268",
+  "repository": {
+    "id": "1186595268",
+    "owner": "little-systems",
+    "name": "bloom"
+  },
+  "name": "Bloom",
+  "category_id": "system",
+  "tags": [
+    "任务栏",
+    "程序坞",
+    "灵动岛",
+    "系统监控"
+  ],
+  "description": "用可自定义的程序坞替换 Windows 任务栏，在屏幕顶部查看日历和系统状态、控制音乐与切换音频设备。",
+  "icon_url": "https://raw.githubusercontent.com/little-systems/bloom/a156f96937391ad1ced40b9299e8e7b81bc195d5/src-tauri/icons/256x256.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bloom_{version}_x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "tag": "v2.2"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-2",
+          "selector": {
+            "tag": "v2.3"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-3",
+          "selector": {
+            "tag": "v3.3"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-4",
+          "selector": {
+            "tag": "v3.4"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-5",
+          "selector": {
+            "tag": "v3.5"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-6",
+          "selector": {
+            "tag": "v3.6"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-7",
+          "selector": {
+            "tag": "v3.7"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-8",
+          "selector": {
+            "tag": "v3.8"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-msi",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bloom_{version}_x64_en-US.msi",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "tag": "v2.2"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64_en-US.msi",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-2",
+          "selector": {
+            "tag": "v2.3"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64_en-US.msi",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-3",
+          "selector": {
+            "tag": "v3.3"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64_en-US.msi",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-4",
+          "selector": {
+            "tag": "v3.4"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64_en-US.msi",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-5",
+          "selector": {
+            "tag": "v3.5"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64_en-US.msi",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-6",
+          "selector": {
+            "tag": "v3.6"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64_en-US.msi",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-7",
+          "selector": {
+            "tag": "v3.7"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64_en-US.msi",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-8",
+          "selector": {
+            "tag": "v3.8"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "bloom_{version}.0_x64_en-US.msi",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-exe",
+      "name": "Windows ARM64 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bloom_{version}_arm64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-msi",
+      "name": "Windows ARM64 MSI",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "bloom_{version}_arm64_en-US.msi",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
