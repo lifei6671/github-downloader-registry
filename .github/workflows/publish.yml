@@ -58,11 +58,38 @@ jobs:
             ${{ runner.temp }}/publication/manifest.json
             ${{ runner.temp }}/publication/catalog.json
             ${{ runner.temp }}/publication/icons.json
+            ${{ runner.temp }}/publication/stats.json
           if-no-files-found: error
           retention-days: 7
 
-  stage:
+  compatibility:
     needs: generate
+    if: needs.generate.outputs.manifest != ''
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: ${{ needs.generate.outputs.source }}
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.27.5'
+          cache-dependency-path: automation/compatibility.py
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: publication-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/publication
+      - name: Verify published clients against the candidate
+        env:
+          EXPECTED: ${{ needs.generate.outputs.manifest }}
+          INIT_COMMIT: ${{ vars.INIT_COMMIT }}
+        run: python3 automation/compatibility.py
+
+  stage:
+    needs: [generate, compatibility]
     if: needs.generate.outputs.manifest != ''
     environment: catalog
     permissions:

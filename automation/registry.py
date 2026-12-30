@@ -20,6 +20,7 @@ SHA = r"[0-9a-f]{40}(?:[0-9a-f]{24})?"
 PACKAGE = r"packages/[a-z0-9][a-z0-9-]*/[a-z0-9_.-]+\.json"
 LIMIT = 8 << 20
 STATE_LIMIT = 5 << 20
+STATS_DATA = "repository-stats.json"
 PLATFORM = "linux-amd64"
 
 
@@ -81,11 +82,16 @@ def tool_files(version):
             for platform, suffix in ((PLATFORM, ""), ("windows-amd64", ".exe"), ("darwin-universal", ""))}
 
 
+def supported_protocol(header):
+    schema, match = header.get("schema_version"), header.get("match_version")
+    return type(schema) is int and type(match) is int and schema == match == 1
+
+
 def verify_lock(lock):
     version = lock["version"]
     require((lock["repository"], lock["tag"]) == tool_release(version) and lock["source"] == "release" and
             re.fullmatch(SHA, lock["commit"]) and
-            lock["schema_version"] == lock["match_version"] == 1, "invalid lock")
+            supported_protocol(lock), "invalid lock")
     names = tool_files(version)
     require(set(lock["artifacts"]) == names.keys(), "incomplete tool matrix")
     for platform, artifact in lock["artifacts"].items():
@@ -161,6 +167,7 @@ def run_cli(tool, tree, previous, directory, source, checking, state, budget=Non
                REGISTRY_UPDATED_AT=now, REGISTRY_NEXT_STATE=str(directory / "state.json"))
     if not checking:
         env["REGISTRY_MARKET_DATA"] = str(directory / "market.json")
+        env["REGISTRY_STATS_DATA"] = str(directory / STATS_DATA)
     if state:
         env["REGISTRY_STATE"] = str(state)
 

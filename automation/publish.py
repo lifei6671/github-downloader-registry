@@ -14,13 +14,17 @@ import time
 import zipfile
 
 import listings
-from registry import (REPO, SOURCE, CAT, HEAD, LIMIT, LOCK, STATE_LIMIT, acquire, api,
-                      blob, command, digest, fetch, git, remote, require, run_cli)
+import stats
+from policy import parse
+from registry import (REPO, SOURCE, CAT, HEAD, LIMIT, LOCK, STATE_LIMIT, STATS_DATA, acquire, api,
+                      blob, command, digest, fetch, git, remote, require, run_cli, supported_protocol)
 
 OUT = Path(os.environ.get("RUNNER_TEMP", ".")) / "publication"
 WORKFLOW = ".github/workflows/publish.yml"
 NAME = "rotation"
 FILE = "catalog.json"
+CATALOG_INDEX = "catalog-index.json"
+CATALOG_INDEX_VERSION = 1
 ICONS = "icons.json"
 ICON_INDEX = "icons-index.json"
 ICON_VERSION = 1
@@ -50,7 +54,7 @@ def state_bytes(raw, old, now, success):
     state = json.loads(data)
     require(state["source_repo_id"] == SOURCE and state["catalog_id"] ==
             json.loads(Path("catalog.source.json").read_bytes())["catalog_id"]
-            and state["schema_version"] == state["match_version"] == 1 and
+            and supported_protocol(state) and
             0 <= now - state["checked"] <= MAX_AGE and
             0 <= state["cooldown"] <= now + MAX_AGE and isinstance(state["entries"], list)
             and len(state["entries"]) <= 1000, "invalid checkpoint")
@@ -164,10 +168,34 @@ def icon_files(data):
     return files
 
 
+def catalog_index(catalog_id, snapshot_hash, data):
+    extension = dict(version=stats.VERSION, size=len(data), sha256=sha(data))
+    index = dict(version=CATALOG_INDEX_VERSION, catalog_id=catalog_id, snapshot_hash=snapshot_hash,
+                 extensions=dict(stats=extension))
+    data = compact(index)
+    require(len(data) <= PART_BYTES, "catalog index exceeds publication budget")
+    return data
+
+
+def previous_stats(prior, old):
+    if not prior or git("ls-tree", "--name-only", prior, "--", stats.FILE) != stats.FILE:
+        return {}
+    raw = blob(prior, stats.FILE, stats.MAX_BYTES)
+    index = parse(blob(prior, CATALOG_INDEX, PART_BYTES))
+    catalog = parse(old)
+    require(index["catalog_id"] == catalog["catalog_id"] and index["snapshot_hash"] == sha(old)
+            and index["version"] == CATALOG_INDEX_VERSION, "wrong prior catalog index")
+    extension = index["extensions"]["stats"]
+    require(extension["version"] == stats.VERSION and extension["size"] == len(raw)
+            and extension["sha256"] == sha(raw), "invalid prior statistics")
+    return stats.decode(raw, catalog, index["snapshot_hash"])
+
+
 def previous_icons(prior):
     names = git("ls-tree", "--name-only", prior).splitlines()
-    if listings.FILE in names:
-        names.remove(listings.FILE)
+    for optional in (listings.FILE, CATALOG_INDEX, stats.FILE):
+        if optional in names:
+            names.remove(optional)
     if ICON_INDEX not in names:
         require(names in ([FILE], [FILE, ICONS]), "invalid publication tree")
         return blob(prior, ICONS, PART_BYTES) if ICONS in names else None
@@ -266,6 +294,10 @@ def generate(tmp):
         result = command(tool, "icons", tmp / FILE, previous_pack, OUT / ICONS, env=env)
         print("icons", json.loads(result))
         shutil.copyfile(tmp / FILE, OUT / FILE)
+        observations = tmp / STATS_DATA
+        updates = parse(observations.read_bytes()) if observations.is_file() else None
+        (OUT / stats.FILE).write_bytes(stats.publication((OUT / FILE).read_bytes(), previous_stats(prior, old),
+                                                       updates, parse((OUT / ICONS).read_bytes())))
         checkpoint = icon_state.read_bytes()
         progress = json.loads(checkpoint)
         require(progress["source_commit"] == source and len(checkpoint) <= STATE_LIMIT
@@ -285,7 +317,7 @@ def generate(tmp):
         raise
     manifest = dict(source=source, prior=prior, lock=digest(LOCK), changed=delta["changed"],
                     revision=report["revision"], sha256=report["sha256"],
-                    icons_sha256=digest(OUT / ICONS),
+                    icons_sha256=digest(OUT / ICONS), stats_sha256=digest(OUT / stats.FILE),
                     run=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"])
     print(json.dumps(manifest))
     path = OUT / "manifest.json"
@@ -321,7 +353,13 @@ def check_manifest():
     path = OUT / FILE
     require(path.stat().st_size <= LIMIT and digest(path) == m["sha256"], "bytes changed")
     data = path.read_bytes()
-    c = json.loads(data)
+    c = parse(data)
+    require(supported_protocol(c), "unsupported base protocol")
+    path = OUT / stats.FILE
+    require(path.stat().st_size <= stats.MAX_BYTES and digest(path) == m["stats_sha256"],
+            "statistics bytes changed")
+    observations = path.read_bytes()
+    stats.decode(observations, c, m["sha256"])
     path = OUT / ICONS
     require(path.stat().st_size <= ICONS_LIMIT and digest(path) == m["icons_sha256"],
             "icon bytes changed")
@@ -350,10 +388,16 @@ def check_manifest():
     # Derive dates only from the checked manifest and its pinned parent.
     # A legacy tree needs one publication even if the catalog bytes are unchanged.
     history = listings.publication(data, prior, old, previous_listings)
-    if prior and not m["changed"] and previous_listings == history and previous_icons(prior) == icons:
+    index = catalog_index(c["catalog_id"], m["sha256"], observations)
+    if (prior and not m["changed"] and previous_listings == history and previous_icons(prior) == icons
+            and git("ls-tree", "--name-only", prior, "--", CATALOG_INDEX) == CATALOG_INDEX
+            and blob(prior, CATALOG_INDEX, PART_BYTES) == index
+            and git("ls-tree", "--name-only", prior, "--", stats.FILE) == stats.FILE
+            and blob(prior, stats.FILE, stats.MAX_BYTES) == observations):
         print("unchanged", prior, revision)
         return
-    return m, {FILE: data, listings.FILE: history, **icon_files(icons)}, parent
+    return m, {FILE: data, CATALOG_INDEX: index, stats.FILE: observations,
+               listings.FILE: history, **icon_files(icons)}, parent
 
 
 def create(endpoint, **body):
