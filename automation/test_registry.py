@@ -433,7 +433,7 @@ class WorkflowTest(unittest.TestCase):
             state = out / publish.STATE
             self.assertEqual(list(out.iterdir()), [state])
             self.assertTrue(publish.rotation_due("47 0 * * *", 30, state, 100))
-            publish.backfill_missing_apps(state, None, 100)
+            publish.backfill_missing_apps(state, None, 100, "0.4.16", {})
             self.assertEqual(json.loads(state.read_bytes()), checkpoint)
 
     def test_partial_rotation_cannot_approve_a_submission(self):

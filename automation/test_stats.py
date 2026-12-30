@@ -29,6 +29,30 @@ class Statistics(unittest.TestCase):
     def read(self, raw):
         return stats.decode(raw, self.catalog, self.sha)
 
+    def test_first_topics_rotation_preserves_backoff_and_known_empty_topics(self):
+        rows = {self.key: dict(self.record)}
+        del rows[self.key]["topics"]
+        cases = [
+            ("0.4.15", rows, 200),
+            ("0.4.16", rows, 100),
+            ("0.4.16", {self.key: dict(self.record, topics=[])}, 200),
+        ]
+        for version, previous, due in cases:
+            with self.subTest(version=version, due=due), tempfile.TemporaryDirectory() as tmp:
+                state = Path(tmp) / "state.json"
+                entries = [dict(package_id=str(i), next_due_at=200, failures=0)
+                           for i in range(5)]
+                entries[0]["package_id"] = self.key
+                entries[1]["failures"] = 1
+                entries[2]["poll_at"] = 150
+                entries[3]["staged"] = {}
+                entries[4]["next_due_at"] = 50
+                state.write_bytes(publish.compact(dict(entries=entries)))
+                artwork = publish.compact(dict(apps=[dict(package_id=e["package_id"]) for e in entries]))
+                publish.backfill_missing_apps(state, artwork, 100, version, previous)
+                actual = json.loads(state.read_bytes())["entries"]
+                self.assertEqual([e["next_due_at"] for e in actual], [due, 200, 200, 200, 50])
+
     def test_partial_update_and_legacy_rollback_keep_original_field_times(self):
         first = stats.publication(self.snapshot, {}, {self.key: self.sample}, self.pack)
         saved = self.read(first)
