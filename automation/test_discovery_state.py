@@ -296,6 +296,54 @@ class History(unittest.TestCase):
         with self.assertRaises(ValueError):
             record(self.api, self.pr, BOT)
 
+    def test_tool_upgrade_reuses_only_reconciled_pr_facts(self):
+        self.pr.update(state="closed", closed_at=WHEN, created_at="2026-12-14T00:00:00Z")
+        history = ledger(self.api, [], {}, BOT, NOW)
+        saved = dict(IDENTITY, run=5, tool="previous", timestamp=NOW, cooldown=0, cursor=24,
+                     history=history, queue=[dict(id=RID)], evaluated={RID: NOW+DAY}, cache={"old": 1})
+        run = execution(5)
+
+        def api(path, raw=False):
+            if path.startswith("actions/artifacts?"):
+                return dict(artifacts=[])
+            if "workflows/" in path:
+                return dict(workflow_runs=[run])
+            if raw:
+                return state_zip(saved, STATE)
+            return dict(artifacts=[dict(id=5, name="discovery-state", expired=False, size_in_bytes=100,
+                                        workflow_run=dict(id=5))])
+
+        def restored():
+            return restore(api, IDENTITY, NOW, 6)
+
+        state = restored()
+        self.assertEqual((state["cursor"], state["queue"]), (0, []))
+        self.assertNotIn("evaluated", state)
+        self.assertNotIn("cache", state)
+        cached = state["history"]
+        self.assertNotIn("sync", cached)
+        self.assertFalse(cached.get("complete"))
+        # Replay all list pages. Unchanged closed PRs cost no detail or blob requests.
+        with patch("discovery_state.PAGE_SIZE", 1):
+            pages = []
+            def listing(path):
+                self.assertTrue(path.startswith("pulls?"), path)
+                pages.append(path)
+                return [self.pr] if len(pages) == 1 else []
+            result = ledger(listing, ["987"], cached, BOT, NOW+DAY)
+        self.assertEqual(len(pages), 2)
+        self.assertEqual(result["records"], history["records"])
+        self.assertEqual(result["known"], ["987"])
+        self.assertTrue(result["complete"])
+
+        self.pr.update(state="open", closed_at=None)
+        refreshed = ledger(self.api, [], restored()["history"], BOT, NOW+DAY)
+        self.assertEqual(refreshed, ledger(self.api, [], {}, BOT, NOW+DAY))
+        for obj, change in ((saved, dict(policy="changed")), (history, dict(complete=False)),
+                            (run, dict(event="workflow_dispatch")), (run, dict(conclusion="failure"))):
+            with self.subTest(change=change), patch.dict(obj, change):
+                self.assertNotIn("history", restored())
+
     def test_partial_resume(self):
         history = {}
         old = self.pr.copy()
