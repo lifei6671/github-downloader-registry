@@ -168,7 +168,7 @@ class ClassTests(unittest.TestCase):
         policy["submission"].update(dry_run=False, test_ids=[])
         policy["quality"]["mode"] = "off"
         sample = dict(license="MIT", topics=["developer-tools"], description="JSON processor")
-        candidate = dict(id="101", name="example/tool")
+        candidate = dict(id="101", name="example/tool", stars=500)
         seed = dict(candidate, sample=sample, status="ready", package="{}")
         def scan(mode):
             policy["classification"]["mode"] = mode

@@ -35,6 +35,10 @@ def plan():
                     dict(id="arm64", tag="v1", group="", target=None, hits=None)])
 
 
+def upstream(stars=500):
+    return dict(id=int(RID), full_name="Test/Tool", stargazers_count=stars)
+
+
 def run():
     r = execution(123)
     r.update(actor={"id":OWNER}, path=".github/workflows/test-submission.yml", event="workflow_dispatch")
@@ -106,7 +110,8 @@ class Approval(unittest.TestCase):
 
         with (tempfile.TemporaryDirectory() as root, patch("submit.git", side_effect=git),
               patch("submit.fetch") as fetch, patch("submit.blob", return_value=b"old lock") as blob,
-              patch("submit.verify_report", return_value=p) as report, patch("discover.cli") as cli):
+              patch("submit.verify_report", return_value=p) as report, patch("discover.cli") as cli,
+              patch("submit.Budget.get", return_value=upstream())):
             tree = Path(root)
             dest = tree/p["path"]
             dest.parent.mkdir(parents=True)
@@ -153,7 +158,8 @@ class Approval(unittest.TestCase):
                                              workflow_run={"id":123}, size_in_bytes=1024)])
             return run()
         with (tempfile.TemporaryDirectory() as root, patch("submit.git", side_effect=git),
-              patch("submit.Budget.api", side_effect=api), patch("discover.cli") as cli):
+              patch("submit.Budget.api", side_effect=api), patch("discover.cli") as cli,
+              patch("submit.Budget.get", return_value=upstream()) as live):
             tree = Path(root)
             dest = tree/p["path"]
             dest.parent.mkdir(parents=True)
@@ -162,6 +168,11 @@ class Approval(unittest.TestCase):
                 submit.validate_bot(pr, "github:"+RID, base, HEAD, tree, "tool", BOT)
             cli.return_value = dict(p, status="ready")
             check()
+            for stars in (499, None, "500"):
+                live.return_value = upstream(stars)
+                with self.subTest(stars=stars), self.assertRaisesRegex(ValueError, "Star"):
+                    check()
+            live.return_value = upstream()
             with self.assertRaises(ValueError):
                 check(HEAD)
             for status, evidence in (("deferred", p["evidence"]), ("ready", "changed")):
@@ -239,6 +250,27 @@ class Approval(unittest.TestCase):
                             submit.prepare(folder)
                         self.assertFalse(ticket.exists())
 
+    def test_star_drop_skips_only_that_scheduled_submission(self):
+        first = plan()
+        second = dict(first, id="456", name="test/second")
+        history = dict(complete=True, known=[], records={})
+        with tempfile.TemporaryDirectory() as root:
+            folder = Path(root)
+            ticket = folder/"ticket"
+            summary = folder/"summary"
+            env = dict(GITHUB_EVENT_NAME="schedule", GITHUB_STEP_SUMMARY=str(summary), APP_TOKEN="fake",
+                       GITHUB_WORKFLOW_REF=REPO+"/"+discover.WORKFLOW+"@"+MASTER, TEST_ID="")
+            discover.save(ticket, dict(identity={}, catalog_sha=BASE, remaining=100, deadline=Budget().deadline,
+                                       history=history, plans=[first, second]))
+            with (patch.dict(os.environ, env), patch("submit.TICKET", ticket), patch("submit.guard"),
+                  patch("submit.git", return_value=BASE), patch("submit.binding", return_value={}),
+                  patch("submit.ledger", return_value=history), patch("submit.send", side_effect=[None, (52, HEAD)])):
+                submit.submit()
+            report = summary.read_text()
+            self.assertIn("Deferred Repository test/tool", report)
+            self.assertIn("500 Star", report)
+            self.assertIn("repository 456 PR 52", report)
+
     def test_daily_submission_scope(self):
         policy = load()
         policy["submission"].update(dry_run=False, test_ids=[])
@@ -305,7 +337,7 @@ class Approval(unittest.TestCase):
 
     @patch("discover.cli")
     def test_queue(self, cli):
-        row = dict(name="test/tool", id=RID, license="MIT")
+        row = dict(name="test/tool", id=RID, license="MIT", stars=500)
         cli.side_effect = lambda _, req, budget: (dict(search=[row]) if req["mode"] == "search"
                                                   else dict(plan(), status="manual"))
         state = dict(history=dict(known=[], records={}, complete=True))
@@ -318,6 +350,14 @@ class Approval(unittest.TestCase):
         state["history"]["records"]["1"] = dict(bot=False, ids=[RID], open=True)
         self.assertEqual(collect(None, self.policy, Budget(), state, NOW+1, [row])[0], [])
         self.assertEqual(state["decisions"][0]["reason"], "open")
+
+    @patch("discover.cli")
+    def test_targeted_discovery_requires_stars_before_inspection(self, cli):
+        state = dict(history=dict(known=[], records={}, complete=True))
+        targeted = [dict(name="test/tool", id=RID, stars=499)]
+        rows, counts = collect(None, self.policy, Budget(), state, NOW, targeted)
+        self.assertEqual((rows, counts["stars"]), ([], 1))
+        cli.assert_not_called()
 
     @patch("discover.cli")
     def test_manual_dry_run(self, cli):
@@ -351,7 +391,7 @@ class Approval(unittest.TestCase):
                       patch("discover.remote", return_value=BASE), patch("discover.command"),
                       patch("discover.acquire"), patch("discover.snapshot", return_value=("catalog", old, catalog)),
                       patch("discover.restore", return_value={}), patch("discover.ledger", return_value=history),
-                      patch("discover.Budget.get", return_value=dict(id=int(RID), full_name="test/tool", private=False)),
+                      patch("discover.Budget.get", return_value=dict(upstream(), private=False)),
                       patch("discover.recheck", return_value={"bytes": 400}) as review):
                     if scenario == "partial":
                         review.side_effect = ValueError("incomplete")
@@ -407,10 +447,31 @@ class Approval(unittest.TestCase):
             with self.assertRaises(ValueError):
                 submit.find_branch(api, BASE, PREFIX+RID, dict(p, **changed))
 
+    @patch.dict(os.environ, GITHUB_EVENT_NAME="schedule")
+    @patch("submit.remote", return_value=BASE)
+    @patch("submit.ledger", return_value=dict(complete=True, records={}, known=[], bot_id=BOT))
+    @patch("submit.find_branch")
+    @patch("submit.request")
+    def test_scheduled_star_gate_before_write_and_pr(self, request, branch, ledger, remote):
+        budget = Mock()
+        budget.api.side_effect = lambda path: [] if path.startswith("pulls?") else dict(tree=dict(sha=BASE))
+        request.return_value = dict(sha=HEAD, user=dict(id=BOT), head=dict(sha=HEAD), number=52)
+        for existing, replies in ((None, [upstream(499)]), (None, [upstream(), upstream(499)]),
+                                  (HEAD, [upstream(None)]), (HEAD, [ValueError("API unavailable")]),
+                                  (HEAD, [dict(upstream(), id=1)])):
+            with self.subTest(existing=existing, replies=replies):
+                branch.side_effect = [existing, HEAD]
+                budget.get.side_effect = replies
+                request.reset_mock()
+                self.assertIsNone(submit.send(plan(), BASE, BASE, budget, dict(records={}, known=[]), "test"))
+                writes = [call.args[0] for call in request.call_args_list]
+                self.assertEqual(writes, ["git/trees", "git/commits", "git/refs"] if len(replies) == 2 else [])
+
     @patch("submit.remote", return_value=BASE)
     @patch("submit.find_branch", return_value=HEAD)
     def test_scheduled_pr_ready_but_manual_test_stays_draft(self, branch, remote):
         budget = Mock()
+        budget.get.return_value = upstream()
         budget.api.return_value = []
         history = dict(complete=True, records={}, known=[], bot_id=BOT)
         for event, draft in (("schedule", False), ("workflow_dispatch", True)):
@@ -426,6 +487,7 @@ class Approval(unittest.TestCase):
     @patch("submit.request")
     def test_reconcile(self, request, branch, remote):
         budget = Mock()
+        budget.get.return_value = upstream()
         budget.api.return_value = []
         history = dict(complete=True, records={}, known=[], bot_id=BOT)
         def send():
@@ -450,6 +512,7 @@ class Approval(unittest.TestCase):
     @patch("submit.request")
     def test_disconnect(self, request, branch, remote):
         budget = Mock()
+        budget.get.return_value = upstream()
         budget.api.return_value = {"tree": {"sha": BASE}}
         request.side_effect = [dict(sha=BASE), dict(sha=HEAD), TimeoutError]
         with self.assertRaises(TimeoutError):

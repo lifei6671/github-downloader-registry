@@ -50,7 +50,7 @@ class ComparisonTests(unittest.TestCase):
         def cli(tool, req, budget):
             calls.append(req["mode"])
             if req["mode"] == "search":
-                return dict(search=[dict(name=p["name"], id=rid, license="MIT", topics=["cli"], stars=10)
+                return dict(search=[dict(name=p["name"], id=rid, license="MIT", topics=["cli"], stars=500)
                                     for rid, (p, _) in plans.items()])
             if req["mode"] == "replay":
                 return deepcopy(plans[req["samples"][0]["repository"]["id"]][0])

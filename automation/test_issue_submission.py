@@ -37,7 +37,7 @@ class SubmissionTemplate(unittest.TestCase):
         template = form.ROOT/".github/ISSUE_TEMPLATE/submit-app.yml"
         fields = yaml.safe_load(template.read_text(encoding="utf-8"))["body"]
         intro = fields[0]["attributes"]["value"]
-        self.assertIn(f"{form.MIN_ISSUE_STARS} Star", intro)
+        self.assertIn(f"{form.load()['discovery']['star_reference']} Star", intro)
         body = []
         for field in fields[1:]:
             attributes = field["attributes"]
@@ -176,7 +176,7 @@ class SubmissionForm(unittest.TestCase):
             budget.get.return_value = dict(repo, license=dict(spdx_id=label))
             for observed in ("MIT", form.MITNC, "NOASSERTION"):
                 self.candidate["sample"]["license"] = observed
-                self.assertFalse(form.confirmed_for_merge(budget, "test/tool", self.candidate, ["MIT", form.MITNC]))
+                self.assertFalse(form.confirmed_for_merge(budget, "test/tool", self.candidate, self.policy["discovery"]))
         self.assertTrue(all(call.args == ("repos/test/tool",) for call in budget.get.call_args_list))
 
     def test_merge_waits_and_stops_on_timeout_or_untrusted_status(self):
@@ -952,7 +952,7 @@ class SubmissionForm(unittest.TestCase):
     @patch("submit.request")
     def test_response_is_fixed(self, request):
         for result, pr, expected in (("ready", "52", "已创建收录 PR #52，未自动合并，已转交维护者审核。"), ("ready", "bad", form.REPLIES["failed"]),
-                                     ("stars", "", form.REPLIES["stars"]), ("existing", "", form.REPLIES["existing"]),
+                                     ("stars", "", form.REPLIES["stars"].format(minimum=500)), ("existing", "", form.REPLIES["existing"]),
                                      ("@untrusted", "", form.REPLIES["failed"])):
             with patch.dict(os.environ, GH_TOKEN="fake", RESULT=result, PR_NUMBER=pr):
                 form.respond()

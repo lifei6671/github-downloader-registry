@@ -13,7 +13,7 @@ import time
 
 from classification import decide, metadata, verify_decision
 from quality import capacity, read_quality, reschedule, select
-from candidates import defer, eligible, evaluated, remaining, rotate
+from candidates import defer, eligible, evaluated, meets_star_minimum, remaining, rotate
 from discovery_state import (Budget, ledger, restore, STATE, REPORT, RECORD_VERSION, WORKFLOW, TEST_WORKFLOW,
                              ISSUE_WORKFLOW, COOLDOWN, COOLDOWN_LIMIT)
 from model import encode
@@ -193,7 +193,8 @@ def collect(tool, policy, budget, state, now, targeted, capture=None):
             # Exercise the real topic cursor, without inspecting unapproved IDs.
             rotate(dict(cfg, max_search_pages_per_run=1), state, lambda q: cli(tool, q, budget),
                    blocked | {x["id"] for x in targeted}, counts, now)
-        candidates = targeted
+        candidates = [item for item in targeted if meets_star_minimum(cfg, item.get("stars"))]
+        counts["stars"] += len(targeted) - len(candidates)
     elif slots:
         candidates = rotate(cfg, state, lambda q: cli(tool, q, budget), blocked, counts, now,
                             policy["classification"], ranking, single_slot=limit == 1)
@@ -309,7 +310,7 @@ def scan(tmp, policy):
             for rid in ([selected] if selected else targets):
                 item = budget.get("repositories/"+rid)
                 check(not item["private"] and str(item["id"]) == rid)
-                pinned.append(dict(id=rid, name=item["full_name"]))
+                pinned.append(dict(id=rid, name=item["full_name"], stars=item.get("stargazers_count")))
             rows, counts = collect(tool, policy, budget, state, now, pinned, capture)
     except (ValueError, KeyError, TypeError, subprocess.SubprocessError, OSError) as exc:
         print("Discovery paused", type(exc).__name__)
