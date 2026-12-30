@@ -1,0 +1,154 @@
+{
+  "id": "github:1493024179",
+  "repository": {
+    "id": "1493024179",
+    "owner": "javicordero",
+    "name": "cajonera"
+  },
+  "name": "Cajonera",
+  "category_id": "files",
+  "tags": [
+    "文件管理",
+    "分栏浏览",
+    "文件搜索",
+    "压缩解压"
+  ],
+  "description": "支持多标签和双栏浏览的跨平台文件管理器，可搜索全盘文件，像打开文件夹一样浏览压缩包。项目处于早期开发阶段，macOS 支持为实验性功能。",
+  "icon_url": "https://raw.githubusercontent.com/javicordero/cajonera/78101c4308d2b26f17515fdd491f132fa8219afa/assets/icons/png/cajonera-512.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-setup",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Cajonera-{version}-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Cajonera-{version}-x64-portable.zip",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "portable-exe",
+          "selector": {
+            "tag": "v0.2.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "Cajonera-{version}-x64.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-arm64",
+      "name": "macOS Apple Silicon",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Cajonera-{version}-macos-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "macos-x64",
+      "name": "macOS Intel",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Cajonera-{version}-macos-x86_64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Cajonera-{version}-x86_64.AppImage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cajonera_{version}-1_amd64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "cajonera-{version}-1.x86_64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-tar",
+      "name": "Linux x64 TAR.GZ",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Cajonera-{version}-x86_64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
