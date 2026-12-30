@@ -1,0 +1,39 @@
+{
+  "id": "github:1509620391",
+  "repository": {
+    "id": "1509620391",
+    "owner": "JunnDung",
+    "name": "pilune"
+  },
+  "name": "Pilune",
+  "category_id": "system",
+  "tags": [
+    "任务栏",
+    "桌面小组件",
+    "Windows",
+    "11"
+  ],
+  "description": "适用于 Windows 11 的可定制任务栏，支持多显示器、歌词显示、消息回复和开发工具状态查看。",
+  "icon_url": "https://raw.githubusercontent.com/JunnDung/pilune/9800fa6df6cd7eca60081f5d574c82e63ab2fcbf/docs/mockup/assets/pilune.svg",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-setup",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Pilune-Setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
