@@ -1,0 +1,260 @@
+{
+  "id": "github:660603097",
+  "repository": {
+    "id": "660603097",
+    "owner": "glzr-io",
+    "name": "zebar"
+  },
+  "name": "Zebar",
+  "category_id": "system",
+  "tags": [
+    "桌面小组件",
+    "任务栏",
+    "状态栏",
+    "GlazeWM"
+  ],
+  "description": "跨平台桌面小组件工具，可用 HTML、CSS 和 JavaScript 自定义任务栏、状态栏和弹窗，支持与 GlazeWM 配合使用。",
+  "icon_url": "https://raw.githubusercontent.com/glzr-io/zebar/5f90d341867122175cb4a57af594a44752885056/packages/desktop/resources/icons/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zebar-{version}-opt1-x64.msi",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.4.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "Zebar_x64_{version}.msi",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-2",
+          "selector": {
+            "min_inclusive": "1.4.0",
+            "max_exclusive": "1.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zebar-{version}-x64.msi",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64 MSI",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zebar-{version}-opt2-arm64.msi",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "min_inclusive": "1.4.0",
+            "max_exclusive": "1.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zebar-{version}-arm64.msi",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-universal",
+      "name": "macOS 通用版",
+      "os": "darwin",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zebar-{version}-opt3.dmg",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.4.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "Zebar_{version}.dmg",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-2",
+          "selector": {
+            "min_inclusive": "1.4.0",
+            "max_exclusive": "1.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zebar-{version}.dmg",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zebar-{version}-opt4-x64.deb",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.4.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "Zebar_x64_{version}.deb",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-2",
+          "selector": {
+            "min_inclusive": "1.4.0",
+            "max_exclusive": "1.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zebar-{version}-x64.deb",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zebar-{version}-opt5-x64.AppImage",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.4.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "Zebar_x64_{version}.AppImage",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "legacy-2",
+          "selector": {
+            "min_inclusive": "1.4.0",
+            "max_exclusive": "1.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zebar-{version}-x64.AppImage",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-x86",
+      "name": "Windows x86 MSI",
+      "os": "windows",
+      "arch": "386",
+      "build": "installer",
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.4.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "Zebar_x86_{version}.msi",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
