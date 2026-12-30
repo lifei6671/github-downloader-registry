@@ -1,0 +1,336 @@
+{
+  "id": "github:881280101",
+  "repository": {
+    "id": "881280101",
+    "owner": "ghost-him",
+    "name": "ZeroLaunch-rs"
+  },
+  "name": "ZeroLaunch-rs",
+  "category_id": "productivity",
+  "tags": [
+    "启动器",
+    "拼音搜索",
+    "模糊匹配",
+    "快捷启动"
+  ],
+  "description": "Windows 本地键盘启动器，支持拼音搜索、模糊匹配和拼写纠错，可快速打开应用、文件和文件夹。",
+  "icon_url": "https://raw.githubusercontent.com/ghost-him/ZeroLaunch-rs/63def26b5c8ac80f6b6043988f97e360e2bd1b9d/src-tauri/icons/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-msi",
+      "name": "Windows x64 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zerolaunch-rs_{version}_x64_en-US.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ZeroLaunch-portable-{version}-x64.zip",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "tag": "v0.5.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "ZeroLaunch-portable-x64.zip",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-cli",
+      "name": "Windows x64 命令行客户端",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "ZeroLaunch CLI",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zerolaunch-cli_{version}_x64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-msi",
+      "name": "Windows ARM64 MSI",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zerolaunch-rs_{version}_arm64_en-US.msi",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-portable",
+      "name": "Windows ARM64 便携版",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "ZeroLaunch-portable-{version}-arm64.zip",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "tag": "v0.5.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "ZeroLaunch-portable-arm64.zip",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-cli",
+      "name": "Windows ARM64 命令行客户端",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "ZeroLaunch CLI",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "zerolaunch-cli_{version}_arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-exe",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zerolaunch-rs_{version}_x64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-lite-msi",
+      "name": "Windows x64 精简版 MSI",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.0.0",
+            "min_inclusive": "0.5.2"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zerolaunch-rs_lite_{version}_x64_en-US.msi",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-lite-exe",
+      "name": "Windows x64 精简版 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.0.0",
+            "min_inclusive": "0.5.2"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zerolaunch-rs_lite_{version}_x64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-lite-portable",
+      "name": "Windows x64 精简便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.0.0",
+            "min_inclusive": "0.5.2"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "ZeroLaunch-portable-lite-{version}-x64.zip",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-exe",
+      "name": "Windows ARM64 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "installer",
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zerolaunch-rs_{version}_arm64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-lite-msi",
+      "name": "Windows ARM64 精简版 MSI",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "installer",
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.0.0",
+            "min_inclusive": "0.5.2"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zerolaunch-rs_lite_{version}_arm64_en-US.msi",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-lite-exe",
+      "name": "Windows ARM64 精简版 EXE",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "installer",
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.0.0",
+            "min_inclusive": "0.5.2"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zerolaunch-rs_lite_{version}_arm64-setup.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-lite-portable",
+      "name": "Windows ARM64 精简便携版",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "portable",
+      "release_rules": [
+        {
+          "id": "legacy-1",
+          "selector": {
+            "max_exclusive": "1.0.0",
+            "min_inclusive": "0.5.2"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "ZeroLaunch-portable-lite-{version}-arm64.zip",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
