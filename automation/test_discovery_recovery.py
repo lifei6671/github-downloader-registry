@@ -51,14 +51,14 @@ class Recovery(unittest.TestCase):
                 seen = []
                 def cli(tool, req, budget):
                     if req["mode"] == "search":
-                        return dict(search=[dict(id="2", name="test/tool2", license="MIT", topics=["cli"])])
+                        return dict(search=[dict(id="2", name="test/tool2", license="MIT", stars=500, topics=["cli"])])
                     name = req["repositories"][0]
                     seen.append(name)
                     if deferred and name == "test/tool1":
                         return dict(status="deferred")
                     return dict(id=name[-1], name=name, sample=dict(license="MIT", topics=["cli"]),
                                 status="manual", package="{}")
-                state = dict(history=history, queue=[dict(id="1", name="test/tool1", due=now-DAY)])
+                state = dict(history=history, queue=[dict(id="1", name="test/tool1", stars=500, due=now-DAY)])
                 with self.subTest(mode=mode, deferred=deferred), patch("discover.cli", side_effect=cli):
                     rows, _ = discover.collect(None, policy, discover.Budget(), state, now, [])
                     self.assertEqual(seen, ["test/tool1", "test/tool2"] if deferred else ["test/tool1"])
@@ -72,7 +72,7 @@ class Recovery(unittest.TestCase):
         policy["discovery"].update(max_search_pages_per_run=2, categories={"cli": "cli"})
         history = dict(complete=True, known=[], records={})
         catalog = dict(catalog_id="catalog", revision=2, packages=[], categories=[dict(id="cli")])
-        candidates = [dict(id=rid, name="test/tool"+rid, license="MIT", topics=["cli"])
+        candidates = [dict(id=rid, name="test/tool"+rid, license="MIT", stars=500, topics=["cli"])
                       for rid in ("1", "2")]
         searches = 0
 

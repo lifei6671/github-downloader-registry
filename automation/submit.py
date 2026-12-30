@@ -9,21 +9,21 @@ import sys
 import tempfile
 import time
 
-from candidates import QuotaFull, enforce_active, remaining
+from candidates import QuotaFull, confirmed_repository, enforce_active, remaining
 from discover import (BaselineChanged, require_baseline, WORK, binding, guard, known, recheck, record_limit, snapshot, save, TEMP, MAX_REPORT,
                       POLICY, issue_run, warn_deferred, verify_candidate)
 from discovery_state import SYNC_DEPTH, Budget, ledger, REPORT, PREFIX, STATE, MAX_AGE, epoch, unpack, OWNER, ISSUE_WORKFLOW, STAMP
-from issue_submission import ACTIONS_BOT_ID, confirmed_for_merge, confirmed_repository, verify_issue
+from issue_submission import ACTIONS_BOT_ID, confirmed_for_merge, verify_issue
 from model import encode
 from policy import check, load, parse
 from registry import REPO, LOCK, HEAD, CAT, SHA, PACKAGE, SOURCE, acquire, blob, fetch, git, remote, digest, CandidateDeferred
 
 TICKET = TEMP / "proposal.json"
-# Two ledger scans, four live issue checks, parent/tree/commit/ref, five
-# branch checks, duplicate query and PR creation. Each ledger costs at least one.
-# Issue submissions also check upstream stars before writing and before opening the PR.
-ISSUE_REQUESTS = 19
+# Two ledger scans, duplicate query and PR creation. A new branch adds four
+# Git calls, five branch checks and two Star checks. Reuse adds ten branch
+# checks and one Star check. Issue submissions also verify the live Issue.
 PLAN_REQUESTS = 15
+ISSUE_REQUESTS = PLAN_REQUESTS + 4
 BOT = re.compile(r"bot/discover/([1-9][0-9]{0,18})")
 VALIDATION_INTERVAL = 15
 VALIDATION_POLLS = 40
@@ -70,6 +70,10 @@ def submission_commit(pr, base, head):
         commit, baseline = parents
 
 
+def star_failure(cfg):
+    return f"cannot confirm upstream identity and minimum {cfg['star_reference']} Star"
+
+
 def validate_bot(pr, package, base, head, tree, tool, bot_id):
     check(bot_id and pr["user"]["type"] == "Bot" and pr["user"]["id"] == bot_id
           and pr["head"]["repo"]["id"] == int(SOURCE) and pr["head"]["ref"] == PREFIX+package.removeprefix("github:"),
@@ -97,8 +101,11 @@ def validate_bot(pr, package, base, head, tree, tool, bot_id):
           digest(tree/path) == evidence["definition"] and plan["path"] == path,
           "bot may only add a new definition")
     policy = load()
-    result = verify_candidate(tool, plan, proposal, path[len("packages/"):-len(".json")], Budget(), policy)
     cfg = policy["discovery"]
+    name = path[len("packages/"):-len(".json")]
+    budget = Budget()
+    check(confirmed_repository(budget, name, rid, cfg), star_failure(cfg))
+    result = verify_candidate(tool, plan, proposal, name, budget, policy)
     sample = result["sample"]
     check(rid not in cfg["excluded"] and sample["license"] in cfg["licenses"], "policy changed")
 
@@ -312,15 +319,19 @@ def send(plan, base, catalog_sha, budget, history, token):
     check(hashlib.sha256(plan["package"].encode()).hexdigest() == plan["definition"])
     title = "收录 " + plan["name"]
     content = body(plan)
+    policy = load()
+
+    def confirmed():
+        name = verify_issue([plan], budget) if "issue" in plan else plan["name"]
+        return confirmed_repository(budget, name, rid, policy["discovery"])
+
     existing = find_branch(api, base, branch, plan)
     if existing:
         check(not any(p["branch"] == branch and p["head"] == existing for p in history["records"].values()),
               "old submission branch retained")
     else:
-        if "issue" in plan:
-            name = verify_issue([plan], budget)
-            if not confirmed_repository(budget, name, rid):
-                return None
+        if not confirmed():
+            return None
         parent = api("git/commits/"+base)["tree"]["sha"]
         tree = request("git/trees", dict(base_tree=parent, tree=[dict(path=plan["path"],
                        mode="100644", type="blob", content=plan["package"])]), token, budget)
@@ -334,13 +345,11 @@ def send(plan, base, catalog_sha, budget, history, token):
         existing = commit["sha"]
     now = int(time.time())
     current = ledger(api, history["known"], history, int(os.environ["BOT_ID"]), now)
-    enforce_active(load(), rid, current, now, issue="issue" in plan)
+    enforce_active(policy, rid, current, now, issue="issue" in plan)
     check(find_branch(api, base, branch, plan) == existing, "head changed")
     check(not api(f"pulls?state=open&base=master&head=lifei6671:{branch}"), "PR already exists")
-    if "issue" in plan:
-        name = verify_issue([plan], budget)
-        if not confirmed_repository(budget, name, rid):
-            return None
+    if not confirmed():
+        return None
     check(remote(HEAD) == base and remote(CAT) == catalog_sha)
     # Only production submissions enter review directly. Keep the restricted test run in draft.
     draft = os.environ["GITHUB_EVENT_NAME"] not in ("issues", "schedule")
@@ -377,7 +386,9 @@ def submit():
                       "insufficient submission budget")
             created = send(plan, base, ticket["catalog_sha"], budget, history, os.environ["APP_TOKEN"])
             if created is None:
-                check("issue" in plan)
+                if "issue" not in plan:
+                    warn_deferred(plan, star_failure(policy["discovery"]))
+                    continue
                 with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf8") as output:
                     print("result=stars", file=output)
                 return
@@ -441,7 +452,7 @@ def merge_issue():
               and pr["body"].replace("\r\n", "\n") == body(plan)
               and not any(label["name"] == "rejected" for label in pr["labels"]), "submission changed")
         name = verify_issue([plan], budget)
-        if not confirmed_for_merge(budget, name, plan, policy["discovery"]["licenses"]):
+        if not confirmed_for_merge(budget, name, plan, policy["discovery"]):
             print("Repository no longer meets automatic inclusion criteria.", number)
             return
         check(remote(HEAD) == base and remote(CAT) == ticket["catalog_sha"], "submission baseline changed")

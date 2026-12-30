@@ -67,9 +67,8 @@
           }
         },
         "star_reference": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 500
+          "description": "Minimum Star count for automated package submissions.",
+          "const": 500
         },
         "new_repo_days": {
           "type": "integer",

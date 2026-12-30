@@ -1,6 +1,7 @@
 """Bounded topic rotation. Never write to the maintained tree."""
 from datetime import datetime, timezone
 import re
+import subprocess
 
 from policy import check
 
@@ -33,6 +34,23 @@ def category(config, topics):
     return next(iter(options)) if len(options) == 1 else None
 
 
+def meets_star_minimum(cfg, stars):
+    return type(stars) is int and stars >= cfg["star_reference"]
+
+
+def confirmed_repository(budget, name, rid, cfg):
+    """Confirm the upstream identity and current Star count independently of the search snapshot."""
+    try:
+        repo = budget.get("repos/" + name)
+    except (ValueError, subprocess.TimeoutExpired):
+        return None
+    if (isinstance(repo, dict) and type(repo.get("id")) is int and str(repo["id"]) == rid
+            and isinstance(repo.get("full_name"), str) and repo["full_name"].lower() == name.lower()
+            and meets_star_minimum(cfg, repo.get("stargazers_count"))):
+        return repo
+    return None
+
+
 def prioritize(config, candidate, classifier=None):
     topics = candidate.get("topics", [])
     chosen = category(config, topics)
@@ -40,12 +58,17 @@ def prioritize(config, candidate, classifier=None):
         from classification import classify
         chosen = classify(classifier, candidate)["category"]
     return ("due" not in candidate, bool(chosen), candidate.get("matched", False),
-            candidate.get("complete", False), candidate.get("updated", ""),
-            candidate.get("stars", 0) >= config["star_reference"], -int(candidate["id"]))
+            candidate.get("complete", False), candidate.get("updated", ""), -int(candidate["id"]))
 
 
 def rotate(config, state, search, blocked, counts, now, classifier=None, fair=False, single_slot=False):
-    queue = {x["id"]: x for x in state.get("queue", []) if x["id"] not in blocked}
+    def qualified(item):
+        if meets_star_minimum(config, item.get("stars")):
+            return True
+        counts["stars"] += 1
+        return False
+
+    queue = {x["id"]: x for x in state.get("queue", []) if x["id"] not in blocked and qualified(x)}
     # Preserve results from completed pages even if the next request fails.
     state["queue"] = list(queue.values())
     state["evaluated"] = {k: due for k, due in state.get("evaluated", {}).items() if due > now}
@@ -69,6 +92,10 @@ def rotate(config, state, search, blocked, counts, now, classifier=None, fair=Fa
             check(key.isdecimal() and REPO_NAME.fullmatch(x["name"]))
             if key in blocked or key in config["excluded"]:
                 counts["excluded"] += 1
+            elif not qualified(x):
+                # A fresh result supersedes a previously eligible queued retry.
+                if key in queue:
+                    state["queue"].remove(queue.pop(key))
             elif key in queue or key in state["evaluated"]:
                 counts["duplicate"] += 1
             elif x.get("license") not in config["licenses"]:

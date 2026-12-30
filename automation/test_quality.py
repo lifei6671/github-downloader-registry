@@ -173,8 +173,8 @@ class ScoreTests(unittest.TestCase):
         cfg = load()
         cfg["quality"]["mode"] = "active"
         self.assertEqual([capacity(k, cfg["quality"]) for k in range(4)], [0, 2, 4, 6])
-        early = dict(id="101", first_seen=1, name="a/b")
-        state = dict(queue=[early] + [dict(id=str(i), name="a/b", topics=["cli"]) for i in range(1,101)])
+        early = dict(id="101", first_seen=1, name="a/b", stars=500)
+        state = dict(queue=[early] + [dict(id=str(i), name="a/b", stars=500, topics=["cli"]) for i in range(1,101)])
         batch = rotate(cfg["discovery"], state, lambda q: {}, set(), Counter(), 1800000000, fair=True)
         self.assertEqual((batch[0], len(batch), len(state["queue"])), (early, 100, 101))
         plans = [dict(fixture(), id=str(i)) for i in range(4)]
@@ -261,7 +261,7 @@ class LimitTests(unittest.TestCase):
         from unittest.mock import patch
         cfg = load()
         history = dict(complete=True, known=[], records={})
-        candidate = dict(name="test/tool", id="101", license="MIT")
+        candidate = dict(name="test/tool", id="101", license="MIT", stars=500)
         state = dict(history=history, queue=[candidate])
         with patch("discover.cli", side_effect=[{"partial": True}, {"status": "deferred"}]):
             rows, counters = discover.collect(None, cfg, discover.Budget(), state, 1800000000, [])

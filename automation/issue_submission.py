@@ -11,7 +11,7 @@ import tempfile
 import time
 import unicodedata
 
-from candidates import day, eligible, remaining
+from candidates import confirmed_repository, day, eligible, remaining
 from classification import decide
 from discover import (BaselineChanged, WORK, binding, cli, guard, issue_run, known, proposal, recheck, record_limit, save, save_report, snapshot)
 from discovery_state import Budget, PAGE_SIZE, STATE, epoch, ledger, restore
@@ -25,7 +25,6 @@ LEGACY_QUOTA = "自动投稿名额已用完，请等待维护者处理。"
 MAX_BASELINE_RETRIES = 3
 QUEUE_MARKER = "<!-- registry-quota:"
 TITLE = "[收录]"
-MIN_ISSUE_STARS = 500
 MITNC = "LicenseRef-MITNC-1.0"
 FIELD = "### GitHub 仓库地址"
 FIELDS = {"建议分类": "category", "应用简介": "description", "GitHub 图标地址": "icon"}
@@ -46,7 +45,7 @@ REPLIES = {
     "quota": "自动投稿名额已满，申请已排队。北京时间次日 08:00 起按申请顺序重试，无需重新提交。",
     "cooldown": "GitHub 请求正在冷却，本轮已暂停。请稍后重新打开申请。",
     "license": "仓库状态或许可未满足自动投稿条件，需要人工核对。",
-    "stars": f"未能确认该仓库达到 {MIN_ISSUE_STARS} Star，已保留申请，等待维护者人工审核。不会自动创建 PR。",
+    "stars": "未能确认该仓库达到 {minimum} Star，已保留申请，等待维护者人工审核。不会自动创建 PR。",
     "category": "暂时无法可靠判断分类，请维护者参考申请中的建议进行复核。",
     "manual": "暂时无法验证稳定版附件或下载规则，请维护者人工复核。",
     "failed": "本轮自动处理未完成，请维护者检查工作流记录和现有 PR。",
@@ -216,21 +215,9 @@ def verify_issue(plans, budget):
     return name
 
 
-def confirmed_repository(budget, name, rid):
-    """Use the live repository behind the validated Issue URL, never applicant or report data."""
-    try:
-        repo = budget.get("repos/" + name)
-    except (ValueError, subprocess.TimeoutExpired):
-        return None
-    if (isinstance(repo, dict) and type(repo.get("id")) is int and str(repo["id"]) == rid
-            and isinstance(repo.get("full_name"), str) and repo["full_name"].lower() == name.lower()
-            and type(repo.get("stargazers_count")) is int and repo["stargazers_count"] >= MIN_ISSUE_STARS):
-        return repo
-    return None
-
-
-def confirmed_for_merge(budget, name, plan, licenses):
-    repo = confirmed_repository(budget, name, plan["id"])
+def confirmed_for_merge(budget, name, plan, cfg):
+    licenses = cfg["licenses"]
+    repo = confirmed_repository(budget, name, plan["id"], cfg)
     if not repo or any(repo.get(key) is not False for key in ("archived", "fork", "private")):
         return False
     current = (repo.get("license") or {}).get("spdx_id")
@@ -300,7 +287,7 @@ def review(tmp):
             return {"already registered": "existing", "open": "open"}.get(reason, "blocked")
         if result["status"] in ("invalid", "deferred"):
             return "failed"
-        if not confirmed_repository(budget, name, rid):
+        if not confirmed_repository(budget, name, rid, policy["discovery"]):
             return "stars"
         if budget.cooldown > time.time():
             return "cooldown"
@@ -352,6 +339,8 @@ def respond():
         message = "已创建收录 PR #"+pr+"，未自动合并，已转交维护者审核。"
     else:
         message = REPLIES.get(status, REPLIES["failed"])
+        if status == "stars":
+            message = message.format(minimum=load()["discovery"]["star_reference"])
     if status in ("quota", "baseline"):
         attempt = 0
         if scheduled:
