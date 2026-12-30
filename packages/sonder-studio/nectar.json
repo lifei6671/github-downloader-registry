@@ -1,0 +1,54 @@
+{
+  "id": "github:1377280043",
+  "repository": {
+    "id": "1377280043",
+    "owner": "sonder-studio",
+    "name": "Nectar"
+  },
+  "name": "Nectar",
+  "category_id": "system",
+  "tags": [
+    "任务栏",
+    "程序坞",
+    "灵动岛",
+    "通知"
+  ],
+  "description": "Windows 桌面程序坞和顶部状态栏，可替换任务栏、切换应用、查看通知和控制媒体播放。",
+  "icon_url": "https://raw.githubusercontent.com/sonder-studio/Nectar/198432129bf76e07448df0018cc8506e9ec713da/src-tauri/icons/256x256.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-setup",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Nectar-Setup-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "nectar-{version}-portable-windows-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
