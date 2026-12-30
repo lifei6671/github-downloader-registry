@@ -39,6 +39,22 @@ class Artwork(unittest.TestCase):
         with patch("publish.ICONS_LIMIT", pub.PART_BYTES), self.assertRaises(ValueError):
             pub.icon_files(self.data)
 
+    def test_catalog_index_is_independent_of_icons_and_release_assets(self):
+        app = dict(package_id="demo", repository=dict(id="42", owner="a", name="b"),
+                   stars=0, language="Go", checked_at="2026-12-29T00:00:00Z")
+        pack = dict(self.pack, apps=[dict(app, assets=[{}], release={"tag": "v1"})])
+        snapshot = pub.compact(dict(schema_version=1, match_version=1, catalog_id="test",
+                                    packages=[dict(id="demo", repository=app["repository"])]))
+        pack["snapshot_hash"] = pub.sha(snapshot)
+        data = pub.stats.publication(snapshot, {}, None, pack)
+        self.assertEqual(json.loads(data)["apps"], [app])
+        index = pub.catalog_index("test", pub.sha(snapshot), data)
+        self.assertEqual(json.loads(index), dict(version=1, catalog_id="test",
+            snapshot_hash=pub.sha(snapshot), extensions=dict(stats=dict(version=1, size=len(data),
+                                                                        sha256=pub.sha(data)))))
+        self.assertEqual(self.previous({**self.files, pub.CATALOG_INDEX: index, pub.stats.FILE: data}), self.data)
+        self.assertEqual(pub.stats.publication(snapshot, {}, None, dict(pack, icons=[])), data)
+
     def test_rejects_missing_extra_corrupt_and_misbound_parts(self):
         files = self.files
         first = "icons-0.part"
