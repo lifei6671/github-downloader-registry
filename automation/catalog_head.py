@@ -87,13 +87,6 @@ def publish(private, now, expected=""):
     require(source == remote(HEAD), "master changed")
     commit = remote(CAT)
     require(not expected or commit == expected, "unexpected catalog tip")
-    fetch(CAT, commit)
-    index = blob(commit, CATALOG_INDEX, PART_BYTES)
-    digest = sha(index)
-    root = json.loads(index)
-    require(root["catalog_id"] == CATALOG_ID and root["version"] == CATALOG_INDEX_VERSION and
-            git("ls-tree", "--name-only", commit, "--", INDEX_MARKER + digest) == INDEX_MARKER + digest,
-            "catalog has no verified index marker")
     prior = remote(BRANCH)
     sequence = 1
     if prior:
@@ -101,11 +94,19 @@ def publish(private, now, expected=""):
         old = verify(blob(prior, FILE, MAX_HEAD))
         require(old["published_at"] <= now, "publication clock moved backwards")
         if old["commit"] == commit:
-            require(old["index_sha256"] == digest, "index changed for the same commit")
             if old["expires_at"] - now > RENEW:
                 print("catalog head current", commit)
                 return
         sequence = old["sequence"] + 1
+    fetch(CAT, commit)
+    index = blob(commit, CATALOG_INDEX, PART_BYTES)
+    digest = sha(index)
+    root = json.loads(index)
+    require(root["catalog_id"] == CATALOG_ID and root["version"] == CATALOG_INDEX_VERSION and
+            git("ls-tree", "--name-only", commit, "--", INDEX_MARKER + digest) == INDEX_MARKER + digest,
+            "catalog has no verified index marker")
+    if prior and old["commit"] == commit:
+        require(old["index_sha256"] == digest, "index changed for the same commit")
     raw = sign(payload(commit, digest, sequence, now), private)
     obj = git("hash-object", "-w", "--stdin", data=raw)
     tree = git("mktree", data=f"100644 blob {obj}\t{FILE}\n".encode())
@@ -124,4 +125,4 @@ if __name__ == "__main__":
             "trusted branch required")
     key = os.environ.pop(KEY_ENV, "")
     require(key and os.name == "posix", "missing protected catalog signing environment")
-    publish(key.encode(), int(time.time()), os.environ["EXPECTED_CATALOG"])
+    publish(key.encode(), int(time.time()))

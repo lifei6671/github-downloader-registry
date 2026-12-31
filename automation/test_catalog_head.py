@@ -80,6 +80,32 @@ class CatalogHeadTest(unittest.TestCase):
         self.assertEqual(head.verify(self.raw)["sequence"], 3)
         self.assertEqual(self.pushed, 3)
 
+    def test_current_head_skips_catalog_and_expiry_rechecks_it(self):
+        head.publish(self.private, self.now)
+        with patch.object(head, "fetch", wraps=head.fetch) as fetch:
+            head.publish(self.private, self.now + 1)
+            fetch.assert_called_once_with(head.BRANCH, self.refs[head.BRANCH])
+        self.marker = ""
+        with self.assertRaisesRegex(ValueError, "verified index marker"):
+            head.publish(self.private, self.now + head.LIFETIME - head.RENEW)
+        self.assertEqual(self.pushed, 1)
+
+    def test_signing_is_independent_of_rotation_and_can_follow_failure(self):
+        import yaml
+        workflows = Path(".github/workflows")
+        rotation = yaml.safe_load((workflows / "publish.yml").read_text(encoding="utf-8"))
+        self.assertNotIn("sign-head", rotation["jobs"])
+        signer = yaml.load((workflows / "sign-catalog.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
+        event = signer["on"]["workflow_run"]
+        self.assertEqual(event, dict(workflows=[rotation["name"]], branches=["master"], types=["completed"]))
+        job = signer["jobs"]["sign-head"]
+        self.assertNotIn("needs", job)
+        self.assertIn("github.event.workflow_run.conclusion == 'failure'", job["if"])
+        self.assertIn("github.event.workflow_run.head_repository.id == github.repository_id", job["if"])
+        self.assertEqual(job["environment"], "catalog")
+        self.assertEqual(job["steps"][0]["with"]["ref"], "master")
+        self.assertEqual(job["steps"][-1]["run"], "python3 automation/catalog_head.py")
+
     def test_wrong_key_marker_and_tampered_history_abort(self):
         with self.assertRaises(ValueError):
             head.publish(head.openssl("genpkey", "-algorithm", "ED25519"), self.now)
