@@ -1,9 +1,5 @@
 name: Sign catalog
 on:
-  workflow_run:
-    workflows: [Publish catalog]
-    branches: [master]
-    types: [completed]
   workflow_dispatch:
 
 permissions: {}
@@ -12,17 +8,10 @@ concurrency:
   queue: max
   cancel-in-progress: false
 
-# A signing failure must never invalidate an accepted rotation checkpoint.
-# Read only live protected refs, never artifacts or code from the triggering run.
+# Manual retry uses the same protected refs without starting a rotation.
 jobs:
   sign-head:
-    if: >-
-      github.repository == 'lifei6671/github-downloader-registry' && github.ref == 'refs/heads/master' &&
-      (github.event_name == 'workflow_dispatch' ||
-       (github.event.workflow_run.head_repository.id == github.repository_id &&
-        github.event.workflow_run.path == '.github/workflows/publish.yml' &&
-        (vars.CATALOG_ACTIVE == 'true' || github.event.workflow_run.event == 'workflow_dispatch') &&
-        (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')))
+    if: github.repository == 'lifei6671/github-downloader-registry' && github.ref == 'refs/heads/master'
     environment: catalog
     permissions:
       contents: write

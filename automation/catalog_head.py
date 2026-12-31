@@ -125,4 +125,4 @@ if __name__ == "__main__":
             "trusted branch required")
     key = os.environ.pop(KEY_ENV, "")
     require(key and os.name == "posix", "missing protected catalog signing environment")
-    publish(key.encode(), int(time.time()))
+    publish(key.encode(), int(time.time()), os.environ.get("EXPECTED_CATALOG", ""))

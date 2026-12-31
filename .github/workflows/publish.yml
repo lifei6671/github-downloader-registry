@@ -146,3 +146,33 @@ jobs:
           PRIOR_SHA: ${{ needs.stage.outputs.prior }}
           SOURCE_SHA: ${{ needs.generate.outputs.source }}
         run: python3 automation/publish.py write
+
+  # Signing has its own failure report. Keep the verified rotation checkpoint
+  # usable, even on checkout or runner failure. A failed generation can still
+  # renew the last protected catalog tip, never an unpublished candidate.
+  sign-head:
+    needs: [generate, stage, publish]
+    if: >-
+      !cancelled() && github.repository == 'lifei6671/github-downloader-registry' &&
+      github.ref == 'refs/heads/master' && needs.generate.result != 'skipped'
+    continue-on-error: true
+    environment: catalog
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: master
+      - name: Sign the confirmed catalog tip
+        id: sign
+        env:
+          EXPECTED_CATALOG: ${{ needs.publish.result == 'success' && needs.stage.outputs.commit || '' }}
+          CATALOG_HEAD_PRIVATE_KEY: ${{ secrets.CATALOG_HEAD_PRIVATE_KEY }}
+        run: python3 automation/catalog_head.py
+      - name: Report signing failure
+        if: "!cancelled() && steps.sign.outcome != 'success'"
+        run: |
+          echo "::error::Catalog signing failed. Retry Sign catalog on master."
+          echo "Catalog signing failed. Retry Sign catalog on master." >> "$GITHUB_STEP_SUMMARY"

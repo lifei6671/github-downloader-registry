@@ -94,17 +94,23 @@ class CatalogHeadTest(unittest.TestCase):
         import yaml
         workflows = Path(".github/workflows")
         rotation = yaml.safe_load((workflows / "publish.yml").read_text(encoding="utf-8"))
-        self.assertNotIn("sign-head", rotation["jobs"])
+        automatic = rotation["jobs"]["sign-head"]
+        self.assertTrue(automatic["continue-on-error"])
+        self.assertEqual(set(automatic["needs"]), {"generate", "stage", "publish"})
+        self.assertIn("!cancelled()", automatic["if"])
+        self.assertIn("needs.generate.result != 'skipped'", automatic["if"])
+        self.assertNotIn("success", automatic["if"])
+        self.assertIn("::error::", automatic["steps"][-1]["run"])
         signer = yaml.load((workflows / "sign-catalog.yml").read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
-        event = signer["on"]["workflow_run"]
-        self.assertEqual(event, dict(workflows=[rotation["name"]], branches=["master"], types=["completed"]))
-        job = signer["jobs"]["sign-head"]
-        self.assertNotIn("needs", job)
-        self.assertIn("github.event.workflow_run.conclusion == 'failure'", job["if"])
-        self.assertIn("github.event.workflow_run.head_repository.id == github.repository_id", job["if"])
-        self.assertEqual(job["environment"], "catalog")
-        self.assertEqual(job["steps"][0]["with"]["ref"], "master")
-        self.assertEqual(job["steps"][-1]["run"], "python3 automation/catalog_head.py")
+        self.assertEqual(list(signer["on"]), ["workflow_dispatch"])
+        manual = signer["jobs"]["sign-head"]
+        self.assertNotIn("needs", manual)
+        self.assertNotIn("continue-on-error", manual)
+        for job in (automatic, manual):
+            self.assertIn("github.ref == 'refs/heads/master'", job["if"])
+            self.assertEqual(job["environment"], "catalog")
+            self.assertEqual(job["steps"][0]["with"]["ref"], "master")
+            self.assertEqual(job["steps"][1]["run"], "python3 automation/catalog_head.py")
 
     def test_wrong_key_marker_and_tampered_history_abort(self):
         with self.assertRaises(ValueError):
