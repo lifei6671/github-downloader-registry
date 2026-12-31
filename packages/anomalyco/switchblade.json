@@ -1,0 +1,138 @@
+{
+  "id": "github:1515741845",
+  "repository": {
+    "id": "1515741845",
+    "owner": "anomalyco",
+    "name": "switchblade"
+  },
+  "name": "Switchblade",
+  "category_id": "productivity",
+  "tags": [
+    "启动器",
+    "文件搜索",
+    "剪贴板历史",
+    "快捷键"
+  ],
+  "description": "跨平台键盘启动器，可快速打开应用、搜索文件和剪贴板历史，支持窗口管理、计算和单位换算。",
+  "icon_url": "https://raw.githubusercontent.com/anomalyco/switchblade/cdf20709d717d0096e492956f18fbc5761c70dfc/assets/AppIcon-1024.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-setup",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Switchblade-{version}-windows-x64-setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Switchblade-{version}-windows-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "macos-arm64-dmg",
+      "name": "macOS Apple Silicon DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Switchblade-{version}-macos-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "macos-arm64-zip",
+      "name": "macOS Apple Silicon ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Switchblade-{version}-macos-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "switchblade-{version}-linux-x64.AppImage",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "switchblade-{version}-linux-x64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "switchblade-{version}-linux-x64.rpm",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-binary",
+      "name": "Linux x64 可执行文件",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "switchblade-{version}-linux-x64",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
