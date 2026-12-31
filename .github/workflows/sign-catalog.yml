@@ -1,0 +1,38 @@
+name: Sign catalog
+on:
+  workflow_run:
+    workflows: [Publish catalog]
+    branches: [master]
+    types: [completed]
+  workflow_dispatch:
+
+permissions: {}
+concurrency:
+  group: registry-discovery
+  queue: max
+  cancel-in-progress: false
+
+# A signing failure must never invalidate an accepted rotation checkpoint.
+# Read only live protected refs, never artifacts or code from the triggering run.
+jobs:
+  sign-head:
+    if: >-
+      github.repository == 'lifei6671/github-downloader-registry' && github.ref == 'refs/heads/master' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.head_repository.id == github.repository_id &&
+        github.event.workflow_run.path == '.github/workflows/publish.yml' &&
+        (vars.CATALOG_ACTIVE == 'true' || github.event.workflow_run.event == 'workflow_dispatch') &&
+        (github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')))
+    environment: catalog
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          ref: master
+      - name: Sign the confirmed catalog tip
+        env:
+          CATALOG_HEAD_PRIVATE_KEY: ${{ secrets.CATALOG_HEAD_PRIVATE_KEY }}
+        run: python3 automation/catalog_head.py
