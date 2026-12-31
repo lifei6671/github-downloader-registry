@@ -5,6 +5,9 @@
 基础清单和工具锁固定使用 `schema_version=1`、`match_version=1`。老客户端严格检查基础字段，因此不得向 `catalog.json` 的 `display` 或旧图标包追加统计字段。新能力按扩展分别声明版本。客户端忽略无法识别的扩展和可选字段，扩展缺失或校验失败不影响基础清单和下载规则。
 
 - `catalog-index.json` 和 `stats.json` 随同一提交发布，各自最多 1 MiB。两者均包含整数 `version`（当前为 1）、`catalog_id` 和 `snapshot_hash`，其中摘要为同一提交 `catalog.json` 原始字节的小写 SHA-256。索引的 `extensions.stats` 包含 `version`、`size`（统计文件字节数）和 `sha256`。文件名固定，客户端不跟随任意外部地址。
+- 版本 1 还可在 `extensions` 下提供 `icons_index`、`icons`、`listings`，分别对应 `icons-index.json`、`icons.json` 和 `listings.json`。每项使用 `version: 1`、`size` 和 `sha256` 描述原始文件。完整图标不超过 1 MiB 时省略 `icons_index`。
+- 独立分支 `catalog-head` 只包含 `catalog-head.json`。外层按顺序为 `signed` 和 `signature`。签名输入为 `signed` 的紧凑 UTF-8 JSON，无空格、换行或 BOM，依次包含 `version`（1）、`repository_id`、`owner_id`、`catalog_id`、`branch`（catalog）、`commit`、`sequence`、`index_sha256`、`published_at`、`expires_at`、`key_id`（gittrove-catalog-v1）。时间为 Unix 整秒，序号从 1 开始，每次发布或续签递增，独立于清单 revision。Ed25519 签名使用标准带填充 Base64。索引摘要为同一提交的原始字节 SHA-256 小写十六进制。该分支不改变旧客户端读取的 catalog 树。
+- 空文件 `catalog-index.sha256-<hex>` 的名称后缀为同一提交的 `catalog-index.json` 原始字节的小写 SHA-256。客户端从核验过仓库身份、分支和提交的官方目录读取该名称。缺少标记时仅直接读取官方根索引。旧客户端可以忽略新增字段和目录项。
 - `stats.json` 的 `apps` 数组按 `package_id` 关联清单，每项须有匹配的 `repository` 和最近观察的 `checked_at`。可选字段 `stars` 为非负整数，`language` 为字符串，`topics` 为最多 20 项的非空字符串数组，与软件源标签分开。字段缺失表示未知，0、空语言和空数组是有效观察。
 - 采集时间按字段比较。某字段沿用更早的结果时，使用 `stars_at`、`language_at` 或 `topics_at` 保留真实采集时间，省略时使用 `checked_at`。时间均为 UTC RFC3339 整秒并以 Z 结尾。仓库 ID、所有者或名称不匹配时，不复用原记录。
 - 统计数据不会改变发行时间、附件选择和下载校验。仅统计发生变化时，发布提交可以前进，基础清单字节和修订号保持不变。
