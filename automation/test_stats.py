@@ -127,6 +127,11 @@ class Statistics(unittest.TestCase):
                 env["EXPECTED"] = registry.digest(manifest)
 
             prepare()
+            # Upgrade an old publication once even if all application bytes match.
+            _, migrated, _ = publish.check_manifest()
+            marker = publish.INDEX_MARKER + publish.sha(migrated[publish.CATALOG_INDEX])
+            self.assertEqual(migrated[marker], b"")
+            prior.update(migrated)
             self.assertIsNone(publish.check_manifest())
             update = dict(checked_at=self.later, topics=["desktop"])
             revised = stats.publication(self.snapshot, self.read(old), {self.key: update}, self.pack)
@@ -134,5 +139,8 @@ class Statistics(unittest.TestCase):
             prepare()
             _, files, parents = publish.check_manifest()
             self.assertEqual(parents, ["old"])
-            self.assertEqual(files, {**prior, stats.FILE: revised,
-                                     publish.CATALOG_INDEX: publish.catalog_index("test", self.sha, revised)})
+            index = publish.catalog_index("test", self.sha, revised, prior)
+            expected = {**prior, stats.FILE: revised, publish.CATALOG_INDEX: index,
+                        publish.INDEX_MARKER + publish.sha(index): b""}
+            del expected[marker]
+            self.assertEqual(files, expected)

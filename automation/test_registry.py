@@ -270,15 +270,16 @@ class WorkflowTest(unittest.TestCase):
                 _, files, parents = publish.check_manifest()
             index = files[publish.CATALOG_INDEX]
             self.assertEqual(json.loads(index)["snapshot_hash"], registry.digest(catalog))
-            self.assertEqual(files, {publish.FILE: data, publish.ICONS: icons.read_bytes(), listings.FILE: history,
+            marker = publish.INDEX_MARKER + publish.sha(index)
+            self.assertEqual(files, {marker: b"", publish.FILE: data, publish.ICONS: icons.read_bytes(), listings.FILE: history,
                                      publish.CATALOG_INDEX: index, stats.FILE: observations.read_bytes()})
             self.assertEqual(parents, ["old"])
             def tree(cmd, *args):
                 if cmd == "rev-parse":
                     return "main"
-                if args[-1] in (listings.FILE, publish.CATALOG_INDEX, stats.FILE):
+                if args[-1] in (listings.FILE, publish.CATALOG_INDEX, stats.FILE, marker):
                     return args[-1]
-                return "catalog-index.json\ncatalog.json\nicons.json\nlistings.json\nstats.json"
+                return "\n".join(sorted(files))
             git.side_effect = tree
             blob.side_effect = lambda _, name, limit: {
                 publish.FILE: data, listings.FILE: history, publish.ICONS: icons.read_bytes(),
@@ -292,7 +293,8 @@ class WorkflowTest(unittest.TestCase):
             manifest.write_text(json.dumps(dict(json.loads(manifest.read_bytes()), icons_sha256=registry.digest(icons))))
             env["EXPECTED"] = registry.digest(manifest)
             blob.side_effect = lambda _, name, limit: {
-                publish.FILE: data, listings.FILE: history, publish.ICONS: icons.read_bytes().rstrip()}[name]
+                publish.FILE: data, listings.FILE: history, publish.ICONS: icons.read_bytes().rstrip(),
+                publish.CATALOG_INDEX: index}[name]
             _, files, _ = publish.check_manifest()
             self.assertEqual(files[listings.FILE], history)
             icons.write_bytes(b"{}")
