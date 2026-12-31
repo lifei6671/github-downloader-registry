@@ -1,0 +1,346 @@
+{
+  "id": "github:1418204810",
+  "repository": {
+    "id": "1418204810",
+    "owner": "InukaAsith",
+    "name": "TwinDesk"
+  },
+  "name": "TwinDesk",
+  "category_id": "remote",
+  "tags": [
+    "跨设备协作",
+    "键鼠共享",
+    "屏幕共享",
+    "文件传输",
+    "剪贴板同步",
+    "KVM"
+  ],
+  "description": "用一套键盘和鼠标控制多台电脑与手机，跨设备共享屏幕、传输文件和同步剪贴板，无需注册账号。",
+  "icon_url": "https://raw.githubusercontent.com/InukaAsith/TwinDesk/30de84136f677dda7476adb02a99b816a74188bf/.github/assets/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-setup",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "TwinDesk",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "exe",
+          "enabled": true,
+          "pattern": "TwinDesk-Setup-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "TwinDesk",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "exe",
+          "enabled": true,
+          "pattern": "TwinDesk-Portable-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-pro",
+      "name": "Windows x64 Pro 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "TwinDesk Pro",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "exe",
+          "enabled": true,
+          "pattern": "TwinDesk-FullKVM-Setup-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-setup",
+      "name": "Windows ARM64 安装版",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "TwinDesk",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "exe",
+          "enabled": true,
+          "pattern": "TwinDesk-Setup-{version}-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-portable",
+      "name": "Windows ARM64 便携版",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "TwinDesk",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "exe",
+          "enabled": true,
+          "pattern": "TwinDesk-Portable-{version}-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64-pro",
+      "name": "Windows ARM64 Pro 安装版",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "TwinDesk Pro",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "exe",
+          "enabled": true,
+          "pattern": "TwinDesk-FullKVM-Setup-{version}-arm64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "macos-arm64",
+      "name": "macOS Apple Silicon",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "TwinDesk",
+      "rules": [
+        {
+          "rule_id": "dmg",
+          "enabled": true,
+          "pattern": "TwinDesk-{version}-arm64.dmg",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "max_exclusive": "2.3.0"
+          },
+          "rules": [
+            {
+              "rule_id": "dmg",
+              "enabled": true,
+              "pattern": "TwinDesk.dmg",
+              "match_policy": "unique"
+            },
+            {
+              "rule_id": "versioned",
+              "enabled": true,
+              "pattern": "TwinDesk-{version}.dmg",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-x64",
+      "name": "macOS Intel",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "TwinDesk",
+      "rules": [
+        {
+          "rule_id": "dmg",
+          "enabled": true,
+          "pattern": "TwinDesk-{version}-x64_Intel.dmg",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "max_exclusive": "2.3.0"
+          },
+          "rules": [
+            {
+              "rule_id": "dmg",
+              "enabled": true,
+              "pattern": "Twindesk_intel.dmg",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-x64",
+      "name": "Linux x64 标准版",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "TwinDesk",
+      "rules": [
+        {
+          "rule_id": "appimage",
+          "enabled": true,
+          "pattern": "TwinDesk-{version}-x86_64.AppImage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "deb",
+          "enabled": true,
+          "pattern": "TwinDesk-{version}-amd64.deb",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arch",
+          "enabled": true,
+          "pattern": "twindesk-bin-{version}-1-x86_64.pkg.tar.zst",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64 标准版",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "TwinDesk",
+      "rules": [
+        {
+          "rule_id": "appimage",
+          "enabled": true,
+          "pattern": "TwinDesk-{version}-arm64.AppImage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "deb",
+          "enabled": true,
+          "pattern": "TwinDesk-{version}-arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-x64-pro",
+      "name": "Linux x64 Pro",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "TwinDesk Pro",
+      "rules": [
+        {
+          "rule_id": "appimage",
+          "enabled": true,
+          "pattern": "TwinDesk-FullKVM-{version}-x86_64.AppImage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "deb",
+          "enabled": true,
+          "pattern": "TwinDesk-FullKVM-{version}-amd64.deb",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "arch",
+          "enabled": true,
+          "pattern": "twindesk-fullkvm-bin-{version}-1-x86_64.pkg.tar.zst",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-pro",
+      "name": "Linux ARM64 Pro",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "TwinDesk Pro",
+      "rules": [
+        {
+          "rule_id": "appimage",
+          "enabled": true,
+          "pattern": "TwinDesk-FullKVM-{version}-arm64.AppImage",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "deb",
+          "enabled": true,
+          "pattern": "TwinDesk-FullKVM-{version}-arm64.deb",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android",
+      "name": "Android 标准版",
+      "os": "android",
+      "arch": "any",
+      "product": "TwinDesk",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "pattern": "TwinDesk-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-full",
+      "name": "Android 完整版",
+      "os": "android",
+      "arch": "any",
+      "product": "TwinDesk Full",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "pattern": "TwinDesk-{version}-full.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-tv",
+      "name": "Android TV 电视版",
+      "os": "android",
+      "arch": "any",
+      "product": "TwinDesk TV",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "pattern": "TwinDesk-TV-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ios",
+      "name": "iPhone 和 iPad 未签名 IPA",
+      "os": "ios",
+      "arch": "arm64",
+      "product": "TwinDesk",
+      "rules": [
+        {
+          "rule_id": "ipa",
+          "enabled": true,
+          "pattern": "TwinDesk.ipa",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
