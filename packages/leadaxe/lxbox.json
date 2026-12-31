@@ -1,0 +1,115 @@
+{
+  "id": "github:1208088722",
+  "repository": {
+    "id": "1208088722",
+    "owner": "Leadaxe",
+    "name": "LxBox"
+  },
+  "name": "L×Box",
+  "category_id": "network",
+  "tags": [
+    "LxBox",
+    "VPN",
+    "代理",
+    "sing-box",
+    "WireGuard",
+    "Tailscale"
+  ],
+  "description": "基于 sing-box 的 Android VPN 与代理客户端，支持订阅管理、分流规则、自动选择服务器和负载均衡。",
+  "icon_url": "https://raw.githubusercontent.com/Leadaxe/LxBox/b4d0e510bf0f370dd5a6b2c331c00a8079a73432/fastlane/metadata/android/en-US/images/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android-arm64",
+      "name": "Android ARM64 APK",
+      "os": "android",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "pattern": "LxBox-{version}-arm64-v8a.apk",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "arm64-only",
+          "selector": {
+            "tag": "v1.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "apk",
+              "enabled": true,
+              "pattern": "LxBox-{version}.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-arm",
+      "name": "Android ARMv7 APK",
+      "os": "android",
+      "arch": "arm",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "pattern": "LxBox-{version}-armeabi-v7a.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-amd64",
+      "name": "Android x86_64 APK",
+      "os": "android",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "pattern": "LxBox-{version}-x86_64.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-universal",
+      "name": "Android 通用版 APK",
+      "os": "android",
+      "arch": "universal",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "pattern": "LxBox-{version}-universal.apk",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "min_inclusive": "1.1.2",
+            "max_exclusive": "1.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "apk",
+              "enabled": true,
+              "pattern": "LxBox-{version}.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
