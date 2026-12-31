@@ -1,0 +1,55 @@
+{
+  "id": "github:1514745556",
+  "repository": {
+    "id": "1514745556",
+    "owner": "Rajsitaula",
+    "name": "glassdrift-oss"
+  },
+  "name": "GlassDrift",
+  "category_id": "system",
+  "tags": [
+    "程序坞",
+    "任务栏",
+    "桌面小组件",
+    "启动器",
+    "窗口预览"
+  ],
+  "description": "可自定义的 Windows 程序坞，支持桌面小组件、实时窗口预览和快捷键搜索。适用于 Windows 10 版本 2004 及以上和 Windows 11。",
+  "icon_url": "https://raw.githubusercontent.com/Rajsitaula/glassdrift-oss/f84eb594a55e8f37c05bcdd04d1cbc49d8995f47/assets/glassdrift.ico",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-setup",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "GlassDrift-{version}-Windows-x64-Setup.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "GlassDrift-{version}-Windows-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
