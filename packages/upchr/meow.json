@@ -1,0 +1,188 @@
+{
+  "id": "github:1451065801",
+  "repository": {
+    "id": "1451065801",
+    "owner": "upchr",
+    "name": "meow"
+  },
+  "name": "猫窝 Meow",
+  "category_id": "video",
+  "tags": [
+    "Meow TV",
+    "影视播放",
+    "弹幕",
+    "直播",
+    "个人片库",
+    "IPTV"
+  ],
+  "description": "跨平台影视播放器，支持弹幕、直播、个人片库和跨设备同步播放进度。内容源需自行导入。",
+  "icon_url": "https://raw.githubusercontent.com/upchr/meow/af82f027cdee05f45382da185edbb8d9b315ad94/client/brand/tauri-icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-x64-setup",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MeowTV_04_win_setup_{version}.exe",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-1",
+          "enabled": true,
+          "pattern": "meow-setup-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-x64-portable",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MeowTV_04_win_portable_{version}.zip",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-1",
+          "enabled": true,
+          "pattern": "MeowTV_04_win_bare_{version}.zip",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-2",
+          "enabled": true,
+          "pattern": "MeowTV_04_win_bare_{version}.exe",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-3",
+          "enabled": true,
+          "pattern": "meow-bare-{version}.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "macos-arm64",
+      "name": "macOS Apple Silicon",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MeowTV_05_macos_arm64_{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "macos-x64",
+      "name": "macOS Intel",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MeowTV_05_macos_x64_{version}.dmg",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "android-apk",
+      "name": "Android 电视与手机 APK",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MeowTV_02_tv_{version}.apk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-1",
+          "enabled": true,
+          "pattern": "meow-TV-{version}.apk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "ios-ipa",
+      "name": "iPhone 和 iPad 未签名 IPA",
+      "os": "ios",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MeowTV_03_ios_{version}.ipa",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-1",
+          "enabled": true,
+          "pattern": "Meow-unsigned-{version}.ipa",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fnos-amd64",
+      "name": "飞牛 fnOS x64 FPK",
+      "os": "other",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MeowTV_01_fnos_x86_{version}.fpk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-1",
+          "enabled": true,
+          "pattern": "meow_{version}_x86.fpk",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "fnos-arm64",
+      "name": "飞牛 fnOS ARM64 FPK",
+      "os": "other",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "MeowTV_01_fnos_arm_{version}.fpk",
+          "match_policy": "unique"
+        },
+        {
+          "rule_id": "legacy-1",
+          "enabled": true,
+          "pattern": "meow_{version}_arm.fpk",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
