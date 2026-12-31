@@ -25,6 +25,7 @@ NAME = "rotation"
 FILE = "catalog.json"
 CATALOG_INDEX = "catalog-index.json"
 CATALOG_INDEX_VERSION = 1
+INDEX_MARKER = "catalog-index.sha256-"
 ICONS = "icons.json"
 ICON_INDEX = "icons-index.json"
 ICON_VERSION = 1
@@ -169,10 +170,16 @@ def icon_files(data):
     return files
 
 
-def catalog_index(catalog_id, snapshot_hash, data):
-    extension = dict(version=stats.VERSION, size=len(data), sha256=sha(data))
+def catalog_index(catalog_id, snapshot_hash, data, files=None):
+    # Fixed keys only. Readers never take a URL or a path from the index.
+    extensions = dict(stats=dict(version=stats.VERSION, size=len(data), sha256=sha(data)))
+    for key, name in (("icons_index", ICON_INDEX), ("icons", ICONS), ("listings", listings.FILE)):
+        if files and name in files:
+            content = files[name]
+            require(0 < len(content) <= PART_BYTES, "invalid metadata size")
+            extensions[key] = dict(version=1, size=len(content), sha256=sha(content))
     index = dict(version=CATALOG_INDEX_VERSION, catalog_id=catalog_id, snapshot_hash=snapshot_hash,
-                 extensions=dict(stats=extension))
+                 extensions=extensions)
     data = compact(index)
     require(len(data) <= PART_BYTES, "catalog index exceeds publication budget")
     return data
@@ -194,6 +201,11 @@ def previous_stats(prior, old):
 
 def previous_icons(prior):
     names = git("ls-tree", "--name-only", prior).splitlines()
+    markers = [name for name in names if name.startswith(INDEX_MARKER)]
+    if markers:
+        require(CATALOG_INDEX in names and markers == [INDEX_MARKER + sha(blob(prior, CATALOG_INDEX, PART_BYTES))],
+                "invalid catalog index marker")
+        names.remove(markers[0])
     for optional in (listings.FILE, CATALOG_INDEX, stats.FILE):
         if optional in names:
             names.remove(optional)
@@ -396,16 +408,19 @@ def check_manifest():
     # Derive dates only from the checked manifest and its pinned parent.
     # A legacy tree needs one publication even if the catalog bytes are unchanged.
     history = listings.publication(data, prior, old, previous_listings)
-    index = catalog_index(c["catalog_id"], m["sha256"], observations)
+    files = {FILE: data, stats.FILE: observations, listings.FILE: history, **icon_files(icons)}
+    index = catalog_index(c["catalog_id"], m["sha256"], observations, files)
+    # The official GitHub directory listing binds this digest to currentOid.
+    marker = INDEX_MARKER + sha(index)
     if (prior and not m["changed"] and previous_listings == history and previous_icons(prior) == icons
             and git("ls-tree", "--name-only", prior, "--", CATALOG_INDEX) == CATALOG_INDEX
             and blob(prior, CATALOG_INDEX, PART_BYTES) == index
+            and git("ls-tree", "--name-only", prior, "--", marker) == marker
             and git("ls-tree", "--name-only", prior, "--", stats.FILE) == stats.FILE
             and blob(prior, stats.FILE, stats.MAX_BYTES) == observations):
         print("unchanged", prior, revision)
         return
-    return m, {FILE: data, CATALOG_INDEX: index, stats.FILE: observations,
-               listings.FILE: history, **icon_files(icons)}, parent
+    return m, {**files, CATALOG_INDEX: index, marker: b""}, parent
 
 
 def create(endpoint, **body):

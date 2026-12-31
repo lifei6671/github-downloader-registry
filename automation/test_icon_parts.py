@@ -55,6 +55,27 @@ class Artwork(unittest.TestCase):
         self.assertEqual(self.previous({**self.files, pub.CATALOG_INDEX: index, pub.stats.FILE: data}), self.data)
         self.assertEqual(pub.stats.publication(snapshot, {}, None, dict(pack, icons=[])), data)
 
+    def test_relay_chain_and_legacy_views(self):
+        for pack in (self.small, self.data):
+            files = {**pub.icon_files(pack), pub.listings.FILE: b"{}", pub.stats.FILE: b"[]"}
+            raw = pub.catalog_index("test", pub.sha(self.catalog), files[pub.stats.FILE], files)
+            marker = pub.INDEX_MARKER + pub.sha(raw)
+            files.update({pub.CATALOG_INDEX: raw, marker: b""})
+            self.assertEqual(self.previous(files), pack)
+            index = json.loads(raw)
+            self.assertEqual(index["version"], 1)
+            self.assertEqual(index["snapshot_hash"], pub.sha(self.catalog))
+            self.assertEqual(files[pub.ICONS], pub.icon_files(pack)[pub.ICONS])
+            for key, name in (("icons_index", pub.ICON_INDEX), ("icons", pub.ICONS),
+                              ("listings", pub.listings.FILE), ("stats", pub.stats.FILE)):
+                if name not in files:
+                    self.assertNotIn(key, index["extensions"])
+                    continue
+                self.assertEqual(index["extensions"][key], dict(
+                    version=1, size=len(files[name]), sha256=pub.sha(files[name])))
+            with self.assertRaisesRegex(ValueError, "index marker"):
+                self.previous({**files, pub.CATALOG_INDEX: raw + b" "})
+
     def test_rejects_missing_extra_corrupt_and_misbound_parts(self):
         files = self.files
         first = "icons-0.part"
