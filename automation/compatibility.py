@@ -1,5 +1,6 @@
 """Exercise the exact candidate with the original released marketplace clients."""
 import base64
+import json
 import os
 import time
 from unittest.mock import patch
@@ -13,12 +14,13 @@ import tempfile
 import publish
 from registry import LIMIT, MAIN, blob, require
 
-SIGNED_CLIENT = "v0.7.0"
+SIGNED_CLIENTS = ("v0.7.0", "v0.7.1")
 CLIENTS = {
     "v0.4.11": "c3c2156931a0086c2b137f5e9ab0085e059af79288ac5259ced6913e1692d6de",
     "v0.5.0": "c26e81d2518cd21d9bebefcb4404964d608588009056ffa0c7397c9bbf8adf80",
     "v0.6.0": "29329600dd7adb48ae9a34b08e9f56226c97223b7aa31dbe53fefe245ed96ce0",
-    SIGNED_CLIENT: "19687e3945e54e5dae35176008f79ec716df59713a77e52756992e4d46a8587f",
+    "v0.7.0": "19687e3945e54e5dae35176008f79ec716df59713a77e52756992e4d46a8587f",
+    "v0.7.1": "318ab7f78518e630dc2366bbfc8b6ef572b2dc8b362767e8b7eea39a0dce8526",
 }
 CLIENT_URL = f"https://github.com/{MAIN}.git"
 HARNESS = Path(__file__).with_name("compatibility") / "market_test.go"
@@ -38,6 +40,16 @@ def signed_fixture(client, candidate):
     body = catalog_head.payload("a" * 64, digest, 1, int(time.time()))
     with patch.object(catalog_head, "PIN", test_pin):
         (candidate / catalog_head.FILE).write_bytes(catalog_head.sign(body, private))
+        (candidate / "renewal.json").write_bytes(catalog_head.sign(dict(body, sequence=2), private))
+        root = json.loads((candidate / publish.CATALOG_INDEX).read_bytes())
+        extensions = root["extensions"]
+        extensions.pop("relays", None)
+        revocations = extensions.setdefault("relay_revocations", dict(version=1, revision=1, disabled=[]))
+        revocations["revision"] += 1
+        withdrawal = publish.compact(root)
+        (candidate / "withdrawal-index.json").write_bytes(withdrawal)
+        following = dict(body, sequence=3, commit="b"*64, index_sha256=publish.sha(withdrawal))
+        (candidate / "withdrawal.json").write_bytes(catalog_head.sign(following, private))
 
 
 def run_clients(files, previous, repository=CLIENT_URL):
@@ -62,15 +74,22 @@ def run_clients(files, previous, repository=CLIENT_URL):
             client = root / tag
             git("worktree", "add", "--quiet", "--detach", str(client), commit)
             package, tests, harness = "app", TESTS, HARNESS
-            if tag == SIGNED_CLIENT:
+            if tag in SIGNED_CLIENTS:
                 signed_fixture(client, candidate)
                 package, tests = "github", ("TestSignedPublication", "TestMarketSignedDiscovery")
                 harness = HARNESS.with_name("signed_test.go")
+                # Only the temporary worktree receives the disposable pin.
+                # signed_fixture verifies the release's original pin first.
+                shutil.copyfile(candidate / "test.pub", client / "internal/github/catalog-head.pub")
+                shutil.copyfile(HARNESS.with_name("offline_test.go"),
+                                client / "internal/app/registry_offline_test.go")
+                tests += ("TestSignedOfflinePublication",)
             shutil.copyfile(harness, client / "internal" / package / "registry_compatibility_test.go")
             # The release's own TestCatalogInteractive transfers a mock file,
             # completes it and checks persisted download history after restart.
             env = dict(os.environ, REGISTRY_COMPAT_DIR=str(candidate), GOWORK="off")
-            command = ["go", "test", "-mod=readonly", "-count=1", "-v", f"./internal/{package}",
+            packages = ["./internal/github", "./internal/app"] if tag in SIGNED_CLIENTS else ["./internal/app"]
+            command = ["go", "test", "-mod=readonly", "-count=1", "-v", *packages,
                        "-run", "^(" + "|".join(tests) + ")$"]
             result = subprocess.run(command, cwd=client, env=env, stdout=subprocess.PIPE,
                                     stderr=subprocess.STDOUT, text=True, timeout=360)

@@ -20,7 +20,7 @@ class CatalogHeadTest(unittest.TestCase):
         pin.write_bytes(base64.b64encode(public[len(head.PUBLIC_PREFIX):]))
         self.override("PIN", pin)
         self.now = 1800000000
-        self.index = head.compact(dict(version=1, catalog_id=head.CATALOG_ID))
+        self.index = head.compact(dict(version=1, catalog_id=head.CATALOG_ID, extensions={}))
         self.commit = "a" * 64
         self.source = "b" * 64
         self.digest = head.sha(self.index)
@@ -32,6 +32,18 @@ class CatalogHeadTest(unittest.TestCase):
         self.override("blob", self.blob)
         self.raw = None
         self.pushed = 0
+        # Model both protected refs in the existing isolated Git double.
+        self.archive = ("", {})
+        def save(ref, tip, record, message):
+            self.assertEqual((ref, tip), (head.relay_store.ARCHIVE, self.archive[0]))
+            self.archive = (tip+"a", record)
+            return self.archive[0]
+        for stub in (patch.object(head.relay_store, "load", side_effect=lambda ref: self.archive),
+                     patch.object(head.relay_store, "append", side_effect=save),
+                     patch.object(head.relay_publication, "check_signed_target"),
+                     patch.dict("os.environ", CATALOG_HEAD_BOOTSTRAP="initialize-" + self.commit, RELAY_PUBLISH="false")):
+            stub.start()
+            self.addCleanup(stub.stop)
 
     def override(self, name, value):
         stub = patch.object(head, name, value)
@@ -109,6 +121,8 @@ class CatalogHeadTest(unittest.TestCase):
         for job in (automatic, manual):
             self.assertIn("github.ref == 'refs/heads/master'", job["if"])
             self.assertEqual(job["environment"], "catalog")
+            self.assertEqual(job["permissions"], {"contents": "write", "statuses": "write"})
+            self.assertEqual(job["steps"][1]["env"]["GH_TOKEN"], "${{ github.token }}")
             self.assertEqual(job["steps"][0]["with"]["ref"], "master")
             self.assertEqual(job["steps"][1]["run"], "python3 automation/catalog_head.py")
 

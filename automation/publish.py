@@ -14,6 +14,8 @@ import time
 import zipfile
 
 import listings
+import relay_publication
+import relay_catalog
 import stats
 from policy import parse
 from registry import (REPO, SOURCE, CAT, HEAD, LIMIT, LOCK, STATE_LIMIT, STATS_DATA, acquire, api,
@@ -206,7 +208,7 @@ def previous_icons(prior):
         require(CATALOG_INDEX in names and markers == [INDEX_MARKER + sha(blob(prior, CATALOG_INDEX, PART_BYTES))],
                 "invalid catalog index marker")
         names.remove(markers[0])
-    for optional in (listings.FILE, CATALOG_INDEX, stats.FILE):
+    for optional in (listings.FILE, CATALOG_INDEX, stats.FILE, relay_catalog.FILE):
         if optional in names:
             names.remove(optional)
     if ICON_INDEX not in names:
@@ -361,6 +363,96 @@ def push(commit, prior, source):
     raise RuntimeError("publication not confirmed")
 
 
+def relay_only():
+    """No successful rotation. Reuse exactly the already published marketplace bytes."""
+    source = git("rev-parse", "HEAD")
+    prior = remote(CAT)
+    require(prior and source == remote(HEAD), "missing trusted marketplace baseline")
+    fetch(CAT, prior)
+    result = relay_files(prior)
+    if result is None:
+        print("No independent relay change")
+        return
+    files, revision = result
+    OUT.mkdir(exist_ok=True)
+    manifest = dict(source=source, prior=prior, lock=digest(LOCK), relay_only=True,
+                    index=sha(files[CATALOG_INDEX]), revision=revision,
+                    run=os.environ["GITHUB_RUN_ID"], attempt=os.environ["GITHUB_RUN_ATTEMPT"])
+    path = OUT / "manifest.json"
+    path.write_bytes(compact(manifest))
+    output("manifest", digest(path))
+    output("source", source)
+
+
+def rebuild_marketplace(prior):
+    """Explicitly replace a published but unconfirmed child of the last signed catalog."""
+    import catalog_head
+    import relay_store
+    require(os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch" and
+            os.environ["CATALOG_REBUILD_TIP"] == prior, "approve the exact unconfirmed tip")
+    _, archive = relay_store.load(relay_store.ARCHIVE)
+    confirmed = archive["confirmed"]
+    require("pending" not in archive and confirmed["head"] == remote(catalog_head.BRANCH),
+            "resolve pending signature before rebuilding")
+    signed = catalog_head.verify(confirmed["signed"].encode())
+    fetch(CAT, prior, depth=2)
+    previous = signed["commit"]
+    require(git("show", "-s", "--format=%P", prior) == previous, "unexpected catalog ancestry")
+    trusted, _ = relay_publication.read_tip(previous)
+    require(sha(compact(trusted)) == signed["index_sha256"], "unverified baseline")
+    relay_publication.verify_market_files(previous, trusted)
+    published, _ = relay_publication.read_tip(prior)
+    old = blob(previous, FILE, LIMIT)
+    catalog = parse(old)
+    current = parse(blob(prior, FILE, LIMIT))
+    require(supported_protocol(catalog) and catalog["revision"] + 1 == current["revision"]
+            and current["catalog_id"] == catalog["catalog_id"] and current["revision"] < 2**31-1,
+            "unconfirmed revision bound")
+    authority = trusted["extensions"].get("relay_revocations")
+    if authority:
+        latest = published["extensions"]["relay_revocations"]
+        require(latest["revision"] >= authority["revision"]
+                and set(latest["disabled"]) >= set(authority["disabled"]), "lost retirement history")
+    catalog["revision"] = current["revision"] + 1
+    data = compact(catalog)
+    require(len(data) <= LIMIT, "rebuilt marketplace too large")
+    pack = parse(previous_icons(previous))
+    require(pack["snapshot_hash"] == sha(old), "wrong icon baseline")
+    pack["snapshot_hash"] = sha(data)
+    history = listings.publication(data, previous, old, blob(previous, listings.FILE, listings.MAX_BYTES))
+    observations = stats.publication(data, previous_stats(previous, old), {}, pack)
+    files = {FILE: data, listings.FILE: history, stats.FILE: observations, **icon_files(compact(pack))}
+    index = catalog_index(catalog["catalog_id"], sha(data), observations, files)
+    index = relay_publication.apply(prior, index, files)
+    files.update({CATALOG_INDEX: index, INDEX_MARKER + sha(index): b""})
+    return files, catalog["revision"]
+
+
+def relay_files(prior):
+    if os.getenv("CATALOG_REBUILD_TIP"):
+        return rebuild_marketplace(prior)
+    previous_icons(prior)
+    root, _ = relay_publication.read_tip(prior)
+    relay_publication.verify_market_files(prior, root)
+    relay_publication.verify_lineage(prior, root)
+    before = compact(root)
+    ext = root["extensions"]
+    for key in ("relays", "relay_revocations"):
+        ext.pop(key, None)
+    files = {}
+    index = relay_publication.apply(prior, compact(root), files)
+    if index == before:
+        return
+    names = git("ls-tree", "--name-only", prior).splitlines()
+    for name in names:
+        if name in (CATALOG_INDEX, relay_catalog.FILE) or name.startswith(INDEX_MARKER):
+            continue
+        files[name] = blob(prior, name, LIMIT if name == FILE else PART_BYTES)
+    files[CATALOG_INDEX] = index
+    files[INDEX_MARKER + sha(index)] = b""
+    return files, parse(files[FILE])["revision"]
+
+
 def check_manifest():
     path = OUT / "manifest.json"
     require(digest(path) == os.environ["EXPECTED"], "manifest changed")
@@ -370,6 +462,13 @@ def check_manifest():
             m["attempt"] == os.environ["GITHUB_RUN_ATTEMPT"] and
             source == git("rev-parse", "HEAD") == remote(HEAD) and
             m["lock"] == digest(LOCK) and prior == remote(CAT), "baseline changed")
+    if m.get("relay_only"):
+        require(relay_publication.enabled() and prior, "independent relay publication disabled")
+        fetch(CAT, prior)
+        files, revision = relay_files(prior)
+        require(sha(files[CATALOG_INDEX]) == m["index"] and revision == m["revision"],
+                "independent relay target changed")
+        return m, files, [prior]
     path = OUT / FILE
     require(path.stat().st_size <= LIMIT and digest(path) == m["sha256"], "bytes changed")
     data = path.read_bytes()
@@ -410,6 +509,11 @@ def check_manifest():
     history = listings.publication(data, prior, old, previous_listings)
     files = {FILE: data, stats.FILE: observations, listings.FILE: history, **icon_files(icons)}
     index = catalog_index(c["catalog_id"], m["sha256"], observations, files)
+    if not relay_publication.enabled() and prior:
+        if git("ls-tree", "--name-only", prior, "--", CATALOG_INDEX) == CATALOG_INDEX:
+            previous_root = parse(blob(prior, CATALOG_INDEX, PART_BYTES))
+            require("relay_revocations" not in previous_root["extensions"], "cannot drop relay publication")
+    index = relay_publication.apply(prior, index, files)
     # The official GitHub directory listing binds this digest to currentOid.
     marker = INDEX_MARKER + sha(index)
     if (prior and not m["changed"] and previous_listings == history and previous_icons(prior) == icons
@@ -468,13 +572,28 @@ def publish():
     print("published", commit, "from", source)
 
 
+def generate_publication():
+    with tempfile.TemporaryDirectory() as directory:
+        try:
+            if not os.getenv("CATALOG_REBUILD_TIP"):
+                generate(Path(directory))
+        except Exception:
+            if not relay_publication.enabled():
+                raise
+            import traceback
+            traceback.print_exc()
+            print("::error::Marketplace generation failed. Checking independent relay changes.")
+            output("rotation_failed", "true")
+        if relay_publication.enabled() and not (OUT / "manifest.json").exists():
+            relay_only()
+
+
 if __name__ == "__main__":
     require(os.environ["GITHUB_REPOSITORY"] == REPO and os.environ["GITHUB_REF"] == HEAD and
             os.environ["GITHUB_EVENT_NAME"] in ("push", "workflow_dispatch", "schedule"),
             "trusted branch required")
     if sys.argv[1:] == ["generate"]:
-        with tempfile.TemporaryDirectory() as directory:
-            generate(Path(directory))
+        generate_publication()
     elif sys.argv[1:] == ["stage"]:
         stage()
     elif sys.argv[1:] == ["write"]:
