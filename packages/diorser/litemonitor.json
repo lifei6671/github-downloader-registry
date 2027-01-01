@@ -1,0 +1,40 @@
+{
+  "id": "github:1093493958",
+  "repository": {
+    "id": "1093493958",
+    "owner": "Diorser",
+    "name": "LiteMonitor"
+  },
+  "name": "LiteMonitor",
+  "category_id": "system",
+  "tags": [
+    "hardware-monitor",
+    "windows"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "description": "在 Windows 桌面和任务栏实时显示 CPU、GPU、内存、磁盘和网速等信息。",
+  "icon_url": "https://raw.githubusercontent.com/Diorser/LiteMonitor/3b91b5ca6d70a9056b8fdd01c9acddc985721240/resources/screenshots/logo.png",
+  "profiles": [
+    {
+      "id": "windows-amd64-zip",
+      "name": "Windows x64 便携版",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "portable",
+      "rules": [
+        {
+          "rule_id": "portable",
+          "enabled": true,
+          "match_policy": "unique",
+          "os": "windows",
+          "arch": "amd64",
+          "extension": "zip",
+          "pattern": "litemonitor_{version}-win-x64.zip"
+        }
+      ]
+    }
+  ]
+}
