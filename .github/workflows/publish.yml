@@ -2,6 +2,10 @@ name: Publish catalog
 on:
   workflow_dispatch:
     inputs:
+      rebuild_tip:
+        description: Optional approved catalog tip to rebuild from its last signed parent
+        type: string
+        required: false
       initialize:
         description: Initialize the approved master commit once
         type: boolean
@@ -13,6 +17,9 @@ on:
     - cron: '47 0,3,6,9,15,18,21 * * *'
 
 permissions: {}
+env:
+  CATALOG_REBUILD_TIP: ${{ inputs.rebuild_tip }}
+  RELAY_PUBLISH: ${{ vars.RELAY_PUBLISH }}
 concurrency:
   # Keep catalog stable from discovery through the final submission checks.
   group: registry-discovery
@@ -30,6 +37,7 @@ jobs:
     outputs:
       source: ${{ steps.generate.outputs.source }}
       manifest: ${{ steps.generate.outputs.manifest }}
+      rotation_failed: ${{ steps.generate.outputs.rotation_failed }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -132,6 +140,8 @@ jobs:
 
   publish:
     needs: [generate, stage, attest]
+    outputs:
+      rebuilt: ${{ steps.rebuilt.outputs.result }}
     environment: catalog
     permissions:
       contents: write
@@ -146,6 +156,9 @@ jobs:
           PRIOR_SHA: ${{ needs.stage.outputs.prior }}
           SOURCE_SHA: ${{ needs.generate.outputs.source }}
         run: python3 automation/publish.py write
+      - id: rebuilt
+        if: inputs.rebuild_tip != ''
+        run: echo 'result=confirmed' >> "$GITHUB_OUTPUT"
 
   # Signing has its own failure report. Keep the verified rotation checkpoint
   # usable, even on checkout or runner failure. A failed generation can still
@@ -154,11 +167,13 @@ jobs:
     needs: [generate, stage, publish]
     if: >-
       !cancelled() && github.repository == 'lifei6671/github-downloader-registry' &&
-      github.ref == 'refs/heads/master' && needs.generate.result != 'skipped'
+      github.ref == 'refs/heads/master' && needs.generate.result != 'skipped' &&
+      (inputs.rebuild_tip == '' || needs.publish.outputs.rebuilt == 'confirmed')
     continue-on-error: true
     environment: catalog
     permissions:
       contents: write
+      statuses: write
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -169,6 +184,9 @@ jobs:
         id: sign
         env:
           EXPECTED_CATALOG: ${{ needs.publish.result == 'success' && needs.stage.outputs.commit || '' }}
+          GH_TOKEN: ${{ github.token }}
+          CATALOG_HEAD_BOOTSTRAP: ${{ vars.CATALOG_HEAD_BOOTSTRAP }}
+          CATALOG_HEAD_RESTORE: ${{ vars.CATALOG_HEAD_RESTORE }}
           CATALOG_HEAD_PRIVATE_KEY: ${{ secrets.CATALOG_HEAD_PRIVATE_KEY }}
         run: python3 automation/catalog_head.py
       - name: Report signing failure
@@ -176,3 +194,12 @@ jobs:
         run: |
           echo "::error::Catalog signing failed. Retry Sign catalog on master."
           echo "Catalog signing failed. Retry Sign catalog on master." >> "$GITHUB_STEP_SUMMARY"
+
+  report-rotation:
+    needs: generate
+    if: needs.generate.outputs.rotation_failed == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::Marketplace generation failed independently of relay publication"
+          exit 1
