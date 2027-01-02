@@ -1,0 +1,370 @@
+{
+  "id": "github:1513119743",
+  "repository": {
+    "id": "1513119743",
+    "owner": "Dafenxz0",
+    "name": "blooddesk"
+  },
+  "icon_url": "https://raw.githubusercontent.com/Dafenxz0/blooddesk/a84bf456543f6ac0e236051a61c5c437f5511cd9/assets/blooddesk.ico",
+  "name": "BloodDesk",
+  "description": "跨平台远程桌面工具，支持远程控制、文件传输和浏览器访问。",
+  "category_id": "remote",
+  "tags": [
+    "remote-desktop",
+    "remote-control"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "blooddesk-windows-x86_64.exe",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-zip",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "3.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-windows-x64.zip",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-cli",
+      "name": "Windows x64 命令行版",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "blooddesk-cli",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "3.3.2"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-cli-windows-x86_64.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android",
+      "name": "Android APK",
+      "os": "android",
+      "arch": "any",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "0.2.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-android.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-dmg",
+      "name": "macOS 通用版 DMG（实验版）",
+      "os": "darwin",
+      "arch": "universal",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "3.4.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "BloodDesk-macos-universal.dmg",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-view",
+      "name": "macOS 通用版查看器",
+      "os": "darwin",
+      "arch": "universal",
+      "product": "blooddesk-view",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "3.4.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-view-macos-universal",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64 可执行文件",
+      "os": "linux",
+      "arch": "amd64",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "1.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-linux-x86_64",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "3.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-linux-amd64.deb",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-arch",
+      "name": "Arch Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "3.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-linux-x86_64.pkg.tar.zst",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-cli",
+      "name": "Linux x64 命令行版",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "blooddesk-cli",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "3.3.2"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-cli-linux-x86_64",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64",
+      "name": "Linux ARM64 可执行文件",
+      "os": "linux",
+      "arch": "arm64",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "3.5.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-linux-aarch64",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "3.5.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-linux-arm64.deb",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-arch",
+      "name": "Arch Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "3.5.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-linux-aarch64.pkg.tar.zst",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-cli",
+      "name": "Linux ARM64 命令行版",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "blooddesk-cli",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "min_inclusive": "3.5.1"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-cli-linux-aarch64",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-arm64-dmg",
+      "name": "macOS Apple Silicon DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "tag": "v3.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-macos-arm64.dmg",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-arm64",
+      "name": "macOS Apple Silicon 可执行文件",
+      "os": "darwin",
+      "arch": "arm64",
+      "release_rules": [
+        {
+          "id": "available",
+          "selector": {
+            "tag": "v3.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "blooddesk-macos-arm64",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
