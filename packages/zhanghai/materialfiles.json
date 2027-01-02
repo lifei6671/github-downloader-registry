@@ -1,0 +1,78 @@
+{
+  "id": "github:135088590",
+  "repository": {
+    "id": "135088590",
+    "owner": "zhanghai",
+    "name": "MaterialFiles"
+  },
+  "name": "Material Files",
+  "category_id": "files",
+  "description": "Android 文件管理器，支持多窗口、压缩包浏览和远程文件访问。",
+  "tags": [
+    "android",
+    "file-manager",
+    "material-design"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/zhanghai/MaterialFiles/93c333960aa897836ba3f215a19d0cb0de494db1/fastlane/metadata/android/en-US/images/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android",
+      "name": "Android 通用版",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "extension": "apk",
+          "pattern": "app-release.apk",
+          "match_policy": "unique"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "universal",
+          "selector": {
+            "min_inclusive": "1.7.0"
+          },
+          "rules": [
+            {
+              "rule_id": "apk",
+              "enabled": true,
+              "extension": "apk",
+              "pattern": "app-release-universal.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-fdroid",
+      "name": "Android F-Droid 版",
+      "os": "android",
+      "arch": "any",
+      "release_rules": [
+        {
+          "id": "fdroid",
+          "selector": {
+            "min_inclusive": "1.7.4"
+          },
+          "rules": [
+            {
+              "rule_id": "apk",
+              "enabled": true,
+              "extension": "apk",
+              "pattern": "app-release-fdroid.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
