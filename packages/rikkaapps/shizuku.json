@@ -1,0 +1,45 @@
+{
+  "id": "github:92297825",
+  "repository": {
+    "id": "92297825",
+    "owner": "RikkaApps",
+    "name": "Shizuku"
+  },
+  "name": "Shizuku",
+  "category_id": "system",
+  "description": "让获得授权的 Android 应用通过 ADB 或 root 启动的服务调用系统 API。",
+  "tags": [
+    "android",
+    "adb",
+    "permissions"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/RikkaApps/Shizuku/b844bc491f1790c72328e1a8e5b2349f8978f0ea/manager/src/main/res/mipmap-xxxhdpi/ic_launcher.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android",
+      "name": "Android APK",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "apk",
+          "enabled": true,
+          "extension": "apk",
+          "include_keywords": [
+            "shizuku-"
+          ],
+          "exclude_keywords": [
+            "debug",
+            "test",
+            "unsigned"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
