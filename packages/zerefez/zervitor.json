@@ -1,0 +1,155 @@
+{
+  "id": "github:1514858971",
+  "repository": {
+    "id": "1514858971",
+    "owner": "Zerefez",
+    "name": "zervitor"
+  },
+  "icon_url": "https://raw.githubusercontent.com/Zerefez/zervitor/81ac2967129708e309947a18fd928a366acabb20/packaging/chocolatey/icon.png",
+  "name": "Zervitor",
+  "description": "在屏幕边缘显示 CPU 和 GPU 温度、风扇转速及内存占用，支持暂停后台程序。",
+  "category_id": "system",
+  "tags": [
+    "hardware-monitor",
+    "system-monitor",
+    "memory-management"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "release_rules": [
+        {
+          "id": "auspex",
+          "selector": {
+            "max_exclusive": "0.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "auspex.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "zervitor",
+          "selector": {
+            "min_inclusive": "0.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zervitor.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-386",
+      "name": "Windows x86",
+      "os": "windows",
+      "arch": "386",
+      "release_rules": [
+        {
+          "id": "auspex",
+          "selector": {
+            "min_inclusive": "0.4.0",
+            "max_exclusive": "0.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "auspex-x86.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "zervitor",
+          "selector": {
+            "min_inclusive": "0.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zervitor-x86.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "release_rules": [
+        {
+          "id": "auspex",
+          "selector": {
+            "min_inclusive": "0.4.0",
+            "max_exclusive": "0.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "auspex-arm64.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "zervitor",
+          "selector": {
+            "min_inclusive": "0.6.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zervitor-arm64.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "release_rules": [
+        {
+          "id": "zervitor",
+          "selector": {
+            "min_inclusive": "0.7.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "pattern": "zervitor-linux-x64",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
