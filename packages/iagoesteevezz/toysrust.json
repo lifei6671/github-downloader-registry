@@ -1,0 +1,123 @@
+{
+  "id": "github:1513759930",
+  "repository": {
+    "id": "1513759930",
+    "owner": "iagoesteevezz",
+    "name": "toysRust"
+  },
+  "icon_url": "https://raw.githubusercontent.com/iagoesteevezz/toysRust/43165b2724c7b78c062f93229618772e5c957dab/docs/site/logo.png",
+  "name": "ToysRust",
+  "description": "Windows 实用工具集，支持窗口分区、快捷启动、批量重命名、屏幕取色和文字提取。",
+  "category_id": "system",
+  "tags": [
+    "windows",
+    "powertoys",
+    "utilities"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "exe",
+          "enabled": true,
+          "match_policy": "unique",
+          "arch": "amd64",
+          "extension": "exe",
+          "pattern": "toysrust-{version}-x64.exe"
+        }
+      ],
+      "release_rules": [
+        {
+          "id": "zip",
+          "selector": {
+            "max_exclusive": "0.3.0"
+          },
+          "rules": [
+            {
+              "rule_id": "zip",
+              "enabled": true,
+              "match_policy": "unique",
+              "arch": "amd64",
+              "extension": "zip",
+              "pattern": "toysrust-{version}-x64.zip"
+            }
+          ]
+        },
+        {
+          "id": "transition",
+          "selector": {
+            "min_inclusive": "0.3.0",
+            "max_exclusive": "0.3.2"
+          },
+          "rules": [
+            {
+              "rule_id": "exe",
+              "enabled": true,
+              "match_policy": "unique",
+              "arch": "amd64",
+              "extension": "exe",
+              "pattern": "toysrust-{version}-x64.exe"
+            },
+            {
+              "rule_id": "zip",
+              "enabled": true,
+              "match_policy": "unique",
+              "arch": "amd64",
+              "extension": "zip",
+              "pattern": "toysrust-{version}-x64.zip"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "release_rules": [
+        {
+          "id": "initial",
+          "selector": {
+            "min_inclusive": "0.5.0",
+            "max_exclusive": "0.8.0"
+          },
+          "rules": [
+            {
+              "rule_id": "exe",
+              "enabled": true,
+              "match_policy": "unique",
+              "arch": "arm64",
+              "extension": "exe",
+              "pattern": "toysrust-{version}-arm64.exe"
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.8.1"
+          },
+          "rules": [
+            {
+              "rule_id": "exe",
+              "enabled": true,
+              "match_policy": "unique",
+              "arch": "arm64",
+              "extension": "exe",
+              "pattern": "toysrust-{version}-arm64.exe"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
