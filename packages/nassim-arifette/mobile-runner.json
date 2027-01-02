@@ -1,0 +1,84 @@
+{
+  "id": "github:1501725411",
+  "repository": {
+    "id": "1501725411",
+    "owner": "nassim-arifette",
+    "name": "mobile-runner"
+  },
+  "name": "Mobile Runner",
+  "category_id": "development",
+  "description": "在电脑上并排运行 Android 和 iPhone 模拟器，支持手动操作和自动化应用测试。",
+  "tags": [
+    "android",
+    "ios",
+    "emulator",
+    "testing"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "icon_url": "https://raw.githubusercontent.com/nassim-arifette/mobile-runner/461a6ff2cf907197a244971711efe88de84f6c19/assets/brand/app-icon-512.png",
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "pattern": "mobile-runner-{version}-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "pattern": "mobile-runner-{version}-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-amd64",
+      "name": "macOS Intel",
+      "os": "darwin",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "pattern": "mobile-runner-{version}-macos-x64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "darwin-arm64",
+      "name": "macOS Apple Silicon",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "extension": "zip",
+          "pattern": "mobile-runner-{version}-macos-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
