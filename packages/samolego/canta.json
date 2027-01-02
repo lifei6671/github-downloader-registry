@@ -1,0 +1,131 @@
+{
+  "id": "github:684744357",
+  "repository": {
+    "id": "684744357",
+    "owner": "samolego",
+    "name": "Canta"
+  },
+  "name": "Canta",
+  "category_id": "system",
+  "description": "借助 Shizuku 管理和卸载 Android 预装应用，无需 root。",
+  "tags": [
+    "android",
+    "shizuku",
+    "app-manager"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/samolego/Canta/5ea4aeccf62069f8bc28aa3d3ad6af4a8a590379/metadata/en-US/images/icon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "android",
+      "name": "Android APK",
+      "os": "android",
+      "arch": "any",
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "min_inclusive": "2.0.0",
+            "max_exclusive": "4.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "apk",
+              "enabled": true,
+              "extension": "apk",
+              "pattern": "app-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "4.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "apk",
+              "enabled": true,
+              "extension": "apk",
+              "pattern": "androidapp-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-arm64",
+      "name": "Android arm64-v8a",
+      "os": "android",
+      "arch": "arm64",
+      "release_rules": [
+        {
+          "id": "split",
+          "selector": {
+            "max_exclusive": "2.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "apk",
+              "enabled": true,
+              "extension": "apk",
+              "pattern": "app-arm64-v8a-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-arm",
+      "name": "Android armeabi-v7a",
+      "os": "android",
+      "arch": "arm",
+      "release_rules": [
+        {
+          "id": "split",
+          "selector": {
+            "max_exclusive": "2.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "apk",
+              "enabled": true,
+              "extension": "apk",
+              "pattern": "app-armeabi-v7a-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-amd64",
+      "name": "Android x86_64",
+      "os": "android",
+      "arch": "amd64",
+      "release_rules": [
+        {
+          "id": "split",
+          "selector": {
+            "max_exclusive": "2.0.0"
+          },
+          "rules": [
+            {
+              "rule_id": "apk",
+              "enabled": true,
+              "extension": "apk",
+              "pattern": "app-x86_64-release.apk",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
