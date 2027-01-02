@@ -1,0 +1,281 @@
+{
+  "id": "github:932825524",
+  "repository": {
+    "id": "932825524",
+    "owner": "rcourtman",
+    "name": "Pulse"
+  },
+  "name": "Pulse",
+  "category_id": "system",
+  "description": "自托管的基础设施监控与告警面板，支持 Proxmox、Docker、Kubernetes、TrueNAS 和 vSphere。服务端运行于 Linux。",
+  "tags": [
+    "monitoring",
+    "proxmox",
+    "docker",
+    "kubernetes",
+    "self-hosted"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "icon_url": "https://raw.githubusercontent.com/rcourtman/Pulse/3fcd7e0639fcc3f5c76e3d50b8442347037426bb/frontend-modern/public/apple-touch-icon.png",
+  "profiles": [
+    {
+      "id": "server-linux-amd64",
+      "name": "服务端 Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pulse",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-{version}-linux-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "server-linux-arm64",
+      "name": "服务端 Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "pulse",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-{version}-linux-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "server-linux-386",
+      "name": "服务端 Linux x86",
+      "os": "linux",
+      "arch": "386",
+      "product": "pulse",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-{version}-linux-386.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "server-linux-armv7",
+      "name": "服务端 Linux ARMv7",
+      "os": "linux",
+      "arch": "arm",
+      "product": "pulse",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-{version}-linux-armv7.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "server-linux-armv6",
+      "name": "服务端 Linux ARMv6",
+      "os": "linux",
+      "arch": "arm",
+      "product": "pulse",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-{version}-linux-armv6.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "server-linux-universal",
+      "name": "服务端 Linux 多架构合集",
+      "os": "linux",
+      "arch": "universal",
+      "product": "pulse",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-{version}.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "agent-linux-amd64",
+      "name": "监控代理 Linux x64",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "pulse-agent",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-agent-{version}-linux-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "agent-linux-arm64",
+      "name": "监控代理 Linux ARM64",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "pulse-agent",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-agent-{version}-linux-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "agent-linux-386",
+      "name": "监控代理 Linux x86",
+      "os": "linux",
+      "arch": "386",
+      "product": "pulse-agent",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-agent-{version}-linux-386.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "agent-linux-armv7",
+      "name": "监控代理 Linux ARMv7",
+      "os": "linux",
+      "arch": "arm",
+      "product": "pulse-agent",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-agent-{version}-linux-armv7.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "agent-linux-armv6",
+      "name": "监控代理 Linux ARMv6",
+      "os": "linux",
+      "arch": "arm",
+      "product": "pulse-agent",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-agent-{version}-linux-armv6.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "agent-windows-amd64",
+      "name": "监控代理 Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "pulse-agent",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "zip",
+          "pattern": "pulse-agent-{version}-windows-amd64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "agent-windows-arm64",
+      "name": "监控代理 Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "pulse-agent",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "zip",
+          "pattern": "pulse-agent-{version}-windows-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "agent-windows-386",
+      "name": "监控代理 Windows x86",
+      "os": "windows",
+      "arch": "386",
+      "product": "pulse-agent",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "zip",
+          "pattern": "pulse-agent-{version}-windows-386.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "agent-darwin-amd64",
+      "name": "监控代理 macOS x64",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "pulse-agent",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-agent-{version}-darwin-amd64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "agent-darwin-arm64",
+      "name": "监控代理 macOS ARM64",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "pulse-agent",
+      "rules": [
+        {
+          "rule_id": "archive",
+          "enabled": true,
+          "extension": "tar.gz",
+          "pattern": "pulse-agent-{version}-darwin-arm64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
