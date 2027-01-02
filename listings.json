@@ -1,7 +1,7 @@
 {
   "catalog_id": "96893f84-8b64-4537-aec9-70cef06f4ec2",
-  "revision": 148,
-  "snapshot_hash": "f519e5f519cd8bde54e02b62c623aff73f7de50620898966ecd1e0e6aec01eb7",
+  "revision": 149,
+  "snapshot_hash": "b22ec4400365c87eee36ed79988ad2d9b8c309b0a59cae309203ec41cda255d2",
   "entries": [
     {
       "package_id": "github:100820555",
@@ -1074,6 +1074,10 @@
     {
       "package_id": "github:1515741845",
       "listed_at": "2026-12-31T03:35:37Z"
+    },
+    {
+      "package_id": "github:1516759185",
+      "listed_at": "2027-01-02T12:11:11Z"
     },
     {
       "package_id": "github:152307081",
