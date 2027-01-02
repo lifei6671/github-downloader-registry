@@ -1,0 +1,462 @@
+{
+  "id": "github:1429553852",
+  "repository": {
+    "id": "1429553852",
+    "owner": "t8y2",
+    "name": "motty"
+  },
+  "icon_url": "https://raw.githubusercontent.com/t8y2/motty/1644b5f93654cce3b242f66bb5debbe8ef9181a6/assets/icon.png",
+  "name": "Motty",
+  "description": "跨平台 SSH 客户端，支持多标签终端、SFTP 文件传输、端口转发和 VNC、RDP 远程桌面。",
+  "category_id": "remote",
+  "tags": [
+    "ssh",
+    "sftp",
+    "terminal",
+    "remote-desktop"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "motty-darwin-amd64-dmg",
+      "name": "macOS Intel DMG",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "motty",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "motty-{version}-darwin-amd64.dmg",
+          "rule_id": "package",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "motty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "motty-darwin-amd64-zip",
+      "name": "macOS Intel ZIP",
+      "os": "darwin",
+      "arch": "amd64",
+      "product": "motty",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "amd64",
+          "pattern": "motty-{version}-darwin-amd64.zip",
+          "rule_id": "package",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "motty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "motty-darwin-arm64-dmg",
+      "name": "macOS Apple Silicon DMG",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "motty",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "motty-{version}-darwin-arm64.dmg",
+          "rule_id": "package",
+          "enabled": true,
+          "extension": "dmg",
+          "include_keywords": [
+            "motty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "motty-darwin-arm64-zip",
+      "name": "macOS Apple Silicon ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "product": "motty",
+      "rules": [
+        {
+          "os": "darwin",
+          "arch": "arm64",
+          "pattern": "motty-{version}-darwin-arm64.zip",
+          "rule_id": "package",
+          "enabled": true,
+          "extension": "zip",
+          "include_keywords": [
+            "motty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "motty-linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "motty",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.5.0"
+          },
+          "rules": [
+            {
+              "os": "linux",
+              "arch": "amd64",
+              "pattern": "motty-{version}-linux-amd64.appimage",
+              "rule_id": "package",
+              "enabled": true,
+              "extension": "appimage",
+              "include_keywords": [
+                "motty"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motty-linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "motty",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "motty_{version}_amd64.deb",
+          "rule_id": "package",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "motty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "motty-linux-amd64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "motty",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.4.80"
+          },
+          "rules": [
+            {
+              "os": "linux",
+              "arch": "amd64",
+              "pattern": "motty-{version}-1.x86_64.rpm",
+              "rule_id": "package",
+              "enabled": true,
+              "extension": "rpm",
+              "include_keywords": [
+                "motty"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motty-linux-amd64-tar.gz",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "motty",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "amd64",
+          "pattern": "motty-{version}-linux-amd64.tar.gz",
+          "rule_id": "package",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "motty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "motty-linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "motty",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.5.0"
+          },
+          "rules": [
+            {
+              "os": "linux",
+              "arch": "arm64",
+              "pattern": "motty-{version}-linux-arm64.appimage",
+              "rule_id": "package",
+              "enabled": true,
+              "extension": "appimage",
+              "include_keywords": [
+                "motty"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motty-linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "motty",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "motty_{version}_arm64.deb",
+          "rule_id": "package",
+          "enabled": true,
+          "extension": "deb",
+          "include_keywords": [
+            "motty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "motty-linux-arm64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "motty",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.4.80"
+          },
+          "rules": [
+            {
+              "os": "linux",
+              "arch": "arm64",
+              "pattern": "motty-{version}-1.aarch64.rpm",
+              "rule_id": "package",
+              "enabled": true,
+              "extension": "rpm",
+              "include_keywords": [
+                "motty"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motty-linux-arm64-tar.gz",
+      "name": "Linux ARM64 tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "motty",
+      "rules": [
+        {
+          "os": "linux",
+          "arch": "arm64",
+          "pattern": "motty-{version}-linux-arm64.tar.gz",
+          "rule_id": "package",
+          "enabled": true,
+          "extension": "tar.gz",
+          "include_keywords": [
+            "motty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "motty-windows-amd64-exe-installer",
+      "name": "Windows x64 安装版",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "motty",
+      "build": "installer",
+      "rules": [
+        {
+          "os": "windows",
+          "arch": "amd64",
+          "build": "installer",
+          "pattern": "motty-{version}-windows-amd64-setup.exe",
+          "rule_id": "package",
+          "enabled": true,
+          "extension": "exe",
+          "include_keywords": [
+            "motty"
+          ],
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "motty-windows-amd64-zip",
+      "name": "Windows x64 便携版 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "motty",
+      "build": "portable",
+      "release_rules": [
+        {
+          "id": "initial",
+          "selector": {
+            "tag": "v0.1.0"
+          },
+          "rules": [
+            {
+              "os": "windows",
+              "arch": "amd64",
+              "pattern": "motty-{version}-windows-amd64.zip",
+              "rule_id": "package",
+              "enabled": true,
+              "extension": "zip",
+              "include_keywords": [
+                "motty"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.8"
+          },
+          "rules": [
+            {
+              "os": "windows",
+              "arch": "amd64",
+              "pattern": "motty-{version}-windows-amd64.zip",
+              "rule_id": "package",
+              "enabled": true,
+              "extension": "zip",
+              "include_keywords": [
+                "motty"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motty-windows-arm64-exe-installer",
+      "name": "Windows ARM64 安装版",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "motty",
+      "build": "installer",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.1"
+          },
+          "rules": [
+            {
+              "os": "windows",
+              "arch": "arm64",
+              "build": "installer",
+              "pattern": "motty-{version}-windows-arm64-setup.exe",
+              "rule_id": "package",
+              "enabled": true,
+              "extension": "exe",
+              "include_keywords": [
+                "motty"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motty-windows-arm64-zip",
+      "name": "Windows ARM64 便携版 ZIP",
+      "os": "windows",
+      "arch": "arm64",
+      "product": "motty",
+      "build": "portable",
+      "release_rules": [
+        {
+          "id": "initial",
+          "selector": {
+            "tag": "v0.1.0"
+          },
+          "rules": [
+            {
+              "os": "windows",
+              "arch": "arm64",
+              "pattern": "motty-{version}-windows-arm64.zip",
+              "rule_id": "package",
+              "enabled": true,
+              "extension": "zip",
+              "include_keywords": [
+                "motty"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.8"
+          },
+          "rules": [
+            {
+              "os": "windows",
+              "arch": "arm64",
+              "pattern": "motty-{version}-windows-arm64.zip",
+              "rule_id": "package",
+              "enabled": true,
+              "extension": "zip",
+              "include_keywords": [
+                "motty"
+              ],
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
