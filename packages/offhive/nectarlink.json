@@ -1,0 +1,403 @@
+{
+  "id": "github:1404840859",
+  "repository": {
+    "id": "1404840859",
+    "owner": "offhive",
+    "name": "nectarlink"
+  },
+  "icon_url": "https://raw.githubusercontent.com/offhive/nectarlink/853841991db5eb1e0c0db566ad13c5c00a34298c/assets/brand/icon-512.png",
+  "name": "NectarLink",
+  "description": "连接 Android 手机与电脑，同步通知和剪贴板、传输文件，并在电脑上投屏和使用手机应用。",
+  "category_id": "transfer",
+  "tags": [
+    "android",
+    "phone-link",
+    "file-transfer",
+    "screen-mirroring"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64",
+      "os": "windows",
+      "arch": "amd64",
+      "build": "installer",
+      "rules": [
+        {
+          "rule_id": "package",
+          "enabled": true,
+          "match_policy": "unique",
+          "extension": "exe",
+          "pattern": "nectarlink-{version}-x64-setup.exe"
+        }
+      ]
+    },
+    {
+      "id": "windows-arm64",
+      "name": "Windows ARM64",
+      "os": "windows",
+      "arch": "arm64",
+      "build": "installer",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.5"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "exe",
+              "pattern": "nectarlink-{version}-arm64-setup.exe"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "macos-dmg",
+      "name": "macOS DMG",
+      "os": "darwin",
+      "arch": "any",
+      "release_rules": [
+        {
+          "id": "apple-silicon",
+          "selector": {
+            "tag": "v0.1.6"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "dmg",
+              "pattern": "nectarlink-{version}-macos-arm64.dmg"
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.7"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "dmg",
+              "pattern": "nectarlink-{version}-macos-universal.dmg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-apk",
+      "name": "Android 通用版",
+      "os": "android",
+      "arch": "any",
+      "rules": [
+        {
+          "rule_id": "package",
+          "enabled": true,
+          "match_policy": "unique",
+          "extension": "apk",
+          "pattern": "nectarlink-{version}-android.apk"
+        }
+      ]
+    },
+    {
+      "id": "android-arm64",
+      "name": "Android ARM64",
+      "os": "android",
+      "arch": "arm64",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.8"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "apk",
+              "pattern": "nectarlink-{version}-android-arm64-v8a.apk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "android-armv7",
+      "name": "Android ARMv7",
+      "os": "android",
+      "arch": "arm",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.8"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "apk",
+              "pattern": "nectarlink-{version}-android-armeabi-v7a.apk"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-deb",
+      "name": "Linux x64 DEB",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nectarlink",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.5"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "deb",
+              "pattern": "nectarlink_{version}_amd64.deb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-rpm",
+      "name": "Linux x64 RPM",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nectarlink",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.5"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "rpm",
+              "pattern": "nectarlink-{version}-1.x86_64.rpm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-appimage",
+      "name": "Linux x64 AppImage",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nectarlink",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.5"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "appimage",
+              "pattern": "nectarlink-{version}-x86_64.appimage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-tar.gz",
+      "name": "Linux x64 桌面版 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nectarlink",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.5"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "tar.gz",
+              "pattern": "nectarlink-{version}-linux-x86_64.tar.gz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64-cli",
+      "name": "Linux x64 命令行版 tar.xz",
+      "os": "linux",
+      "arch": "amd64",
+      "product": "nectarlink-cli",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.7"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "tar.xz",
+              "pattern": "nectarlink-{version}-linux-x86_64-cli.tar.xz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-deb",
+      "name": "Linux ARM64 DEB",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "nectarlink",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.7"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "deb",
+              "pattern": "nectarlink_{version}_arm64.deb"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-rpm",
+      "name": "Linux ARM64 RPM",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "nectarlink",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.7"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "rpm",
+              "pattern": "nectarlink-{version}-1.aarch64.rpm"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-appimage",
+      "name": "Linux ARM64 AppImage",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "nectarlink",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.7"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "appimage",
+              "pattern": "nectarlink-{version}-aarch64.appimage"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-tar.gz",
+      "name": "Linux ARM64 桌面版 tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "nectarlink",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.7"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "tar.gz",
+              "pattern": "nectarlink-{version}-linux-aarch64.tar.gz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "linux-arm64-cli",
+      "name": "Linux ARM64 命令行版 tar.xz",
+      "os": "linux",
+      "arch": "arm64",
+      "product": "nectarlink-cli",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.1.7"
+          },
+          "rules": [
+            {
+              "rule_id": "package",
+              "enabled": true,
+              "match_policy": "unique",
+              "extension": "tar.xz",
+              "pattern": "nectarlink-{version}-linux-aarch64-cli.tar.xz"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
