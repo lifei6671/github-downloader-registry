@@ -1,0 +1,65 @@
+{
+  "id": "github:1516759185",
+  "repository": {
+    "id": "1516759185",
+    "owner": "anomalyco",
+    "name": "bleed"
+  },
+  "name": "Bleed",
+  "category_id": "design",
+  "description": "在同一画布上排版、编辑照片、制作着色器效果和编写代码。桌面版处于 Alpha 阶段。",
+  "tags": [
+    "design",
+    "photo-editor",
+    "graphics"
+  ],
+  "icon_url": "https://raw.githubusercontent.com/anomalyco/bleed/67fa744f4c8c13d0c5dccec274e2ef6b07a712ab/apps/desktop/packaging/macos/AppIcon.png",
+  "release": {
+    "mode": "latest",
+    "channel": "include_prerelease"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64",
+      "name": "Windows x64 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Bleed-windows-x86_64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "macos-arm64",
+      "name": "macOS Apple Silicon ZIP",
+      "os": "darwin",
+      "arch": "arm64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Bleed-macos-arm64.zip",
+          "match_policy": "unique"
+        }
+      ]
+    },
+    {
+      "id": "linux-amd64",
+      "name": "Linux x64 tar.gz",
+      "os": "linux",
+      "arch": "amd64",
+      "rules": [
+        {
+          "rule_id": "binary",
+          "enabled": true,
+          "pattern": "Bleed-linux-x86_64.tar.gz",
+          "match_policy": "unique"
+        }
+      ]
+    }
+  ]
+}
