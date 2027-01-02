@@ -1,0 +1,126 @@
+{
+  "id": "github:1520413082",
+  "repository": {
+    "id": "1520413082",
+    "owner": "overclockedboi",
+    "name": "powertoys-blood"
+  },
+  "icon_url": "https://raw.githubusercontent.com/overclockedboi/powertoys-blood/148a3bf887dbfc9f3ab5f632c5cd3d057383ad30/packages/powertoys-blood-app/assets/icon.ico",
+  "name": "PowerToys Blood",
+  "description": "用 Blood 实现的第三方 Windows 工具集，提供图形界面和命令行，支持颜色转换、文本处理和数据格式转换。",
+  "category_id": "system",
+  "tags": [
+    "windows",
+    "powertoys",
+    "desktop-utilities"
+  ],
+  "release": {
+    "mode": "latest",
+    "channel": "stable"
+  },
+  "profiles": [
+    {
+      "id": "windows-amd64-hub",
+      "name": "Windows x64 主程序 EXE",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "powertoys-blood",
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "max_exclusive": "0.2.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "extension": "exe",
+              "pattern": "toysblood-{version}-windows-x64.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.2.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "extension": "exe",
+              "pattern": "powertoys-blood-{version}-windows-x64.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-zip",
+      "name": "Windows x64 便携版 ZIP",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "powertoys-blood",
+      "build": "portable",
+      "release_rules": [
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.3.3"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "extension": "zip",
+              "pattern": "powertoys-blood-{version}-windows-x64.zip",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "windows-amd64-cli",
+      "name": "Windows x64 命令行版",
+      "os": "windows",
+      "arch": "amd64",
+      "product": "powertoys-blood-cli",
+      "release_rules": [
+        {
+          "id": "legacy",
+          "selector": {
+            "max_exclusive": "0.2.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "extension": "exe",
+              "pattern": "toysblood-cli-{version}-windows-x64.exe",
+              "match_policy": "unique"
+            }
+          ]
+        },
+        {
+          "id": "current",
+          "selector": {
+            "min_inclusive": "0.2.0"
+          },
+          "rules": [
+            {
+              "rule_id": "binary",
+              "enabled": true,
+              "extension": "exe",
+              "pattern": "powertoys-blood-cli-{version}-windows-x64.exe",
+              "match_policy": "unique"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
